@@ -620,6 +620,29 @@ npx serve . -l 3000
 - **ReDoc:** `http://localhost:8000/redoc`
 - **Health Check:** `http://localhost:8000/health`
 
+### Email Notifications (SMTP)
+
+SMTP is optional. When `SMTP_HOST` is unset, no email is sent; in debug mode
+the password reset URL is written to the application log instead. Set the
+following in `backend/.env` (see `.env.example`):
+
+```bash
+SMTP_HOST=smtp.example.com
+SMTP_PORT=587
+SMTP_USER=your-smtp-user
+SMTP_PASSWORD=your-smtp-password
+SMTP_FROM=noreply@your-domain.example
+```
+
+`SMTP_PORT` must be between 1 and 65535 and `SMTP_FROM` must be a valid email
+address. When both `SMTP_USER` and `SMTP_PASSWORD` are set, Aries uses STARTTLS
+and authenticates before sending. Password reset emails are built from a plain
+text + HTML template in `app/notifications/templates.py`. Delivery is logged
+through the `aries.notifications` logger with recipient and subject only —
+credentials and message bodies are never logged. SMTP failures are logged but
+do not change the `forgot-password` response, which stays the same whether or
+not the address exists.
+
 ---
 
 ## Development
@@ -738,8 +761,9 @@ alembic check
 - [x] Skip-to-content + aria-live (accessibility)
 - [x] Demo data labeling on marketing pages
 - [x] PRAGMA foreign_keys=ON for SQLite
-- [x] Comprehensive backend test suite (83 tests, isolated in-memory SQLite)
+- [x] Comprehensive backend test suite (89 tests, isolated in-memory SQLite)
 - [x] Alembic initial migration (14 tables, upgrade/downgrade tested)
+- [x] SMTP email notifications (password reset; templates + structured logs)
 
 ### In Progress
 
@@ -752,7 +776,6 @@ alembic check
 - [ ] Fanvue API integration (credentials stored, no API calls)
 - [ ] Telegram bot integration (credentials stored, no API calls)
 - [ ] Stripe payment processing (webhook is stub)
-- [ ] Email notifications (SMTP configured, not wired)
 - [ ] File upload/management
 - [ ] Search and filtering
 - [ ] Analytics dashboard

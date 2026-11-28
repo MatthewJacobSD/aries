@@ -1,3 +1,6 @@
+import asyncio
+import logging
+
 from fastapi import APIRouter, Depends, HTTPException, Request, Response, status
 from sqlalchemy import func, select
 from sqlalchemy.ext.asyncio import AsyncSession
@@ -25,8 +28,12 @@ from app.auth.service import (
     set_session_cookie,
     verify_password,
 )
+from app.config import settings
 from app.database import get_db
 from app.models.user import User
+from app.notifications.email import send_templated_email
+
+logger = logging.getLogger("aries")
 
 router = APIRouter(prefix="/api/auth", tags=["auth"])
 
@@ -122,28 +129,16 @@ async def forgot_password(
         raw_token = await create_reset_token(db, user)
         reset_url = f"{settings.APP_URL}/reset-password.html?token={raw_token}"
 
-        if settings.SMTP_HOST:
-            # Send via SMTP
-            import smtplib
-            from email.message import EmailMessage
-            msg = EmailMessage()
-            msg["Subject"] = "Reset your Aries password"
-            msg["From"] = settings.SMTP_FROM
-            msg["To"] = user.email
-            msg.set_content(f"Click here to reset your password: {reset_url}\n\nThis link expires in 1 hour.")
-            try:
-                with smtplib.SMTP(settings.SMTP_HOST, settings.SMTP_PORT) as server:
-                    if settings.SMTP_USER and settings.SMTP_PASSWORD:
-                        server.starttls()
-                        server.login(settings.SMTP_USER, settings.SMTP_PASSWORD)
-                    server.send_message(msg)
-            except Exception as e:
-                import logging
-                logging.getLogger("aries").error(f"Failed to send reset email: {e}")
-        else:
-            # Debug mode: log the reset URL
-            import logging
-            logging.getLogger("aries").info(f"Password reset URL (debug): {reset_url}")
+        if not settings.SMTP_HOST and settings.DEBUG:
+            logger.debug("Password reset URL (debug): %s", reset_url)
+
+        # SMTP is blocking; keep the async endpoint responsive.
+        await asyncio.to_thread(
+            send_templated_email,
+            "password_reset",
+            user.email,
+            reset_url=reset_url,
+        )
 
     return {"message": "If the email exists, a reset link has been sent"}
 

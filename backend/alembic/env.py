@@ -16,7 +16,9 @@ config = context.config
 config.set_main_option("sqlalchemy.url", settings.DATABASE_URL.replace("%", "%%"))
 
 if config.config_file_name is not None:
-    fileConfig(config.config_file_name)
+    # Preserve application loggers created by the app (disable_existing_loggers
+    # defaults to True and would silence them for the rest of the process).
+    fileConfig(config.config_file_name, disable_existing_loggers=False)
 
 target_metadata = Base.metadata
 

@@ -124,25 +124,26 @@
 **Priority:** Medium  
 **Effort:** 2-3 hours  
 **Goal:** Wire SMTP into password reset and add notification framework.
+**Status:** Complete — 89 tests passing; SMTP failures are logged and never change the anti-enumeration response.
 
 ### 3.1 Password Reset Email
-- [ ] Update forgot-password endpoint to send email via SMTP when configured
-- [ ] Add email template (HTML + plain text)
-- [ ] Fallback to debug logging when SMTP not configured
-- [ ] Test with mock SMTP server
+- [x] Update forgot-password endpoint to send email via SMTP when configured
+- [x] Add email template (HTML + plain text)
+- [x] Fallback to debug logging when SMTP not configured
+- [x] Test with mock SMTP server
 
 ### 3.2 Notification Framework
-- [ ] Create `app/notifications/` module
-- [ ] Add `send_email()` helper using SMTP settings
-- [ ] Add notification templates (password reset, welcome, etc.)
-- [ ] Add notification logging (what was sent, when, to whom)
+- [x] Create `app/notifications/` module
+- [x] Add `send_email()` helper using SMTP settings
+- [x] Add notification templates (password reset, welcome, etc.)
+- [x] Add notification logging (what was sent, when, to whom)
 
 ### 3.3 Configuration
-- [ ] Update .env.example with SMTP settings (already done)
-- [ ] Add email validation in config
-- [ ] Document SMTP setup in README
+- [x] Update .env.example with SMTP settings (already done)
+- [x] Add email validation in config
+- [x] Document SMTP setup in README
 
-**Deliverable:** Password reset emails sent via SMTP when configured
+**Deliverable:** `app/notifications/` module and password reset emails sent via SMTP when configured
 
 ---
 
