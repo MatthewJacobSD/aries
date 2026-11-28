@@ -671,6 +671,31 @@ conn.close()
 "
 ```
 
+#### Alembic migrations
+
+The backend applies migrations on startup via `app.database.apply_migrations()`.
+Legacy databases created by the old `create_all()` path are stamped at the head
+revision without recreating tables; back up your database before upgrading.
+
+```bash
+cd backend
+
+# Show current revision
+alembic current
+
+# Apply all migrations
+alembic upgrade head
+
+# Create a new revision after changing models
+alembic revision --autogenerate -m "describe change"
+
+# Roll back the latest revision
+alembic downgrade -1
+
+# Check for model/migration drift
+alembic check
+```
+
 ---
 
 ## Current Status
@@ -713,7 +738,8 @@ conn.close()
 - [x] Skip-to-content + aria-live (accessibility)
 - [x] Demo data labeling on marketing pages
 - [x] PRAGMA foreign_keys=ON for SQLite
-- [x] Comprehensive backend test suite (80 tests, isolated in-memory SQLite)
+- [x] Comprehensive backend test suite (83 tests, isolated in-memory SQLite)
+- [x] Alembic initial migration (14 tables, upgrade/downgrade tested)
 
 ### In Progress
 
@@ -731,7 +757,6 @@ conn.close()
 - [ ] Search and filtering
 - [ ] Analytics dashboard
 - [ ] Multi-workspace support
-- [ ] Alembic migrations (configured, no migration files yet)
 - [ ] Credential key management (KMS, rotation)
 - [ ] Third-party accessibility audit
 - [ ] Data Processing Agreement (DPA)

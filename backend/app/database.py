@@ -1,8 +1,16 @@
+import asyncio
+import logging
+from pathlib import Path
+
 from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker, create_async_engine
 from sqlalchemy.orm import DeclarativeBase
-from sqlalchemy import event
+from sqlalchemy import event, inspect
+from alembic import command
+from alembic.config import Config
 
 from app.config import settings
+
+logger = logging.getLogger(__name__)
 
 engine = create_async_engine(settings.DATABASE_URL, echo=settings.DEBUG)
 
@@ -23,8 +31,34 @@ class Base(DeclarativeBase):
 
 
 async def create_tables():
+    """Deprecated compatibility helper; use apply_migrations() instead."""
     async with engine.begin() as conn:
         await conn.run_sync(Base.metadata.create_all)
+
+
+def _run_alembic_upgrade(config: Config, tables: set[str]) -> None:
+    if "alembic_version" not in tables and "users" in tables:
+        # Databases created by the old create_all() path have no revision marker.
+        # Mark them at head instead of trying to recreate existing tables.
+        logger.warning("Legacy create_all database detected; stamping at head revision")
+        command.stamp(config, "head")
+        return
+
+    command.upgrade(config, "head")
+
+
+async def apply_migrations() -> None:
+    """Apply Alembic migrations to the configured database."""
+    alembic_ini = Path(__file__).resolve().parents[1] / "alembic.ini"
+    config = Config(str(alembic_ini))
+    config.set_main_option("sqlalchemy.url", settings.DATABASE_URL.replace("%", "%%"))
+
+    async with engine.begin() as conn:
+        tables = await conn.run_sync(
+            lambda sync_conn: set(inspect(sync_conn).get_table_names())
+        )
+
+    await asyncio.to_thread(_run_alembic_upgrade, config, tables)
 
 
 async def get_db():

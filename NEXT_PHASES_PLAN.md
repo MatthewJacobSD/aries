@@ -94,27 +94,28 @@
 **Priority:** High  
 **Effort:** 4-6 hours  
 **Goal:** Replace `create_all()` with proper migration-based schema management.
+**Status:** Complete — revision `3f60114d7440` generated and tested; 83 tests passing.
 
 ### 2.1 Alembic Setup
-- [ ] Initialize Alembic in `backend/` (alembic.ini, env.py already exist)
-- [ ] Configure env.py for async SQLAlchemy
-- [ ] Set up migration directory structure
-- [ ] Add `apply_migrations()` to lifespan (replace `create_tables()`)
+- [x] Initialize Alembic in `backend/` (alembic.ini, env.py already exist)
+- [x] Configure env.py for async SQLAlchemy
+- [x] Set up migration directory structure
+- [x] Add `apply_migrations()` to lifespan (replace `create_tables()`)
 
 ### 2.2 Initial Migration
-- [ ] Generate initial migration from current models
-- [ ] Include all 14 tables
-- [ ] Include all foreign keys
-- [ ] Include all indexes
-- [ ] Test migration on fresh SQLite database
-- [ ] Test migration on existing database (upgrade path)
+- [x] Generate initial migration from current models
+- [x] Include all 14 tables
+- [x] Include all foreign keys
+- [x] Include all indexes
+- [x] Test migration on fresh SQLite database
+- [x] Test migration on existing database (upgrade path)
 
 ### 2.3 Migration Workflow
-- [ ] Document migration commands (alembic revision, upgrade, downgrade)
-- [ ] Add migration check to CI (alembic check)
-- [ ] Ensure migrations are idempotent
+- [x] Document migration commands (alembic revision, upgrade, downgrade)
+- [x] Add migration check to CI (alembic check)
+- [x] Ensure migrations are idempotent
 
-**Deliverable:** `alembic/versions/0001_initial.py` created and tested
+**Deliverable:** `alembic/versions/3f60114d7440_initial_schema.py` created and tested
 
 ---
 

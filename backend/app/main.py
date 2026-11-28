@@ -12,7 +12,7 @@ from app.campaigns.router import router as campaigns_router
 from app.clients.router import router as clients_router
 from app.config import settings
 from app.creators.router import router as creators_router
-from app.database import create_tables
+from app.database import apply_migrations
 from app.devices.router import router as devices_router
 from app.automation.router import router as automation_router
 from app.payments.router import router as payments_router
@@ -22,7 +22,7 @@ from app.tasks.router import router as tasks_router
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
-    await create_tables()
+    await apply_migrations()
     yield
 
 

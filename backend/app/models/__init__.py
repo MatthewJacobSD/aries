@@ -10,6 +10,7 @@ from app.models.payout import Payout
 from app.models.password_reset import PasswordResetToken
 from app.models.integration import Integration
 from app.models.integration_event import IntegrationDelivery, IntegrationEvent
+from app.models.invoice import Invoice
 
 __all__ = [
     "Activity",
