@@ -93,8 +93,23 @@ class UpdateRoleRequest(BaseModel):
         return v
 
 
+from enum import Enum
+
+class Role(str, Enum):
+    ADMIN = "admin"
+    CREATOR = "creator"
+    BUYER = "buyer"
+
+
 class CompleteOnboardingRequest(BaseModel):
-    role: str
+    role: str = ""
     workspace: str = ""
     platforms: list[str] = []
     team: str = ""
+
+    @field_validator("role")
+    @classmethod
+    def validate_role(cls, v):
+        if v and v not in [r.value for r in Role]:
+            raise ValueError(f"Role must be one of: {', '.join(r.value for r in Role)}")
+        return v

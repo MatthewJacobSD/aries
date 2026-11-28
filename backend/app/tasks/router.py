@@ -3,6 +3,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.auth.policies import require_permission
 from app.database import get_db
+from app.auth.dependencies import get_current_user
 from app.models.user import User
 from app.tasks.schemas import CreateTaskRequest, TaskResponse, UpdateTaskRequest
 from app.tasks.service import create_task, delete_task, get_task, list_tasks, update_task
@@ -10,15 +11,19 @@ from app.tasks.service import create_task, delete_task, get_task, list_tasks, up
 router = APIRouter(prefix="/api/tasks", tags=["tasks"])
 
 
-@router.get("", response_model=dict)
+@router.get("", response_model=None)
 async def list_all(
     page: int = Query(1, ge=1),
     limit: int = Query(20, ge=1, le=100),
     status: str | None = Query(None),
+    assigned_to: str | None = Query(None),
+    campaign_id: str | None = Query(None),
+    due_before: str | None = Query(None),
+    due_after: str | None = Query(None),
     db: AsyncSession = Depends(get_db),
     _user: User = Depends(require_permission("tasks", "read")),
 ):
-    return await list_tasks(db, page, limit, status)
+    return await list_tasks(db, page, limit, status, assigned_to, campaign_id, due_before, due_after)
 
 
 @router.get("/{task_id}", response_model=TaskResponse)
@@ -37,9 +42,13 @@ async def get_one(
 async def create(
     body: CreateTaskRequest,
     db: AsyncSession = Depends(get_db),
-    _user: User = Depends(require_permission("tasks", "create")),
+    user: User = Depends(get_current_user),
+    _perm: User = Depends(require_permission("tasks", "create")),
 ):
-    return await create_task(db, **body.model_dump())
+    data = body.model_dump()
+    actor_id = user.id
+    data.pop("actor_id", None)
+    return await create_task(db, actor_id=actor_id, **data)
 
 
 @router.put("/{task_id}", response_model=TaskResponse)
@@ -47,12 +56,16 @@ async def update(
     task_id: str,
     body: UpdateTaskRequest,
     db: AsyncSession = Depends(get_db),
-    _user: User = Depends(require_permission("tasks", "update")),
+    user: User = Depends(get_current_user),
+    _perm: User = Depends(require_permission("tasks", "update")),
 ):
     task = await get_task(db, task_id)
     if not task:
         raise HTTPException(status_code=404, detail="Task not found")
-    return await update_task(db, task, **body.model_dump(exclude_unset=True))
+    data = body.model_dump(exclude_unset=True)
+    actor_id = user.id
+    data.pop("actor_id", None)
+    return await update_task(db, task, actor_id=actor_id, **data)
 
 
 @router.delete("/{task_id}", status_code=status.HTTP_204_NO_CONTENT)

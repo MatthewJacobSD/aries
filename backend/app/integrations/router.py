@@ -3,6 +3,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.auth.policies import require_permission
 from app.database import get_db
+from app.models.user import User
 from app.integrations.schemas import (
     ConnectFanvueRequest,
     ConnectTelegramRequest,
@@ -19,7 +20,12 @@ from app.integrations.service import (
     list_integrations,
     send_telegram_message,
 )
-from app.models.user import User
+from app.integrations.event_service import (
+    create_delivery,
+    create_event,
+    get_deliveries,
+    retry_delivery,
+)
 
 router = APIRouter(prefix="/api/integrations", tags=["integrations"])
 
@@ -91,3 +97,23 @@ async def disconnect(
     if not integration:
         raise HTTPException(status_code=404, detail="Integration not found")
     await disconnect_integration(db, integration)
+
+
+@router.get("/deliveries")
+async def list_deliveries(
+    db: AsyncSession = Depends(get_db),
+    _user: User = Depends(require_permission("integrations", "read")),
+):
+    return await get_deliveries(db)
+
+
+@router.post("/deliveries/{delivery_id}/retry")
+async def retry_delivery_endpoint(
+    delivery_id: str,
+    db: AsyncSession = Depends(get_db),
+    _user: User = Depends(require_permission("integrations", "create")),
+):
+    result = await retry_delivery(db, delivery_id)
+    if not result:
+        raise HTTPException(status_code=404, detail="Delivery not found")
+    return result

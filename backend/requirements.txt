@@ -11,5 +11,5 @@ httpx==0.28.1
 email-validator>=2.0.0
 stripe==11.3.0
 adbutils==2.8.0
-python-dotenv==1.0.1
+alembic==1.14.0
 aiosqlite==0.20.0

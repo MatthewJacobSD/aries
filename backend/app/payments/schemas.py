@@ -21,9 +21,14 @@ class PayoutResponse(BaseModel):
 
 class RevenueOverviewResponse(BaseModel):
     gross: float
-    fees: float
-    net: float
+    fees: float | None = None
+    net: float | None = None
     outstanding: float
+    source: str = "unknown"
+    as_of: str = ""
+    invoice_count: int = 0
+    payout_count: int = 0
+    calculated: dict = {"fees": False, "net": False}
 
 
 class CreateInvoiceRequest(BaseModel):

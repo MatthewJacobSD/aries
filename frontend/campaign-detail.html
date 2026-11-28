@@ -76,12 +76,11 @@
             <section class="detail-section">
               <div class="detail-section-head">
                 <div>
-                  <span class="kicker">Tasks</span>
-                  <h3>Campaign tasks</h3>
+                  <span class="kicker">Activity</span>
+                  <h3>Change history</h3>
                 </div>
-                <a class="cta" href="dashboard.html#tasks">View tasks</a>
               </div>
-              <div class="queue" id="campaign-tasks"></div>
+              <div class="queue" id="campaign-activity"></div>
             </section>
           </div>
         </div>
@@ -109,11 +108,40 @@
           document.getElementById("loading").style.display = "none";
           showContent("content");
           document.getElementById("campaign-name").textContent = campaign.name;
-          document.getElementById("campaign-desc").textContent = `Client: ${campaign.client_id.slice(0, 8)}`;
+          document.getElementById("campaign-desc").textContent = campaign.brief || `Client: ${campaign.client_id.slice(0, 8)}`;
           document.getElementById("campaign-status").textContent = campaign.status;
           document.getElementById("campaign-metrics").innerHTML = `<div class="metric"><span>Budget</span><strong>$${Number(campaign.budget).toLocaleString()}</strong></div><div class="metric"><span>Status</span><strong>${escapeHtml(campaign.status)}</strong></div>`;
-          document.getElementById("campaign-details").innerHTML = `<tr><td>Client</td><td>${campaign.client_id.slice(0, 8)}</td></tr><tr><td>Start date</td><td>${campaign.start_date || "\u2014"}</td></tr><tr><td>End date</td><td>${campaign.end_date || "\u2014"}</td></tr><tr><td>Creators</td><td>${campaign.creator_ids || "None"}</td></tr>`;
-          document.getElementById("campaign-tasks").innerHTML = "<div class='queue-item'><b>Tasks load from task API</b><span>—</span></div>";
+          document.getElementById("campaign-details").innerHTML = `<tr><td>Brief</td><td>${escapeHtml(campaign.brief) || "\u2014"}</td></tr><tr><td>Client</td><td>${campaign.client_id.slice(0, 8)}</td></tr><tr><td>Start date</td><td>${campaign.start_date || "\u2014"}</td></tr><tr><td>End date</td><td>${campaign.end_date || "\u2014"}</td></tr><tr><td>Creators</td><td>${campaign.creator_ids || "None"}</td></tr>`;
+          // Fetch campaign tasks
+          (async () => {
+            try {
+              const tasks = await api(`/api/campaigns/${id}/tasks`);
+              if (tasks && tasks.length) {
+                document.getElementById("campaign-tasks").innerHTML = tasks.map(t =>
+                  `<div class="queue-item"><b>${escapeHtml(t.title)}</b><span>${escapeHtml(t.status)}${t.blocked_reason ? " — " + escapeHtml(t.blocked_reason) : ""}${t.description ? " · " + escapeHtml(t.description.slice(0, 60)) : ""}</span></div>`
+                ).join("");
+              } else {
+                document.getElementById("campaign-tasks").innerHTML = "<div class='queue-item'><b>No tasks yet</b><span>\u2014</span></div>";
+              }
+            } catch {
+              document.getElementById("campaign-tasks").innerHTML = "<div class='queue-item'><b>Tasks unavailable</b><span>\u2014</span></div>";
+            }
+          })();
+          // Fetch campaign activity
+          (async () => {
+            try {
+              const activities = await api(`/api/campaigns/${id}/activity`);
+              if (activities && activities.length) {
+                document.getElementById("campaign-activity").innerHTML = activities.map(a =>
+                  `<div class="queue-item"><b>${escapeHtml(a.action)}</b><span>${escapeHtml(a.field || a.entity_type)}${a.old_value ? " (was: " + escapeHtml(a.old_value) + ")" : ""} · ${new Date(a.created_at).toLocaleString()}</span></div>`
+                ).join("");
+              } else {
+                document.getElementById("campaign-activity").innerHTML = "<div class='queue-item'><b>No changes recorded</b><span>\u2014</span></div>";
+              }
+            } catch {
+              document.getElementById("campaign-activity").innerHTML = "<div class='queue-item'><b>Activity unavailable</b><span>\u2014</span></div>";
+            }
+          })();
           document.title = `${campaign.name} — Aries`;
         })();
       })();

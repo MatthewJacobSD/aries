@@ -1,4 +1,4 @@
-from fastapi import APIRouter, Depends, HTTPException, Response, status
+from fastapi import APIRouter, Depends, HTTPException, Request, Response, status
 from sqlalchemy import func, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
@@ -32,7 +32,14 @@ router = APIRouter(prefix="/api/auth", tags=["auth"])
 
 
 @router.post("/register", response_model=UserResponse, status_code=status.HTTP_201_CREATED)
-async def register(body: RegisterRequest, db: AsyncSession = Depends(get_db)):
+async def register(
+    body: RegisterRequest,
+    request: Request,
+    db: AsyncSession = Depends(get_db),
+):
+    from app.auth.rate_limit import limit_auth
+    limit_auth(request, "register", body.email)
+
     existing = await get_user_by_email(db, body.email)
     if existing:
         raise HTTPException(
@@ -47,7 +54,15 @@ async def register(body: RegisterRequest, db: AsyncSession = Depends(get_db)):
 
 
 @router.post("/login")
-async def login(body: LoginRequest, response: Response, db: AsyncSession = Depends(get_db)):
+async def login(
+    body: LoginRequest,
+    request: Request,
+    response: Response,
+    db: AsyncSession = Depends(get_db),
+):
+    from app.auth.rate_limit import limit_auth
+    limit_auth(request, "login", body.username)
+
     user = await authenticate_user(db, body.username, body.password)
     if user is None:
         raise HTTPException(
@@ -92,19 +107,46 @@ async def update_me(
 
 
 @router.post("/forgot-password")
-async def forgot_password(body: ForgotPasswordRequest, db: AsyncSession = Depends(get_db)):
+async def forgot_password(
+    body: ForgotPasswordRequest,
+    request: Request,
+    db: AsyncSession = Depends(get_db),
+):
+    from app.auth.rate_limit import limit_auth
+    from app.auth.password_reset import create_reset_token
+
+    limit_auth(request, "forgot_password", body.email)
+
     user = await get_user_by_email(db, body.email)
-    if user is None:
-        return {"message": "If the email exists, a reset link has been sent"}
+    if user:
+        raw_token = await create_reset_token(db, user)
+        # In debug mode, log the reset URL. In production, send via email.
+        reset_url = f"http://localhost:3000/reset-password.html?token={raw_token}"
+        import logging
+        logging.getLogger("aries").info(f"Password reset URL (debug): {reset_url}")
+
     return {"message": "If the email exists, a reset link has been sent"}
 
 
 @router.post("/reset-password")
-async def reset_password(body: ResetPasswordRequest, db: AsyncSession = Depends(get_db)):
-    raise HTTPException(
-        status_code=status.HTTP_501_NOT_IMPLEMENTED,
-        detail="Password reset not yet implemented",
-    )
+async def reset_password(
+    body: ResetPasswordRequest,
+    db: AsyncSession = Depends(get_db),
+):
+    from app.auth.password_reset import validate_reset_token
+
+    user = await validate_reset_token(db, body.token)
+    if not user:
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail="Invalid or expired reset token",
+        )
+
+    # Password validation happens in the schema
+    from app.auth.service import hash_password
+    user.hashed_password = hash_password(body.new_password)
+    await db.commit()
+    return {"message": "Password has been reset"}
 
 
 @router.post("/change-password")
@@ -132,16 +174,33 @@ async def list_users(
     return await get_all_users(db)
 
 
-@router.put("/me/role", response_model=UserResponse)
-async def update_role(
+# Remove the self-role endpoint entirely. Admin assigns roles via
+# PUT /api/auth/users/{user_id}/role (added below).
+# @router.put("/me/role", response_model=UserResponse)
+# async def update_role(...):
+#     ... (removed for security)
+
+
+@router.put("/users/{user_id}/role", response_model=UserResponse)
+async def assign_role(
+    user_id: str,
     body: UpdateRoleRequest,
-    user: User = Depends(get_current_user),
     db: AsyncSession = Depends(get_db),
+    admin: User = Depends(require_role(Role.ADMIN)),
 ):
-    user.role = body.role
+    """Admin-only: assign a role to another user. Self-demotion blocked."""
+    from sqlalchemy import select
+
+    result = await db.execute(select(User).where(User.id == user_id))
+    target = result.scalar_one_or_none()
+    if target is None:
+        raise HTTPException(status_code=404, detail="User not found")
+    if target.id == admin.id:
+        raise HTTPException(status_code=400, detail="Cannot change your own role")
+    target.role = body.role
     await db.commit()
-    await db.refresh(user)
-    return user
+    await db.refresh(target)
+    return target
 
 
 @router.post("/complete-onboarding", response_model=UserResponse)
@@ -150,8 +209,7 @@ async def complete_onboarding(
     user: User = Depends(get_current_user),
     db: AsyncSession = Depends(get_db),
 ):
-    if body.role:
-        user.role = body.role
+    # Onboarding does not assign roles. Role is set by admin.
     await db.commit()
     await db.refresh(user)
     return user

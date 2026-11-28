@@ -18,6 +18,8 @@ class Device(Base):
     serial: Mapped[str] = mapped_column(String(255))
     creator_id: Mapped[str] = mapped_column(String(36), default="")
     status: Mapped[str] = mapped_column(String(50), default="offline")
+    last_seen_at: Mapped[str] = mapped_column(String(50), default="")
+    device_token: Mapped[str] = mapped_column(String(255), default="")
     created_at: Mapped[datetime] = mapped_column(
         DateTime(timezone=True), default=lambda: datetime.now(timezone.utc)
     )

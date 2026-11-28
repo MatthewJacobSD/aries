@@ -1,3 +1,7 @@
+import hashlib
+import secrets
+from datetime import datetime, timezone
+
 from sqlalchemy import select, func
 from sqlalchemy.ext.asyncio import AsyncSession
 
@@ -23,16 +27,33 @@ async def get_device(db: AsyncSession, device_id: str) -> Device | None:
     return result.scalar_one_or_none()
 
 
-async def register_device(db: AsyncSession, **kwargs) -> Device:
-    device = Device(**kwargs)
+async def get_device_by_token(db: AsyncSession, token: str) -> Device | None:
+    token_hash = hashlib.sha256(token.encode()).hexdigest()
+    result = await db.execute(select(Device).where(Device.device_token == token_hash))
+    return result.scalar_one_or_none()
+
+
+async def register_device(db: AsyncSession, **kwargs) -> tuple[Device, str]:
+    raw_token = secrets.token_urlsafe(32)
+    token_hash = hashlib.sha256(raw_token.encode()).hexdigest()
+    device = Device(**kwargs, device_token=token_hash, status="offline")
     db.add(device)
+    await db.commit()
+    await db.refresh(device)
+    return device, raw_token
+
+
+async def update_device_status(db: AsyncSession, device: Device, status: str) -> Device:
+    device.status = status
+    device.last_seen_at = datetime.now(timezone.utc).isoformat()
     await db.commit()
     await db.refresh(device)
     return device
 
 
-async def update_device_status(db: AsyncSession, device: Device, status: str) -> Device:
-    device.status = status
+async def record_heartbeat(db: AsyncSession, device: Device) -> Device:
+    device.last_seen_at = datetime.now(timezone.utc).isoformat()
+    device.status = "online"
     await db.commit()
     await db.refresh(device)
     return device

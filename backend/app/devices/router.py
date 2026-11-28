@@ -1,4 +1,4 @@
-from fastapi import APIRouter, Depends, HTTPException, Query, status
+from fastapi import APIRouter, Depends, HTTPException, Query, Request, status
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.auth.policies import require_permission
@@ -33,13 +33,29 @@ async def list_all(
     return await list_devices(db, page, limit, status)
 
 
-@router.post("", response_model=DeviceResponse, status_code=status.HTTP_201_CREATED)
-async def register(
+@router.post("/register", status_code=status.HTTP_201_CREATED)
+async def register_device_endpoint(
     body: RegisterDeviceRequest,
     db: AsyncSession = Depends(get_db),
     _user: User = Depends(require_permission("devices", "create")),
 ):
-    return await register_device(db, **body.model_dump())
+    device, raw_token = await register_device(db, **body.model_dump())
+    return {"device_id": device.id, "device_token": raw_token}
+
+
+@router.post("/heartbeat")
+async def heartbeat(
+    request: Request,
+    db: AsyncSession = Depends(get_db),
+):
+    token = request.headers.get("X-Device-Token")
+    if not token:
+        raise HTTPException(status_code=401, detail="Missing device token")
+    device = await get_device_by_token(db, token)
+    if not device:
+        raise HTTPException(status_code=401, detail="Invalid device token")
+    await record_heartbeat(db, device)
+    return {"status": "ok", "device_id": device.id}
 
 
 @router.get("/{device_id}", response_model=DeviceResponse)

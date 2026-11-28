@@ -1,3 +1,4 @@
+from app.models.activity import Activity
 from app.models.user import User
 from app.models.creator import Creator
 from app.models.campaign import Campaign
@@ -6,10 +7,12 @@ from app.models.client import Client
 from app.models.device import Device
 from app.models.automation_job import AutomationJob
 from app.models.payout import Payout
-from app.models.invoice import Invoice
+from app.models.password_reset import PasswordResetToken
 from app.models.integration import Integration
+from app.models.integration_event import IntegrationDelivery, IntegrationEvent
 
 __all__ = [
+    "Activity",
     "User",
     "Creator",
     "Campaign",
@@ -20,4 +23,6 @@ __all__ = [
     "Payout",
     "Invoice",
     "Integration",
+    "IntegrationDelivery",
+    "IntegrationEvent",
 ]

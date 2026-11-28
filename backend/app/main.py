@@ -6,6 +6,7 @@ from fastapi import FastAPI, Request
 from fastapi.middleware.cors import CORSMiddleware
 from starlette.middleware.base import BaseHTTPMiddleware
 
+from app.activities.router import router as activities_router
 from app.auth.router import router as auth_router
 from app.campaigns.router import router as campaigns_router
 from app.clients.router import router as clients_router
@@ -62,6 +63,7 @@ app.add_middleware(
     allow_headers=["Content-Type", "Authorization", "X-Requested-With"],
 )
 
+app.include_router(activities_router)
 app.include_router(auth_router)
 app.include_router(creators_router)
 app.include_router(campaigns_router)

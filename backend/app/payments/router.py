@@ -34,7 +34,7 @@ async def revenue(
     return await get_revenue_overview(db)
 
 
-@router.get("/payouts", response_model=dict)
+@router.get("/payouts", response_model=None)
 async def list_payouts_endpoint(
     page: int = Query(1, ge=1),
     limit: int = Query(20, ge=1, le=100),
@@ -66,7 +66,7 @@ async def get_payout_endpoint(
     return payout
 
 
-@router.get("/invoices", response_model=dict)
+@router.get("/invoices", response_model=None)
 async def list_invoices_endpoint(
     page: int = Query(1, ge=1),
     limit: int = Query(20, ge=1, le=100),
