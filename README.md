@@ -608,6 +608,8 @@ python -m venv venv
 source venv/bin/activate  # Windows: venv\Scripts\activate
 pip install -r requirements.txt
 cp .env.example .env
+# For local SQLite instead of Postgres, set in backend/.env:
+# DATABASE_URL=sqlite+aiosqlite:///./aries.db
 
 # 3. Start backend
 uvicorn app.main:app --reload --port 8000
@@ -619,6 +621,38 @@ npx serve . -l 3000
 # 5. Open browser
 # http://localhost:3000
 ```
+
+### Environment and deployment wiring
+
+The backend reads `backend/.env` through `pydantic-settings`; copy `.env.example`
+and run commands from `backend/` so the file is found. Docker Compose passes the
+same file to the backend container via `env_file`.
+
+- `DATABASE_URL` must use an **async** driver: `postgresql+asyncpg://…` (driver
+  pinned in `requirements.txt`) or `sqlite+aiosqlite:///…` for local work. When
+  the backend runs inside Compose, Postgres is reachable at host `db`, not
+  `localhost`.
+- `APP_URL` is the public frontend origin, including the scheme (for example
+  `https://your-frontend.example`). `APP_URL_DEV` is an optional second origin
+  for local testing. Both feed CORS; values without a scheme are ignored.
+- Frontend API/WS endpoints live in `frontend/js/config.js`, which loads before
+  `js/core.js`. Empty `API_URL`/`WS_URL` means the frontend calls `/api` and
+  `/ws` through a **same-origin reverse proxy**, which is the recommended
+  deployment setup. Pages served from `localhost` or `127.0.0.1` fall back to
+  `http://localhost:8000` and `ws://localhost:8000/ws`. A deployed HTTPS page
+  cannot call plaintext localhost (mixed-content blocking), so use the proxy
+  or set explicit HTTPS/WSS URLs.
+- The backend CSP allows `connect-src 'self'` plus the localhost HTTP/WS URLs
+  for development. Same-origin proxy traffic is covered by `'self'`.
+- With a same-origin proxy, `COOKIE_SAMESITE=lax` is sufficient; set
+  `COOKIE_SECURE=true` for HTTPS deployments. A genuinely cross-site setup
+  would need `SameSite=None; Secure` and explicit CORS origins.
+- `REDIS_URL`, Stripe keys, and the reserved OAuth keys (`CLIENT_ID`,
+  `CLIENT_SECRET`, `APP_ID`, `APP_SECRET`) are not used by any current code.
+  SMTP is implemented but disabled until its host is configured.
+
+`backend/.env` is gitignored and must never be committed; `.env.example`
+contains placeholders only.
 
 ### First User
 

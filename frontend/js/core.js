@@ -1,7 +1,18 @@
 (function () {
   "use strict";
 
-  const API_URL = "http://localhost:8000";
+  // API_URL/WS_URL come from js/config.js. Empty values mean same-origin
+  // proxy; a page served from localhost falls back to the local backend.
+  const config = window.AriesConfig || {};
+  const isLocalPage =
+    window.location.hostname === "localhost" || window.location.hostname === "127.0.0.1";
+  const trimSlash = (value) => (value || "").replace(/\/+$/, "");
+  const API_URL = trimSlash(
+    config.API_URL || (isLocalPage ? config.LOCAL_API_URL || "http://localhost:8000" : "")
+  );
+  const WS_URL = config.WS_URL || (isLocalPage
+    ? config.LOCAL_WS_URL || "ws://localhost:8000/ws"
+    : `${window.location.protocol === "https:" ? "wss" : "ws"}://${window.location.host}/ws`);
   const ONBOARD_KEY = "aries_onboarding";
   const DRAFT_KEY = "aries_onboarding_draft";
 
@@ -127,6 +138,7 @@
   /* ------------------------[Public API]------------------------ */
   window.Aries = {
     API_URL,
+    WS_URL,
     ONBOARD_KEY,
     DRAFT_KEY,
     api,
