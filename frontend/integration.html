@@ -129,9 +129,11 @@
       </p>
 
       <div style="background:rgba(216,184,120,0.12);border:1px solid rgba(216,184,120,0.3);padding:0.75rem 1rem;margin:1rem 0;font-size:0.72rem;color:#d8b878;">
-        <strong>Not available.</strong> Event delivery tracking is not yet implemented. Integration credentials
-        are stored but no events are delivered to external systems at this time.
+        <strong>Partial.</strong> Event delivery tracking is now available via the API. Campaign status changes
+        create events and attempt delivery to configured webhook URLs. View deliveries at
+        <a href="dashboard.html#integrations" style="color:#d6b36a;">the dashboard</a>.
       </div>
+      <div class="queue" id="delivery-list" style="margin-top:1rem;"></div>
     </section>
 
     <section class="section" id="flow">
@@ -296,6 +298,27 @@
     <script src="js/core.js"></script>
     <script src="js/session.js"></script>
     <script src="js/main.js"></script>
+    <script>
+      (function () {
+        "use strict";
+        const { api, escapeHtml } = window.Aries;
+        (async () => {
+          try {
+            const deliveries = await api("/api/integrations/deliveries");
+            const container = document.getElementById("delivery-list");
+            if (container && deliveries && deliveries.length) {
+              container.innerHTML = deliveries.map(d =>
+                `<div class="queue-item"><b>${escapeHtml(d.status.toUpperCase())}</b><span>${escapeHtml(d.destination)} · attempt ${d.attempt}${d.last_error ? " · " + escapeHtml(d.last_error) : ""} · ${new Date(d.created_at).toLocaleString()}</span></div>`
+              ).join("");
+            } else if (container) {
+              container.innerHTML = "<div class='queue-item'><b>No deliveries recorded</b><span>—</span></div>";
+            }
+          } catch (e) {
+            // Keep notice on error
+          }
+        })();
+      })();
+    </script>
       <script src="js/cookie-consent.js"></script>
   </body>
 </html>
