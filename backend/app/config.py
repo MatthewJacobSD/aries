@@ -9,6 +9,7 @@ class Settings(BaseSettings):
     SECRET_KEY: str
     DATABASE_URL: str
     REDIS_URL: str = "redis://localhost:6379/0"
+    APP_URL: str = "http://localhost:3000"
     ACCESS_TOKEN_EXPIRE_MINUTES: int = 60
 
     COOKIE_NAME: str = "aries_session"
@@ -18,6 +19,12 @@ class Settings(BaseSettings):
 
     STRIPE_SECRET_KEY: str | None = None
     STRIPE_WEBHOOK_SECRET: str | None = None
+
+    SMTP_HOST: str | None = None
+    SMTP_PORT: int = 587
+    SMTP_USER: str | None = None
+    SMTP_PASSWORD: str | None = None
+    SMTP_FROM: str = "noreply@aries.example"
 
 
 settings = Settings()

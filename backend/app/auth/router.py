@@ -120,10 +120,30 @@ async def forgot_password(
     user = await get_user_by_email(db, body.email)
     if user:
         raw_token = await create_reset_token(db, user)
-        # In debug mode, log the reset URL. In production, send via email.
-        reset_url = f"http://localhost:3000/reset-password.html?token={raw_token}"
-        import logging
-        logging.getLogger("aries").info(f"Password reset URL (debug): {reset_url}")
+        reset_url = f"{settings.APP_URL}/reset-password.html?token={raw_token}"
+
+        if settings.SMTP_HOST:
+            # Send via SMTP
+            import smtplib
+            from email.message import EmailMessage
+            msg = EmailMessage()
+            msg["Subject"] = "Reset your Aries password"
+            msg["From"] = settings.SMTP_FROM
+            msg["To"] = user.email
+            msg.set_content(f"Click here to reset your password: {reset_url}\n\nThis link expires in 1 hour.")
+            try:
+                with smtplib.SMTP(settings.SMTP_HOST, settings.SMTP_PORT) as server:
+                    if settings.SMTP_USER and settings.SMTP_PASSWORD:
+                        server.starttls()
+                        server.login(settings.SMTP_USER, settings.SMTP_PASSWORD)
+                    server.send_message(msg)
+            except Exception as e:
+                import logging
+                logging.getLogger("aries").error(f"Failed to send reset email: {e}")
+        else:
+            # Debug mode: log the reset URL
+            import logging
+            logging.getLogger("aries").info(f"Password reset URL (debug): {reset_url}")
 
     return {"message": "If the email exists, a reset link has been sent"}
 
