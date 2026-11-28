@@ -2803,3 +2803,254 @@ body {
 ::-webkit-scrollbar-corner {
   background: transparent;
 }
+
+/* ------------------------[Responsive: TV / Large Screens (>1920px)]------------------------ */
+@media (min-width: 1921px) {
+  .section {
+    max-width: 1600px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .hero .hero-copy {
+    max-width: 48rem;
+  }
+  .grid-3 {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+  }
+  .grid-2 {
+    gap: 2rem;
+  }
+  .preview-metrics {
+    max-width: 1200px;
+  }
+  .preview-grid {
+    max-width: 1200px;
+  }
+  .trust-banner {
+    max-width: 1200px;
+  }
+  .partners {
+    max-width: 1200px;
+  }
+  .log-stream {
+    max-width: 1200px;
+  }
+  header.site {
+    padding: 1.5rem 4rem;
+  }
+  nav.primary {
+    gap: 2rem;
+  }
+  nav.primary a {
+    font-size: 0.75rem;
+  }
+}
+
+@media (min-width: 2560px) {
+  html {
+    font-size: 18px;
+  }
+  .section {
+    max-width: 1800px;
+  }
+  .hero .hero-copy {
+    max-width: 52rem;
+  }
+  header.site {
+    padding: 2rem 6rem;
+  }
+}
+
+/* ------------------------[Responsive: Small Phone (<375px)]------------------------ */
+@media (max-width: 374px) {
+  html {
+    font-size: 14px;
+  }
+  header.site {
+    padding: 0.75rem 0.75rem;
+  }
+  .logo {
+    font-size: 1rem;
+    letter-spacing: 0.2em;
+  }
+  .hero .hero-copy {
+    padding: 0 0.5rem;
+  }
+  .hero h1, .hero h2 {
+    font-size: 1.8rem;
+  }
+  .section {
+    padding: 3rem 0.75rem;
+  }
+  .grid-2, .grid-3 {
+    gap: 0.75rem;
+  }
+  .card {
+    padding: 1rem;
+  }
+  .metrics {
+    grid-template-columns: 1fr;
+    gap: 0.5rem;
+  }
+  .preview-metrics {
+    grid-template-columns: 1fr;
+  }
+  .trust-banner {
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+  .partners {
+    gap: 0.5rem;
+  }
+  .partner {
+    font-size: 0.62rem;
+    padding: 0.4rem 0.6rem;
+  }
+  .cta-row {
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+  .cta {
+    width: 100%;
+    text-align: center;
+  }
+  .task-row {
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+  .task-row-meta {
+    flex-wrap: wrap;
+  }
+  footer.site {
+    flex-direction: column;
+    gap: 0.5rem;
+    text-align: center;
+  }
+}
+
+/* ------------------------[Responsive: Mobile Nav (marketing pages)]------------------------ */
+@media (max-width: 800px) {
+  /* Show hamburger button on marketing pages */
+  .mobile-menu-toggle {
+    display: flex !important;
+  }
+  /* Hide nav by default on mobile */
+  nav.primary {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    background: rgba(12, 11, 9, 0.95);
+    backdrop-filter: blur(16px);
+    padding: 1rem;
+    border-bottom: 1px solid var(--line);
+    z-index: 50;
+  }
+  nav.primary.open {
+    display: flex;
+  }
+  /* Adjust header for mobile */
+  header.site {
+    position: relative;
+  }
+}
+
+/* Mobile menu toggle button (hidden on desktop) */
+.mobile-menu-toggle {
+  display: none;
+  flex-direction: column;
+  gap: 4px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0.5rem;
+  z-index: 60;
+}
+.mobile-menu-toggle span {
+  display: block;
+  width: 20px;
+  height: 2px;
+  background: var(--cream);
+  transition: all 0.3s ease;
+}
+.mobile-menu-toggle.open span:nth-child(1) {
+  transform: rotate(45deg) translate(4px, 4px);
+}
+.mobile-menu-toggle.open span:nth-child(2) {
+  opacity: 0;
+}
+.mobile-menu-toggle.open span:nth-child(3) {
+  transform: rotate(-45deg) translate(4px, -4px);
+}
+
+/* ------------------------[Responsive: Tablet (768px-1024px)]------------------------ */
+@media (min-width: 768px) and (max-width: 1024px) {
+  .grid-3 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .preview-grid {
+    grid-template-columns: 1fr;
+  }
+  .trust-banner {
+    flex-wrap: wrap;
+  }
+  header.site {
+    padding: 1rem 1.5rem;
+  }
+  nav.primary {
+    gap: 0.8rem;
+  }
+  nav.primary a {
+    font-size: 0.62rem;
+  }
+}
+
+/* ------------------------[Responsive: iPhone/iOS specific]------------------------ */
+@supports (-webkit-touch-callout: none) {
+  /* iOS Safari specific fixes */
+  input, textarea, select {
+    font-size: 16px; /* Prevents zoom on focus */
+  }
+  .hero {
+    -webkit-overflow-scrolling: touch;
+  }
+  body {
+    -webkit-text-size-adjust: 100%;
+  }
+}
+
+/* ------------------------[Responsive: Android specific]------------------------ */
+@media (hover: none) and (pointer: coarse) {
+  /* Touch device optimizations */
+  .cta, button, a {
+    min-height: 44px;
+    min-width: 44px;
+  }
+  nav.primary a {
+    padding: 0.5rem 0;
+  }
+  .task-filter {
+    min-height: 36px;
+  }
+  /* Remove hover effects on touch */
+  nav.primary a:hover::after {
+    transform: scaleX(0);
+  }
+}
+
+/* ------------------------[Responsive: Print]------------------------ */
+@media print {
+  header.site, footer.site, .chat-fab, .live-panel {
+    display: none;
+  }
+  body {
+    background: white;
+    color: black;
+  }
+  .section {
+    break-inside: avoid;
+  }
+}
