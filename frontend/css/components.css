@@ -8,6 +8,11 @@
   justify-content: center;
   background: rgba(12, 11, 9, 0.75);
   backdrop-filter: blur(4px);
+  opacity: 0;
+  transition: opacity var(--transition-fast);
+}
+.modal-overlay.open {
+  opacity: 1;
 }
 
 .modal {
@@ -16,7 +21,30 @@
   overflow-y: auto;
   background: var(--panel);
   border: 1px solid var(--line);
+  box-shadow: var(--shadow-overlay);
   padding: 1.5rem;
+  transform: translateY(8px) scale(0.98);
+  transition: transform var(--transition-spring);
+}
+.modal-overlay.open .modal {
+  animation: ariesSettle 0.22s var(--ease) both;
+}
+@keyframes ariesSettle {
+  0% { transform: translateY(10px) scale(1.01); opacity: 0.85; }
+  35% { transform: translateY(6px) scale(0.985); }
+  100% { transform: none; opacity: 1; }
+}
+
+.modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.6rem;
+  margin-top: 1.25rem;
+}
+
+.btn-danger {
+  border-color: rgba(217, 137, 122, 0.6);
+  color: #e4a497;
 }
 
 .modal-head {
@@ -178,8 +206,20 @@
   z-index: 300;
 }
 
+/* Success toasts inform; they never block the page or take focus. */
+.toast-success-overlay {
+  pointer-events: none;
+  background: transparent;
+  backdrop-filter: none;
+}
+.toast-success-overlay .aries-toast {
+  pointer-events: auto;
+}
+
 .aries-toast {
   text-align: left;
+  box-shadow: var(--shadow-overlay);
+  animation: springIn 0.22s var(--ease) both;
 }
 
 .aries-toast .toast-message {

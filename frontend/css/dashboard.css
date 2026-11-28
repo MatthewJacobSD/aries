@@ -120,6 +120,19 @@ body.app header.site {
   background: rgba(255, 255, 255, 0.018);
 }
 
+/* Capped stagger on the first few rows only. */
+.queue-item:nth-child(-n + 5) {
+  animation: ariesRowIn 0.2s var(--ease) both;
+}
+.queue-item:nth-child(2) { animation-delay: 30ms; }
+.queue-item:nth-child(3) { animation-delay: 60ms; }
+.queue-item:nth-child(4) { animation-delay: 90ms; }
+.queue-item:nth-child(5) { animation-delay: 120ms; }
+@keyframes ariesRowIn {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: none; }
+}
+
 .queue-item b {
   min-width: 0;
   font-weight: 500;
@@ -191,12 +204,17 @@ body.app header.site {
 }
 
 .task-filter-btn {
+  min-height: 44px;
   padding: 0.3rem 0.6rem;
   border: 1px solid var(--line);
   background: transparent;
   color: var(--muted);
   font-size: 0.62rem;
   cursor: pointer;
+  transition:
+    border-color var(--transition-fast),
+    background var(--transition-fast),
+    color var(--transition-fast);
 }
 
 .task-filter-btn.active {
@@ -230,6 +248,8 @@ body.app header.site {
 }
 
 .pager-actions button {
+  min-width: 44px;
+  min-height: 44px;
   padding: 0.35rem 0.7rem;
   border: 1px solid var(--line);
   background: transparent;
@@ -237,6 +257,9 @@ body.app header.site {
   font: inherit;
   font-size: 0.68rem;
   cursor: pointer;
+  transition:
+    border-color var(--transition-fast),
+    background var(--transition-fast);
 }
 
 .pager-actions button:disabled {
@@ -433,6 +456,9 @@ body.app[data-desk="demo"] .empty-state {
   .queue-item {
     transition: none;
   }
+  .queue-item {
+    animation-delay: 0 !important;
+  }
 }
 
 /**------------------------[Mobile menu toggle]--------------------**/
@@ -442,8 +468,8 @@ body.app[data-desk="demo"] .empty-state {
   flex-direction: column;
   justify-content: center;
   gap: 5px;
-  width: 36px;
-  height: 36px;
+  width: 44px;
+  height: 44px;
   padding: 0;
   border: 1px solid var(--line);
   border-radius: var(--radius-sm);
@@ -501,7 +527,7 @@ body.app[data-desk="demo"] .empty-state {
     background: var(--ink);
     border-right: 1px solid var(--line);
     transform: translateX(-100%);
-    transition: transform 0.3s var(--ease);
+    transition: transform var(--transition-fast);
     overflow-y: auto;
     padding: 4.6rem 1rem 1rem;
   }
@@ -515,15 +541,18 @@ body.app[data-desk="demo"] .empty-state {
   }
 
   .mobile-nav-overlay {
-    display: none;
     position: fixed;
     inset: 0;
     z-index: 99;
     background: rgba(0, 0, 0, 0.5);
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity var(--transition-fast);
   }
 
   .mobile-nav-overlay.open {
-    display: block;
+    opacity: 1;
+    visibility: visible;
   }
 }
 

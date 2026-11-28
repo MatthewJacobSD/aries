@@ -18,6 +18,23 @@
     unsupported_provider: "That sign-in provider is not supported.",
   };
 
+  const setSubmitBusy = (form, busy, text) => {
+    const submit = form.querySelector('[type="submit"]');
+    if (!submit) {return;}
+    submit.disabled = busy;
+    if (busy) {
+      if (!submit.dataset.originalText) {submit.dataset.originalText = submit.textContent;}
+      if (text) {submit.textContent = text;}
+      submit.setAttribute("aria-busy", "true");
+    } else {
+      submit.removeAttribute("aria-busy");
+      if (submit.dataset.originalText) {
+        submit.textContent = submit.dataset.originalText;
+        delete submit.dataset.originalText;
+      }
+    }
+  };
+
   async function init() {
     const existingUser = await checkSession();
     if (existingUser) {
@@ -45,12 +62,16 @@
       const email = (document.getElementById("email").value || "").trim().toLowerCase();
       const password = document.getElementById("password").value || "";
 
+      let succeeded = false;
+      setSubmitBusy(loginForm, true, "Signing in…");
       try {
         showToast("ok", "Signing in", "Checking your credentials…");
         await api("/api/auth/login", {
           method: "POST",
           body: JSON.stringify({ username: email, password }),
         });
+        succeeded = true;
+        setSubmitBusy(loginForm, true, "Redirecting…");
         showToast("ok", "Signed in", "Taking you through…");
         setTimeout(() => {
           const onboarded = localStorage.getItem(ONBOARD_KEY) === "complete";
@@ -58,6 +79,8 @@
         }, 700);
       } catch (err) {
         showToast("err", "Sign-in failed", err.message || "Check your email and password.");
+      } finally {
+        if (!succeeded) {setSubmitBusy(loginForm, false);}
       }
     });
   }
@@ -81,6 +104,8 @@
         return;
       }
 
+      let succeeded = false;
+      setSubmitBusy(registerForm, true, "Creating account…");
       try {
         showToast("ok", "Creating account", "Setting everything up…");
         await api("/api/auth/register", {
@@ -91,6 +116,8 @@
           method: "POST",
           body: JSON.stringify({ username: email, password }),
         });
+        succeeded = true;
+        setSubmitBusy(registerForm, true, "Redirecting…");
         localStorage.removeItem(ONBOARD_KEY);
         showToast("ok", "Account created", "Next: a short setup…");
         setTimeout(() => {
@@ -98,6 +125,8 @@
         }, 800);
       } catch (err) {
         showToast("err", "Registration failed", err.message || "Something went wrong.");
+      } finally {
+        if (!succeeded) {setSubmitBusy(registerForm, false);}
       }
     });
   }

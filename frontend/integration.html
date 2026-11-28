@@ -22,8 +22,8 @@
     <header class="site">
       <a class="logo" href="index.html">Aries</a>
 
-      <button class="mobile-menu-toggle" type="button" aria-label="Toggle menu" onclick="this.classList.toggle('open');document.querySelector('nav.primary').classList.toggle('open');"><span></span><span></span><span></span></button>
-      <nav class="primary" aria-label="Primary">
+      <button class="mobile-menu-toggle" type="button" aria-label="Toggle menu" aria-expanded="false" aria-controls="primary-nav" onclick="window.Aries.toggleSiteNav(this)"><span></span><span></span><span></span></button>
+      <nav class="primary" aria-label="Primary" id="primary-nav">
         <a href="index.html">Home</a>
         <a href="tasks.html">Tasks</a>
         <a href="clients.html">Clients</a>
@@ -35,7 +35,7 @@
       </nav>
     </header>
 
-    <section class="hero" id="main" id="desert">
+    <section class="hero" id="main">
       <img src="images/dashboard-desk.jpg" alt="Operations desk with monitor and ledger" />
 
       <div class="hero-copy">
@@ -313,11 +313,16 @@
               container.innerHTML = deliveries.map(d =>
                 `<div class="queue-item"><b>${escapeHtml(d.status.toUpperCase())}</b><span>${escapeHtml(d.destination)} · attempt ${d.attempt}${d.last_error ? " · " + escapeHtml(d.last_error) : ""} · ${new Date(d.created_at).toLocaleString()}</span></div>`
               ).join("");
+            } else if (container && deliveries === null) {
+              container.innerHTML = "<div class='queue-item'><b>Delivery status not available</b><span>—</span></div>";
             } else if (container) {
               container.innerHTML = "<div class='queue-item'><b>No deliveries recorded</b><span>—</span></div>";
             }
-          } catch (e) {
-            // Keep notice on error
+          } catch {
+            const target = document.getElementById("delivery-list");
+            if (target) {
+              target.innerHTML = "<div class='queue-item'><b>Delivery status not available</b><span>—</span></div>";
+            }
           }
         })();
       })();

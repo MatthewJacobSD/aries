@@ -17,6 +17,14 @@
     if (filled) {filled.style.display = "none";}
   };
 
+  const setPaneBusy = (id, busy) => {
+    const pane = document.getElementById(`pane-${id}`);
+    if (pane) {
+      if (busy) {pane.setAttribute("aria-busy", "true");}
+      else {pane.removeAttribute("aria-busy");}
+    }
+  };
+
   const SEARCH_DEBOUNCE_MS = 300;
 
   /**
@@ -27,6 +35,7 @@
     const toolbar = document.querySelector(`[data-list="${config.name}"]`);
     const pager = document.querySelector(`[data-pager="${config.name}"]`);
     const noResults = document.getElementById(`${config.name}-no-results`);
+    const noResultsText = noResults?.textContent || "No results found. Try a different search or filter.";
     const list = document.getElementById(config.listId);
     const state = {
       page: 1,
@@ -70,21 +79,44 @@
 
     const load = async () => {
       const requestId = ++latestRequest;
-      const data = await api(`${config.endpoint}?${queryString()}`);
-      if (requestId !== latestRequest || !data) {return;}
-      const items = Array.isArray(data) ? data : data.items || [];
-      config.render(items);
-      if (!items.length && !hasFilters()) {return showEmpty(config.name);}
-      showFilled(config.name);
-      if (!items.length) {
-        if (noResults) {noResults.hidden = false;}
-        if (list) {list.hidden = true;}
-        if (pager) {pager.hidden = true;}
-        return;
+      const filtered = hasFilters();
+      setPaneBusy(config.name, true);
+      if (list) {list.setAttribute("aria-busy", "true");}
+      if (noResults && filtered) {
+        noResults.hidden = false;
+        noResults.textContent = "Searching…";
       }
-      if (noResults) {noResults.hidden = true;}
-      if (list) {list.hidden = false;}
-      updatePager(data);
+      try {
+        const data = await api(`${config.endpoint}?${queryString()}`);
+        if (requestId !== latestRequest || !data) {return;}
+        const items = Array.isArray(data) ? data : data.items || [];
+        config.render(items);
+        if (!items.length && !filtered) {return showEmpty(config.name);}
+        showFilled(config.name);
+        if (!items.length) {
+          if (noResults) {
+            noResults.hidden = false;
+            noResults.textContent = noResultsText;
+          }
+          if (list) {list.hidden = true;}
+          if (pager) {pager.hidden = true;}
+          return;
+        }
+        if (noResults) {
+          noResults.hidden = true;
+          noResults.textContent = noResultsText;
+        }
+        if (list) {list.hidden = false;}
+        updatePager(data);
+      } finally {
+        if (requestId === latestRequest) {
+          setPaneBusy(config.name, false);
+          if (list) {list.removeAttribute("aria-busy");}
+          if (noResults && noResults.textContent === "Searching…") {
+            noResults.textContent = noResultsText;
+          }
+        }
+      }
     };
 
     const scheduleLoad = () => {
@@ -359,10 +391,21 @@
         tasks: tasksList.refresh,
         clients: clientsList.refresh,
         devices: devicesList.refresh,
+        // Automation has no list endpoint exposed in this view yet.
+        automation: async () => {},
         integrations: integrationsList.refresh,
         settings: loadSettings,
       };
-      map[id]?.();
+      const loader = map[id];
+      if (!loader) {return;}
+      setPaneBusy(id, true);
+      Promise.resolve()
+        .then(loader)
+        .catch(() => {
+          const notice = document.querySelector(`#pane-${id} .no-results, #pane-${id} .empty-state`);
+          if (notice) {notice.textContent = "Data not available right now.";}
+        })
+        .finally(() => setPaneBusy(id, false));
     }
 
     // Start the initial pane only after every loader above is initialized.

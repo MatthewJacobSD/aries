@@ -20,8 +20,8 @@
     <a href="#main" class="skip-to-content" style="position:absolute;left:-9999px;top:0;z-index:9999;padding:0.5rem 1rem;background:#d6b36a;color:#0c0b09;font-size:0.78rem;font-weight:600;text-decoration:none;" onfocus="this.style.left='0'" onblur="this.style.left='-9999px'">Skip to content</a>
     <header class="site">
       <a class="logo" href="index.html">Aries</a>
-      <button class="mobile-menu-toggle" type="button" aria-label="Toggle menu" onclick="this.classList.toggle('open');document.querySelector('nav.primary').classList.toggle('open');"><span></span><span></span><span></span></button>
-      <nav class="primary" aria-label="Primary">
+      <button class="mobile-menu-toggle" type="button" aria-label="Toggle menu" aria-expanded="false" aria-controls="primary-nav" onclick="window.Aries.toggleSiteNav(this)"><span></span><span></span><span></span></button>
+      <nav class="primary" aria-label="Primary" id="primary-nav">
         <a href="index.html">Home</a>
         <a href="tasks.html" aria-current="page">Tasks</a>
         <a href="clients.html">Clients</a>
@@ -33,7 +33,7 @@
       </nav>
     </header>
 
-    <section class="hero" id="main" id="desert">
+    <section class="hero" id="main">
       <img src="images/partners-hall.jpg" alt="Quiet corridor" />
       <div class="hero-copy">
         <p class="eyebrow">Work that still needs a person</p>
@@ -127,28 +127,14 @@
       <h2>See the work before it becomes urgent.</h2>
       <p class="intro">
         The task queue should make the next decision obvious: do it, hand it over, follow up, or
-        leave it alone. Filter by status, owner, or due date without losing the campaign or creator
-        behind the task.
+        leave it alone. Live filters for status, owner, and due date are in the
+        <a href="dashboard.html#tasks">working view</a>.
       </p>
-
-      <div class="task-filters reveal">
-        <button class="task-filter active" type="button">All tasks</button>
-        <button class="task-filter" type="button">Mine</button>
-        <button class="task-filter" type="button">Due today</button>
-        <button class="task-filter" type="button">Upcoming</button>
-        <button class="task-filter" type="button">Blocked</button>
-        <button class="task-filter" type="button">Completed</button>
-      </div>
 
       <div class="task-queue reveal" data-delay="80" id="task-queue-live">
         <div style="background:rgba(216,184,120,0.12);border:1px solid rgba(216,184,120,0.3);padding:0.75rem 1rem;font-size:0.72rem;color:#d8b878;">
           <strong>Demo / Sample data only.</strong> Task examples are illustrative. Live task management is in the dashboard.
         </div>
-      </div>
-
-      <div class="task-empty-state reveal" data-delay="160" style="display: none">
-        <p><strong>Nothing needs attention right now.</strong></p>
-        <p>Your active queue is clear. Completed work remains in the record.</p>
       </div>
     </section>
 

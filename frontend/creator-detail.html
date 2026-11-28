@@ -15,8 +15,8 @@
   <body class="app">
     <header class="site">
       <a class="logo" href="index.html">Aries</a>
-      <button class="mobile-menu-toggle" type="button" aria-label="Toggle menu" onclick="this.classList.toggle('open');document.querySelector('nav.primary').classList.toggle('open');"><span></span><span></span><span></span></button>
-      <nav class="primary" aria-label="Primary">
+      <button class="mobile-menu-toggle" type="button" aria-label="Toggle menu" aria-expanded="false" aria-controls="primary-nav" onclick="window.Aries.toggleSiteNav(this)"><span></span><span></span><span></span></button>
+      <nav class="primary" aria-label="Primary" id="primary-nav">
         <a href="index.html">Home</a>
         <a href="dashboard.html">Dashboard</a>
         <a href="settings.html">Settings</a>
@@ -148,7 +148,11 @@
                   <div class="metric"><span>Completed campaigns</span><strong>${stats.completed_campaigns || 0}</strong></div>`;
               }
             } catch {
-              document.getElementById("creator-earnings").innerHTML = "<div class='metric'><span>Earnings</span><strong>Unavailable</strong></div>";
+              document.getElementById("creator-earnings").innerHTML = "<div class='metric'><span>Earnings</span><strong>Not available</strong></div>";
+            }
+            if (!document.getElementById("creator-earnings").textContent.includes("Total revenue")) {
+              // api() returns null on a network failure without throwing.
+              document.getElementById("creator-earnings").innerHTML = "<div class='metric'><span>Earnings</span><strong>Not available</strong></div>";
             }
           })();
         })();

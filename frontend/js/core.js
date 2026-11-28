@@ -76,44 +76,238 @@
     window.location.href = "login.html";
   }
 
-  /* ------------------------[Toast / Modal]------------------------ */
+  /* ------------------------[Modal / Focus]------------------------ */
+  const FOCUSABLE =
+    'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
+  const modalStack = [];
+
+  const prefersReducedMotion = () =>
+    window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  function focusableIn(container) {
+    return Array.from(container.querySelectorAll(FOCUSABLE)).filter(
+      (el) => !el.hidden && el.getAttribute("aria-hidden") !== "true"
+    );
+  }
+
+  function openModal(overlay, options = {}) {
+    if (modalStack.some((entry) => entry.overlay === overlay)) {
+      return { close: () => closeModal(overlay) };
+    }
+    const entry = {
+      overlay,
+      previousFocus: document.activeElement,
+      options,
+    };
+    modalStack.push(entry);
+
+    overlay.setAttribute("role", options.role || "dialog");
+    overlay.setAttribute("aria-modal", "true");
+    if (options.labelledBy) {overlay.setAttribute("aria-labelledby", options.labelledBy);}
+    overlay.style.display = "";
+    overlay.classList.remove("open");
+
+    if (!overlay.dataset.ariesBackdrop) {
+      overlay.dataset.ariesBackdrop = "true";
+      overlay.addEventListener("click", (event) => {
+        if (event.target === overlay) {closeModal(overlay, "backdrop");}
+      });
+    }
+
+    requestAnimationFrame(() => {
+      overlay.classList.add("open");
+      const target = options.initialFocus || focusableIn(overlay)[0];
+      if (target) {target.focus();}
+    });
+
+    return { close: () => closeModal(overlay) };
+  }
+
+  function closeModal(overlay, reason = "api") {
+    const index = modalStack.findIndex((entry) => entry.overlay === overlay);
+    if (index === -1) {return;}
+    const [entry] = modalStack.splice(index, 1);
+    overlay.classList.remove("open");
+
+    const finalize = () => {
+      // A rapid re-open cancels the pending hide/remove.
+      if (modalStack.some((entry) => entry.overlay === overlay)) {return;}
+      overlay.style.display = "none";
+      if (entry.options.removeOnClose && overlay.parentNode) {
+        overlay.parentNode.removeChild(overlay);
+      }
+      const previous = entry.previousFocus;
+      if (previous && previous.isConnected && typeof previous.focus === "function") {
+        previous.focus();
+      }
+      if (entry.options.onClosed) {entry.options.onClosed(reason);}
+    };
+
+    if (prefersReducedMotion()) {finalize();}
+    else {setTimeout(finalize, 180);}
+
+    if (reason === "escape" || reason === "backdrop") {
+      if (entry.options.onDismiss) {entry.options.onDismiss(reason);}
+    }
+  }
+
+  document.addEventListener("keydown", (event) => {
+    const top = modalStack[modalStack.length - 1];
+    if (!top) {return;}
+
+    if (event.key === "Escape") {
+      event.preventDefault();
+      closeModal(top.overlay, "escape");
+      return;
+    }
+    if (event.key !== "Tab") {return;}
+
+    const items = focusableIn(top.overlay);
+    if (!items.length) {event.preventDefault(); return;}
+    const first = items[0];
+    const last = items[items.length - 1];
+    if (event.shiftKey && document.activeElement === first) {
+      event.preventDefault();
+      last.focus();
+    } else if (!event.shiftKey && document.activeElement === last) {
+      event.preventDefault();
+      first.focus();
+    }
+  });
+
+  function confirmDialog(title, message, options = {}) {
+    return new Promise((resolve) => {
+      const overlay = document.createElement("div");
+      overlay.className = "modal-overlay aries-confirm-overlay";
+      const box = document.createElement("div");
+      box.className = "modal";
+
+      const head = document.createElement("div");
+      head.className = "modal-head";
+      const heading = document.createElement("h3");
+      heading.id = `aries-confirm-${Date.now()}`;
+      heading.textContent = String(title || "Are you sure?");
+      const dismiss = document.createElement("button");
+      dismiss.type = "button";
+      dismiss.className = "modal-close";
+      dismiss.setAttribute("aria-label", "Close");
+      dismiss.textContent = "×";
+      head.append(heading, dismiss);
+
+      const body = document.createElement("p");
+      body.className = "toast-message";
+      body.textContent = String(message || "");
+
+      const actions = document.createElement("div");
+      actions.className = "modal-actions";
+      const cancel = document.createElement("button");
+      cancel.type = "button";
+      cancel.className = "btn";
+      cancel.textContent = options.cancelLabel || "Cancel";
+      const accept = document.createElement("button");
+      accept.type = "button";
+      accept.className = options.danger ? "btn btn-danger" : "btn";
+      accept.textContent = options.confirmLabel || "Confirm";
+      actions.append(cancel, accept);
+
+      box.append(head, body, actions);
+      overlay.appendChild(box);
+      document.body.appendChild(overlay);
+
+      let settled = false;
+      const finish = (value) => {
+        if (settled) {return;}
+        settled = true;
+        closeModal(overlay);
+        resolve(value);
+      };
+
+      dismiss.addEventListener("click", () => finish(false));
+      cancel.addEventListener("click", () => finish(false));
+      accept.addEventListener("click", () => finish(true));
+
+      openModal(overlay, {
+        initialFocus: cancel,
+        labelledBy: heading.id,
+        removeOnClose: true,
+        onDismiss: () => finish(false),
+      });
+    });
+  }
+
+  /* ------------------------[Toast]------------------------ */
   function showToast(type, title, message, options = {}) {
     let root = document.getElementById("aries-toast-root");
     if (!root) {
       root = document.createElement("div");
       root.id = "aries-toast-root";
       root.setAttribute("aria-live", "polite");
+      root.setAttribute("aria-atomic", "false");
       document.body.appendChild(root);
     }
 
-    root.innerHTML = "";
-    const duration = options.duration ?? (type === "ok" ? 1600 : 0);
-
+    const isError = type !== "ok";
+    const duration = options.duration ?? (isError ? 0 : 1600);
     const overlay = document.createElement("div");
-    overlay.className = "modal-overlay aries-toast-overlay";
-    overlay.setAttribute("role", "dialog");
-    overlay.setAttribute("aria-modal", "true");
-
+    overlay.className = `modal-overlay aries-toast-overlay ${
+      isError ? "toast-error-overlay" : "toast-success-overlay"
+    }`;
     const modal = document.createElement("div");
-    modal.className = `modal aries-toast ${type === "ok" ? "toast-ok" : "toast-err"}`;
-    modal.innerHTML = `
-      <div class="modal-head">
-        <h3>${title}</h3>
-        <button type="button" class="modal-close" aria-label="Close">×</button>
-      </div>
-      <p class="toast-message">${message}</p>
-    `;
+    modal.className = `modal aries-toast ${isError ? "toast-err" : "toast-ok"}`;
 
+    const head = document.createElement("div");
+    head.className = "modal-head";
+    const heading = document.createElement("h3");
+    heading.textContent = String(title ?? "");
+    const dismiss = document.createElement("button");
+    dismiss.type = "button";
+    dismiss.className = "modal-close";
+    dismiss.setAttribute("aria-label", "Close");
+    dismiss.textContent = "×";
+    head.append(heading, dismiss);
+
+    const body = document.createElement("p");
+    body.className = "toast-message";
+    body.textContent = String(message ?? "");
+
+    modal.append(head, body);
     overlay.appendChild(modal);
     root.appendChild(overlay);
 
-    const close = () => overlay.remove();
-    modal.querySelector(".modal-close").addEventListener("click", close);
-    overlay.addEventListener("click", (e) => {
-      if (e.target === overlay) {close();}
+    let timer = null;
+    let closed = false;
+    const close = () => {
+      if (closed) {return;}
+      closed = true;
+      if (timer) {clearTimeout(timer);}
+      if (isError) {
+        closeModal(overlay);
+      } else {
+        overlay.classList.remove("open");
+        setTimeout(() => overlay.remove(), prefersReducedMotion() ? 0 : 180);
+      }
+    };
+
+    dismiss.addEventListener("click", close);
+    overlay.addEventListener("click", (event) => {
+      if (event.target === overlay) {close();}
     });
 
-    if (duration > 0) {setTimeout(close, duration);}
+    if (isError) {
+      openModal(overlay, { initialFocus: dismiss, onDismiss: close });
+    } else {
+      requestAnimationFrame(() => overlay.classList.add("open"));
+    }
+    if (duration > 0) {timer = setTimeout(close, duration);}
+
+    // Keep the stack short without wiping unrelated toasts.
+    while (root.children.length > 3) {
+      const oldest = root.firstElementChild;
+      if (oldest.classList.contains("toast-error-overlay")) {
+        closeModal(oldest);
+        setTimeout(() => oldest.remove(), prefersReducedMotion() ? 0 : 200);
+      } else {oldest.remove();}
+    }
 
     return { close };
   }
@@ -135,6 +329,13 @@
     return new URLSearchParams(window.location.search).get(name);
   }
 
+  function toggleSiteNav(button) {
+    const nav = button.parentElement?.querySelector("nav.primary") || document.querySelector("nav.primary");
+    const isOpen = button.classList.toggle("open");
+    if (nav) {nav.classList.toggle("open", isOpen);}
+    button.setAttribute("aria-expanded", String(isOpen));
+  }
+
   /* ------------------------[Public API]------------------------ */
   window.Aries = {
     API_URL,
@@ -145,8 +346,12 @@
     checkSession,
     signOut,
     showToast,
+    openModal,
+    closeModal,
+    confirmDialog,
     formatNum,
     escapeHtml,
     getParam,
+    toggleSiteNav,
   };
 })();

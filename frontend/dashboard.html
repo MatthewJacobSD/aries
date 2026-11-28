@@ -20,12 +20,13 @@
         type="button"
         aria-label="Toggle navigation"
         aria-expanded="false"
+        aria-controls="primary-nav"
       >
         <span></span>
         <span></span>
         <span></span>
       </button>
-      <nav class="primary" aria-label="Primary">
+      <nav class="primary" aria-label="Primary" id="primary-nav">
         <a href="index.html">Home</a>
         <a href="dashboard.html" aria-current="page">Dashboard</a>
         <a href="settings.html" data-min-role="creator">Settings</a>
@@ -276,6 +277,14 @@
               <div class="no-results" id="integrations-no-results" hidden>No results found. Try a different search or filter.</div>
               <div class="queue" id="integrations-list"></div>
               <div class="list-pager" data-pager="integrations" hidden><span data-role="summary" aria-live="polite"></span><div class="pager-actions"><button type="button" data-role="prev">Previous</button><button type="button" data-role="next">Next</button></div></div>
+            </div>
+          </div>
+
+          <div class="pane" id="pane-automation">
+            <p class="subhead">Scheduled and device-run work</p>
+            <div class="empty-state">
+              <h3>Automation list coming soon</h3>
+              <p>Individual job records are available from their detail pages. A workspace list is not available yet.</p>
             </div>
           </div>
 

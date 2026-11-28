@@ -20,8 +20,8 @@
     <a href="#main" class="skip-to-content" style="position:absolute;left:-9999px;top:0;z-index:9999;padding:0.5rem 1rem;background:#d6b36a;color:#0c0b09;font-size:0.78rem;font-weight:600;text-decoration:none;" onfocus="this.style.left='0'" onblur="this.style.left='-9999px'">Skip to content</a>
     <header class="site">
       <a class="logo" href="index.html">Aries</a>
-      <button class="mobile-menu-toggle" type="button" aria-label="Toggle menu" onclick="this.classList.toggle('open');document.querySelector('nav.primary').classList.toggle('open');"><span></span><span></span><span></span></button>
-      <nav class="primary" aria-label="Primary">
+      <button class="mobile-menu-toggle" type="button" aria-label="Toggle menu" aria-expanded="false" aria-controls="primary-nav" onclick="window.Aries.toggleSiteNav(this)"><span></span><span></span><span></span></button>
+      <nav class="primary" aria-label="Primary" id="primary-nav">
         <a href="index.html">Home</a>
         <a href="tasks.html">Tasks</a>
         <a href="clients.html">Clients</a>
@@ -33,7 +33,7 @@
       </nav>
     </header>
 
-    <section class="hero" id="main" id="desert">
+    <section class="hero" id="main">
       <img src="images/ledger.jpg" alt="Open ledger and fountain pen" />
       <div class="hero-copy">
         <p class="eyebrow">Financial workspace · revenue at a glance</p>
@@ -362,10 +362,15 @@
       (function () {
         "use strict";
         const { api, formatNum, escapeHtml } = window.Aries;
+        const markUnavailable = () => {
+          document.querySelectorAll(".metrics").forEach((el) => {
+            el.innerHTML = '<div class="metric"><span>Live figures</span><strong>Not available</strong></div>';
+          });
+        };
         (async () => {
           try {
             const data = await api("/api/payments/revenue");
-            if (!data) return;
+            if (!data) {markUnavailable(); return;}
             // Update metrics
             const metricsEl = document.querySelector(".metrics");
             if (metricsEl) {
@@ -382,8 +387,8 @@
                 <div class="metric"><span>Payouts</span><strong>${data.payout_count || 0}</strong></div>
                 <div class="metric"><span>Source</span><strong style="font-size:0.62rem;">${escapeHtml(data.source || "—")}</strong></div>`;
             }
-          } catch (e) {
-            // Keep static demo data on error
+          } catch {
+            markUnavailable();
           }
         })();
       })();

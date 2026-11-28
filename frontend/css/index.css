@@ -73,6 +73,11 @@
   /* Radius */
   --radius-sm: 2px;
   --radius-md: 4px;
+
+  /* Elevation (shared by cards, dropdowns, modals and toasts) */
+  --shadow-card: 0 10px 30px rgba(0, 0, 0, 0.28);
+  --shadow-dropdown: 0 16px 44px rgba(0, 0, 0, 0.42);
+  --shadow-overlay: 0 24px 64px rgba(0, 0, 0, 0.55);
 }
 
 /* ------------------------[Base]------------------------ */
@@ -244,6 +249,7 @@ nav.primary a:hover::after {
   padding: 0.4rem 0;
   border: 1px solid var(--line);
   background: var(--panel);
+  box-shadow: var(--shadow-dropdown);
   opacity: 0;
   visibility: hidden;
   transform: translateY(-4px);
@@ -259,7 +265,9 @@ nav.primary a:hover::after {
   transform: none;
 }
 .nav-dropdown-menu a {
-  display: block;
+  display: flex;
+  align-items: center;
+  min-height: 44px;
   padding: 0.5rem 1rem;
   color: var(--muted);
   font-size: 0.72rem;
@@ -394,6 +402,53 @@ h2.display {
 .live-panel .head button:focus-visible {
   outline: 2px solid var(--gold);
   outline-offset: 3px;
+}
+
+/* The single primary action in a view gets a slightly larger target. */
+.primary-action {
+  min-height: 48px;
+  padding: 0.9rem 1.6rem;
+}
+
+/* Subtle press feedback on the controls people use most. */
+.cta:active,
+.btn:active,
+.chat-fab:active,
+.dash-nav button:active,
+.task-filter:active,
+.task-filter-btn:active,
+.pager-actions button:active,
+.modal-close:active,
+.mobile-menu-toggle:active,
+.nav-dropdown-trigger:active,
+.file-delete:active {
+  transform: scale(0.97);
+}
+
+/* Pending state: keep the control in place while work is in flight. */
+.btn[disabled],
+.cta[disabled] {
+  opacity: 0.65;
+  cursor: progress;
+}
+.btn[aria-busy="true"],
+.cta[aria-busy="true"] {
+  position: relative;
+}
+.btn[aria-busy="true"]::before,
+.cta[aria-busy="true"]::before {
+  content: "";
+  display: inline-block;
+  width: 0.7em;
+  height: 0.7em;
+  margin-right: 0.5em;
+  border: 2px solid currentColor;
+  border-right-color: transparent;
+  border-radius: 50%;
+  animation: ariesSpin 0.7s linear infinite;
+}
+@keyframes ariesSpin {
+  to { transform: rotate(360deg); }
 }
 
 /* ------------------------[Hero Bridge]------------------------ */
@@ -1400,6 +1455,7 @@ table.ledger th:last-child {
   margin-bottom: 1.5rem;
 }
 .task-filter {
+  min-height: 44px;
   padding: 0.45rem 0.85rem;
   border: 1px solid var(--line);
   border-radius: var(--radius-sm);
@@ -1661,14 +1717,14 @@ footer.site {
   letter-spacing: 0.16em;
   text-transform: uppercase;
   cursor: pointer;
-  box-shadow: 0 12px 35px rgba(0, 0, 0, 0.25);
+  box-shadow: var(--shadow-card);
   transition:
-    transform 0.45s var(--spring),
-    box-shadow 0.25s var(--ease);
+    transform var(--transition-base),
+    box-shadow var(--transition-base);
 }
 .chat-fab:hover {
   transform: translateY(-3px);
-  box-shadow: 0 16px 42px rgba(0, 0, 0, 0.35);
+  box-shadow: var(--shadow-dropdown);
 }
 .live-panel {
   position: fixed;
@@ -1681,11 +1737,11 @@ footer.site {
   z-index: 50;
   display: none;
   flex-direction: column;
-  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.45);
+  box-shadow: var(--shadow-overlay);
 }
 .live-panel.open {
   display: flex;
-  animation: springIn 0.45s var(--spring);
+  animation: springIn 0.25s var(--ease);
 }
 .live-panel .head {
   padding: 0.85rem 1rem;
@@ -2125,6 +2181,12 @@ footer.site {
     transition-duration: 0.01ms !important;
   }
   .hero img {
+    transform: none !important;
+  }
+  .cta:active,
+  .btn:active,
+  button:active,
+  .modal-overlay .modal {
     transform: none !important;
   }
 }
@@ -3047,6 +3109,12 @@ body {
   .cta, button, a {
     min-height: 44px;
     min-width: 44px;
+  }
+  .nav-dropdown-menu a,
+  .pager-actions button,
+  .task-filter-btn,
+  .file-delete {
+    min-height: 44px;
   }
   nav.primary a {
     padding: 0.5rem 0;

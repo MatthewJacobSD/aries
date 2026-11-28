@@ -22,8 +22,8 @@
     <header class="site">
       <a class="logo" href="index.html">Aries</a>
 
-      <button class="mobile-menu-toggle" type="button" aria-label="Toggle menu" onclick="this.classList.toggle('open');document.querySelector('nav.primary').classList.toggle('open');"><span></span><span></span><span></span></button>
-      <nav class="primary" aria-label="Primary">
+      <button class="mobile-menu-toggle" type="button" aria-label="Toggle menu" aria-expanded="false" aria-controls="primary-nav" onclick="window.Aries.toggleSiteNav(this)"><span></span><span></span><span></span></button>
+      <nav class="primary" aria-label="Primary" id="primary-nav">
         <a href="index.html">Home</a>
         <a href="tasks.html">Tasks</a>
         <a href="clients.html" aria-current="page">Clients</a>

@@ -15,8 +15,8 @@
   <body class="app">
     <header class="site">
       <a class="logo" href="index.html">Aries</a>
-      <button class="mobile-menu-toggle" type="button" aria-label="Toggle menu" onclick="this.classList.toggle('open');document.querySelector('nav.primary').classList.toggle('open');"><span></span><span></span><span></span></button>
-      <nav class="primary" aria-label="Primary">
+      <button class="mobile-menu-toggle" type="button" aria-label="Toggle menu" aria-expanded="false" aria-controls="primary-nav" onclick="window.Aries.toggleSiteNav(this)"><span></span><span></span><span></span></button>
+      <nav class="primary" aria-label="Primary" id="primary-nav">
         <a href="index.html">Home</a>
         <a href="dashboard.html">Dashboard</a>
         <a href="settings.html">Settings</a>
@@ -39,7 +39,7 @@
               <h3>Invoices</h3>
               <p class="subhead">Client billing and payment records.</p>
             </div>
-            <button class="cta solid" type="button" id="createBtn">Create Invoice</button>
+            <button class="cta solid primary-action" type="button" id="createBtn">Create Invoice</button>
           </div>
 
           <div class="empty-state" id="invoices-empty">
@@ -75,10 +75,10 @@
       </div>
     </div>
 
-    <div class="modal-overlay" id="modal-overlay" style="display: none">
+    <div class="modal-overlay" id="modal-overlay" aria-labelledby="invoice-modal-title" style="display: none">
       <div class="modal">
         <div class="modal-head">
-          <h3>Create Invoice</h3>
+          <h3 id="invoice-modal-title">Create Invoice</h3>
           <button class="modal-close" type="button" id="modal-close">&times;</button>
         </div>
         <form id="invoiceForm">
@@ -114,17 +114,7 @@
     <script>
       (function () {
         "use strict";
-        // Cookie-based login never sets a localStorage bearer token, so send
-        // the session cookie (shared API_URL) instead of reading aries_token.
-        const api = async (endpoint, opts = {}) => {
-          const res = await fetch(`${window.Aries.API_URL}${endpoint}`, {
-            credentials: "include", ...opts,
-            headers: { "Content-Type": "application/json", ...opts.headers },
-          });
-          if (res.status === 401) { window.location.href = "login.html"; return null; }
-          if (!res.ok) return null;
-          return res.json();
-        };
+        const { api, showToast, openModal, closeModal } = window.Aries;
 
         const listState = { page: 1, search: "", status: "", sort: "-created_at" };
         let debounceTimer = null;
@@ -135,32 +125,52 @@
           });
           if (listState.search) {params.set("search", listState.search);}
           if (listState.status) {params.set("status", listState.status);}
-          const data = await api(`/api/payments/invoices?${params}`);
           const empty = document.getElementById("invoices-empty");
           const filled = document.getElementById("invoices-filled");
           const list = document.getElementById("invoices-list");
           const noResults = document.getElementById("invoices-no-results");
+          const noResultsText = "No results found. Try a different search or filter.";
           const pager = document.querySelector('[data-pager="invoices"]');
-          const items = data?.items || [];
           const filtered = Boolean(listState.search || listState.status);
-          if (!items.length && !filtered) {
-            empty.style.display = "";
-            filled.style.display = "none";
-            return;
+
+          filled.setAttribute("aria-busy", "true");
+          if (filtered) {
+            noResults.hidden = false;
+            noResults.textContent = "Searching…";
           }
-          empty.style.display = "none";
-          filled.style.display = "";
-          list.hidden = items.length === 0;
-          noResults.hidden = items.length > 0;
-          list.innerHTML = items.map((inv) =>
-            `<tr><td>${inv.id.slice(0, 8)}</td><td>${inv.client_id.slice(0, 8)}</td><td>$${Number(inv.amount).toLocaleString()}</td><td>${inv.due_date || "\u2014"}</td><td><span class="badge">${inv.status}</span></td></tr>`
-          ).join("");
-          if (pager) {
-            pager.hidden = !data.has_next && !data.has_prev;
-            pager.querySelector('[data-role="summary"]').textContent =
-              `Showing ${(data.page - 1) * data.limit + 1}–${Math.min(data.page * data.limit, data.total)} of ${data.total}`;
-            pager.querySelector('[data-role="prev"]').disabled = !data.has_prev;
-            pager.querySelector('[data-role="next"]').disabled = !data.has_next;
+          try {
+            const data = await api(`/api/payments/invoices?${params}`);
+            if (!data) {
+              noResults.hidden = false;
+              noResults.textContent = "Invoice data is not available right now.";
+              return;
+            }
+            const items = data.items || [];
+            if (!items.length && !filtered) {
+              empty.style.display = "";
+              filled.style.display = "none";
+              return;
+            }
+            empty.style.display = "none";
+            filled.style.display = "";
+            list.hidden = items.length === 0;
+            noResults.hidden = items.length > 0;
+            noResults.textContent = noResultsText;
+            list.innerHTML = items.map((inv) =>
+              `<tr><td>${inv.id.slice(0, 8)}</td><td>${inv.client_id.slice(0, 8)}</td><td>$${Number(inv.amount).toLocaleString()}</td><td>${inv.due_date || "\u2014"}</td><td><span class="badge">${inv.status}</span></td></tr>`
+            ).join("");
+            if (pager) {
+              pager.hidden = !data.has_next && !data.has_prev;
+              pager.querySelector('[data-role="summary"]').textContent =
+                `Showing ${(data.page - 1) * data.limit + 1}–${Math.min(data.page * data.limit, data.total)} of ${data.total}`;
+              pager.querySelector('[data-role="prev"]').disabled = !data.has_prev;
+              pager.querySelector('[data-role="next"]').disabled = !data.has_next;
+            }
+          } catch {
+            noResults.hidden = false;
+            noResults.textContent = "Invoice data is not available right now.";
+          } finally {
+            filled.removeAttribute("aria-busy");
           }
         };
 
@@ -181,25 +191,34 @@
           listState.page += 1; loadInvoices();
         });
 
-        document.getElementById("createBtn").addEventListener("click", () => {
-          document.getElementById("modal-overlay").style.display = "";
-        });
-        document.getElementById("modal-close").addEventListener("click", () => {
-          document.getElementById("modal-overlay").style.display = "none";
-        });
+        const modal = document.getElementById("modal-overlay");
+        document.getElementById("createBtn").addEventListener("click", () => openModal(modal));
+        document.getElementById("modal-close").addEventListener("click", () => closeModal(modal));
 
         document.getElementById("invoiceForm").addEventListener("submit", async (e) => {
           e.preventDefault();
+          const form = e.currentTarget;
+          const submit = form.querySelector('[type="submit"]');
+          const originalText = submit?.textContent || "";
+          if (submit) {submit.disabled = true; submit.setAttribute("aria-busy", "true"); submit.textContent = "Creating…";}
           const body = {
-            client_id: document.getElementById("clientId").value,
-            campaign_id: document.getElementById("campaignId").value || "",
+            client_id: document.getElementById("clientId").value.trim(),
+            campaign_id: document.getElementById("campaignId").value.trim(),
             amount: parseFloat(document.getElementById("amount").value),
-            currency: document.getElementById("currency").value,
+            currency: document.getElementById("currency").value.trim(),
             due_date: document.getElementById("dueDate").value,
           };
-          await api("/api/payments/invoices", { method: "POST", body: JSON.stringify(body) });
-          document.getElementById("modal-overlay").style.display = "none";
-          loadInvoices();
+          try {
+            await api("/api/payments/invoices", { method: "POST", body: JSON.stringify(body) });
+            closeModal(modal);
+            form.reset();
+            showToast("ok", "Invoice created", "The invoice is now in the ledger.");
+            await loadInvoices();
+          } catch (err) {
+            showToast("err", "Invoice not created", err.message || "Check the client ID and amount, then try again.");
+          } finally {
+            if (submit) {submit.disabled = false; submit.removeAttribute("aria-busy"); submit.textContent = originalText;}
+          }
         });
 
         loadInvoices();

@@ -17,8 +17,8 @@
     <header class="site">
       <a class="logo" href="index.html">Aries</a>
 
-      <button class="mobile-menu-toggle" type="button" aria-label="Toggle menu" onclick="this.classList.toggle('open');document.querySelector('nav.primary').classList.toggle('open');"><span></span><span></span><span></span></button>
-      <nav class="primary" aria-label="Primary">
+      <button class="mobile-menu-toggle" type="button" aria-label="Toggle menu" aria-expanded="false" aria-controls="primary-nav" onclick="window.Aries.toggleSiteNav(this)"><span></span><span></span><span></span></button>
+      <nav class="primary" aria-label="Primary" id="primary-nav">
         <a href="index.html">Home</a>
         <a href="dashboard.html">Dashboard</a>
         <a href="settings.html" aria-current="page">Settings</a>
@@ -131,16 +131,8 @@
     <script>
       (function () {
         "use strict";
-        // Cookie-based login never sets a localStorage bearer token, so send
-        // the session cookie (shared API_URL) instead of reading aries_token.
-        const api = async (endpoint, opts = {}) => {
-          const res = await fetch(`${window.Aries.API_URL}${endpoint}`, {
-            credentials: "include", ...opts,
-            headers: { "Content-Type": "application/json", ...opts.headers },
-          });
-          if (res.status === 401) { window.location.href = "login.html"; return null; }
-          return res.json();
-        };
+        const { showToast, confirmDialog } = window.Aries;
+        const api = window.Aries.api;
 
         const showAlert = (el, type, text) => {
           if (!el) return;
@@ -164,14 +156,26 @@
             full_name: document.getElementById("fullName").value.trim(),
             email: document.getElementById("email").value.trim(),
           };
-          const result = await api("/api/auth/me", { method: "PUT", body: JSON.stringify(body) });
-          if (result && result.id) {
-            const session = JSON.parse(localStorage.getItem("aries_session") || "{}");
-            session.name = body.full_name;
-            session.email = body.email;
-            localStorage.setItem("aries_session", JSON.stringify(session));
-            document.getElementById("profileStatus").textContent = "Saved";
-            setTimeout(() => { document.getElementById("profileStatus").textContent = "Active"; }, 2000);
+          const submit = e.currentTarget.querySelector('[type="submit"]');
+          const originalText = submit?.textContent || "";
+          if (submit) {submit.disabled = true; submit.setAttribute("aria-busy", "true"); submit.textContent = "Saving…";}
+          try {
+            const result = await api("/api/auth/me", { method: "PUT", body: JSON.stringify(body) });
+            if (result && result.id) {
+              const session = JSON.parse(localStorage.getItem("aries_session") || "{}");
+              session.name = body.full_name;
+              session.email = body.email;
+              localStorage.setItem("aries_session", JSON.stringify(session));
+              document.getElementById("profileStatus").textContent = "Saved";
+              setTimeout(() => { document.getElementById("profileStatus").textContent = "Active"; }, 2000);
+              showToast("ok", "Profile saved", "Your profile details were updated.");
+            } else {
+              showToast("err", "Profile not saved", "Please check the details and try again.");
+            }
+          } catch (err) {
+            showToast("err", "Profile not saved", err.message || "Please try again.");
+          } finally {
+            if (submit) {submit.disabled = false; submit.removeAttribute("aria-busy"); submit.textContent = originalText;}
           }
         });
 
@@ -184,16 +188,26 @@
             showAlert(alertBox, "err", "Password must be at least 8 characters.");
             return;
           }
-          const result = await api("/api/auth/change-password", {
-            method: "POST",
-            body: JSON.stringify({ current_password: current, new_password: newPwd }),
-          });
-          if (result && result.message) {
-            showAlert(alertBox, "ok", "Password changed.");
-            document.getElementById("currentPassword").value = "";
-            document.getElementById("newPassword").value = "";
-          } else {
-            showAlert(alertBox, "err", "Failed to change password.");
+          const submit = e.currentTarget.querySelector('[type="submit"]');
+          const originalText = submit?.textContent || "";
+          if (submit) {submit.disabled = true; submit.setAttribute("aria-busy", "true"); submit.textContent = "Changing…";}
+          try {
+            const result = await api("/api/auth/change-password", {
+              method: "POST",
+              body: JSON.stringify({ current_password: current, new_password: newPwd }),
+            });
+            if (result && result.message) {
+              showAlert(alertBox, "ok", "Password changed.");
+              showToast("ok", "Password changed", "Use the new password next time you sign in.");
+              document.getElementById("currentPassword").value = "";
+              document.getElementById("newPassword").value = "";
+            } else {
+              showAlert(alertBox, "err", "Failed to change password.");
+            }
+          } catch (err) {
+            showAlert(alertBox, "err", err.message || "Failed to change password.");
+          } finally {
+            if (submit) {submit.disabled = false; submit.removeAttribute("aria-busy"); submit.textContent = originalText;}
           }
         });
 
@@ -233,19 +247,25 @@
         });
 
         document.getElementById("deleteAccountBtn").addEventListener("click", async () => {
-          if (!confirm("Delete your account? Your user record, reset tokens, and linked social sign-ins will be removed; task assignments cleared; workspace records kept. This cannot be undone.")) return;
+          const confirmed = await confirmDialog(
+            "Delete your account?",
+            "Your user record, reset tokens, and linked social sign-ins will be removed; task assignments cleared; workspace records kept. This cannot be undone.",
+            { confirmLabel: "Delete account", danger: true }
+          );
+          if (!confirmed) {return;}
           try {
             const res = await fetch(`${window.Aries.API_URL}/api/auth/me`, {
               method: "DELETE",
               credentials: "include",
             });
             if (res.ok) {
+              showToast("ok", "Account deleted", "Signing you out…");
               window.AriesSession.signOut();
             } else {
-              alert("Failed to delete account. Please try again.");
+              showToast("err", "Account not deleted", "Please try again.");
             }
-          } catch (e) {
-            alert("Network error. Please try again.");
+          } catch {
+            showToast("err", "Account not deleted", "Network error. Please try again.");
           }
         });
 
