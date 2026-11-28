@@ -1,3 +1,5 @@
+from datetime import date
+
 from fastapi import APIRouter, Depends, HTTPException, Query, status
 from sqlalchemy.ext.asyncio import AsyncSession
 
@@ -20,10 +22,29 @@ async def list_all(
     campaign_id: str | None = Query(None),
     due_before: str | None = Query(None),
     due_after: str | None = Query(None),
+    search: str | None = Query(None),
+    priority: str | None = Query(None),
+    created_after: date | None = Query(None),
+    created_before: date | None = Query(None),
+    sort: str | None = Query(None),
     db: AsyncSession = Depends(get_db),
     _user: User = Depends(require_permission("tasks", "read")),
 ):
-    return await list_tasks(db, page, limit, status, assigned_to, campaign_id, due_before, due_after)
+    return await list_tasks(
+        db,
+        page=page,
+        limit=limit,
+        status=status,
+        assigned_to=assigned_to,
+        campaign_id=campaign_id,
+        due_before=due_before,
+        due_after=due_after,
+        search=search,
+        priority=priority,
+        created_after=created_after,
+        created_before=created_before,
+        sort=sort,
+    )
 
 
 @router.get("/{task_id}", response_model=TaskResponse)

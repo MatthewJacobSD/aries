@@ -115,7 +115,7 @@ class TestRoleEscalation:
             "full_name": "Target User",
         })
         # Get user list
-        users = (await admin_client.get("/api/auth/users")).json()
+        users = (await admin_client.get("/api/auth/users")).json()["items"]
         target = [u for u in users if u["email"] == "target@test.com"][0]
         # Assign buyer role
         r = await admin_client.put(f"/api/auth/users/{target['id']}/role", json={"role": "buyer"})

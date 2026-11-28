@@ -1,17 +1,46 @@
 """Integration service — stores credentials encrypted at rest."""
 
 import json
+from datetime import date
 
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.auth.encryption import encrypt_value, decrypt_value
+from app.common.query import apply_created_range, apply_search, apply_sort, paginate
 from app.models.integration import Integration
 
 
-async def list_integrations(db: AsyncSession) -> list[Integration]:
-    result = await db.execute(select(Integration))
-    return list(result.scalars().all())
+async def list_integrations(
+    db: AsyncSession,
+    page: int = 1,
+    limit: int = 20,
+    status: str | None = None,
+    search: str | None = None,
+    creator_id: str | None = None,
+    created_after: date | None = None,
+    created_before: date | None = None,
+    sort: str | None = None,
+) -> dict:
+    query = select(Integration)
+    if status:
+        query = query.where(Integration.status == status)
+    if creator_id:
+        query = query.where(Integration.creator_id == creator_id)
+    # Do not search config: it holds encrypted credentials.
+    query = apply_search(query, [Integration.type, Integration.status], search)
+    query = apply_created_range(query, Integration.created_at, created_after, created_before)
+    query = apply_sort(
+        query,
+        sort,
+        {
+            "created_at": Integration.created_at,
+            "updated_at": Integration.updated_at,
+            "type": Integration.type,
+            "status": Integration.status,
+        },
+    )
+    return await paginate(db, query, page, limit)
 
 
 async def get_integration(db: AsyncSession, integration_id: str) -> Integration | None:

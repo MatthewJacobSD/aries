@@ -1,7 +1,10 @@
-from sqlalchemy import select, func
+from datetime import date
+
+from sqlalchemy import or_, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.activities.service import log_activity
+from app.common.query import apply_created_range, apply_search, apply_sort, paginate
 from app.models.campaign import Campaign
 from app.models.task import Task
 
@@ -14,20 +17,16 @@ async def list_campaigns(
     status: str | None = None,
     creator_id: str | None = None,
     client_id: str | None = None,
+    search: str | None = None,
+    created_after: date | None = None,
+    created_before: date | None = None,
+    sort: str | None = None,
 ) -> dict:
-    from sqlalchemy import or_
-
     query = select(Campaign)
-    count_query = select(func.count(Campaign.id))
 
+    # Role scoping is applied before any user-supplied filter so it cannot be bypassed.
     if user and user.role == "creator":
         query = query.where(
-            or_(
-                Campaign.created_by == user.id,
-                Campaign.creator_ids.contains(user.id),
-            )
-        )
-        count_query = count_query.where(
             or_(
                 Campaign.created_by == user.id,
                 Campaign.creator_ids.contains(user.id),
@@ -36,25 +35,31 @@ async def list_campaigns(
     elif user and user.role == "buyer":
         if user.client_id:
             query = query.where(Campaign.client_id == user.client_id)
-            count_query = count_query.where(Campaign.client_id == user.client_id)
         else:
             query = query.where(False)
-            count_query = count_query.where(False)
 
     if status:
         query = query.where(Campaign.status == status)
-        count_query = count_query.where(Campaign.status == status)
     if creator_id:
         query = query.where(Campaign.creator_ids.contains(creator_id))
-        count_query = count_query.where(Campaign.creator_ids.contains(creator_id))
     if client_id:
         query = query.where(Campaign.client_id == client_id)
-        count_query = count_query.where(Campaign.client_id == client_id)
-
-    total = (await db.execute(count_query)).scalar() or 0
-    query = query.offset((page - 1) * limit).limit(limit)
-    result = await db.execute(query)
-    return {"items": result.scalars().all(), "total": total, "page": page, "limit": limit}
+    query = apply_search(query, [Campaign.name, Campaign.brief], search)
+    query = apply_created_range(query, Campaign.created_at, created_after, created_before)
+    query = apply_sort(
+        query,
+        sort,
+        {
+            "created_at": Campaign.created_at,
+            "updated_at": Campaign.updated_at,
+            "name": Campaign.name,
+            "status": Campaign.status,
+            "budget": Campaign.budget,
+            "start_date": Campaign.start_date,
+            "end_date": Campaign.end_date,
+        },
+    )
+    return await paginate(db, query, page, limit)
 
 
 async def get_campaign(db: AsyncSession, campaign_id: str) -> Campaign | None:

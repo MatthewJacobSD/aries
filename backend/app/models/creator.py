@@ -13,7 +13,7 @@ class Creator(Base):
     id: Mapped[str] = mapped_column(
         String(36), primary_key=True, default=lambda: str(uuid.uuid4())
     )
-    name: Mapped[str] = mapped_column(String(255))
+    name: Mapped[str] = mapped_column(String(255), index=True)
     platform: Mapped[str] = mapped_column(String(50))
     handle: Mapped[str] = mapped_column(String(255))
     email: Mapped[str] = mapped_column(String(255))

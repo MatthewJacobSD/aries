@@ -1,7 +1,8 @@
 import asyncio
 import logging
+from datetime import date
 
-from fastapi import APIRouter, Depends, HTTPException, Request, Response, status
+from fastapi import APIRouter, Depends, HTTPException, Query, Request, Response, status
 from sqlalchemy import func, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
@@ -16,6 +17,7 @@ from app.auth.schemas import (
     ResetPasswordRequest,
     UpdateProfileRequest,
     UpdateRoleRequest,
+    UserListResponse,
     UserResponse,
 )
 from app.auth.service import (
@@ -180,13 +182,29 @@ async def change_password(
     return {"message": "Password changed"}
 
 
-@router.get("/users", response_model=list[UserResponse])
+@router.get("/users", response_model=UserListResponse)
 async def list_users(
+    page: int = Query(1, ge=1),
+    limit: int = Query(20, ge=1, le=100),
+    role: str | None = Query(None),
+    search: str | None = Query(None),
+    created_after: date | None = Query(None),
+    created_before: date | None = Query(None),
+    sort: str | None = Query(None),
     db: AsyncSession = Depends(get_db),
     _user: User = Depends(require_role(Role.ADMIN)),
 ):
-    from app.auth.service import get_all_users
-    return await get_all_users(db)
+    from app.auth.service import list_users as list_users_records
+    return await list_users_records(
+        db,
+        page=page,
+        limit=limit,
+        role=role,
+        search=search,
+        created_after=created_after,
+        created_before=created_before,
+        sort=sort,
+    )
 
 
 # Remove the self-role endpoint entirely. Admin assigns roles via

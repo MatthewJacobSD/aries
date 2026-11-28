@@ -1,12 +1,40 @@
+from datetime import date
+
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
+from app.common.query import apply_created_range, apply_search, apply_sort, paginate
 from app.models.client import Client
 
 
-async def list_clients(db: AsyncSession) -> list[Client]:
-    result = await db.execute(select(Client))
-    return list(result.scalars().all())
+async def list_clients(
+    db: AsyncSession,
+    page: int = 1,
+    limit: int = 20,
+    status: str | None = None,
+    search: str | None = None,
+    created_after: date | None = None,
+    created_before: date | None = None,
+    sort: str | None = None,
+) -> dict:
+    query = select(Client)
+    if status:
+        query = query.where(Client.status == status)
+    query = apply_search(
+        query, [Client.name, Client.contact_email, Client.industry], search
+    )
+    query = apply_created_range(query, Client.created_at, created_after, created_before)
+    query = apply_sort(
+        query,
+        sort,
+        {
+            "created_at": Client.created_at,
+            "updated_at": Client.updated_at,
+            "name": Client.name,
+            "status": Client.status,
+        },
+    )
+    return await paginate(db, query, page, limit)
 
 
 async def get_client(db: AsyncSession, client_id: str) -> Client | None:

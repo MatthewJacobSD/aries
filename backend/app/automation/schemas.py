@@ -28,6 +28,8 @@ class JobListResponse(BaseModel):
     total: int
     page: int
     limit: int
+    has_next: bool
+    has_prev: bool
 
 
 class JobLogsResponse(BaseModel):

@@ -117,6 +117,12 @@
               <p>Add a creator when someone joins.</p>
             </div>
             <div class="filled" id="creators-filled" style="display: none">
+              <div class="list-toolbar" data-list="creators">
+                <label><span>Search</span><input type="search" data-control="search" placeholder="Name, handle, email" aria-label="Search creators" /></label>
+                <label><span>Status</span><select data-control="status" aria-label="Filter creators by status"><option value="">All statuses</option><option value="active">Active</option><option value="inactive">Inactive</option></select></label>
+                <label><span>Sort</span><select data-control="sort" aria-label="Sort creators"><option value="-created_at">Newest</option><option value="created_at">Oldest</option><option value="name">Name A–Z</option><option value="-name">Name Z–A</option></select></label>
+              </div>
+              <div class="no-results" id="creators-no-results" hidden>No results found. Try a different search or filter.</div>
               <table class="ledger">
                 <thead>
                   <tr>
@@ -128,6 +134,7 @@
                 </thead>
                 <tbody id="creators-list"></tbody>
               </table>
+              <div class="list-pager" data-pager="creators" hidden><span data-role="summary" aria-live="polite"></span><div class="pager-actions"><button type="button" data-role="prev">Previous</button><button type="button" data-role="next">Next</button></div></div>
             </div>
           </div>
 
@@ -145,7 +152,14 @@
               <p>Name the first piece of work.</p>
             </div>
             <div class="filled" id="campaigns-filled" style="display: none">
+              <div class="list-toolbar" data-list="campaigns">
+                <label><span>Search</span><input type="search" data-control="search" placeholder="Name or brief" aria-label="Search campaigns" /></label>
+                <label><span>Status</span><select data-control="status" aria-label="Filter campaigns by status"><option value="">All statuses</option><option value="draft">Draft</option><option value="active">Active</option><option value="completed">Completed</option><option value="cancelled">Cancelled</option></select></label>
+                <label><span>Sort</span><select data-control="sort" aria-label="Sort campaigns"><option value="-created_at">Newest</option><option value="created_at">Oldest</option><option value="name">Name A–Z</option><option value="-name">Name Z–A</option></select></label>
+              </div>
+              <div class="no-results" id="campaigns-no-results" hidden>No results found. Try a different search or filter.</div>
               <div class="queue" id="campaigns-list"></div>
+              <div class="list-pager" data-pager="campaigns" hidden><span data-role="summary" aria-live="polite"></span><div class="pager-actions"><button type="button" data-role="prev">Previous</button><button type="button" data-role="next">Next</button></div></div>
             </div>
           </div>
 
@@ -162,15 +176,23 @@
               <p>Tasks appear when a file needs a person.</p>
             </div>
             <div class="filled" id="tasks-filled" style="display: none">
-              <div style="display:flex;gap:0.5rem;margin-bottom:0.75rem;flex-wrap:wrap;">
-                <button class="task-filter-btn active" data-filter="all" onclick="loadTasksFilter('all')" style="font-size:0.62rem;padding:0.3rem 0.6rem;border:1px solid rgba(244,239,230,0.12);background:transparent;color:rgba(244,239,230,0.62);cursor:pointer;">All</button>
-                <button class="task-filter-btn" data-filter="mine" onclick="loadTasksFilter('mine')" style="font-size:0.62rem;padding:0.3rem 0.6rem;border:1px solid rgba(244,239,230,0.12);background:transparent;color:rgba(244,239,230,0.62);cursor:pointer;">Mine</button>
-                <button class="task-filter-btn" data-filter="due_today" onclick="loadTasksFilter('due_today')" style="font-size:0.62rem;padding:0.3rem 0.6rem;border:1px solid rgba(244,239,230,0.12);background:transparent;color:rgba(244,239,230,0.62);cursor:pointer;">Due today</button>
-                <button class="task-filter-btn" data-filter="upcoming" onclick="loadTasksFilter('upcoming')" style="font-size:0.62rem;padding:0.3rem 0.6rem;border:1px solid rgba(244,239,230,0.12);background:transparent;color:rgba(244,239,230,0.62);cursor:pointer;">Upcoming</button>
-                <button class="task-filter-btn" data-filter="blocked" onclick="loadTasksFilter('blocked')" style="font-size:0.62rem;padding:0.3rem 0.6rem;border:1px solid rgba(244,239,230,0.12);background:transparent;color:rgba(244,239,230,0.62);cursor:pointer;">Blocked</button>
-                <button class="task-filter-btn" data-filter="completed" onclick="loadTasksFilter('completed')" style="font-size:0.62rem;padding:0.3rem 0.6rem;border:1px solid rgba(244,239,230,0.12);background:transparent;color:rgba(244,239,230,0.62);cursor:pointer;">Completed</button>
+              <div class="preset-filters" role="group" aria-label="Task presets">
+                <button class="task-filter-btn active" type="button" data-preset="all">All</button>
+                <button class="task-filter-btn" type="button" data-preset="mine">Mine</button>
+                <button class="task-filter-btn" type="button" data-preset="due_today">Due today</button>
+                <button class="task-filter-btn" type="button" data-preset="upcoming">Upcoming</button>
+                <button class="task-filter-btn" type="button" data-preset="blocked">Blocked</button>
+                <button class="task-filter-btn" type="button" data-preset="completed">Completed</button>
               </div>
+              <div class="list-toolbar" data-list="tasks">
+                <label><span>Search</span><input type="search" data-control="search" placeholder="Title or description" aria-label="Search tasks" /></label>
+                <label><span>Status</span><select data-control="status" aria-label="Filter tasks by status"><option value="">All statuses</option><option value="pending">Pending</option><option value="in_progress">In progress</option><option value="blocked">Blocked</option><option value="completed">Completed</option><option value="cancelled">Cancelled</option></select></label>
+                <label><span>Priority</span><select data-control="priority" aria-label="Filter tasks by priority"><option value="">All priorities</option><option value="high">High</option><option value="medium">Medium</option><option value="low">Low</option></select></label>
+                <label><span>Sort</span><select data-control="sort" aria-label="Sort tasks"><option value="-created_at">Newest</option><option value="created_at">Oldest</option><option value="due_date">Due soonest</option><option value="-due_date">Due latest</option><option value="title">Title A–Z</option><option value="-title">Title Z–A</option></select></label>
+              </div>
+              <div class="no-results" id="tasks-no-results" hidden>No results found. Try a different search or filter.</div>
               <div class="queue" id="tasks-list"></div>
+              <div class="list-pager" data-pager="tasks" hidden><span data-role="summary" aria-live="polite"></span><div class="pager-actions"><button type="button" data-role="prev">Previous</button><button type="button" data-role="next">Next</button></div></div>
             </div>
           </div>
 
@@ -186,7 +208,14 @@
               <p>Invite a client when a brief exists.</p>
             </div>
             <div class="filled" id="clients-filled" style="display: none">
+              <div class="list-toolbar" data-list="clients">
+                <label><span>Search</span><input type="search" data-control="search" placeholder="Name, email, industry" aria-label="Search clients" /></label>
+                <label><span>Status</span><select data-control="status" aria-label="Filter clients by status"><option value="">All statuses</option><option value="active">Active</option><option value="inactive">Inactive</option></select></label>
+                <label><span>Sort</span><select data-control="sort" aria-label="Sort clients"><option value="-created_at">Newest</option><option value="created_at">Oldest</option><option value="name">Name A–Z</option><option value="-name">Name Z–A</option></select></label>
+              </div>
+              <div class="no-results" id="clients-no-results" hidden>No results found. Try a different search or filter.</div>
               <div class="queue" id="clients-list"></div>
+              <div class="list-pager" data-pager="clients" hidden><span data-role="summary" aria-live="polite"></span><div class="pager-actions"><button type="button" data-role="prev">Previous</button><button type="button" data-role="next">Next</button></div></div>
             </div>
           </div>
 
@@ -205,7 +234,14 @@
               <p>Connect a service when your workspace is ready.</p>
             </div>
             <div class="filled" id="integrations-filled" style="display: none">
+              <div class="list-toolbar" data-list="integrations">
+                <label><span>Search</span><input type="search" data-control="search" placeholder="Service type" aria-label="Search integrations" /></label>
+                <label><span>Status</span><select data-control="status" aria-label="Filter integrations by status"><option value="">All statuses</option><option value="connected">Connected</option><option value="disconnected">Disconnected</option><option value="error">Error</option></select></label>
+                <label><span>Sort</span><select data-control="sort" aria-label="Sort integrations"><option value="-created_at">Newest</option><option value="created_at">Oldest</option><option value="type">Type A–Z</option><option value="-type">Type Z–A</option></select></label>
+              </div>
+              <div class="no-results" id="integrations-no-results" hidden>No results found. Try a different search or filter.</div>
               <div class="queue" id="integrations-list"></div>
+              <div class="list-pager" data-pager="integrations" hidden><span data-role="summary" aria-live="polite"></span><div class="pager-actions"><button type="button" data-role="prev">Previous</button><button type="button" data-role="next">Next</button></div></div>
             </div>
           </div>
 

@@ -51,6 +51,12 @@
           </div>
 
           <div class="filled" id="payouts-filled" style="display: none">
+            <div class="list-toolbar" data-list="payouts">
+              <label><span>Search</span><input type="search" data-control="search" placeholder="Description or currency" aria-label="Search payouts" /></label>
+              <label><span>Status</span><select data-control="status" aria-label="Filter payouts by status"><option value="">All statuses</option><option value="pending">Pending</option><option value="paid">Paid</option><option value="cleared">Cleared</option><option value="cancelled">Cancelled</option></select></label>
+              <label><span>Sort</span><select data-control="sort" aria-label="Sort payouts"><option value="-created_at">Newest</option><option value="created_at">Oldest</option><option value="amount">Amount low to high</option><option value="-amount">Amount high to low</option></select></label>
+            </div>
+            <div class="no-results" id="payouts-no-results" hidden>No results found. Try a different search or filter.</div>
             <table class="ledger">
               <thead>
                 <tr>
@@ -63,6 +69,7 @@
               </thead>
               <tbody id="payouts-list"></tbody>
             </table>
+            <div class="list-pager" data-pager="payouts" hidden><span data-role="summary" aria-live="polite"></span><div class="pager-actions"><button type="button" data-role="prev">Previous</button><button type="button" data-role="next">Next</button></div></div>
           </div>
         </div>
       </div>
@@ -102,34 +109,72 @@
     <script>
       (function () {
         "use strict";
-        const API_URL = "http://localhost:8000";
-        const TOKEN_KEY = "aries_token";
-
+        // Cookie-based login never sets a localStorage bearer token, so send
+        // the session cookie (shared API_URL) instead of reading aries_token.
         const api = async (endpoint, opts = {}) => {
-          const token = localStorage.getItem(TOKEN_KEY);
-          const headers = { "Content-Type": "application/json", ...opts.headers };
-          if (token) { headers["Authorization"] = `Bearer ${token}`; }
-          const res = await fetch(`${API_URL}${endpoint}`, { ...opts, headers });
+          const res = await fetch(`${window.Aries.API_URL}${endpoint}`, {
+            credentials: "include", ...opts,
+            headers: { "Content-Type": "application/json", ...opts.headers },
+          });
           if (res.status === 401) { window.location.href = "login.html"; return null; }
           if (!res.ok) return null;
           return res.json();
         };
 
+        const listState = { page: 1, search: "", status: "", sort: "-created_at" };
+        let debounceTimer = null;
+
         const loadPayouts = async () => {
-          const data = await api("/api/payments/payouts?page=1&limit=50");
-          if (!data || !data.items || data.items.length === 0) {
-            document.getElementById("payouts-empty").style.display = "";
-            document.getElementById("payouts-filled").style.display = "none";
+          const params = new URLSearchParams({
+            page: String(listState.page), limit: "50", sort: listState.sort,
+          });
+          if (listState.search) {params.set("search", listState.search);}
+          if (listState.status) {params.set("status", listState.status);}
+          const data = await api(`/api/payments/payouts?${params}`);
+          const empty = document.getElementById("payouts-empty");
+          const filled = document.getElementById("payouts-filled");
+          const list = document.getElementById("payouts-list");
+          const noResults = document.getElementById("payouts-no-results");
+          const pager = document.querySelector('[data-pager="payouts"]');
+          const items = data?.items || [];
+          const filtered = Boolean(listState.search || listState.status);
+          if (!items.length && !filtered) {
+            empty.style.display = "";
+            filled.style.display = "none";
             return;
           }
-          document.getElementById("payouts-empty").style.display = "none";
-          document.getElementById("payouts-filled").style.display = "";
-          let rows = "";
-          data.items.forEach((p) => {
-            rows += `<tr><td>${p.id.slice(0, 8)}</td><td>${p.creator_id.slice(0, 8)}</td><td>$${Number(p.amount).toLocaleString()}</td><td>${p.currency}</td><td><span class="badge">${p.status}</span></td></tr>`;
-          });
-          document.getElementById("payouts-list").innerHTML = rows;
+          empty.style.display = "none";
+          filled.style.display = "";
+          list.hidden = items.length === 0;
+          noResults.hidden = items.length > 0;
+          list.innerHTML = items.map((p) =>
+            `<tr><td>${p.id.slice(0, 8)}</td><td>${p.creator_id.slice(0, 8)}</td><td>$${Number(p.amount).toLocaleString()}</td><td>${p.currency}</td><td><span class="badge">${p.status}</span></td></tr>`
+          ).join("");
+          if (pager) {
+            pager.hidden = !data.has_next && !data.has_prev;
+            pager.querySelector('[data-role="summary"]').textContent =
+              `Showing ${(data.page - 1) * data.limit + 1}–${Math.min(data.page * data.limit, data.total)} of ${data.total}`;
+            pager.querySelector('[data-role="prev"]').disabled = !data.has_prev;
+            pager.querySelector('[data-role="next"]').disabled = !data.has_next;
+          }
         };
+
+        document.querySelectorAll('[data-list="payouts"] [data-control]').forEach((control) => {
+          const eventName = control.tagName === "INPUT" ? "input" : "change";
+          control.addEventListener(eventName, () => {
+            listState[control.dataset.control] = control.value.trim();
+            listState.page = 1;
+            clearTimeout(debounceTimer);
+            debounceTimer = setTimeout(loadPayouts, 300);
+          });
+        });
+        const payoutsPager = document.querySelector('[data-pager="payouts"]');
+        payoutsPager?.querySelector('[data-role="prev"]')?.addEventListener("click", () => {
+          if (listState.page > 1) {listState.page -= 1; loadPayouts();}
+        });
+        payoutsPager?.querySelector('[data-role="next"]')?.addEventListener("click", () => {
+          listState.page += 1; loadPayouts();
+        });
 
         document.getElementById("createBtn").addEventListener("click", () => {
           document.getElementById("modal-overlay").style.display = "";

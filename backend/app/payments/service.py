@@ -1,7 +1,8 @@
 from sqlalchemy import select, func
 from sqlalchemy.ext.asyncio import AsyncSession
-from datetime import datetime, timezone
+from datetime import date, datetime, timezone
 
+from app.common.query import apply_created_range, apply_search, apply_sort, paginate
 from app.models.payout import Payout
 from app.models.invoice import Invoice
 
@@ -66,26 +67,64 @@ async def get_payout(db, payout_id):
     return result.scalar_one_or_none()
 
 
-async def list_payouts(db, page=1, limit=20, status=None):
-    from sqlalchemy import select, func
-    from app.models.payout import Payout
+async def list_payouts(
+    db,
+    page=1,
+    limit=20,
+    status=None,
+    search=None,
+    creator_id=None,
+    created_after: date | None = None,
+    created_before: date | None = None,
+    sort=None,
+):
     query = select(Payout)
-    count_query = select(func.count(Payout.id))
     if status:
         query = query.where(Payout.status == status)
-        count_query = count_query.where(Payout.status == status)
-    total = (await db.execute(count_query)).scalar() or 0
-    query = query.offset((page - 1) * limit).limit(limit)
-    result = await db.execute(query)
-    return {"items": result.scalars().all(), "total": total, "page": page, "limit": limit}
+    if creator_id:
+        query = query.where(Payout.creator_id == creator_id)
+    query = apply_search(query, [Payout.description, Payout.currency], search)
+    query = apply_created_range(query, Payout.created_at, created_after, created_before)
+    query = apply_sort(
+        query,
+        sort,
+        {
+            "created_at": Payout.created_at,
+            "updated_at": Payout.updated_at,
+            "amount": Payout.amount,
+            "status": Payout.status,
+        },
+    )
+    return await paginate(db, query, page, limit)
 
 
-async def list_invoices(db, page=1, limit=20):
-    from sqlalchemy import select, func
-    from app.models.invoice import Invoice
+async def list_invoices(
+    db,
+    page=1,
+    limit=20,
+    status=None,
+    search=None,
+    client_id=None,
+    created_after: date | None = None,
+    created_before: date | None = None,
+    sort=None,
+):
     query = select(Invoice)
-    count_query = select(func.count(Invoice.id))
-    total = (await db.execute(count_query)).scalar() or 0
-    query = query.offset((page - 1) * limit).limit(limit)
-    result = await db.execute(query)
-    return {"items": result.scalars().all(), "total": total, "page": page, "limit": limit}
+    if status:
+        query = query.where(Invoice.status == status)
+    if client_id:
+        query = query.where(Invoice.client_id == client_id)
+    query = apply_search(query, [Invoice.id, Invoice.currency], search)
+    query = apply_created_range(query, Invoice.created_at, created_after, created_before)
+    query = apply_sort(
+        query,
+        sort,
+        {
+            "created_at": Invoice.created_at,
+            "updated_at": Invoice.updated_at,
+            "amount": Invoice.amount,
+            "due_date": Invoice.due_date,
+            "status": Invoice.status,
+        },
+    )
+    return await paginate(db, query, page, limit)

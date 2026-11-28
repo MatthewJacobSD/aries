@@ -59,6 +59,19 @@ def _revision(db_path: Path) -> str:
         connection.close()
 
 
+def _index_names(db_path: Path) -> set[str]:
+    connection = sqlite3.connect(db_path)
+    try:
+        return {
+            row[0]
+            for row in connection.execute(
+                "SELECT name FROM sqlite_master WHERE type='index' AND name NOT LIKE 'sqlite_%'"
+            )
+        }
+    finally:
+        connection.close()
+
+
 def test_initial_migration_creates_all_tables(tmp_path, monkeypatch):
     db_path = tmp_path / "fresh.db"
     config = _config(db_path, monkeypatch)
@@ -68,7 +81,7 @@ def test_initial_migration_creates_all_tables(tmp_path, monkeypatch):
     tables = _table_names(db_path)
     assert EXPECTED_TABLES.issubset(tables)
     assert "alembic_version" in tables
-    assert _revision(db_path) == "69dc51f303ce"
+    assert _revision(db_path) == "b4e8c1a6f0d2"
 
 
 def test_initial_migration_downgrade(tmp_path, monkeypatch):
@@ -80,6 +93,22 @@ def test_initial_migration_downgrade(tmp_path, monkeypatch):
 
     # Only Alembic's own bookkeeping table remains.
     assert _table_names(db_path) == {"alembic_version"}
+
+
+def test_search_indexes_are_created(tmp_path, monkeypatch):
+    db_path = tmp_path / "indexes.db"
+    config = _config(db_path, monkeypatch)
+
+    command.upgrade(config, "head")
+
+    assert {
+        "ix_automation_jobs_name",
+        "ix_campaigns_name",
+        "ix_clients_name",
+        "ix_creators_name",
+        "ix_devices_name",
+        "ix_tasks_title",
+    }.issubset(_index_names(db_path))
 
 
 def test_migration_has_no_drift(tmp_path, monkeypatch):
@@ -108,4 +137,4 @@ def test_legacy_database_is_upgraded_to_head(tmp_path, monkeypatch):
     _run_alembic_upgrade(config, _table_names(db_path))
 
     assert "files" in _table_names(db_path)
-    assert _revision(db_path) == "69dc51f303ce"
+    assert _revision(db_path) == "b4e8c1a6f0d2"

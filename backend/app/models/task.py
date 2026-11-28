@@ -14,14 +14,14 @@ class Task(Base):
     __tablename__ = "tasks"
 
     id: Mapped[str] = mapped_column(String(36), primary_key=True, default=lambda: str(uuid.uuid4()))
-    title: Mapped[str] = mapped_column(String(255))
+    title: Mapped[str] = mapped_column(String(255), index=True)
     description: Mapped[str] = mapped_column(Text, default="")
     blocked_reason: Mapped[str] = mapped_column(Text, default="")
     campaign_id: Mapped[str] = mapped_column(
         String(36), ForeignKey("campaigns.id"), index=True
     )
     assigned_to: Mapped[str] = mapped_column(
-        String(36), ForeignKey("users.id", ondelete="SET NULL"), nullable=True, default=""
+        String(36), ForeignKey("users.id", ondelete="SET NULL"), nullable=True, default=None
     )
     due_date: Mapped[str] = mapped_column(IsoDate, default="")
     priority: Mapped[str] = mapped_column(String(20), default="medium")

@@ -1,8 +1,15 @@
-from fastapi import APIRouter, Depends, HTTPException, status
+from datetime import date
+
+from fastapi import APIRouter, Depends, HTTPException, Query, status
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.auth.policies import require_permission
-from app.clients.schemas import ClientResponse, CreateClientRequest, UpdateClientRequest
+from app.clients.schemas import (
+    ClientListResponse,
+    ClientResponse,
+    CreateClientRequest,
+    UpdateClientRequest,
+)
 from app.clients.service import create_client, delete_client, get_client, list_clients, update_client
 from app.database import get_db
 from app.models.user import User
@@ -10,12 +17,28 @@ from app.models.user import User
 router = APIRouter(prefix="/api/clients", tags=["clients"])
 
 
-@router.get("", response_model=list[ClientResponse])
+@router.get("", response_model=ClientListResponse)
 async def list_all(
+    page: int = Query(1, ge=1),
+    limit: int = Query(20, ge=1, le=100),
+    status: str | None = Query(None),
+    search: str | None = Query(None),
+    created_after: date | None = Query(None),
+    created_before: date | None = Query(None),
+    sort: str | None = Query(None),
     db: AsyncSession = Depends(get_db),
     _user: User = Depends(require_permission("clients", "read")),
 ):
-    return await list_clients(db)
+    return await list_clients(
+        db,
+        page=page,
+        limit=limit,
+        status=status,
+        search=search,
+        created_after=created_after,
+        created_before=created_before,
+        sort=sort,
+    )
 
 
 @router.post("", response_model=ClientResponse, status_code=status.HTTP_201_CREATED)

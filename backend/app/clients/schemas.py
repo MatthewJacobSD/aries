@@ -23,3 +23,12 @@ class ClientResponse(BaseModel):
     status: str
 
     model_config = {"from_attributes": True}
+
+
+class ClientListResponse(BaseModel):
+    items: list[ClientResponse]
+    total: int
+    page: int
+    limit: int
+    has_next: bool
+    has_prev: bool

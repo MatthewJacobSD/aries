@@ -28,6 +28,15 @@ class IntegrationResponse(BaseModel):
     model_config = {"from_attributes": True}
 
 
+class IntegrationListResponse(BaseModel):
+    items: list[IntegrationResponse]
+    total: int
+    page: int
+    limit: int
+    has_next: bool
+    has_prev: bool
+
+
 class FanvueStatsResponse(BaseModel):
     subscribers: int
     revenue: float

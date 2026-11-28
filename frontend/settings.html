@@ -111,14 +111,13 @@
     <script>
       (function () {
         "use strict";
-        const API_URL = "http://localhost:8000";
-        const TOKEN_KEY = "aries_token";
-
+        // Cookie-based login never sets a localStorage bearer token, so send
+        // the session cookie (shared API_URL) instead of reading aries_token.
         const api = async (endpoint, opts = {}) => {
-          const token = localStorage.getItem(TOKEN_KEY);
-          const headers = { "Content-Type": "application/json", ...opts.headers };
-          if (token) { headers["Authorization"] = `Bearer ${token}`; }
-          const res = await fetch(`${API_URL}${endpoint}`, { ...opts, headers });
+          const res = await fetch(`${window.Aries.API_URL}${endpoint}`, {
+            credentials: "include", ...opts,
+            headers: { "Content-Type": "application/json", ...opts.headers },
+          });
           if (res.status === 401) { window.location.href = "login.html"; return null; }
           return res.json();
         };

@@ -1,9 +1,11 @@
 from datetime import date
-from sqlalchemy import select, func
+
+from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from app.models.task import Task
 from app.activities.service import log_activity
+from app.common.query import apply_created_range, apply_search, apply_sort, paginate
+from app.models.task import Task
 
 
 async def list_tasks(
@@ -15,28 +17,40 @@ async def list_tasks(
     campaign_id: str | None = None,
     due_before: str | None = None,
     due_after: str | None = None,
+    search: str | None = None,
+    priority: str | None = None,
+    created_after: date | None = None,
+    created_before: date | None = None,
+    sort: str | None = None,
 ) -> dict:
     query = select(Task)
-    count_query = select(func.count(Task.id))
     if status:
         query = query.where(Task.status == status)
-        count_query = count_query.where(Task.status == status)
     if assigned_to:
         query = query.where(Task.assigned_to == assigned_to)
-        count_query = count_query.where(Task.assigned_to == assigned_to)
     if campaign_id:
         query = query.where(Task.campaign_id == campaign_id)
-        count_query = count_query.where(Task.campaign_id == campaign_id)
     if due_before:
         query = query.where(Task.due_date <= due_before)
-        count_query = count_query.where(Task.due_date <= due_before)
     if due_after:
         query = query.where(Task.due_date >= due_after)
-        count_query = count_query.where(Task.due_date >= due_after)
-    total = (await db.execute(count_query)).scalar() or 0
-    query = query.offset((page - 1) * limit).limit(limit)
-    result = await db.execute(query)
-    return {"items": result.scalars().all(), "total": total, "page": page, "limit": limit}
+    if priority:
+        query = query.where(Task.priority == priority)
+    query = apply_search(query, [Task.title, Task.description], search)
+    query = apply_created_range(query, Task.created_at, created_after, created_before)
+    query = apply_sort(
+        query,
+        sort,
+        {
+            "created_at": Task.created_at,
+            "updated_at": Task.updated_at,
+            "title": Task.title,
+            "priority": Task.priority,
+            "due_date": Task.due_date,
+            "status": Task.status,
+        },
+    )
+    return await paginate(db, query, page, limit)
 
 
 async def get_task(db: AsyncSession, task_id: str) -> Task | None:

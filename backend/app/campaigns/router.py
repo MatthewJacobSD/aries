@@ -1,3 +1,5 @@
+from datetime import date
+
 from fastapi import APIRouter, Depends, HTTPException, Query, status
 from sqlalchemy.ext.asyncio import AsyncSession
 
@@ -33,10 +35,26 @@ async def list_all(
     status: str | None = Query(None),
     creator_id: str | None = Query(None),
     client_id: str | None = Query(None),
+    search: str | None = Query(None),
+    created_after: date | None = Query(None),
+    created_before: date | None = Query(None),
+    sort: str | None = Query(None),
     db: AsyncSession = Depends(get_db),
     user: User = Depends(get_current_user),
 ):
-    return await list_campaigns(db, user=user, page=page, limit=limit, status=status, creator_id=creator_id, client_id=client_id)
+    return await list_campaigns(
+        db,
+        user=user,
+        page=page,
+        limit=limit,
+        status=status,
+        creator_id=creator_id,
+        client_id=client_id,
+        search=search,
+        created_after=created_after,
+        created_before=created_before,
+        sort=sort,
+    )
 
 
 @router.post("", response_model=CampaignResponse, status_code=status.HTTP_201_CREATED)
@@ -117,7 +135,14 @@ async def update(
         )
         # Check for webhook destination in integrations
         from app.integrations.service import list_integrations
-        integrations = await list_integrations(db)
+        integrations = []
+        page = 1
+        while True:
+            batch = await list_integrations(db, page=page, limit=100)
+            integrations.extend(batch["items"])
+            if not batch["has_next"]:
+                break
+            page += 1
         for integ in integrations:
             if integ.type == "webhook" and integ.status == "connected":
                 try:

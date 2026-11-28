@@ -722,7 +722,9 @@ conn.close()
 The backend applies migrations on startup via `app.database.apply_migrations()`.
 Legacy databases created by the old `create_all()` path are stamped at the
 initial-schema revision and then upgraded to head, so later migrations are not
-skipped. Back up your database before upgrading.
+skipped. Back up your database before upgrading. Current head: `b4e8c1a6f0d2`
+(search indexes); earlier revisions are `3f60114d7440` (initial schema) and
+`69dc51f303ce` (files table).
 
 ```bash
 cd backend
@@ -742,6 +744,26 @@ alembic downgrade -1
 # Check for model/migration drift
 alembic check
 ```
+
+### Search and filtering
+
+List endpoints (tasks, campaigns, creators, devices, automation jobs, payouts,
+invoices, clients, integrations, users) accept `search`, common filters
+(`status`, `priority`, `assigned_to`, `creator_id`, `client_id`, and inclusive
+`created_after` / `created_before` dates where applicable), `sort`, `page`, and
+`limit`. Responses use the envelope
+`{items, total, page, limit, has_next, has_prev}`; `limit` is capped at 100.
+
+Sort fields are allowlisted per endpoint; a leading `-` means descending
+(example: `sort=-created_at`), and unknown values fall back to the endpoint's
+default. Search is case-insensitive SQL `LIKE` substring matching, not
+full-text search. Integration lists do not expose encrypted `config` values to
+search. Database indexes for the searchable fields are applied by migration
+`b4e8c1a6f0d2`.
+
+The dashboard and the standalone payouts/invoices pages provide search boxes,
+status/priority/sort controls, a debounced (300 ms) loader with a stale-response
+guard, "No results found" states, and prev/next pagers.
 
 ---
 
@@ -785,11 +807,14 @@ alembic check
 - [x] Skip-to-content + aria-live (accessibility)
 - [x] Demo data labeling on marketing pages
 - [x] PRAGMA foreign_keys=ON for SQLite
-- [x] Comprehensive backend test suite (107 tests, isolated in-memory SQLite)
-- [x] Alembic migrations (initial 14 tables + files table, upgrade/downgrade tested)
+- [x] Comprehensive backend test suite (127 tests, isolated in-memory SQLite)
+- [x] Alembic migrations (initial 14 tables + files table + search indexes, upgrade/downgrade tested)
 - [x] SMTP email notifications (password reset; templates + structured logs)
 - [x] Campaign file uploads (local disk, content validation, RBAC, audit metadata)
 - [x] Alembic files-table migration (`69dc51f303ce`)
+- [x] Search/filter/sort/pagination on list endpoints with a shared whitelisted query helper
+- [x] Dashboard and standalone payout/invoice list toolbars with debounced search, filters, sort, and pagers
+- [x] Alembic search-index migration (`b4e8c1a6f0d2`)
 
 ### In Progress
 
@@ -802,7 +827,6 @@ alembic check
 - [ ] Fanvue API integration (credentials stored, no API calls)
 - [ ] Telegram bot integration (credentials stored, no API calls)
 - [ ] Stripe payment processing (webhook is stub)
-- [ ] Search and filtering
 - [ ] Analytics dashboard
 - [ ] Multi-workspace support
 - [ ] Credential key management (KMS, rotation)

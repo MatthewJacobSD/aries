@@ -2,7 +2,7 @@
 
 **Date:** 2026-11-28  
 **Repository:** https://github.com/MatthewJacobSD/aries  
-**Status:** Phases 1-5 of legal/compliance complete. Core product (prompts 02-10) re-implemented.
+**Status:** Phases 1-5 of legal/compliance complete. Core product (prompts 02-10) re-implemented. Next up: Phase 6 (WebSocket).
 
 ---
 
@@ -186,27 +186,32 @@
 
 **Priority:** Medium  
 **Effort:** 4-6 hours  
-**Goal:** Add search and filtering across all entities.
+**Goal:** Add search and filtering across all entities.  
+**Status:** Complete — 127 tests passing; migration head `b4e8c1a6f0d2`.
 
 ### 5.1 Backend
-- [ ] Add `search` query parameter to list endpoints
-- [ ] Implement case-insensitive LIKE search on name/title fields
-- [ ] Add filters: status, priority, date range, assigned_to, creator_id, client_id
-- [ ] Add sort options: created_at, updated_at, name, priority, due_date
-- [ ] Add pagination metadata (total, page, limit, has_next, has_prev)
+- [x] Add `search` query parameter to list endpoints (tasks, campaigns, creators, devices, jobs, payouts, invoices, clients, integrations, users)
+- [x] Implement case-insensitive LIKE search on name/title fields (shared whitelisted helper in `app/common/query.py`)
+- [x] Add filters: status, priority, date range, assigned_to, creator_id, client_id (where applicable; integration config is excluded because it holds encrypted credentials)
+- [x] Add sort options: created_at, updated_at, name, priority, due_date (leading `-` means descending; unknown values fall back to a per-endpoint default)
+- [x] Add pagination metadata (total, page, limit, has_next, has_prev)
+- [x] Use response envelopes `{items, total, page, limit, has_next, has_prev}` with `limit` capped at 100
 
 ### 5.2 Frontend
-- [ ] Add search bar to dashboard panes
-- [ ] Add filter dropdowns (status, priority, date range)
-- [ ] Add sort controls
-- [ ] Debounce search input (300ms)
-- [ ] Show "No results found" empty state
+- [x] Add search bar to dashboard panes (creators, campaigns, tasks, clients, integrations)
+- [x] Add filter dropdowns (status, priority, date range)
+- [x] Add sort controls
+- [x] Debounce search input (300ms) with stale-response guard
+- [x] Show "No results found" empty state
+- [x] Add toolbars, filters, sort, and pagers to standalone payouts and invoices pages
 
 ### 5.3 Performance
-- [ ] Add database indexes on searchable fields
-- [ ] Limit search results (max 100 per page)
+- [x] Add database indexes on searchable fields (migration `b4e8c1a6f0d2`)
+- [x] Limit search results (max 100 per page)
 
-**Deliverable:** Users can search and filter across all entities
+**Fixes found during browser verification:** the dashboard initial pane load ran before its loaders were initialized (TDZ error), and unassigned tasks inserted `''` into a foreign-key column instead of `NULL` (500 on task create under SQLite FK enforcement). Both are fixed with regression coverage.
+
+**Deliverable:** Users can search, filter, sort, and page through lists across all entities; verified in-browser using the running app. This is case-insensitive SQL `LIKE` substring filtering, not full-text search.
 
 ---
 

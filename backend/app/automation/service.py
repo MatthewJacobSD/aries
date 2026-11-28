@@ -1,23 +1,48 @@
 import json
+from datetime import date
 
-from sqlalchemy import select, func
+from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
+from app.common.query import apply_created_range, apply_search, apply_sort, paginate
 from app.models.automation_job import AutomationJob
 
 
 async def list_jobs(
-    db: AsyncSession, page: int = 1, limit: int = 20, status: str | None = None
+    db: AsyncSession,
+    page: int = 1,
+    limit: int = 20,
+    status: str | None = None,
+    search: str | None = None,
+    creator_id: str | None = None,
+    device_id: str | None = None,
+    created_after: date | None = None,
+    created_before: date | None = None,
+    sort: str | None = None,
 ) -> dict:
     query = select(AutomationJob)
-    count_query = select(func.count(AutomationJob.id))
     if status:
         query = query.where(AutomationJob.status == status)
-        count_query = count_query.where(AutomationJob.status == status)
-    total = (await db.execute(count_query)).scalar() or 0
-    query = query.offset((page - 1) * limit).limit(limit)
-    result = await db.execute(query)
-    return {"items": result.scalars().all(), "total": total, "page": page, "limit": limit}
+    if creator_id:
+        query = query.where(AutomationJob.creator_id == creator_id)
+    if device_id:
+        query = query.where(AutomationJob.device_id == device_id)
+    query = apply_search(
+        query, [AutomationJob.name, AutomationJob.type, AutomationJob.schedule], search
+    )
+    query = apply_created_range(query, AutomationJob.created_at, created_after, created_before)
+    query = apply_sort(
+        query,
+        sort,
+        {
+            "created_at": AutomationJob.created_at,
+            "updated_at": AutomationJob.updated_at,
+            "name": AutomationJob.name,
+            "type": AutomationJob.type,
+            "status": AutomationJob.status,
+        },
+    )
+    return await paginate(db, query, page, limit)
 
 
 async def get_job(db: AsyncSession, job_id: str) -> AutomationJob | None:

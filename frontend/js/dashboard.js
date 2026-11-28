@@ -17,6 +17,112 @@
     if (filled) {filled.style.display = "none";}
   };
 
+  const SEARCH_DEBOUNCE_MS = 300;
+
+  /**
+   * Wire one dashboard list to its toolbar and pager.
+   * Unknown sort values are passed through to the API, which allowlists them.
+   */
+  function createListController(config) {
+    const toolbar = document.querySelector(`[data-list="${config.name}"]`);
+    const pager = document.querySelector(`[data-pager="${config.name}"]`);
+    const noResults = document.getElementById(`${config.name}-no-results`);
+    const list = document.getElementById(config.listId);
+    const state = {
+      page: 1,
+      limit: config.limit || 20,
+      sort: "",
+      filters: {},
+      preset: {},
+    };
+    let debounceTimer = null;
+    let latestRequest = 0;
+
+    const hasFilters = () =>
+      Object.values(state.filters).some(Boolean) || Object.keys(state.preset).length > 0;
+
+    const queryString = () => {
+      const params = new URLSearchParams();
+      params.set("page", String(state.page));
+      params.set("limit", String(state.limit));
+      if (state.sort) {params.set("sort", state.sort);}
+      Object.entries({ ...state.preset, ...state.filters }).forEach(([key, value]) => {
+        if (value) {params.set(key, value);}
+      });
+      return params.toString();
+    };
+
+    const updatePager = (data) => {
+      if (!pager) {return;}
+      const total = data.total || 0;
+      const from = total ? (data.page - 1) * data.limit + 1 : 0;
+      const to = Math.min(data.page * data.limit, total);
+      const summary = pager.querySelector('[data-role="summary"]');
+      if (summary) {
+        summary.textContent = total ? `Showing ${from}–${to} of ${total}` : "0 results";
+      }
+      const previous = pager.querySelector('[data-role="prev"]');
+      const next = pager.querySelector('[data-role="next"]');
+      if (previous) {previous.disabled = !data.has_prev;}
+      if (next) {next.disabled = !data.has_next;}
+      pager.hidden = !data.has_next && !data.has_prev;
+    };
+
+    const load = async () => {
+      const requestId = ++latestRequest;
+      const data = await api(`${config.endpoint}?${queryString()}`);
+      if (requestId !== latestRequest || !data) {return;}
+      const items = Array.isArray(data) ? data : data.items || [];
+      config.render(items);
+      if (!items.length && !hasFilters()) {return showEmpty(config.name);}
+      showFilled(config.name);
+      if (!items.length) {
+        if (noResults) {noResults.hidden = false;}
+        if (list) {list.hidden = true;}
+        if (pager) {pager.hidden = true;}
+        return;
+      }
+      if (noResults) {noResults.hidden = true;}
+      if (list) {list.hidden = false;}
+      updatePager(data);
+    };
+
+    const scheduleLoad = () => {
+      clearTimeout(debounceTimer);
+      debounceTimer = setTimeout(load, SEARCH_DEBOUNCE_MS);
+    };
+
+    if (toolbar) {
+      toolbar.querySelectorAll("[data-control]").forEach((control) => {
+        const eventName = control.tagName === "INPUT" ? "input" : "change";
+        control.addEventListener(eventName, () => {
+          const key = control.dataset.control;
+          state.filters[key] = typeof control.value === "string" ? control.value.trim() : control.value;
+          state.page = 1;
+          scheduleLoad();
+        });
+      });
+    }
+
+    if (pager) {
+      pager.querySelector('[data-role="prev"]')?.addEventListener("click", () => {
+        if (state.page > 1) {state.page -= 1; load();}
+      });
+      pager.querySelector('[data-role="next"]')?.addEventListener("click", () => {
+        state.page += 1; load();
+      });
+    }
+
+    return {
+      refresh: load,
+      setPreset(preset) {
+        state.preset = preset || {};
+        state.page = 1;
+        load();
+      },
+    };
+  }
+
   let userData = null;
 
   async function initDashboard() {
@@ -73,21 +179,6 @@
       if (match && !match.hidden) {match.click();}
     };
 
-    if (location.hash) {
-      const hashPane = location.hash.replace("#", "");
-      const hashBtn = document.querySelector(`.dash-nav button[data-pane="${hashPane}"]`);
-      if (hashBtn && !hashBtn.hidden) {openPane(hashPane);}
-      else if (firstVisiblePane) {
-        loaded[firstVisiblePane] = true;
-        loadPane(firstVisiblePane);
-      }
-    } else if (firstVisiblePane) {
-      loaded[firstVisiblePane] = true;
-      loadPane(firstVisiblePane);
-    }
-
-    window.addEventListener("hashchange", () => openPane(location.hash.replace("#", "")));
-
     /* Pane loaders */
     const loadOverview = async () => {
       const [revenue, tasks, creators] = await Promise.all([
@@ -135,13 +226,14 @@
       }
     };
 
-    const loadCreators = async () => {
-      const data = await api("/api/creators?page=1&limit=20");
-      if (!data?.items?.length) {return showEmpty("creators");}
-      showFilled("creators");
-      const list = document.getElementById("creators-list");
-      if (list) {
-        list.innerHTML = data.items
+    const creatorsList = createListController({
+      name: "creators",
+      endpoint: "/api/creators",
+      listId: "creators-list",
+      render: (items) => {
+        const list = document.getElementById("creators-list");
+        if (!list) {return;}
+        list.innerHTML = items
           .map((c) => `<tr>
             <td><a href="creator-detail.html?id=${c.id}">${escapeHtml(c.name)}</a></td>
             <td>${escapeHtml(c.platform)}</td>
@@ -149,85 +241,79 @@
             <td>${Math.round((c.revenue_share || 0) * 100)}%</td>
           </tr>`)
           .join("");
-      }
-    };
+      },
+    });
 
-    const loadCampaigns = async () => {
-      const data = await api("/api/campaigns?page=1&limit=20");
-      if (!data?.items?.length) {return showEmpty("campaigns");}
-      showFilled("campaigns");
-      const list = document.getElementById("campaigns-list");
-      if (list) {
-        list.innerHTML = data.items
+    const campaignsList = createListController({
+      name: "campaigns",
+      endpoint: "/api/campaigns",
+      listId: "campaigns-list",
+      render: (items) => {
+        const list = document.getElementById("campaigns-list");
+        if (!list) {return;}
+        list.innerHTML = items
           .map((c) => `<div class="queue-item"><b><a href="campaign-detail.html?id=${c.id}">${escapeHtml(c.name)}</a></b><span>${escapeHtml(c.status)}</span></div>`)
           .join("");
-      }
-    };
+      },
+    });
 
-    window.loadTasksFilter = (filter) => {
-      document.querySelectorAll(".task-filter-btn").forEach((btn) => {
-        const active = btn.dataset.filter === filter;
-        btn.style.background = active ? "rgba(214,179,106,0.12)" : "transparent";
-        btn.style.color = active ? "#d6b36a" : "rgba(244,239,230,0.62)";
-        btn.style.borderColor = active ? "rgba(214,179,106,0.3)" : "rgba(244,239,230,0.12)";
-      });
-      loadTasks(filter);
-    };
-
-    const loadTasks = async (filter) => {
-      let url = "/api/tasks?page=1&limit=20";
-      if (filter === "mine") {
-        const me = await api("/api/auth/me");
-        if (me && me.id) {
-          url += `&assigned_to=${me.id}`;
-        }
-      } else if (filter === "due_today") {
-        const today = new Date().toISOString().split("T")[0];
-        url += `&due_after=${today}&due_before=${today}`;
-      } else if (filter === "upcoming") {
-        const today = new Date().toISOString().split("T")[0];
-        url += `&due_after=${today}`;
-      } else if (filter === "blocked") {
-        url += "&status=blocked";
-      } else if (filter === "completed") {
-        url += "&status=completed";
-      }
-      const data = await api(url);
-      if (!data?.items?.length) {return showEmpty("tasks");}
-      showFilled("tasks");
-      const list = document.getElementById("tasks-list");
-      if (list) {
-        list.innerHTML = data.items
+    const tasksList = createListController({
+      name: "tasks",
+      endpoint: "/api/tasks",
+      listId: "tasks-list",
+      render: (items) => {
+        const list = document.getElementById("tasks-list");
+        if (!list) {return;}
+        list.innerHTML = items
           .map((t) => `<div class="queue-item"><b>${escapeHtml(t.title)}</b><span class="badge">${escapeHtml(t.priority)}${t.blocked_reason ? " · " + escapeHtml(t.blocked_reason) : ""}${t.description ? " · " + escapeHtml(t.description.slice(0, 40)) : ""}</span></div>`)
           .join("");
-      }
+      },
+    });
+
+    const setTaskPreset = (filter) => {
+      document.querySelectorAll(".task-filter-btn").forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.preset === filter);
+      });
+      const today = new Date().toISOString().split("T")[0];
+      let preset = {};
+      if (filter === "mine" && userData?.id) {preset = { assigned_to: userData.id };}
+      else if (filter === "due_today") {preset = { due_after: today, due_before: today };}
+      else if (filter === "upcoming") {preset = { due_after: today };}
+      else if (filter === "blocked") {preset = { status: "blocked" };}
+      else if (filter === "completed") {preset = { status: "completed" };}
+      tasksList.setPreset(preset);
     };
 
-    const loadClients = async () => {
-      const data = await api("/api/clients");
-      const items = Array.isArray(data) ? data : data?.items || [];
-      if (!items.length) {return showEmpty("clients");}
-      showFilled("clients");
-      const list = document.getElementById("clients-list");
-      if (list) {
+    document.querySelectorAll(".task-filter-btn").forEach((btn) => {
+      btn.addEventListener("click", () => setTaskPreset(btn.dataset.preset));
+    });
+    window.loadTasksFilter = setTaskPreset;
+
+    const clientsList = createListController({
+      name: "clients",
+      endpoint: "/api/clients",
+      listId: "clients-list",
+      render: (items) => {
+        const list = document.getElementById("clients-list");
+        if (!list) {return;}
         list.innerHTML = items
           .map((c) => `<div class="queue-item"><b><a href="client-detail.html?id=${c.id}">${escapeHtml(c.name)}</a></b><span>${escapeHtml(c.status)}</span></div>`)
           .join("");
-      }
-    };
+      },
+    });
 
-    const loadIntegrations = async () => {
-      const data = await api("/api/integrations");
-      const items = Array.isArray(data) ? data : data?.items || [];
-      if (!items.length) {return showEmpty("integrations");}
-      showFilled("integrations");
-      const list = document.getElementById("integrations-list");
-      if (list) {
+    const integrationsList = createListController({
+      name: "integrations",
+      endpoint: "/api/integrations",
+      listId: "integrations-list",
+      render: (items) => {
+        const list = document.getElementById("integrations-list");
+        if (!list) {return;}
         list.innerHTML = items
           .map((i) => `<div class="queue-item"><b>${escapeHtml(i.type)}</b><span class="badge">${escapeHtml(i.status)}</span></div>`)
           .join("");
-      }
-    };
+      },
+    });
 
     const loadSettings = async () => {
       const user = userData || (await api("/api/auth/me"));
@@ -239,19 +325,37 @@
       }
     };
 
-    const loadPane = (id) => {
+    // Function declaration (not const) so the initial pane load can call it
+    // before this point in initDashboard is reached.
+    function loadPane(id) {
       const map = {
         overview: loadOverview,
         revenue: loadRevenue,
-        creators: loadCreators,
-        campaigns: loadCampaigns,
-        tasks: loadTasks,
-        clients: loadClients,
-        integrations: loadIntegrations,
+        creators: creatorsList.refresh,
+        campaigns: campaignsList.refresh,
+        tasks: tasksList.refresh,
+        clients: clientsList.refresh,
+        integrations: integrationsList.refresh,
         settings: loadSettings,
       };
       map[id]?.();
-    };
+    }
+
+    // Start the initial pane only after every loader above is initialized.
+    if (location.hash) {
+      const hashPane = location.hash.replace("#", "");
+      const hashBtn = document.querySelector(`.dash-nav button[data-pane="${hashPane}"]`);
+      if (hashBtn && !hashBtn.hidden) {openPane(hashPane);}
+      else if (firstVisiblePane) {
+        loaded[firstVisiblePane] = true;
+        loadPane(firstVisiblePane);
+      }
+    } else if (firstVisiblePane) {
+      loaded[firstVisiblePane] = true;
+      loadPane(firstVisiblePane);
+    }
+
+    window.addEventListener("hashchange", () => openPane(location.hash.replace("#", "")));
   }
 
   initDashboard();

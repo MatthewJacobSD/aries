@@ -1,3 +1,5 @@
+from datetime import date
+
 from fastapi import APIRouter, Depends, HTTPException, Query, status
 from sqlalchemy.ext.asyncio import AsyncSession
 
@@ -27,10 +29,27 @@ async def list_all(
     page: int = Query(1, ge=1),
     limit: int = Query(20, ge=1, le=100),
     status: str | None = Query(None),
+    search: str | None = Query(None),
+    creator_id: str | None = Query(None),
+    device_id: str | None = Query(None),
+    created_after: date | None = Query(None),
+    created_before: date | None = Query(None),
+    sort: str | None = Query(None),
     db: AsyncSession = Depends(get_db),
     _user: User = Depends(require_permission("automation", "read")),
 ):
-    return await list_jobs(db, page, limit, status)
+    return await list_jobs(
+        db,
+        page=page,
+        limit=limit,
+        status=status,
+        search=search,
+        creator_id=creator_id,
+        device_id=device_id,
+        created_after=created_after,
+        created_before=created_before,
+        sort=sort,
+    )
 
 
 @router.post("/jobs", response_model=JobResponse, status_code=status.HTTP_201_CREATED)

@@ -1,22 +1,41 @@
-from sqlalchemy import select, func
+from datetime import date
+
+from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
+from app.common.query import apply_created_range, apply_search, apply_sort, paginate
 from app.models.creator import Creator
 
 
 async def list_creators(
-    db: AsyncSession, page: int = 1, limit: int = 20, status: str | None = None
+    db: AsyncSession,
+    page: int = 1,
+    limit: int = 20,
+    status: str | None = None,
+    search: str | None = None,
+    created_after: date | None = None,
+    created_before: date | None = None,
+    sort: str | None = None,
 ) -> dict:
     query = select(Creator)
-    count_query = select(func.count(Creator.id))
     if status:
         query = query.where(Creator.status == status)
-        count_query = count_query.where(Creator.status == status)
-    total = (await db.execute(count_query)).scalar() or 0
-    query = query.offset((page - 1) * limit).limit(limit)
-    result = await db.execute(query)
-    items = result.scalars().all()
-    return {"items": items, "total": total, "page": page, "limit": limit}
+    query = apply_search(
+        query, [Creator.name, Creator.handle, Creator.email, Creator.platform], search
+    )
+    query = apply_created_range(query, Creator.created_at, created_after, created_before)
+    query = apply_sort(
+        query,
+        sort,
+        {
+            "created_at": Creator.created_at,
+            "updated_at": Creator.updated_at,
+            "name": Creator.name,
+            "platform": Creator.platform,
+            "status": Creator.status,
+        },
+    )
+    return await paginate(db, query, page, limit)
 
 
 async def get_creator(db: AsyncSession, creator_id: str) -> Creator | None:

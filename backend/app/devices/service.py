@@ -1,25 +1,45 @@
 import hashlib
 import secrets
-from datetime import datetime, timezone
+from datetime import date, datetime, timezone
 
-from sqlalchemy import select, func
+from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
+from app.common.query import apply_created_range, apply_search, apply_sort, paginate
 from app.models.device import Device
 
 
 async def list_devices(
-    db: AsyncSession, page: int = 1, limit: int = 20, status: str | None = None
+    db: AsyncSession,
+    page: int = 1,
+    limit: int = 20,
+    status: str | None = None,
+    search: str | None = None,
+    creator_id: str | None = None,
+    created_after: date | None = None,
+    created_before: date | None = None,
+    sort: str | None = None,
 ) -> dict:
     query = select(Device)
-    count_query = select(func.count(Device.id))
     if status:
         query = query.where(Device.status == status)
-        count_query = count_query.where(Device.status == status)
-    total = (await db.execute(count_query)).scalar() or 0
-    query = query.offset((page - 1) * limit).limit(limit)
-    result = await db.execute(query)
-    return {"items": result.scalars().all(), "total": total, "page": page, "limit": limit}
+    if creator_id:
+        query = query.where(Device.creator_id == creator_id)
+    query = apply_search(query, [Device.name, Device.serial, Device.platform], search)
+    query = apply_created_range(query, Device.created_at, created_after, created_before)
+    query = apply_sort(
+        query,
+        sort,
+        {
+            "created_at": Device.created_at,
+            "updated_at": Device.updated_at,
+            "name": Device.name,
+            "platform": Device.platform,
+            "status": Device.status,
+            "last_seen_at": Device.last_seen_at,
+        },
+    )
+    return await paginate(db, query, page, limit)
 
 
 async def get_device(db: AsyncSession, device_id: str) -> Device | None:

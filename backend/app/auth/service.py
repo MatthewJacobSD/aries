@@ -1,4 +1,4 @@
-from datetime import datetime, timedelta, timezone
+from datetime import date, datetime, timedelta, timezone
 
 from fastapi import Response
 from jose import JWTError, jwt
@@ -6,6 +6,7 @@ from passlib.context import CryptContext
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
+from app.common.query import apply_created_range, apply_search, apply_sort, paginate
 from app.config import settings
 from app.models.user import User
 
@@ -87,6 +88,30 @@ async def authenticate_user(db: AsyncSession, email: str, password: str) -> User
     return user
 
 
-async def get_all_users(db: AsyncSession) -> list[User]:
-    result = await db.execute(select(User))
-    return list(result.scalars().all())
+async def list_users(
+    db: AsyncSession,
+    page: int = 1,
+    limit: int = 20,
+    role: str | None = None,
+    search: str | None = None,
+    created_after: date | None = None,
+    created_before: date | None = None,
+    sort: str | None = None,
+) -> dict:
+    query = select(User)
+    if role:
+        query = query.where(User.role == role)
+    query = apply_search(query, [User.email, User.full_name], search)
+    query = apply_created_range(query, User.created_at, created_after, created_before)
+    query = apply_sort(
+        query,
+        sort,
+        {
+            "created_at": User.created_at,
+            "updated_at": User.updated_at,
+            "email": User.email,
+            "full_name": User.full_name,
+            "role": User.role,
+        },
+    )
+    return await paginate(db, query, page, limit)

@@ -48,6 +48,15 @@ class UserResponse(BaseModel):
     model_config = {"from_attributes": True}
 
 
+class UserListResponse(BaseModel):
+    items: list[UserResponse]
+    total: int
+    page: int
+    limit: int
+    has_next: bool
+    has_prev: bool
+
+
 class UpdateProfileRequest(BaseModel):
     full_name: str | None = None
     email: EmailStr | None = None

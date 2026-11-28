@@ -1,9 +1,29 @@
 """Task CRUD and filtering tests."""
 
 import pytest
+from sqlalchemy import text
+from sqlalchemy.ext.asyncio import AsyncSession
 
 
 class TestTaskCRUD:
+    async def test_unassigned_task_survives_foreign_key_enforcement(self, admin_client, test_engine):
+        """Live SQLite enforces FKs; an unset assignee must be NULL, not ''."""
+        async with AsyncSession(test_engine, expire_on_commit=False) as db:
+            await db.execute(text("PRAGMA foreign_keys=ON"))
+            await db.commit()
+
+        client_r = await admin_client.post("/api/clients", json={
+            "name": "FK Client", "contact_email": "fk@test.com",
+        })
+        camp_r = await admin_client.post("/api/campaigns", json={
+            "name": "FK Campaign", "client_id": client_r.json()["id"],
+        })
+        r = await admin_client.post("/api/tasks", json={
+            "title": "Unassigned task", "campaign_id": camp_r.json()["id"],
+        })
+        assert r.status_code == 201, r.text
+        assert r.json()["assigned_to"] is None
+
     async def test_create_task(self, admin_client):
         # Create a client and campaign first
         client_r = await admin_client.post("/api/clients", json={"name": "C", "contact_email": "c@test.com"})

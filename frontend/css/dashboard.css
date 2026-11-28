@@ -141,6 +141,117 @@ body.app header.site {
   text-transform: uppercase;
 }
 
+/**------------------------[List toolbar and pager]--------------------**/
+
+.list-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-bottom: 0.9rem;
+}
+
+.list-toolbar label {
+  display: grid;
+  gap: 0.3rem;
+  min-width: 0;
+  flex: 1 1 9rem;
+}
+
+.list-toolbar label span {
+  color: var(--muted);
+  font-size: 0.6rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.list-toolbar input,
+.list-toolbar select {
+  width: 100%;
+  min-height: 36px;
+  padding: 0.4rem 0.55rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: var(--panel);
+  color: var(--cream);
+  font: inherit;
+  font-size: 0.75rem;
+}
+
+.list-toolbar input:focus-visible,
+.list-toolbar select:focus-visible {
+  outline: 2px solid var(--gold-line);
+  outline-offset: 1px;
+}
+
+.preset-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
+}
+
+.task-filter-btn {
+  padding: 0.3rem 0.6rem;
+  border: 1px solid var(--line);
+  background: transparent;
+  color: var(--muted);
+  font-size: 0.62rem;
+  cursor: pointer;
+}
+
+.task-filter-btn.active {
+  border-color: rgba(214, 179, 106, 0.3);
+  background: rgba(214, 179, 106, 0.12);
+  color: var(--gold);
+}
+
+.no-results {
+  margin-top: 0.8rem;
+  padding: 1rem;
+  border: 1px dashed var(--line);
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+
+.list-pager {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1rem;
+  color: var(--muted);
+  font-size: 0.7rem;
+}
+
+.pager-actions {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.pager-actions button {
+  padding: 0.35rem 0.7rem;
+  border: 1px solid var(--line);
+  background: transparent;
+  color: var(--cream);
+  font: inherit;
+  font-size: 0.68rem;
+  cursor: pointer;
+}
+
+.pager-actions button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.list-toolbar[hidden],
+.no-results[hidden],
+.list-pager[hidden],
+.queue[hidden],
+.ledger[hidden] {
+  display: none !important;
+}
+
 /**------------------------[Empty states]--------------------**/
 
 .empty-state {
