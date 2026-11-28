@@ -162,6 +162,14 @@
               <p>Tasks appear when a file needs a person.</p>
             </div>
             <div class="filled" id="tasks-filled" style="display: none">
+              <div style="display:flex;gap:0.5rem;margin-bottom:0.75rem;flex-wrap:wrap;">
+                <button class="task-filter-btn active" data-filter="all" onclick="loadTasksFilter('all')" style="font-size:0.62rem;padding:0.3rem 0.6rem;border:1px solid rgba(244,239,230,0.12);background:transparent;color:rgba(244,239,230,0.62);cursor:pointer;">All</button>
+                <button class="task-filter-btn" data-filter="mine" onclick="loadTasksFilter('mine')" style="font-size:0.62rem;padding:0.3rem 0.6rem;border:1px solid rgba(244,239,230,0.12);background:transparent;color:rgba(244,239,230,0.62);cursor:pointer;">Mine</button>
+                <button class="task-filter-btn" data-filter="due_today" onclick="loadTasksFilter('due_today')" style="font-size:0.62rem;padding:0.3rem 0.6rem;border:1px solid rgba(244,239,230,0.12);background:transparent;color:rgba(244,239,230,0.62);cursor:pointer;">Due today</button>
+                <button class="task-filter-btn" data-filter="upcoming" onclick="loadTasksFilter('upcoming')" style="font-size:0.62rem;padding:0.3rem 0.6rem;border:1px solid rgba(244,239,230,0.12);background:transparent;color:rgba(244,239,230,0.62);cursor:pointer;">Upcoming</button>
+                <button class="task-filter-btn" data-filter="blocked" onclick="loadTasksFilter('blocked')" style="font-size:0.62rem;padding:0.3rem 0.6rem;border:1px solid rgba(244,239,230,0.12);background:transparent;color:rgba(244,239,230,0.62);cursor:pointer;">Blocked</button>
+                <button class="task-filter-btn" data-filter="completed" onclick="loadTasksFilter('completed')" style="font-size:0.62rem;padding:0.3rem 0.6rem;border:1px solid rgba(244,239,230,0.12);background:transparent;color:rgba(244,239,230,0.62);cursor:pointer;">Completed</button>
+              </div>
               <div class="queue" id="tasks-list"></div>
             </div>
           </div>

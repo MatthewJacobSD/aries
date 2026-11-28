@@ -164,14 +164,41 @@
       }
     };
 
-    const loadTasks = async () => {
-      const data = await api("/api/tasks?page=1&limit=20");
+    window.loadTasksFilter = (filter) => {
+      document.querySelectorAll(".task-filter-btn").forEach((btn) => {
+        const active = btn.dataset.filter === filter;
+        btn.style.background = active ? "rgba(214,179,106,0.12)" : "transparent";
+        btn.style.color = active ? "#d6b36a" : "rgba(244,239,230,0.62)";
+        btn.style.borderColor = active ? "rgba(214,179,106,0.3)" : "rgba(244,239,230,0.12)";
+      });
+      loadTasks(filter);
+    };
+
+    const loadTasks = async (filter) => {
+      let url = "/api/tasks?page=1&limit=20";
+      if (filter === "mine") {
+        const me = await api("/api/auth/me");
+        if (me && me.id) {
+          url += `&assigned_to=${me.id}`;
+        }
+      } else if (filter === "due_today") {
+        const today = new Date().toISOString().split("T")[0];
+        url += `&due_after=${today}&due_before=${today}`;
+      } else if (filter === "upcoming") {
+        const today = new Date().toISOString().split("T")[0];
+        url += `&due_after=${today}`;
+      } else if (filter === "blocked") {
+        url += "&status=blocked";
+      } else if (filter === "completed") {
+        url += "&status=completed";
+      }
+      const data = await api(url);
       if (!data?.items?.length) {return showEmpty("tasks");}
       showFilled("tasks");
       const list = document.getElementById("tasks-list");
       if (list) {
         list.innerHTML = data.items
-          .map((t) => `<div class="queue-item"><b>${escapeHtml(t.title)}</b><span class="badge">${escapeHtml(t.priority)}${t.blocked_reason ? " · " + escapeHtml(t.blocked_reason) : ""}</span></div>`)
+          .map((t) => `<div class="queue-item"><b>${escapeHtml(t.title)}</b><span class="badge">${escapeHtml(t.priority)}${t.blocked_reason ? " · " + escapeHtml(t.blocked_reason) : ""}${t.description ? " · " + escapeHtml(t.description.slice(0, 40)) : ""}</span></div>`)
           .join("");
       }
     };
