@@ -355,6 +355,36 @@
     <script src="js/core.js"></script>
     <script src="js/session.js"></script>
     <script src="js/main.js"></script>
+    <script>
+      (function () {
+        "use strict";
+        const { api, formatNum, escapeHtml } = window.Aries;
+        (async () => {
+          try {
+            const data = await api("/api/payments/revenue");
+            if (!data) return;
+            // Update metrics
+            const metricsEl = document.querySelector(".metrics");
+            if (metricsEl) {
+              metricsEl.innerHTML = `
+                <div class="metric"><span>Gross (from invoices)</span><strong>$${formatNum(data.gross)}</strong></div>
+                <div class="metric"><span>Fees</span><strong>${data.fees !== null ? "$" + formatNum(data.fees) : "Not calculated"}</strong></div>
+                <div class="metric"><span>Outstanding (unpaid payouts)</span><strong>$${formatNum(data.outstanding)}</strong></div>`;
+            }
+            // Update second metrics row
+            const metrics2 = document.querySelectorAll(".metrics")[1];
+            if (metrics2) {
+              metrics2.innerHTML = `
+                <div class="metric"><span>Invoices</span><strong>${data.invoice_count || 0}</strong></div>
+                <div class="metric"><span>Payouts</span><strong>${data.payout_count || 0}</strong></div>
+                <div class="metric"><span>Source</span><strong style="font-size:0.62rem;">${escapeHtml(data.source || "—")}</strong></div>`;
+            }
+          } catch (e) {
+            // Keep static demo data on error
+          }
+        })();
+      })();
+    </script>
       <script src="js/cookie-consent.js"></script>
   </body>
 </html>

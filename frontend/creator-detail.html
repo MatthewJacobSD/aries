@@ -115,9 +115,40 @@
           document.getElementById("creator-status").textContent = creator.status;
           document.getElementById("creator-meta").innerHTML = `<span>${escapeHtml(creator.platform)}</span><span>${escapeHtml(creator.status)}</span><span class="mono">${escapeHtml(creator.id.slice(0, 12))}</span>`;
           document.getElementById("creator-metrics").innerHTML = `<div class="metric"><span>Revenue share</span><strong>${Math.round(creator.revenue_share * 100)}%</strong></div><div class="metric"><span>Platform</span><strong>${escapeHtml(creator.platform)}</strong></div>`;
-          document.getElementById("creator-campaigns").innerHTML = "<tr><td colspan='3'>Campaign data loads from campaign API</td></tr>";
-          document.getElementById("creator-earnings").innerHTML = "<div class='metric'><span>Earnings</span><strong>Load from revenue API</strong></div>";
+          document.getElementById("creator-campaigns").innerHTML = "<tr><td colspan='3'>Loading...</td></tr>";
+          document.getElementById("creator-earnings").innerHTML = "<div class='metric'><span>Earnings</span><strong>Loading...</strong></div>";
           document.title = `${creator.name} — Aries`;
+
+          // Fetch creator's campaigns
+          (async () => {
+            try {
+              const campaigns = await api(`/api/campaigns?creator_id=${id}`);
+              if (campaigns && campaigns.items && campaigns.items.length) {
+                document.getElementById("creator-campaigns").innerHTML = campaigns.items.map(c =>
+                  `<tr><td>${escapeHtml(c.name)}</td><td>${escapeHtml(c.status)}</td><td>$${Number(c.budget).toLocaleString()}</td></tr>`
+                ).join("");
+              } else {
+                document.getElementById("creator-campaigns").innerHTML = "<tr><td colspan='3'>No campaigns found</td></tr>";
+              }
+            } catch {
+              document.getElementById("creator-campaigns").innerHTML = "<tr><td colspan='3'>Campaigns unavailable</td></tr>";
+            }
+          })();
+
+          // Fetch creator stats
+          (async () => {
+            try {
+              const stats = await api(`/api/creators/${id}/stats`);
+              if (stats) {
+                document.getElementById("creator-earnings").innerHTML = `
+                  <div class="metric"><span>Total revenue</span><strong>$${formatNum(stats.total_revenue || 0)}</strong></div>
+                  <div class="metric"><span>Active campaigns</span><strong>${stats.active_campaigns || 0}</strong></div>
+                  <div class="metric"><span>Completed campaigns</span><strong>${stats.completed_campaigns || 0}</strong></div>`;
+              }
+            } catch {
+              document.getElementById("creator-earnings").innerHTML = "<div class='metric'><span>Earnings</span><strong>Unavailable</strong></div>";
+            }
+          })();
         })();
       })();
     </script>

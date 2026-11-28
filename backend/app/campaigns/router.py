@@ -29,10 +29,12 @@ async def list_all(
     page: int = Query(1, ge=1),
     limit: int = Query(20, ge=1, le=100),
     status: str | None = Query(None),
+    creator_id: str | None = Query(None),
+    client_id: str | None = Query(None),
     db: AsyncSession = Depends(get_db),
     user: User = Depends(get_current_user),
 ):
-    return await list_campaigns(db, user=user, page=page, limit=limit, status=status)
+    return await list_campaigns(db, user=user, page=page, limit=limit, status=status, creator_id=creator_id, client_id=client_id)
 
 
 @router.post("", response_model=CampaignResponse, status_code=status.HTTP_201_CREATED)

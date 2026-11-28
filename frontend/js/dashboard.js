@@ -111,7 +111,7 @@
       if (activity) {
         let rows = "";
         (tasks?.items || []).slice(0, 5).forEach((t) => {
-          rows += `<tr><td>${escapeHtml(t.title)}</td><td class="mono">${escapeHtml(t.priority)}</td><td>${escapeHtml(t.status)}</td><td>${escapeHtml(t.due_date || "—")}</td></tr>`;
+          rows += `<tr><td>${escapeHtml(t.title)}${t.blocked_reason ? ' <span style="color:#d8b878;font-size:0.62rem;">(' + escapeHtml(t.blocked_reason) + ')</span>' : ''}</td><td class="mono">${escapeHtml(t.priority)}</td><td>${escapeHtml(t.status)}</td><td>${escapeHtml(t.due_date || "—")}</td></tr>`;
         });
         activity.innerHTML = rows || `<tr><td colspan="4">No recent activity</td></tr>`;
       }
@@ -119,14 +119,19 @@
 
     const loadRevenue = async () => {
       const data = await api("/api/payments/revenue?period=monthly");
-      if (!data || (data.gross === 0 && data.fees === 0 && data.outstanding === 0)) {return showEmpty("revenue");}
+      if (!data || (data.gross === 0 && data.outstanding === 0)) {return showEmpty("revenue");}
       showFilled("revenue");
       const el = document.getElementById("revenue-metrics");
       if (el) {
         el.innerHTML = `
-          <div class="metric"><span>Gross</span><strong>$${formatNum(data.gross)}</strong></div>
-          <div class="metric"><span>Fees</span><strong>$${formatNum(data.fees)}</strong></div>
-          <div class="metric"><span>Outstanding</span><strong>$${formatNum(data.outstanding)}</strong></div>`;
+          <div class="metric"><span>Gross (from invoices)</span><strong>$${formatNum(data.gross)}</strong></div>
+          <div class="metric"><span>Fees</span><strong>${data.fees !== null ? "$" + formatNum(data.fees) : "Not calculated"}</strong></div>
+          <div class="metric"><span>Net</span><strong>${data.net !== null ? "$" + formatNum(data.net) : "Not calculated"}</strong></div>
+          <div class="metric"><span>Outstanding (unpaid payouts)</span><strong>$${formatNum(data.outstanding)}</strong></div>
+          <div class="metric"><span>Invoices</span><strong>${data.invoice_count || 0}</strong></div>
+          <div class="metric"><span>Payouts</span><strong>${data.payout_count || 0}</strong></div>
+          ${data.source ? `<div class="metric"><span>Source</span><strong style="font-size:0.62rem;">${escapeHtml(data.source)}</strong></div>` : ""}
+          ${data.as_of ? `<div class="metric"><span>As of</span><strong style="font-size:0.62rem;">${new Date(data.as_of).toLocaleString()}</strong></div>` : ""}`;
       }
     };
 
@@ -166,7 +171,7 @@
       const list = document.getElementById("tasks-list");
       if (list) {
         list.innerHTML = data.items
-          .map((t) => `<div class="queue-item"><b>${escapeHtml(t.title)}</b><span class="badge">${escapeHtml(t.priority)}</span></div>`)
+          .map((t) => `<div class="queue-item"><b>${escapeHtml(t.title)}</b><span class="badge">${escapeHtml(t.priority)}${t.blocked_reason ? " · " + escapeHtml(t.blocked_reason) : ""}</span></div>`)
           .join("");
       }
     };

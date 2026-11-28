@@ -102,8 +102,24 @@
           document.getElementById("client-desc").textContent = client.contact_email;
           document.getElementById("client-status").textContent = client.status;
           document.getElementById("client-details").innerHTML = `<tr><td>Email</td><td>${escapeHtml(client.contact_email)}</td></tr><tr><td>Industry</td><td>${escapeHtml(client.industry || "\u2014")}</td></tr><tr><td>Status</td><td>${escapeHtml(client.status)}</td></tr>`;
-          document.getElementById("client-campaigns").innerHTML = "<div class='queue-item'><b>Campaigns load from campaign API</b><span>—</span></div>";
+          document.getElementById("client-campaigns").innerHTML = "<div class='queue-item'><b>Loading...</b><span>—</span></div>";
           document.title = `${client.name} — Aries`;
+
+          // Fetch client's campaigns
+          (async () => {
+            try {
+              const campaigns = await api(`/api/campaigns?client_id=${id}`);
+              if (campaigns && campaigns.items && campaigns.items.length) {
+                document.getElementById("client-campaigns").innerHTML = campaigns.items.map(c =>
+                  `<div class="queue-item"><b><a href="campaign-detail.html?id=${c.id}">${escapeHtml(c.name)}</a></b><span>${escapeHtml(c.status)}</span></div>`
+                ).join("");
+              } else {
+                document.getElementById("client-campaigns").innerHTML = "<div class='queue-item'><b>No campaigns found</b><span>—</span></div>";
+              }
+            } catch {
+              document.getElementById("client-campaigns").innerHTML = "<div class='queue-item'><b>Campaigns unavailable</b><span>—</span></div>";
+            }
+          })();
         })();
       })();
     </script>

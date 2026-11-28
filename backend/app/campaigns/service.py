@@ -8,19 +8,19 @@ from app.models.task import Task
 
 async def list_campaigns(
     db: AsyncSession,
-    user: "User | None" = None,
+    user=None,
     page: int = 1,
     limit: int = 20,
     status: str | None = None,
+    creator_id: str | None = None,
+    client_id: str | None = None,
 ) -> dict:
     from sqlalchemy import or_
 
     query = select(Campaign)
     count_query = select(func.count(Campaign.id))
 
-    # Record-level scoping
     if user and user.role == "creator":
-        # Creator sees campaigns they created or are listed on
         query = query.where(
             or_(
                 Campaign.created_by == user.id,
@@ -34,17 +34,23 @@ async def list_campaigns(
             )
         )
     elif user and user.role == "buyer":
-        # Buyer sees only campaigns for their client
         if user.client_id:
             query = query.where(Campaign.client_id == user.client_id)
             count_query = count_query.where(Campaign.client_id == user.client_id)
         else:
-            query = query.where(False)  # No access
+            query = query.where(False)
             count_query = count_query.where(False)
 
     if status:
         query = query.where(Campaign.status == status)
         count_query = count_query.where(Campaign.status == status)
+    if creator_id:
+        query = query.where(Campaign.creator_ids.contains(creator_id))
+        count_query = count_query.where(Campaign.creator_ids.contains(creator_id))
+    if client_id:
+        query = query.where(Campaign.client_id == client_id)
+        count_query = count_query.where(Campaign.client_id == client_id)
+
     total = (await db.execute(count_query)).scalar() or 0
     query = query.offset((page - 1) * limit).limit(limit)
     result = await db.execute(query)
