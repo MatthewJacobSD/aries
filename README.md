@@ -655,8 +655,8 @@ same file to the backend container via `env_file`.
   logging, or `APP_ENV=production` to force production behavior explicitly.
 - Frontend API/WS endpoints live in `frontend/js/config.js`, which loads before
   `js/core.js`. Empty `API_URL`/`WS_URL` means the frontend calls `/api` and
-  `/ws` through a **same-origin reverse proxy**, which is the recommended
-  deployment setup. Pages served from `localhost` or `127.0.0.1` fall back to
+  `/ws` through the same origin. That is the setup used by the deployed Vercel
+  frontend. Pages served from `localhost` or `127.0.0.1` fall back to
   `http://localhost:8000` and `ws://localhost:8000/ws`. A deployed HTTPS page
   cannot call plaintext localhost (mixed-content blocking), so use the proxy
   or set explicit HTTPS/WSS URLs.
@@ -671,6 +671,9 @@ same file to the backend container via `env_file`.
 - Google OAuth uses `CLIENT_ID`/`CLIENT_SECRET`; Facebook uses `APP_ID`/
   `APP_SECRET`. Callback URLs are derived from `APP_URL`:
   `/api/auth/oauth/google/callback` and `/api/auth/oauth/facebook/callback`.
+  On the deployed frontend these are:
+  `https://aries-frontend-eight.vercel.app/api/auth/oauth/google/callback` and
+  `https://aries-frontend-eight.vercel.app/api/auth/oauth/facebook/callback`.
   Register those exact URLs with each provider. `FACEBOOK_GRAPH_VERSION` may
   be left blank to use Facebook's default version.
 - `REDIS_URL` and Stripe keys are reserved and not used by current code. SMTP
@@ -679,14 +682,58 @@ same file to the backend container via `env_file`.
 `backend/.env` is gitignored and must never be committed; `.env.example`
 contains placeholders only.
 
+### Vercel and Railway deployment
+
+The deployed frontend origin is `https://aries-frontend-eight.vercel.app`; the
+Railway backend origin is `https://aries-production-a963b479.up.railway.app`.
+Vercel serves only static files, so `/api/...` would otherwise return 404. The
+repo includes identical rewrite config in `vercel.json` (repository root) and
+`frontend/vercel.json`. Vercel reads only the file at its configured
+**Root Directory**: use `frontend/vercel.json` when Root Directory is
+`frontend`, otherwise use the root file. Keep the two files in sync.
+
+Current rewrites:
+
+| Source | Destination |
+| --- | --- |
+| `/api/:path*` | `https://aries-production-a963b479.up.railway.app/api/:path*` |
+| `/api` | `https://aries-production-a963b479.up.railway.app/api` |
+| `/ws` | `https://aries-production-a963b479.up.railway.app/ws` |
+
+Deployment checklist:
+
+1. Set Railway `APP_URL=https://aries-frontend-eight.vercel.app` (no trailing
+   slash). This supplies the frontend origin for CORS/WebSocket checks and
+   derives both OAuth callback URLs.
+2. Configure Google `CLIENT_ID`/`CLIENT_SECRET` and Facebook `APP_ID`/
+   `APP_SECRET` in Railway, then register the two callback URLs above with the
+   providers.
+3. Redeploy Vercel after the rewrite config is merged. The OAuth start URLs
+   `https://aries-frontend-eight.vercel.app/api/auth/oauth/google` and
+   `.../facebook` must stop returning 404. A provider redirect or an
+   `oauth_error=not_configured` redirect means the proxy is working; the latter
+   means provider credentials are missing.
+4. If a rewritten request returns 502 instead of 404, the Vercel proxy is
+   reaching Railway but the backend service is unavailable. Check the Railway
+   deployment and its health endpoint before diagnosing frontend config.
+5. Leave `API_URL` and `WS_URL` empty in `frontend/js/config.js`. Setting them
+   to the Railway origin would bypass the proxy and require cross-origin CORS,
+   cookie, CSP, and WebSocket-origin changes.
+
 ### Live updates (WebSocket)
 
 The dashboard opens `/ws` through `frontend/js/ws.js` after authentication.
 The endpoint requires the same session cookie used by the API and a browser
 `Origin` header listed in `settings.frontend_origins` (`APP_URL`,
-`APP_URL_DEV`, and localhost fallbacks). With the recommended same-origin
-proxy, no extra CORS or cookie configuration is needed; for local development
-`WS_URL` falls back to `ws://localhost:8000/ws`.
+`APP_URL_DEV`, and localhost fallbacks). With a same-origin proxy, no extra
+CORS or cookie configuration is needed; for local development `WS_URL` falls
+back to `ws://localhost:8000/ws`.
+
+The `/ws` rewrite is included in the Vercel config, but external WebSocket
+upgrade support must be verified after redeploy; it is not yet confirmed. If
+it fails, set `WS_URL` to `wss://aries-production-a963b479.up.railway.app/ws`
+and keep the Vercel origin listed in `settings.frontend_origins`. Live updates
+are independent of the HTTP API and OAuth flows.
 
 - Device events (`device.status`) include id, name, platform, serial, status,
   and last seen time, and are broadcast only to admin/creator roles.

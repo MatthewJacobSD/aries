@@ -251,13 +251,13 @@
 **Priority:** High
 **Effort:** 6-8 hours
 **Goal:** Make deployment configuration explicit and add real Google/Facebook sign-in without weakening the existing session model.
-**Status:** Complete — 158 tests passing; Alembic head `c7f3a1d9e2b4`.
+**Status:** Code complete — 158 tests passing; Alembic head `c7f3a1d9e2b4`. Live deployment verification is still pending provider credentials, a healthy Railway service, and a Vercel redeploy.
 
 ### 6.1.1 Configuration
 - [x] `APP_URL` is the primary public origin; `APP_URL_LOCAL_DEV` and `APP_URL_DEV` are fallbacks
 - [x] Production is inferred from a non-local `APP_URL`; `APP_ENV` can override; production forces `DEBUG=false`
 - [x] Session cookies use `SameSite=None; Secure`; the config forces `COOKIE_SECURE=true` when `SameSite=none`
-- [x] Vercel deployment keeps same-origin `/api` and `/ws` proxying; frontend config remains empty for deployed pages
+- [x] Vercel same-origin routing is configured through `vercel.json` / `frontend/vercel.json`; frontend config remains empty for deployed pages. Live verification still requires a redeploy, a healthy Railway service, and provider callback registration.
 
 ### 6.1.2 OAuth
 - [x] Google uses `CLIENT_ID`/`CLIENT_SECRET`; Facebook uses `APP_ID`/`APP_SECRET`
