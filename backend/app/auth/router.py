@@ -155,3 +155,14 @@ async def complete_onboarding(
     await db.commit()
     await db.refresh(user)
     return user
+
+
+@router.delete("/me", status_code=204)
+async def delete_account(
+    user: User = Depends(get_current_user),
+    db: AsyncSession = Depends(get_db),
+):
+    """Delete the current user's account and associated personal data."""
+    await db.delete(user)
+    await db.commit()
+    return None

@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Cookie Policy — Aries</title>
+    <meta
+      name="description"
+      content="Cookie Policy for Aries — what cookies we use and why."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/aries.css" />
+  </head>
+  <body>
+    <a href="#main" class="skip-to-content" style="position:absolute;left:-9999px;top:0;z-index:9999;padding:0.5rem 1rem;background:#d6b36a;color:#0c0b09;font-size:0.78rem;font-weight:600;text-decoration:none;" onfocus="this.style.left='0'" onblur="this.style.left='-9999px'">Skip to content</a>
+    <header class="site">
+      <a class="logo" href="index.html">Aries</a>
+      <nav class="primary" aria-label="Primary">
+        <a href="index.html">Home</a>
+        <a href="tasks.html">Tasks</a>
+        <a href="clients.html">Clients</a>
+        <a href="revenue.html">Revenue</a>
+        <a href="campaigns.html">Campaigns</a>
+        <a href="integration.html">Integrations</a>
+        <a href="dashboard.html">Dashboard</a>
+        <a href="login.html">Sign in</a>
+      </nav>
+    </header>
+
+    <section class="section" id="main">
+      <p class="kicker">Legal</p>
+      <h1>Cookie Policy</h1>
+      <p class="intro">
+        Last updated: 2026-09-11
+      </p>
+
+      <div class="card" style="max-width: 800px; margin: 0 auto;">
+        <h2>1. What are cookies?</h2>
+        <p>
+          Cookies are small text files stored on your device by your browser. They
+          are used to remember information about your visit.
+        </p>
+
+        <h2>2. Cookies we use</h2>
+        <table class="ledger" style="width: 100%;">
+          <thead>
+            <tr>
+              <th>Cookie</th>
+              <th>Type</th>
+              <th>Purpose</th>
+              <th>Duration</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>aries_session</code></td>
+              <td>Necessary</td>
+              <td>Authentication session. Stores a signed JWT so you stay logged in. HTTP-only (not accessible via JavaScript).</td>
+              <td>24 hours</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <h2>3. Necessary cookies</h2>
+        <p>
+          The <code>aries_session</code> cookie is strictly necessary for the service
+          to function. It cannot be disabled while using Aries. Without it, you cannot
+          log in or access your workspace.
+        </p>
+
+        <h2>4. Analytics and marketing cookies</h2>
+        <p>
+          Aries does not currently use analytics, advertising, or marketing cookies.
+          If we add them in the future, we will:
+        </p>
+        <ul>
+          <li>Ask for your consent before loading them.</li>
+          <li>Provide a way to withdraw consent at any time.</li>
+          <li>Update this policy to list them.</li>
+        </ul>
+        <p>
+          Third-party font files are loaded from Google Fonts. Google may set cookies
+          or collect IP addresses when loading these resources. See
+          <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google's Privacy Policy</a>.
+        </p>
+
+        <h2>5. Managing cookies</h2>
+        <p>
+          You can control cookies through your browser settings. Blocking the
+          <code>aries_session</code> cookie will prevent you from logging in.
+        </p>
+        <p>
+          Most browsers allow you to:
+        </p>
+        <ul>
+          <li>View and delete existing cookies.</li>
+          <li>Block all cookies or only third-party cookies.</li>
+          <li>Clear cookies when you close the browser.</li>
+        </ul>
+
+        <h2>6. Contact</h2>
+        <p>
+          For questions about this Cookie Policy, contact:
+          <a href="mailto:contact@aries.example">contact@aries.example</a>
+        </p>
+      </div>
+    </section>
+
+    <footer class="site">
+      <span>Aries · Agency Operations</span>
+      <span>
+        <a href="privacy.html">Privacy</a> ·
+        <a href="terms.html">Terms</a> ·
+        <a href="cookies.html">Cookies</a> ·
+        <a href="accessibility.html">Accessibility</a> ·
+        <a href="mailto:contact@aries.example">Contact</a>
+      </span>
+    </footer>
+
+    <div id="toast-region" aria-live="polite" aria-atomic="true" style="position:fixed;top:1rem;right:1rem;z-index:9999;"></div>
+    <script src="js/core.js"></script>
+    <script src="js/session.js"></script>
+    <script src="js/main.js"></script>
+      <script src="js/cookie-consent.js"></script>
+  </body>
+</html>

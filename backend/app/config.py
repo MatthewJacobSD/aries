@@ -13,7 +13,7 @@ class Settings(BaseSettings):
 
     COOKIE_NAME: str = "aries_session"
     COOKIE_MAX_AGE: int = 86400
-    COOKIE_SECURE: bool = False
+    COOKIE_SECURE: bool = False  # Set to True in production (HTTPS)
     COOKIE_SAMESITE: str = "lax"
 
     STRIPE_SECRET_KEY: str | None = None

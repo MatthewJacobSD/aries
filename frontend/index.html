@@ -18,6 +18,7 @@
   </head>
 
   <body>
+    <a href="#main" class="skip-to-content" style="position:absolute;left:-9999px;top:0;z-index:9999;padding:0.5rem 1rem;background:#d6b36a;color:#0c0b09;font-size:0.78rem;font-weight:600;text-decoration:none;" onfocus="this.style.left='0'" onblur="this.style.left='-9999px'">Skip to content</a>
     <header class="site">
       <a class="logo" href="index.html">Aries</a>
 
@@ -50,7 +51,7 @@
       </nav>
     </header>
 
-    <section class="hero" id="desert">
+    <section class="hero" id="main" id="desert">
       <img src="images/desert.jpg" alt="Golden desert dunes at dusk" />
 
       <div class="hero-copy">
@@ -681,7 +682,13 @@
 
     <footer class="site">
       <span>Aries · Agency Operations</span>
-      <span> Creators · Campaigns · Tasks · Clients · Revenue </span>
+      <span>
+        <a href="privacy.html">Privacy</a> ·
+        <a href="terms.html">Terms</a> ·
+        <a href="cookies.html">Cookies</a> ·
+        <a href="accessibility.html">Accessibility</a> ·
+        <a href="mailto:contact@aries.example">Contact</a>
+      </span>
     </footer>
 
     <div class="live-panel" id="livePanel" aria-hidden="true">
@@ -704,8 +711,10 @@
 
     <button class="chat-fab" id="openChat" type="button">Live desk</button>
 
+    <div id="toast-region" aria-live="polite" aria-atomic="true" style="position:fixed;top:1rem;right:1rem;z-index:9999;"></div>
     <script src="js/core.js"></script>
     <script src="js/session.js"></script>
     <script src="js/main.js"></script>
+      <script src="js/cookie-consent.js"></script>
   </body>
 </html>

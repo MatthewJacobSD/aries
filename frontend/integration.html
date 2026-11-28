@@ -18,6 +18,7 @@
   </head>
 
   <body>
+    <a href="#main" class="skip-to-content" style="position:absolute;left:-9999px;top:0;z-index:9999;padding:0.5rem 1rem;background:#d6b36a;color:#0c0b09;font-size:0.78rem;font-weight:600;text-decoration:none;" onfocus="this.style.left='0'" onblur="this.style.left='-9999px'">Skip to content</a>
     <header class="site">
       <a class="logo" href="index.html">Aries</a>
 
@@ -33,7 +34,7 @@
       </nav>
     </header>
 
-    <section class="hero" id="desert">
+    <section class="hero" id="main" id="desert">
       <img src="images/dashboard-desk.jpg" alt="Operations desk with monitor and ledger" />
 
       <div class="hero-copy">
@@ -127,64 +128,9 @@
         process.
       </p>
 
-      <div class="log-stream reveal">
-        <div class="log-row">
-          <span class="ts">16:02:11</span>
-          <span class="src audit">EVENT</span>
-          <span class="msg"> campaign.content.approved · atlas-september · assets 3 </span>
-        </div>
-
-        <div class="log-row">
-          <span class="ts">16:02:11</span>
-          <span class="src deliver">DELIVER</span>
-          <span class="ok">200</span>
-          <span class="msg"> campaign.content.approved → project-system · 36ms </span>
-        </div>
-
-        <div class="log-row">
-          <span class="ts">16:07:03</span>
-          <span class="src deliver">DELIVER</span>
-          <span class="ok">200</span>
-          <span class="msg"> revenue.payout.ready → finance-system · 29ms </span>
-        </div>
-
-        <div class="log-row warn">
-          <span class="ts">16:22:51</span>
-          <span class="src deliver">DELIVER</span>
-          <span class="retry">RETRY</span>
-          <span class="msg"> client.brief.updated → alert-system · attempt 2 </span>
-        </div>
-      </div>
-
-      <div class="grid-3" style="margin-top: 1rem">
-        <article class="card reveal">
-          <span class="tag">revenue</span>
-
-          <h3>Financial events</h3>
-
-          <p>
-            Revenue posted, fees recorded, refunds opened, payouts prepared, and payouts cleared.
-          </p>
-        </article>
-
-        <article class="card reveal" data-delay="80">
-          <span class="tag">campaign</span>
-
-          <h3>Work events</h3>
-
-          <p>Assignments, submissions, approvals, revisions, and completed campaign work.</p>
-        </article>
-
-        <article class="card reveal" data-delay="160">
-          <span class="tag">client / team</span>
-
-          <h3>Workspace events</h3>
-
-          <p>
-            Changes to clients, teams, access, briefs, and other operational records that need to
-            reach another system.
-          </p>
-        </article>
+      <div style="background:rgba(216,184,120,0.12);border:1px solid rgba(216,184,120,0.3);padding:0.75rem 1rem;margin:1rem 0;font-size:0.72rem;color:#d8b878;">
+        <strong>Not available.</strong> Event delivery tracking is not yet implemented. Integration credentials
+        are stored but no events are delivered to external systems at this time.
       </div>
     </section>
 
@@ -336,14 +282,20 @@
     </section>
 
     <footer class="site">
-      <span>Aries · Integrations</span>
+      <span>Aries · Agency Operations</span>
       <span>
-        <a href="dashboard.html#integrations">Working view</a> · Events · Delivery · Security
+        <a href="privacy.html">Privacy</a> ·
+        <a href="terms.html">Terms</a> ·
+        <a href="cookies.html">Cookies</a> ·
+        <a href="accessibility.html">Accessibility</a> ·
+        <a href="mailto:contact@aries.example">Contact</a>
       </span>
     </footer>
 
+    <div id="toast-region" aria-live="polite" aria-atomic="true" style="position:fixed;top:1rem;right:1rem;z-index:9999;"></div>
     <script src="js/core.js"></script>
     <script src="js/session.js"></script>
     <script src="js/main.js"></script>
+      <script src="js/cookie-consent.js"></script>
   </body>
 </html>
