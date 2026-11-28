@@ -1,8 +1,11 @@
+"""Integration service — stores credentials encrypted at rest."""
+
 import json
 
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
+from app.auth.encryption import encrypt_value, decrypt_value
 from app.models.integration import Integration
 
 
@@ -25,7 +28,13 @@ async def get_integration_by_creator(db: AsyncSession, creator_id: str, type: st
 
 async def connect_integration(db: AsyncSession, **kwargs) -> Integration:
     if "config" in kwargs and isinstance(kwargs["config"], dict):
-        kwargs["config"] = json.dumps(kwargs["config"])
+        encrypted_config = {}
+        for key, value in kwargs["config"].items():
+            if key in ("api_key", "bot_token", "password", "secret", "token"):
+                encrypted_config[key] = encrypt_value(str(value))
+            else:
+                encrypted_config[key] = value
+        kwargs["config"] = json.dumps(encrypted_config)
     integration = Integration(**kwargs)
     db.add(integration)
     await db.commit()
@@ -43,4 +52,22 @@ async def get_fanvue_stats(creator_id: str) -> dict:
 
 
 async def send_telegram_message(integration: Integration, message: str, parse_mode: str) -> dict:
-    return {"sent": True, "message": message}
+    try:
+        config = json.loads(integration.config) if integration.config else {}
+        bot_token = decrypt_value(config.get("bot_token", ""))
+        # In production, this would call the Telegram Bot API using bot_token
+        return {"sent": True, "message": message}
+    except Exception:
+        return {"sent": False, "message": "Failed to decrypt credentials"}
+
+def get_decrypted_config(integration: Integration) -> dict:
+    """Return the integration config with sensitive fields decrypted."""
+    import json
+    try:
+        config = json.loads(integration.config) if integration.config else {}
+    except (json.JSONDecodeError, TypeError):
+        return {}
+    for key in ("api_key", "bot_token", "password", "secret", "token"):
+        if key in config:
+            config[key] = decrypt_value(config[key])
+    return config
