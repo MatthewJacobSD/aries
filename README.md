@@ -324,6 +324,15 @@ Aries is a full-stack web application for managing creator agencies. It provides
 | GET | `/api/campaigns/:id` | Yes | reader+ |
 | PUT | `/api/campaigns/:id` | Yes | manager+ |
 | DELETE | `/api/campaigns/:id` | Yes | manager+ |
+| GET | `/api/campaigns/:id/files` | Yes | reader+ |
+
+### Files (3 endpoints)
+
+| Method | Endpoint | Auth | Role |
+|--------|----------|------|------|
+| POST | `/api/files` | Yes | manager+ (multipart) |
+| GET | `/api/files/:id` | Yes | reader+ (download) |
+| DELETE | `/api/files/:id` | Yes | manager+ |
 
 ### Tasks (3 endpoints)
 
@@ -643,6 +652,20 @@ credentials and message bodies are never logged. SMTP failures are logged but
 do not change the `forgot-password` response, which stays the same whether or
 not the address exists.
 
+### File Uploads
+
+Campaign files are stored on the local disk under `UPLOAD_DIR` (default
+`backend/uploads`), with `MAX_UPLOAD_SIZE` defaulting to 10 MB. Allowed types
+are PDF, DOCX, XLSX, PNG and JPG; the server validates the file contents by
+signature (and DOCX/XLSX zip structure), not just the extension. Client-supplied
+content types are ignored, filenames are sanitized, and stored files use
+generated names so path traversal is not possible. Uploads are rate limited to
+10 per minute per IP. Admins and creators can upload/delete; all roles with
+campaign access can download.
+
+This is local-disk storage only — there is no virus scanning, CDN, or remote
+object storage. Those remain human/infrastructure decisions before production.
+
 ---
 
 ## Development
@@ -697,8 +720,9 @@ conn.close()
 #### Alembic migrations
 
 The backend applies migrations on startup via `app.database.apply_migrations()`.
-Legacy databases created by the old `create_all()` path are stamped at the head
-revision without recreating tables; back up your database before upgrading.
+Legacy databases created by the old `create_all()` path are stamped at the
+initial-schema revision and then upgraded to head, so later migrations are not
+skipped. Back up your database before upgrading.
 
 ```bash
 cd backend
@@ -761,9 +785,11 @@ alembic check
 - [x] Skip-to-content + aria-live (accessibility)
 - [x] Demo data labeling on marketing pages
 - [x] PRAGMA foreign_keys=ON for SQLite
-- [x] Comprehensive backend test suite (89 tests, isolated in-memory SQLite)
-- [x] Alembic initial migration (14 tables, upgrade/downgrade tested)
+- [x] Comprehensive backend test suite (107 tests, isolated in-memory SQLite)
+- [x] Alembic migrations (initial 14 tables + files table, upgrade/downgrade tested)
 - [x] SMTP email notifications (password reset; templates + structured logs)
+- [x] Campaign file uploads (local disk, content validation, RBAC, audit metadata)
+- [x] Alembic files-table migration (`69dc51f303ce`)
 
 ### In Progress
 
@@ -776,7 +802,6 @@ alembic check
 - [ ] Fanvue API integration (credentials stored, no API calls)
 - [ ] Telegram bot integration (credentials stored, no API calls)
 - [ ] Stripe payment processing (webhook is stub)
-- [ ] File upload/management
 - [ ] Search and filtering
 - [ ] Analytics dashboard
 - [ ] Multi-workspace support

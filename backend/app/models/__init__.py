@@ -11,6 +11,7 @@ from app.models.password_reset import PasswordResetToken
 from app.models.integration import Integration
 from app.models.integration_event import IntegrationDelivery, IntegrationEvent
 from app.models.invoice import Invoice
+from app.models.file import File
 
 __all__ = [
     "Activity",
@@ -23,6 +24,7 @@ __all__ = [
     "AutomationJob",
     "Payout",
     "Invoice",
+    "File",
     "Integration",
     "IntegrationDelivery",
     "IntegrationEvent",

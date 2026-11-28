@@ -18,6 +18,7 @@ EXPECTED_TABLES = {
     "clients",
     "creators",
     "devices",
+    "files",
     "integration_deliveries",
     "integration_events",
     "integrations",
@@ -67,7 +68,7 @@ def test_initial_migration_creates_all_tables(tmp_path, monkeypatch):
     tables = _table_names(db_path)
     assert EXPECTED_TABLES.issubset(tables)
     assert "alembic_version" in tables
-    assert _revision(db_path) == "3f60114d7440"
+    assert _revision(db_path) == "69dc51f303ce"
 
 
 def test_initial_migration_downgrade(tmp_path, monkeypatch):
@@ -87,3 +88,24 @@ def test_migration_has_no_drift(tmp_path, monkeypatch):
 
     command.upgrade(config, "head")
     command.check(config)
+
+
+def test_legacy_database_is_upgraded_to_head(tmp_path, monkeypatch):
+    """Legacy create_all databases must not skip revisions added later."""
+    from app.database import _run_alembic_upgrade
+
+    db_path = tmp_path / "legacy.db"
+    config = _config(db_path, monkeypatch)
+    command.upgrade(config, "3f60114d7440")
+
+    connection = sqlite3.connect(db_path)
+    connection.execute("DROP TABLE alembic_version")
+    connection.commit()
+    connection.close()
+
+    assert "files" not in _table_names(db_path)
+
+    _run_alembic_upgrade(config, _table_names(db_path))
+
+    assert "files" in _table_names(db_path)
+    assert _revision(db_path) == "69dc51f303ce"

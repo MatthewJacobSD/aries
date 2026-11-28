@@ -1,3 +1,5 @@
+from pathlib import Path
+
 from pydantic import EmailStr, Field
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
@@ -26,6 +28,9 @@ class Settings(BaseSettings):
     SMTP_USER: str | None = None
     SMTP_PASSWORD: str | None = None
     SMTP_FROM: EmailStr = "noreply@aries.example"
+
+    UPLOAD_DIR: Path = Path("./uploads")
+    MAX_UPLOAD_SIZE: int = Field(default=10 * 1024 * 1024, gt=0)
 
 
 settings = Settings()

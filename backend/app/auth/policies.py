@@ -78,6 +78,11 @@ PERMISSIONS = {
         "update": ADMIN_ROLES,
         "delete": ADMIN_ROLES,
     },
+    "files": {
+        "create": MANAGER_ROLES,
+        "read": READER_ROLES,
+        "delete": MANAGER_ROLES,
+    },
 }
 
 

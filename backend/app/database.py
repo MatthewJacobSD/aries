@@ -12,6 +12,11 @@ from app.config import settings
 
 logger = logging.getLogger(__name__)
 
+# Revision representing the schema created by the old create_all() path.
+# Legacy databases must be stamped here, then upgraded, so later revisions
+# are not silently skipped.
+LEGACY_SCHEMA_REVISION = "3f60114d7440"
+
 engine = create_async_engine(settings.DATABASE_URL, echo=settings.DEBUG)
 
 
@@ -39,10 +44,12 @@ async def create_tables():
 def _run_alembic_upgrade(config: Config, tables: set[str]) -> None:
     if "alembic_version" not in tables and "users" in tables:
         # Databases created by the old create_all() path have no revision marker.
-        # Mark them at head instead of trying to recreate existing tables.
-        logger.warning("Legacy create_all database detected; stamping at head revision")
-        command.stamp(config, "head")
-        return
+        # Stamp the revision matching that schema, then apply later migrations.
+        logger.warning(
+            "Legacy create_all database detected; stamping at %s then upgrading",
+            LEGACY_SCHEMA_REVISION,
+        )
+        command.stamp(config, LEGACY_SCHEMA_REVISION)
 
     command.upgrade(config, "head")
 

@@ -18,6 +18,8 @@ from app.campaigns.service import (
     update_campaign,
 )
 from app.database import get_db
+from app.files.schemas import FileResponse as FileSchema
+from app.files.service import list_files
 from app.models.user import User
 from app.tasks.schemas import TaskResponse
 
@@ -60,6 +62,18 @@ async def list_campaign_tasks(
         raise HTTPException(status_code=404, detail="Campaign not found")
     tasks = await get_campaign_tasks(db, campaign_id)
     return tasks
+
+
+@router.get("/{campaign_id}/files", response_model=list[FileSchema])
+async def list_campaign_files(
+    campaign_id: str,
+    db: AsyncSession = Depends(get_db),
+    _user: User = Depends(require_permission("files", "read")),
+):
+    campaign = await get_campaign(db, campaign_id)
+    if not campaign:
+        raise HTTPException(status_code=404, detail="Campaign not found")
+    return await list_files(db, "campaign", campaign_id)
 
 
 @router.get("/{campaign_id}", response_model=CampaignResponse)

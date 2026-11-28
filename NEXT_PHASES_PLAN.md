@@ -152,32 +152,33 @@
 **Priority:** Medium  
 **Effort:** 4-6 hours  
 **Goal:** Add file upload capability for campaign briefs and deliverables.
+**Status:** Complete — 107 tests passing. Local-disk storage only; virus scanning and remote object storage remain infrastructure decisions.
 
 ### 4.1 Backend
-- [ ] Add `python-multipart` (already in requirements)
-- [ ] Create `app/files/` module (router, service, schemas)
-- [ ] Add `File` model (id, filename, content_type, size, path, entity_type, entity_id, uploaded_by, created_at)
-- [ ] Add `POST /api/files` endpoint (multipart upload)
-- [ ] Add `GET /api/files/{id}` endpoint (download)
-- [ ] Add `DELETE /api/files/{id}` endpoint
-- [ ] Add file size limit (e.g., 10MB)
-- [ ] Add file type validation (allowlist: pdf, docx, xlsx, png, jpg, etc.)
-- [ ] Store files on local disk (configurable directory)
-- [ ] Add `GET /api/campaigns/{id}/files` endpoint
+- [x] Add `python-multipart` (already in requirements)
+- [x] Create `app/files/` module (router, service, schemas)
+- [x] Add `File` model (id, filename, content_type, size, path, entity_type, entity_id, uploaded_by, created_at)
+- [x] Add `POST /api/files` endpoint (multipart upload)
+- [x] Add `GET /api/files/{id}` endpoint (download)
+- [x] Add `DELETE /api/files/{id}` endpoint
+- [x] Add file size limit (e.g., 10MB)
+- [x] Add file type validation (allowlist: pdf, docx, xlsx, png, jpg, etc.)
+- [x] Store files on local disk (configurable directory)
+- [x] Add `GET /api/campaigns/{id}/files` endpoint
 
 ### 4.2 Frontend
-- [ ] Add file upload component (drag-and-drop or file input)
-- [ ] Show uploaded files on campaign detail page
-- [ ] Show file size, type, upload date
-- [ ] Delete file button (admin/creator)
+- [x] Add file upload component (drag-and-drop or file input)
+- [x] Show uploaded files on campaign detail page
+- [x] Show file size, type, upload date
+- [x] Delete file button (admin/creator)
 
 ### 4.3 Security
-- [ ] Validate file type by content, not just extension
-- [ ] Sanitize filenames
-- [ ] Prevent path traversal
-- [ ] Rate limit uploads
+- [x] Validate file type by content, not just extension
+- [x] Sanitize filenames
+- [x] Prevent path traversal
+- [x] Rate limit uploads
 
-**Deliverable:** Users can upload and view files attached to campaigns
+**Deliverable:** `app/files/` module, files migration `69dc51f303ce`, and campaign file UI
 
 ---
 

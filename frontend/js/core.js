@@ -8,11 +8,13 @@
   /* ------------------------[API]------------------------ */
   async function api(endpoint, opts = {}) {
     try {
+      // Let the browser set the multipart boundary for FormData uploads.
+      const isFormData = typeof FormData !== "undefined" && opts.body instanceof FormData;
       const response = await fetch(`${API_URL}${endpoint}`, {
         credentials: "include",
         ...opts,
         headers: {
-          "Content-Type": "application/json",
+          ...(isFormData ? {} : { "Content-Type": "application/json" }),
           ...opts.headers,
         },
       });

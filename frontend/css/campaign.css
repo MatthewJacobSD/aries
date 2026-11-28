@@ -288,6 +288,13 @@
     display: block;
     overflow-x: auto;
   }
+  .file-row {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .file-row span {
+    white-space: normal;
+  }
 }
 
 /* ------------------------[Responsive: TV / Large (>1921px)]------------------------ */
@@ -330,6 +337,55 @@
   input, textarea, select {
     font-size: 16px;
   }
+}
+
+/* ------------------------[Campaign Files]------------------------ */
+.file-hint {
+  color: var(--muted);
+  font-size: 0.75rem;
+  margin: 0 0 0.6rem;
+}
+.file-upload-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 0.5rem;
+}
+.file-upload-bar input[type="file"] {
+  max-width: 100%;
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+.file-upload-bar .cta {
+  min-height: 40px;
+  padding: 0.6rem 1rem;
+}
+.file-row {
+  flex-wrap: wrap;
+}
+.file-row b {
+  flex: 1 1 12rem;
+  overflow-wrap: anywhere;
+}
+.file-row b a {
+  color: inherit;
+  text-decoration: none;
+}
+.file-row .file-delete {
+  background: transparent;
+  border: 1px solid var(--line);
+  color: var(--muted);
+  cursor: pointer;
+  font-size: 0.65rem;
+  letter-spacing: 0.12em;
+  padding: 0.35rem 0.6rem;
+  text-transform: uppercase;
+}
+.file-row .file-delete:hover,
+.file-row .file-delete:focus-visible {
+  border-color: var(--gold);
+  color: var(--cream);
 }
 
 /* ------------------------[Responsive: Tablet]------------------------ */

@@ -14,6 +14,7 @@ from app.config import settings
 from app.creators.router import router as creators_router
 from app.database import apply_migrations
 from app.devices.router import router as devices_router
+from app.files.router import router as files_router
 from app.automation.router import router as automation_router
 from app.payments.router import router as payments_router
 from app.integrations.router import router as integrations_router
@@ -71,6 +72,7 @@ app.include_router(campaigns_router)
 app.include_router(tasks_router)
 app.include_router(clients_router)
 app.include_router(devices_router)
+app.include_router(files_router)
 app.include_router(automation_router)
 app.include_router(payments_router)
 app.include_router(integrations_router)

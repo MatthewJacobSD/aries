@@ -77,6 +77,36 @@
             <section class="detail-section">
               <div class="detail-section-head">
                 <div>
+                  <span class="kicker">Work</span>
+                  <h3>Campaign tasks</h3>
+                </div>
+              </div>
+              <div class="queue" id="campaign-tasks"></div>
+            </section>
+
+            <section class="detail-section">
+              <div class="detail-section-head">
+                <div>
+                  <span class="kicker">Workspace</span>
+                  <h3>Campaign files</h3>
+                </div>
+              </div>
+              <p class="file-hint">PDF, DOCX, XLSX, PNG or JPG. Maximum 10 MB per file.</p>
+              <div class="file-upload-bar" id="file-upload-controls">
+                <input
+                  id="campaign-file-input"
+                  type="file"
+                  accept=".pdf,.docx,.xlsx,.png,.jpg,.jpeg"
+                  aria-label="Choose a file"
+                />
+                <button class="cta solid" id="campaign-file-upload" type="button">Upload file</button>
+              </div>
+              <div class="queue" id="campaign-files"></div>
+            </section>
+
+            <section class="detail-section">
+              <div class="detail-section-head">
+                <div>
                   <span class="kicker">Activity</span>
                   <h3>Change history</h3>
                 </div>
@@ -95,11 +125,59 @@
       (function () {
         "use strict";
         const { api, getParam, escapeHtml, showContent } = window.AriesDetail;
+        const { showToast, checkSession, API_URL } = window.Aries;
         const id = getParam("id");
         if (!id) {
           window.location.href = "dashboard.html#campaigns";
           return;
         }
+
+        const formatBytes = (bytes) => {
+          const size = Number(bytes) || 0;
+          if (size < 1024) {return `${size} B`;}
+          if (size < 1024 * 1024) {return `${(size / 1024).toFixed(1)} KB`;}
+          return `${(size / (1024 * 1024)).toFixed(1)} MB`;
+        };
+
+        async function loadFiles() {
+          const container = document.getElementById("campaign-files");
+          try {
+            const files = await api(`/api/campaigns/${id}/files`);
+            const session = await checkSession();
+            const canManage = session && ["admin", "creator"].includes(session.role);
+            document.getElementById("file-upload-controls").style.display = canManage ? "" : "none";
+
+            if (!files || !files.length) {
+              container.innerHTML = "<div class='queue-item'><b>No files yet</b><span>—</span></div>";
+              return;
+            }
+
+            container.innerHTML = files.map((file) => {
+              const name = escapeHtml(file.filename);
+              const meta = `${formatBytes(file.size)} · ${escapeHtml(file.content_type)} · ${new Date(file.created_at).toLocaleDateString()}`;
+              const remove = canManage
+                ? `<button type="button" class="file-delete" data-id="${file.id}" aria-label="Delete ${name}">Delete</button>`
+                : "";
+              return `<div class="queue-item file-row"><b><a href="${API_URL}${file.download_url}" target="_blank" rel="noopener">${name}</a></b><span>${meta}</span>${remove}</div>`;
+            }).join("");
+
+            container.querySelectorAll(".file-delete").forEach((button) => {
+              button.addEventListener("click", async () => {
+                if (!window.confirm("Delete this file?")) {return;}
+                try {
+                  await api(`/api/files/${button.dataset.id}`, { method: "DELETE" });
+                  await loadFiles();
+                  showToast("ok", "File deleted", "The file was removed.");
+                } catch (error) {
+                  showToast("err", "Delete failed", error.message);
+                }
+              });
+            });
+          } catch {
+            container.innerHTML = "<div class='queue-item'><b>Files unavailable</b><span>—</span></div>";
+          }
+        }
+
         (async () => {
           const campaign = await api(`/api/campaigns/${id}`);
           if (!campaign) {
@@ -143,6 +221,33 @@
               document.getElementById("campaign-activity").innerHTML = "<div class='queue-item'><b>Activity unavailable</b><span>\u2014</span></div>";
             }
           })();
+          await loadFiles();
+
+          const fileInput = document.getElementById("campaign-file-input");
+          const uploadButton = document.getElementById("campaign-file-upload");
+          uploadButton.addEventListener("click", async () => {
+            if (!fileInput.files || !fileInput.files.length) {
+              showToast("err", "No file selected", "Choose a file before uploading.");
+              return;
+            }
+            const formData = new FormData();
+            formData.append("file", fileInput.files[0]);
+            formData.append("entity_type", "campaign");
+            formData.append("entity_id", id);
+
+            uploadButton.disabled = true;
+            try {
+              await api("/api/files", { method: "POST", body: formData });
+              fileInput.value = "";
+              await loadFiles();
+              showToast("ok", "File uploaded", "The file is attached to this campaign.");
+            } catch (error) {
+              showToast("err", "Upload failed", error.message);
+            } finally {
+              uploadButton.disabled = false;
+            }
+          });
+
           document.title = `${campaign.name} — Aries`;
         })();
       })();
