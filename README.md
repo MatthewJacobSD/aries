@@ -683,36 +683,62 @@ conn.close()
 - [x] Dashboard with 10 panes and role-based visibility
 - [x] Detail pages (creator, campaign, client, device, job)
 - [x] Payment pages (invoices, payouts)
-- [x] Settings page (profile, password, session)
-- [x] Backend API (51 endpoints across 9 modules)
-- [x] SQLAlchemy models (10 tables)
+- [x] Settings page (profile, password, session, account deletion)
+- [x] Backend API (60+ endpoints across 10 modules)
+- [x] SQLAlchemy models (14 tables: users, creators, campaigns, tasks, clients, devices, automation_jobs, payouts, invoices, integrations, activities, password_reset_tokens, integration_events, integration_deliveries)
 - [x] JWT authentication with HTTP-only cookies
-- [x] RBAC system (admin, creator, buyer)
+- [x] RBAC system (admin, creator, buyer) with record-level scoping
 - [x] Role-based dashboard navigation
 - [x] Android mobile agent (Kotlin)
 - [x] iOS mobile agent (Swift)
 - [x] Postman collections (API documentation)
 - [x] Unified CSS stylesheet (aries.css)
 - [x] Empty state components with icons
+- [x] Legal pages (privacy, terms, cookies, accessibility)
+- [x] Cookie consent banner
+- [x] Security headers middleware (CSP, X-Frame-Options, etc.)
+- [x] CORS tightening (explicit methods/headers)
+- [x] Credential encryption at rest (Fernet)
+- [x] Account deletion flow
+- [x] Password reset with hashed tokens + rate limiting
+- [x] Activity log (append-only audit trail)
+- [x] Revenue from records (calculated from invoices/payouts)
+- [x] Task context (description, blocked_reason, status enum, IsoDate)
+- [x] Campaign context (brief, status enum, task aggregation)
+- [x] Integration events (event + delivery tracking, retry)
+- [x] Device heartbeat (register, heartbeat, presence)
+- [x] Record-level scoping (admin/creator/buyer)
+- [x] Responsive design (TV, desktop, tablet, mobile, touch, print)
+- [x] Mobile hamburger menu on all pages
+- [x] Skip-to-content + aria-live (accessibility)
+- [x] Demo data labeling on marketing pages
+- [x] PRAGMA foreign_keys=ON for SQLite
 
 ### In Progress
 
 - [ ] WebSocket real-time updates
 - [ ] Phone farm device control (ADB integration)
 - [ ] Content automation engine
+- [ ] Comprehensive test suite (only 3 health-check tests)
 
 ### Planned
 
-- [ ] Fanvue API integration
-- [ ] Telegram bot integration
-- [ ] Stripe payment processing
-- [ ] Email notifications
+- [ ] Fanvue API integration (credentials stored, no API calls)
+- [ ] Telegram bot integration (credentials stored, no API calls)
+- [ ] Stripe payment processing (webhook is stub)
+- [ ] Email notifications (SMTP configured, not wired)
 - [ ] File upload/management
 - [ ] Search and filtering
 - [ ] Analytics dashboard
 - [ ] Multi-workspace support
+- [ ] Alembic migrations (configured, no migration files yet)
+- [ ] Credential key management (KMS, rotation)
+- [ ] Third-party accessibility audit
+- [ ] Data Processing Agreement (DPA)
+- [ ] Incident response process
 
 ---
+
 
 ## License
 
