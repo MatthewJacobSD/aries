@@ -467,3 +467,42 @@ img {
     transition: none;
   }
 }
+/* ------------------------[Responsive: TV / Large (>1921px)]------------------------ */
+@media (min-width: 1921px) {
+  .auth-shell {
+    max-width: 520px;
+  }
+}
+
+/* ------------------------[Responsive: Small Phone (<375px)]------------------------ */
+@media (max-width: 374px) {
+  .auth-shell {
+    padding: 1rem 0.75rem;
+  }
+  .auth-card {
+    padding: 1.25rem;
+  }
+  input, textarea, select {
+    font-size: 16px;
+    min-height: 44px;
+  }
+  .cta {
+    width: 100%;
+    text-align: center;
+  }
+}
+
+/* ------------------------[Responsive: Touch]------------------------ */
+@media (hover: none) and (pointer: coarse) {
+  input, textarea, select, button, .cta {
+    min-height: 44px;
+    font-size: 16px;
+  }
+}
+
+/* ------------------------[Responsive: Print]------------------------ */
+@media print {
+  header.site, footer.site, .chat-fab, .live-panel {
+    display: none !important;
+  }
+}

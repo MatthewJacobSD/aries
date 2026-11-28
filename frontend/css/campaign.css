@@ -289,3 +289,73 @@
     overflow-x: auto;
   }
 }
+
+/* ------------------------[Responsive: TV / Large (>1921px)]------------------------ */
+@media (min-width: 1921px) {
+  .detail-shell {
+    max-width: 1400px;
+    margin: 0 auto;
+  }
+  .detail-section {
+    padding: 2rem;
+  }
+  .metrics {
+    gap: 1.5rem;
+  }
+}
+
+/* ------------------------[Responsive: Small Phone (<375px)]------------------------ */
+@media (max-width: 374px) {
+  .detail-shell {
+    padding: 0.5rem;
+  }
+  .detail-section {
+    padding: 0.75rem;
+  }
+  .detail-top h1 {
+    font-size: 1.4rem;
+  }
+  .metrics {
+    grid-template-columns: 1fr;
+    gap: 0.5rem;
+  }
+  .table-wrap {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+  .queue-item {
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+  input, textarea, select {
+    font-size: 16px;
+  }
+}
+
+/* ------------------------[Responsive: Tablet]------------------------ */
+@media (min-width: 768px) and (max-width: 1024px) {
+  .detail-shell {
+    padding: 1rem;
+  }
+  .metrics {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* ------------------------[Responsive: Touch]------------------------ */
+@media (hover: none) and (pointer: coarse) {
+  .cta, button, .queue-item {
+    min-height: 44px;
+  }
+  input, textarea, select {
+    min-height: 44px;
+    font-size: 16px;
+  }
+}
+
+/* ------------------------[Responsive: Print]------------------------ */
+@media print {
+  header.site, footer.site, .chat-fab, .live-panel {
+    display: none !important;
+  }
+}

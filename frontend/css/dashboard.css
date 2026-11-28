@@ -415,3 +415,153 @@ body.app[data-desk="demo"] .empty-state {
     display: block;
   }
 }
+
+/* ------------------------[Responsive: TV / Large (>1920px)]------------------------ */
+@media (min-width: 1921px) {
+  .app-shell {
+    padding: 6rem 2rem 2rem;
+    max-width: 1800px;
+    margin: 0 auto;
+  }
+  .app-shell .dash {
+    grid-template-columns: 260px minmax(0, 1fr) 360px;
+    gap: 2rem;
+  }
+  .app-shell .dash-side {
+    padding: 1.5rem;
+  }
+  .app-shell .pane {
+    padding: 2rem;
+  }
+  .metric {
+    padding: 1.5rem;
+  }
+  .metric strong {
+    font-size: 2rem;
+  }
+  .queue-item {
+    padding: 1rem 1.25rem;
+  }
+  .dash-chat {
+    min-height: 400px;
+  }
+}
+
+@media (min-width: 2560px) {
+  html { font-size: 18px; }
+  .app-shell {
+    max-width: 2200px;
+    padding: 7rem 3rem 3rem;
+  }
+  .app-shell .dash {
+    grid-template-columns: 300px minmax(0, 1fr) 400px;
+    gap: 2.5rem;
+  }
+}
+
+/* ------------------------[Responsive: Small Phone (<375px)]------------------------ */
+@media (max-width: 374px) {
+  .app-shell {
+    padding: 3.8rem 0.5rem 0.5rem;
+  }
+  .app-shell .dash {
+    grid-template-columns: 1fr;
+    gap: 0.5rem;
+  }
+  .app-shell .dash-side {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    top: auto;
+    z-index: 50;
+    flex-direction: row;
+    overflow-x: auto;
+    padding: 0.5rem;
+    border-right: none;
+    border-top: 1px solid var(--line);
+  }
+  .app-shell .dash-side .dash-nav {
+    display: flex;
+    flex-direction: row;
+    gap: 0.25rem;
+  }
+  .app-shell .dash-side .dash-nav button {
+    flex-shrink: 0;
+    font-size: 0.55rem;
+    padding: 0.4rem 0.6rem;
+  }
+  .app-shell .dash-main {
+    padding-bottom: 4rem;
+  }
+  .app-shell .dash-chat {
+    display: none;
+  }
+  .metric {
+    padding: 0.75rem;
+  }
+  .metric strong {
+    font-size: 1.2rem;
+  }
+  .queue-item {
+    padding: 0.6rem 0.75rem;
+  }
+  .pane h2, .pane h3 {
+    font-size: 1rem;
+  }
+  .detail-top h1 {
+    font-size: 1.4rem;
+  }
+}
+
+/* ------------------------[Responsive: Tablet (768-1024px)]------------------------ */
+@media (min-width: 768px) and (max-width: 1024px) {
+  .app-shell {
+    padding: 4.2rem 0.75rem 0.75rem;
+  }
+  .app-shell .dash {
+    grid-template-columns: 180px minmax(0, 1fr);
+    gap: 0.75rem;
+  }
+  .app-shell .dash-chat {
+    display: none;
+  }
+  .app-shell .dash-main {
+    grid-column: 2;
+  }
+}
+
+/* ------------------------[Responsive: Touch devices]------------------------ */
+@media (hover: none) and (pointer: coarse) {
+  .app-shell .dash-side .dash-nav button {
+    min-height: 44px;
+    padding: 0.75rem;
+  }
+  .queue-item {
+    min-height: 44px;
+  }
+  .cta, button {
+    min-height: 44px;
+  }
+}
+
+/* ------------------------[Responsive: Print]------------------------ */
+@media print {
+  body.app header.site,
+  body.app .dash-side,
+  body.app .dash-chat,
+  body.app .chat-fab,
+  body.app .live-panel {
+    display: none !important;
+  }
+  body.app .app-shell {
+    padding: 0;
+  }
+  body.app .dash {
+    grid-template-columns: 1fr;
+  }
+  body.app .pane {
+    display: block !important;
+    break-inside: avoid;
+  }
+}

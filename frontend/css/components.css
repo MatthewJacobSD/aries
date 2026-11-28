@@ -196,3 +196,64 @@
 .aries-toast.toast-err h3 {
   color: var(--bad, #d9897a);
 }
+/* ------------------------[Responsive: TV / Large (>1921px)]------------------------ */
+@media (min-width: 1921px) {
+  .modal {
+    max-width: 640px;
+  }
+  .modal-body {
+    padding: 2rem;
+  }
+  .table-wrap {
+    max-width: 1400px;
+  }
+}
+
+/* ------------------------[Responsive: Small Phone (<375px)]------------------------ */
+@media (max-width: 374px) {
+  .modal {
+    width: 95vw;
+    max-width: 95vw;
+    margin: 0.5rem;
+  }
+  .modal-body {
+    padding: 1rem;
+  }
+  .table-wrap {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+  .table-wrap table {
+    min-width: 400px;
+  }
+  .toast {
+    max-width: calc(100vw - 2rem);
+    right: 1rem;
+    left: 1rem;
+  }
+}
+
+/* ------------------------[Responsive: Tablet]------------------------ */
+@media (min-width: 768px) and (max-width: 1024px) {
+  .modal {
+    max-width: 90vw;
+  }
+  .table-wrap {
+    overflow-x: auto;
+  }
+}
+
+/* ------------------------[Responsive: Touch]------------------------ */
+@media (hover: none) and (pointer: coarse) {
+  .modal-close, .cta, button {
+    min-height: 44px;
+    min-width: 44px;
+  }
+}
+
+/* ------------------------[Responsive: Print]------------------------ */
+@media print {
+  .modal, .toast, .chat-fab, .live-panel {
+    display: none !important;
+  }
+}
