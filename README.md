@@ -308,6 +308,12 @@ Aries is a full-stack web application for managing creator agencies. It provides
 | PUT | `/api/auth/users/{user_id}/role` | Admin | Assign a role (self-demotion blocked) |
 | POST | `/api/auth/complete-onboarding` | Yes | Mark onboarding complete (does not assign a role) |
 
+### Realtime
+
+| Protocol | Endpoint | Auth | Description |
+|----------|----------|------|-------------|
+| WebSocket | `/ws` | Yes (session cookie + allowed Origin) | Browser live updates for device status and role-safe change notices |
+
 ### Creators (6 endpoints)
 
 | Method | Endpoint | Auth | Role |
@@ -439,7 +445,7 @@ Aries is a full-stack web application for managing creator agencies. It provides
 | Campaigns | Full | Full | Full |
 | Tasks | Full | Full | Full |
 | Clients | Full | Hidden | Hidden |
-| Devices | Full | Hidden | Hidden |
+| Devices | Full | Full | Hidden |
 | Automation | Full | Hidden | Hidden |
 | Integrations | Full | Hidden | Hidden |
 | Settings | Full | Full | Hidden |
@@ -654,6 +660,28 @@ same file to the backend container via `env_file`.
 `backend/.env` is gitignored and must never be committed; `.env.example`
 contains placeholders only.
 
+### Live updates (WebSocket)
+
+The dashboard opens `/ws` through `frontend/js/ws.js` after authentication.
+The endpoint requires the same session cookie used by the API and a browser
+`Origin` header listed in `settings.frontend_origins` (`APP_URL`,
+`APP_URL_DEV`, and localhost fallbacks). With the recommended same-origin
+proxy, no extra CORS or cookie configuration is needed; for local development
+`WS_URL` falls back to `ws://localhost:8000/ws`.
+
+- Device events (`device.status`) include id, name, platform, serial, status,
+  and last seen time, and are broadcast only to admin/creator roles.
+- Campaign/task events (`campaigns.changed`, `tasks.changed`) carry no record
+  data. Clients refetch through the normal API, which still applies role and
+  client scoping.
+- The connection manager is in-process. It is not shared across multiple
+  backend workers; Redis remains unused. Heartbeat pings are sent every 30s
+  and stale sockets are closed after 75s without a pong.
+- The dashboard shows a `Live updates …` status indicator and reconnects with
+  backoff. Policy rejections (close code 1008) are not retried.
+- Agent-side `/ws/device` is not implemented. The "Desk room" chat on the
+  dashboard is a local demo, not a real-time messaging channel.
+
 ### First User
 
 1. Open `http://localhost:3000/register.html`
@@ -812,7 +840,7 @@ guard, "No results found" states, and prev/next pagers.
 - [x] Frontend design system (CSS variables, responsive)
 - [x] Marketing pages (landing, features, about)
 - [x] Auth pages (login, register, onboarding, forgot/reset password)
-- [x] Dashboard with 10 panes and role-based visibility
+- [x] Dashboard panes with role-based visibility (automation pane not yet implemented)
 - [x] Detail pages (creator, campaign, client, device, job)
 - [x] Payment pages (invoices, payouts)
 - [x] Settings page (profile, password, session, account deletion)
@@ -845,7 +873,7 @@ guard, "No results found" states, and prev/next pagers.
 - [x] Skip-to-content + aria-live (accessibility)
 - [x] Demo data labeling on marketing pages
 - [x] PRAGMA foreign_keys=ON for SQLite
-- [x] Comprehensive backend test suite (127 tests, isolated in-memory SQLite)
+- [x] Comprehensive backend test suite (136 tests, isolated in-memory SQLite)
 - [x] Alembic migrations (initial 14 tables + files table + search indexes, upgrade/downgrade tested)
 - [x] SMTP email notifications (password reset; templates + structured logs)
 - [x] Campaign file uploads (local disk, content validation, RBAC, audit metadata)
@@ -853,10 +881,12 @@ guard, "No results found" states, and prev/next pagers.
 - [x] Search/filter/sort/pagination on list endpoints with a shared whitelisted query helper
 - [x] Dashboard and standalone payout/invoice list toolbars with debounced search, filters, sort, and pagers
 - [x] Alembic search-index migration (`b4e8c1a6f0d2`)
+- [x] Cookie-authenticated WebSocket `/ws` with origin validation and heartbeat
+- [x] Dashboard live-update client with reconnect/backoff and connection status
+- [x] Real-time device status events and devices pane refresh
 
 ### In Progress
 
-- [ ] WebSocket real-time updates
 - [ ] Phone farm device control (ADB integration)
 - [ ] Content automation engine
 

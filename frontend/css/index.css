@@ -1021,6 +1021,25 @@ h2.display {
   box-shadow: 0 0 0 0 rgba(125, 206, 160, 0.55);
   animation: pulse 2.2s var(--ease) infinite;
 }
+.live-dot.connecting,
+.live-dot.reconnecting {
+  color: var(--warning);
+}
+.live-dot.connecting::before,
+.live-dot.reconnecting::before {
+  background: var(--warning);
+  animation-duration: 1.2s;
+}
+.live-dot.offline,
+.live-dot.unavailable {
+  color: var(--muted);
+}
+.live-dot.offline::before,
+.live-dot.unavailable::before {
+  background: var(--muted);
+  box-shadow: none;
+  animation: none;
+}
 @keyframes pulse {
   0% {
     box-shadow: 0 0 0 0 rgba(125, 206, 160, 0.55);

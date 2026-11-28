@@ -20,6 +20,7 @@ class DeviceResponse(BaseModel):
     serial: str
     creator_id: str
     status: str
+    last_seen_at: str = ""
 
     model_config = {"from_attributes": True}
 

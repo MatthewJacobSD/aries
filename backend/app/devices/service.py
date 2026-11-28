@@ -7,6 +7,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.common.query import apply_created_range, apply_search, apply_sort, paginate
 from app.models.device import Device
+from app.ws.events import broadcast_device_event
 
 
 async def list_devices(
@@ -62,6 +63,7 @@ async def register_device(db: AsyncSession, **kwargs) -> tuple[Device, str]:
     db.add(device)
     await db.commit()
     await db.refresh(device)
+    await broadcast_device_event("registered", device)
     return device, raw_token
 
 
@@ -70,20 +72,34 @@ async def update_device_status(db: AsyncSession, device: Device, status: str) ->
     device.last_seen_at = datetime.now(timezone.utc).isoformat()
     await db.commit()
     await db.refresh(device)
+    await broadcast_device_event("status", device)
     return device
 
 
 async def record_heartbeat(db: AsyncSession, device: Device) -> Device:
+    was_offline = device.status != "online"
     device.last_seen_at = datetime.now(timezone.utc).isoformat()
     device.status = "online"
     await db.commit()
     await db.refresh(device)
+    # Heartbeats from an already-online device only refresh last_seen_at.
+    if was_offline:
+        await broadcast_device_event("online", device)
     return device
 
 
 async def remove_device(db: AsyncSession, device: Device) -> None:
+    snapshot = {
+        "id": device.id,
+        "name": device.name,
+        "platform": device.platform,
+        "serial": device.serial,
+        "status": device.status,
+        "last_seen_at": device.last_seen_at or "",
+    }
     await db.delete(device)
     await db.commit()
+    await broadcast_device_event("deleted", snapshot)
 
 
 async def get_device_logs(device_id: str) -> list[dict]:

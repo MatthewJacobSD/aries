@@ -45,7 +45,7 @@
             <button type="button" data-pane="campaigns" data-min-role="creator">Campaigns</button>
             <button type="button" data-pane="tasks" data-min-role="creator">Tasks</button>
             <button type="button" data-pane="clients" data-min-role="admin">Clients</button>
-            <button type="button" data-pane="devices" data-min-role="admin">Devices</button>
+            <button type="button" data-pane="devices" data-min-role="creator">Devices</button>
             <button type="button" data-pane="automation" data-min-role="admin">Automation</button>
             <button type="button" data-pane="integrations" data-min-role="admin">
               Integrations
@@ -56,7 +56,7 @@
         <div class="dash-main">
           <div class="dash-top">
             <h3 id="deskTitle">Workspace · Overview</h3>
-            <span class="live-dot">Desk</span>
+            <span class="live-dot connecting" id="wsStatus" role="status" aria-live="polite">Connecting live updates…</span>
           </div>
 
           <div class="pane on" id="pane-overview">
@@ -219,6 +219,40 @@
             </div>
           </div>
 
+          <div class="pane" id="pane-devices">
+            <p class="subhead">Registered devices and their last reported state.</p>
+            <div class="empty-state" id="devices-empty">
+              <div class="empty-state-icon">
+                <svg viewBox="0 0 24 24">
+                  <rect x="4" y="2" width="16" height="20" rx="2" />
+                  <path d="M9 18h6" />
+                </svg>
+              </div>
+              <h3>No devices yet</h3>
+              <p>Register a device before expecting status updates here.</p>
+            </div>
+            <div class="filled" id="devices-filled" style="display: none">
+              <div class="list-toolbar" data-list="devices">
+                <label><span>Search</span><input type="search" data-control="search" placeholder="Name, serial, platform" aria-label="Search devices" /></label>
+                <label><span>Status</span><select data-control="status" aria-label="Filter devices by status"><option value="">All statuses</option><option value="online">Online</option><option value="offline">Offline</option></select></label>
+                <label><span>Sort</span><select data-control="sort" aria-label="Sort devices"><option value="-last_seen_at">Recently seen</option><option value="name">Name A–Z</option><option value="-name">Name Z–A</option><option value="status">Status</option></select></label>
+              </div>
+              <div class="no-results" id="devices-no-results" hidden>No results found. Try a different search or filter.</div>
+              <table class="ledger">
+                <thead>
+                  <tr>
+                    <th>Device</th>
+                    <th>Platform</th>
+                    <th>Status</th>
+                    <th>Last seen</th>
+                  </tr>
+                </thead>
+                <tbody id="devices-list"></tbody>
+              </table>
+              <div class="list-pager" data-pager="devices" hidden><span data-role="summary" aria-live="polite"></span><div class="pager-actions"><button type="button" data-role="prev">Previous</button><button type="button" data-role="next">Next</button></div></div>
+            </div>
+          </div>
+
           <div class="pane" id="pane-integrations">
             <p class="subhead">Connected services and event delivery.</p>
             <div class="empty-state" id="integrations-empty">
@@ -268,6 +302,7 @@
     <script src="js/config.js"></script>
     <script src="js/core.js"></script>
     <script src="js/session.js"></script>
+    <script src="js/ws.js"></script>
     <script src="js/dashboard.js"></script>
       <script src="js/cookie-consent.js"></script>
   </body>

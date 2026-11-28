@@ -302,6 +302,29 @@
       },
     });
 
+    const devicesList = createListController({
+      name: "devices",
+      endpoint: "/api/devices",
+      listId: "devices-list",
+      render: (items) => {
+        const list = document.getElementById("devices-list");
+        if (!list) {return;}
+        list.innerHTML = items
+          .map((d) => {
+            const lastSeen = d.last_seen_at
+              ? new Date(d.last_seen_at).toLocaleString()
+              : "Never";
+            return `<tr>
+              <td><a href="device-detail.html?id=${d.id}">${escapeHtml(d.name)}</a></td>
+              <td>${escapeHtml(d.platform)}</td>
+              <td><span class="badge">${escapeHtml(d.status)}</span></td>
+              <td>${escapeHtml(lastSeen)}</td>
+            </tr>`;
+          })
+          .join("");
+      },
+    });
+
     const integrationsList = createListController({
       name: "integrations",
       endpoint: "/api/integrations",
@@ -335,6 +358,7 @@
         campaigns: campaignsList.refresh,
         tasks: tasksList.refresh,
         clients: clientsList.refresh,
+        devices: devicesList.refresh,
         integrations: integrationsList.refresh,
         settings: loadSettings,
       };
@@ -353,6 +377,24 @@
     } else if (firstVisiblePane) {
       loaded[firstVisiblePane] = true;
       loadPane(firstVisiblePane);
+    }
+
+    // Live-event handlers only refresh panes that have already been loaded.
+    if (window.AriesWS) {
+      const refreshLoadedPanes = (ids) => {
+        ids.forEach((id) => {
+          if (loaded[id]) {loadPane(id);}
+        });
+      };
+      const subscriptions = {
+        "device.status": ["devices", "overview"],
+        "campaigns.changed": ["campaigns", "overview"],
+        "tasks.changed": ["tasks", "overview"],
+      };
+      Object.entries(subscriptions).forEach(([type, ids]) => {
+        window.AriesWS.on(type, () => refreshLoadedPanes(ids));
+      });
+      window.AriesWS.connect();
     }
 
     window.addEventListener("hashchange", () => openPane(location.hash.replace("#", "")));

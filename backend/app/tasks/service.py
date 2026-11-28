@@ -6,6 +6,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from app.activities.service import log_activity
 from app.common.query import apply_created_range, apply_search, apply_sort, paginate
 from app.models.task import Task
+from app.ws.events import broadcast_entity_changed
 
 
 async def list_tasks(
@@ -68,6 +69,7 @@ async def create_task(db: AsyncSession, actor_id: str = "", **kwargs) -> Task:
     await db.commit()
     await db.refresh(task)
     await log_activity(db, "task", task.id, "created", actor_id=actor_id)
+    await broadcast_entity_changed("tasks", "created")
     return task
 
 
@@ -85,9 +87,11 @@ async def update_task(db: AsyncSession, task: Task, actor_id: str = "", **kwargs
     task.modified_by = actor_id or task.modified_by
     await db.commit()
     await db.refresh(task)
+    await broadcast_entity_changed("tasks", "updated")
     return task
 
 
 async def delete_task(db: AsyncSession, task: Task) -> None:
     await db.delete(task)
     await db.commit()
+    await broadcast_entity_changed("tasks", "deleted")

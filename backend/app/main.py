@@ -19,12 +19,18 @@ from app.automation.router import router as automation_router
 from app.payments.router import router as payments_router
 from app.integrations.router import router as integrations_router
 from app.tasks.router import router as tasks_router
+from app.ws.manager import manager
+from app.ws.router import router as ws_router
 
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     await apply_migrations()
-    yield
+    await manager.start()
+    try:
+        yield
+    finally:
+        await manager.stop()
 
 
 class SecurityHeadersMiddleware(BaseHTTPMiddleware):
@@ -74,6 +80,7 @@ app.include_router(files_router)
 app.include_router(automation_router)
 app.include_router(payments_router)
 app.include_router(integrations_router)
+app.include_router(ws_router)
 
 
 @app.get("/health")

@@ -220,26 +220,29 @@
 **Priority:** Medium-Low  
 **Effort:** 6-8 hours  
 **Goal:** Implement real-time updates for device status and notifications.
+**Status:** Complete — cookie-authenticated `/ws`, in-process connection manager, heartbeat/ping-pong, dashboard client with reconnect/status UI, and device status events. 136 tests passing.
 
 ### 6.1 Backend
-- [ ] Add WebSocket endpoint (`/ws`) in FastAPI
-- [ ] Add connection manager (track connected clients)
-- [ ] Add authentication for WebSocket (cookie-based)
-- [ ] Implement event broadcasting (device status, campaign updates, etc.)
-- [ ] Add heartbeat/ping-pong for connection health
+- [x] Add WebSocket endpoint (`/ws`) in FastAPI
+- [x] Add connection manager (track connected clients, role-filtered broadcast, send locks)
+- [x] Add authentication for WebSocket (cookie-based, required allowed Origin)
+- [x] Implement event broadcasting (device status payloads; campaign/task invalidation notices)
+- [x] Add heartbeat/ping-pong for connection health
 
 ### 6.2 Frontend
-- [ ] Add WebSocket client in JS
-- [ ] Auto-reconnect on disconnect
-- [ ] Update dashboard panes on real-time events
-- [ ] Show connection status indicator
+- [x] Add WebSocket client in JS (`frontend/js/ws.js`)
+- [x] Auto-reconnect on disconnect (exponential backoff with jitter; 1008 is not retried)
+- [x] Update dashboard panes on real-time events (only panes already loaded)
+- [x] Show connection status indicator (`#wsStatus`, `aria-live="polite"`)
 
 ### 6.3 Device Integration
-- [ ] Broadcast device online/offline events
-- [ ] Broadcast device status changes
-- [ ] Update dashboard devices pane in real-time
+- [x] Broadcast device online/offline events (registration, heartbeat transition, deletion)
+- [x] Broadcast device status changes
+- [x] Update dashboard devices pane in real-time (event triggers a scoped API refetch)
 
-**Deliverable:** Real-time device status updates on dashboard
+**Deliverable:** Real-time device status updates on dashboard.
+
+**Scope notes:** The manager is in-process only; a multi-worker deployment would need a shared broker (Redis remains unused). Device status payloads go only to manager roles. Campaign/task events are intentionally data-free invalidation notices, so the normal API role scoping still decides what each user sees. The browser-side "Desk room" chat remains a local demo and is not a real-time messaging feature. Agent-side `/ws/device` is not implemented.
 
 ---
 

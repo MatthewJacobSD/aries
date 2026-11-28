@@ -7,6 +7,7 @@ from app.activities.service import log_activity
 from app.common.query import apply_created_range, apply_search, apply_sort, paginate
 from app.models.campaign import Campaign
 from app.models.task import Task
+from app.ws.events import broadcast_entity_changed
 
 
 async def list_campaigns(
@@ -85,6 +86,7 @@ async def create_campaign(db: AsyncSession, actor_id: str = "", **kwargs) -> Cam
     await db.commit()
     await db.refresh(campaign)
     await log_activity(db, "campaign", campaign.id, "created", actor_id=actor_id)
+    await broadcast_entity_changed("campaigns", "created")
     return campaign
 
 
@@ -103,9 +105,11 @@ async def update_campaign(db: AsyncSession, campaign: Campaign, actor_id: str = 
     campaign.modified_by = actor_id or campaign.modified_by
     await db.commit()
     await db.refresh(campaign)
+    await broadcast_entity_changed("campaigns", "updated")
     return campaign
 
 
 async def delete_campaign(db: AsyncSession, campaign: Campaign) -> None:
     await db.delete(campaign)
     await db.commit()
+    await broadcast_entity_changed("campaigns", "deleted")
