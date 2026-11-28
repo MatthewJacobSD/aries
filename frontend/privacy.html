@@ -37,7 +37,7 @@
       <p class="kicker">Legal</p>
       <h1>Privacy Policy</h1>
       <p class="intro">
-        Last updated: 2026-09-11
+        Last updated: 2026-11-28
       </p>
 
       <div class="card" style="max-width: 800px; margin: 0 auto;">
@@ -82,17 +82,23 @@
 
         <h2>4. Data retention</h2>
         <p>
-          Account data is retained as long as your account is active. Campaign, task, and
-          revenue records are retained as long as your workspace is in use. Integration
-          credentials are retained until you disconnect the integration.
+          Account data is retained as long as your account is active. Campaign, task,
+          revenue, client, creator, device, integration, and file records are retained
+          as long as your workspace is in use. Integration credentials are retained
+          until the integration record is deleted.
         </p>
         <p>
           Activity logs are append-only and retained for the lifetime of the associated
           campaign or task record.
         </p>
         <p>
-          You may request deletion of your account and associated personal data at any
-          time (see Section 6).
+          You can delete your account at any time in Settings (see Section 6). This
+          removes your user record and password reset tokens, clears your task
+          assignments and session cookie, but does not delete workspace records,
+          uploaded files, integration records, or the activity log. Author and actor
+          IDs stored in those records remain, but no longer resolve to an account
+          after deletion. See the
+          <a href="data-deletion.html">Data Deletion Instructions</a> for details.
         </p>
 
         <h2>5. Third-party processors</h2>
@@ -118,7 +124,11 @@
           <li><strong>Objection</strong> — object to processing based on legitimate interest.</li>
         </ul>
         <p>
-          To exercise any of these rights, contact us at
+          You can exercise the deletion right yourself: sign in, open Settings, and
+          choose "Delete account" under Account actions. See the
+          <a href="data-deletion.html">Data Deletion Instructions</a> for exactly what
+          is removed and what is retained. To exercise any other right, or if you
+          cannot sign in, contact us at
           <a href="mailto:contact@aries.example">contact@aries.example</a>.
           We will respond within 30 days.
         </p>
@@ -131,7 +141,7 @@
           <li>Passwords are hashed using bcrypt before storage.</li>
           <li>Authentication uses HTTP-only cookies (not accessible via JavaScript).</li>
           <li>Role-based access control limits who can view and modify data.</li>
-          <li>Integration credentials are stored in the database (encryption at rest is planned).</li>
+          <li>Sensitive integration credential fields (API keys, bot tokens, passwords, secrets, and tokens) are encrypted before storage using application-level encryption. Full database disk encryption is not configured.</li>
         </ul>
         <p>
           No system is completely secure. If you discover a security vulnerability,
@@ -166,6 +176,7 @@
         <a href="terms.html">Terms</a> ·
         <a href="cookies.html">Cookies</a> ·
         <a href="accessibility.html">Accessibility</a> ·
+        <a href="data-deletion.html">Data deletion</a> ·
         <a href="mailto:contact@aries.example">Contact</a>
       </span>
     </footer>

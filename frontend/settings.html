@@ -99,7 +99,10 @@
             <button class="cta" type="button" id="signOutBtn" style="border-color: rgba(229, 80, 80, 0.5); color: #e55;">Sign out</button>
             <button class="cta" type="button" id="deleteAccountBtn" style="border-color: rgba(229, 80, 80, 0.5); color: #e55; margin-top: 0.5rem;">Delete account</button>
             <p style="font-size:0.72rem;color:rgba(244,239,230,0.5);margin-top:0.5rem;">
-              Deleting your account removes your personal data. This action cannot be undone.
+              Deleting your account removes your user record and password reset tokens,
+              clears task assignments and your session, but keeps workspace records and
+              activity logs. See the <a href="data-deletion.html">data deletion instructions</a>
+              for details. This action cannot be undone.
             </p>
           </section>
         </main>
@@ -182,9 +185,9 @@
         });
 
         document.getElementById("deleteAccountBtn").addEventListener("click", async () => {
-          if (!confirm("Are you sure you want to delete your account? This cannot be undone.")) return;
+          if (!confirm("Delete your account? Your user record and reset tokens will be removed, task assignments cleared, and workspace records kept. This cannot be undone.")) return;
           try {
-            const res = await fetch("http://localhost:8000/api/auth/me", {
+            const res = await fetch(`${window.Aries.API_URL}/api/auth/me`, {
               method: "DELETE",
               credentials: "include",
             });

@@ -25,6 +25,7 @@ from app.auth.service import (
     clear_session_cookie,
     create_access_token,
     create_user,
+    delete_user_account,
     get_user_by_email,
     hash_password,
     set_session_cookie,
@@ -250,10 +251,11 @@ async def complete_onboarding(
 
 @router.delete("/me", status_code=204)
 async def delete_account(
+    response: Response,
     user: User = Depends(get_current_user),
     db: AsyncSession = Depends(get_db),
 ):
-    """Delete the current user's account and associated personal data."""
-    await db.delete(user)
-    await db.commit()
+    """Delete the current user's account and directly linked personal data."""
+    await delete_user_account(db, user)
+    clear_session_cookie(response)
     return None

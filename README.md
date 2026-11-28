@@ -291,7 +291,7 @@ Aries is a full-stack web application for managing creator agencies. It provides
 
 ## API Endpoints
 
-### Auth (8 endpoints)
+### Auth (12 endpoints)
 
 | Method | Endpoint | Auth | Description |
 |--------|----------|------|-------------|
@@ -300,9 +300,13 @@ Aries is a full-stack web application for managing creator agencies. It provides
 | POST | `/api/auth/logout` | Yes | Clear session cookie |
 | GET | `/api/auth/me` | Yes | Get current user profile |
 | PUT | `/api/auth/me` | Yes | Update profile (name, email) |
+| DELETE | `/api/auth/me` | Yes | Delete account: remove user + reset tokens, clear task assignments and session cookie; workspace records retained |
 | POST | `/api/auth/forgot-password` | No | Request password reset |
 | POST | `/api/auth/reset-password` | No | Reset with token |
 | POST | `/api/auth/change-password` | Yes | Change password |
+| GET | `/api/auth/users` | Admin | List users (search, filter, sort, paginate) |
+| PUT | `/api/auth/users/{user_id}/role` | Admin | Assign a role (self-demotion blocked) |
+| POST | `/api/auth/complete-onboarding` | Yes | Mark onboarding complete (does not assign a role) |
 
 ### Creators (6 endpoints)
 
@@ -788,12 +792,12 @@ guard, "No results found" states, and prev/next pagers.
 - [x] Postman collections (API documentation)
 - [x] Unified CSS stylesheet (aries.css)
 - [x] Empty state components with icons
-- [x] Legal pages (privacy, terms, cookies, accessibility)
+- [x] Legal pages (privacy, terms, cookies, accessibility, data deletion)
 - [x] Cookie consent banner
 - [x] Security headers middleware (CSP, X-Frame-Options, etc.)
 - [x] CORS tightening (explicit methods/headers)
 - [x] Credential encryption at rest (Fernet)
-- [x] Account deletion flow
+- [x] Account deletion flow (user + reset tokens removed, assignments cleared, cookie cleared; workspace records retained)
 - [x] Password reset with hashed tokens + rate limiting
 - [x] Activity log (append-only audit trail)
 - [x] Revenue from records (calculated from invoices/payouts)

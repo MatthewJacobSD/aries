@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Data Deletion Instructions — Aries</title>
+    <meta
+      name="description"
+      content="How to delete your Aries account and data, and what is removed or retained."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/aries.css" />
+  </head>
+  <body>
+    <a href="#main" class="skip-to-content" style="position:absolute;left:-9999px;top:0;z-index:9999;padding:0.5rem 1rem;background:#d6b36a;color:#0c0b09;font-size:0.78rem;font-weight:600;text-decoration:none;" onfocus="this.style.left='0'" onblur="this.style.left='-9999px'">Skip to content</a>
+    <header class="site">
+      <a class="logo" href="index.html">Aries</a>
+      <button class="mobile-menu-toggle" type="button" aria-label="Toggle menu" onclick="this.classList.toggle('open');document.querySelector('nav.primary').classList.toggle('open');"><span></span><span></span><span></span></button>
+      <nav class="primary" aria-label="Primary">
+        <a href="index.html">Home</a>
+        <a href="tasks.html">Tasks</a>
+        <a href="clients.html">Clients</a>
+        <a href="revenue.html">Revenue</a>
+        <a href="campaigns.html">Campaigns</a>
+        <a href="integration.html">Integrations</a>
+        <a href="dashboard.html">Dashboard</a>
+        <a href="login.html">Sign in</a>
+      </nav>
+    </header>
+
+    <section class="section" id="main">
+      <p class="kicker">Legal</p>
+      <h1>Data Deletion Instructions</h1>
+      <p class="intro">
+        Last updated: 2026-11-28
+      </p>
+
+      <div class="card" style="max-width: 800px; margin: 0 auto;">
+        <h2>1. Delete your account in Aries</h2>
+        <p>You can delete your own account without contacting us:</p>
+        <ol>
+          <li>Sign in to Aries.</li>
+          <li>Open <strong>Settings</strong> from the navigation.</li>
+          <li>Under <strong>Account actions</strong>, select <strong>Delete account</strong>.</li>
+          <li>Confirm the deletion in the dialog shown by your browser.</li>
+        </ol>
+        <p>
+          Deletion takes effect immediately. The session cookie is cleared and
+          the account can no longer be used to sign in.
+        </p>
+
+        <h2>2. What is removed</h2>
+        <ul>
+          <li>Your account record: email address, full name, hashed password, and role.</li>
+          <li>Password reset tokens linked to your account.</li>
+          <li>Your assignment on tasks (those tasks become unassigned).</li>
+          <li>The session cookie in the browser that performed the deletion.</li>
+        </ul>
+
+        <h2>3. What is retained</h2>
+        <p>
+          Aries keeps workspace records and the append-only activity log after
+          an account is deleted:
+        </p>
+        <ul>
+          <li>Campaigns, tasks, clients, creators, revenue records, devices, integrations, and files.</li>
+          <li>The change history of campaigns and tasks.</li>
+        </ul>
+        <p>
+          These records store author and actor values as user IDs. After deletion,
+          those IDs no longer resolve to an account in Aries. Uploaded files and
+          connected integration records (including encrypted credential fields)
+          are also retained by account deletion. There is no self-service screen
+          for removing integrations yet; contact us if you need those records
+          removed.
+        </p>
+
+        <h2>4. Need help?</h2>
+        <p>
+          If you cannot sign in, or you need help with deletion, email
+          <a href="mailto:contact@aries.example">contact@aries.example</a>
+          with the subject "Data deletion request" and the email address on your
+          account. We may ask you to verify that you control the account. We aim
+          to respond within 30 days.
+        </p>
+
+        <h2>5. Linking to this page</h2>
+        <p>
+          This page is served at <code>/data-deletion.html</code> on the same
+          domain as your Aries installation. If an app store or platform asks
+          for a User Data Deletion instructions URL, use the HTTPS URL of this
+          page on the deployed domain. No public domain is configured for Aries
+          in this repository, so the deployed URL must be set by the operator.
+        </p>
+      </div>
+    </section>
+
+    <footer class="site">
+      <span>Aries · Agency Operations</span>
+      <span>
+        <a href="privacy.html">Privacy</a> ·
+        <a href="terms.html">Terms</a> ·
+        <a href="cookies.html">Cookies</a> ·
+        <a href="accessibility.html">Accessibility</a> ·
+        <a href="data-deletion.html">Data deletion</a> ·
+        <a href="mailto:contact@aries.example">Contact</a>
+      </span>
+    </footer>
+
+    <div id="toast-region" aria-live="polite" aria-atomic="true" style="position:fixed;top:1rem;right:1rem;z-index:9999;"></div>
+    <script src="js/core.js"></script>
+    <script src="js/session.js"></script>
+    <script src="js/main.js"></script>
+      <script src="js/cookie-consent.js"></script>
+  </body>
+</html>

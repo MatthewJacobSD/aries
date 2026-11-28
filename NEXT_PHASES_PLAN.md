@@ -64,7 +64,7 @@
 - [x] Rate limiting returns 429 with Retry-After header
 - [x] Credential encryption: stored value != plaintext
 - [x] Credential decryption: round-trips correctly
-- [x] Account deletion: user removed, related data handled
+- [x] Account deletion: user row + reset tokens removed, task assignments cleared, session cookie cleared; workspace records and activity log retained
 
 ### 1.5 Core CRUD Tests
 - [x] Create campaign with brief → 201

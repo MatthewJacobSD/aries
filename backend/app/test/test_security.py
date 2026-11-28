@@ -103,3 +103,91 @@ class TestAccountDeletion:
     async def test_delete_requires_auth(self, client):
         r = await client.delete("/api/auth/me")
         assert r.status_code == 401
+
+    async def test_delete_cleans_linked_data_and_retains_workspace_history(self, client, test_engine):
+        """Account deletion removes personal rows but keeps workspace records/logs."""
+        from sqlalchemy import select
+        from sqlalchemy.ext.asyncio import AsyncSession
+
+        from app.auth.password_reset import create_reset_token
+        from app.auth.service import get_user_by_email
+        from app.models.activity import Activity
+        from app.models.campaign import Campaign
+        from app.models.password_reset import PasswordResetToken
+        from app.models.task import Task
+        from app.models.user import User
+
+        reg = await client.post("/api/auth/register", json={
+            "email": "delete-full@test.com",
+            "password": "Delete1234",
+            "full_name": "Delete Full User",
+        })
+        assert reg.status_code == 201
+        user_id = reg.json()["id"]
+        login = await client.post("/api/auth/login", json={
+            "username": "delete-full@test.com",
+            "password": "Delete1234",
+        })
+        assert login.status_code == 200
+
+        async with AsyncSession(test_engine, expire_on_commit=False) as db:
+            user = await get_user_by_email(db, "delete-full@test.com")
+            assert user is not None
+            await create_reset_token(db, user)
+
+        client_r = await client.post("/api/clients", json={
+            "name": "Deletion Client", "contact_email": "deletion@test.com",
+        })
+        camp_r = await client.post("/api/campaigns", json={
+            "name": "Deletion Campaign", "client_id": client_r.json()["id"],
+        })
+        assert camp_r.status_code == 201
+        camp_id = camp_r.json()["id"]
+        task_r = await client.post("/api/tasks", json={
+            "title": "Assigned task", "campaign_id": camp_id, "assigned_to": user_id,
+        })
+        assert task_r.status_code == 201
+        task_id = task_r.json()["id"]
+        assert task_r.json()["assigned_to"] == user_id
+
+        r = await client.delete("/api/auth/me")
+        assert r.status_code == 204
+        cookies = r.headers.get_list("set-cookie")
+        assert any(
+            "aries_session=" in cookie
+            and ("max-age=0" in cookie.lower() or "expires=" in cookie.lower())
+            for cookie in cookies
+        ), cookies
+
+        r = await client.get("/api/auth/me")
+        assert r.status_code == 401
+
+        async with AsyncSession(test_engine, expire_on_commit=False) as db:
+            users = (await db.execute(select(User).where(User.id == user_id))).scalars().all()
+            assert users == []
+            tokens = (
+                await db.execute(
+                    select(PasswordResetToken).where(PasswordResetToken.user_id == user_id)
+                )
+            ).scalars().all()
+            assert tokens == []
+
+            task = (await db.execute(select(Task).where(Task.id == task_id))).scalar_one()
+            assert task.assigned_to is None
+
+            campaigns = (
+                await db.execute(select(Campaign).where(Campaign.id == camp_id))
+            ).scalars().all()
+            assert len(campaigns) == 1
+            assert campaigns[0].created_by == user_id
+
+            activities = (
+                await db.execute(
+                    select(Activity).where(
+                        Activity.entity_type == "task",
+                        Activity.entity_id == task_id,
+                        Activity.actor_id == user_id,
+                    )
+                )
+            ).scalars().all()
+            assert len(activities) >= 1
