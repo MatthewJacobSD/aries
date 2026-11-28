@@ -8,7 +8,7 @@
 ## Phase 1: Core Legal Pages ✅
 - `frontend/privacy.html` — Privacy Policy (data collected, purposes, retention, rights, processors, contact)
 - `frontend/terms.html` — Terms of Service (acceptable use, liability, termination, IP)
-- `frontend/cookies.html` — Cookie Policy (aries_session cookie, no analytics cookies yet)
+- `frontend/cookies.html` — Cookie Policy (aries_session and short-lived aries_oauth_state cookies, no analytics cookies yet)
 - `frontend/accessibility.html` — Accessibility Statement (WCAG 2.1 AA commitment)
 - Footer on all 12 pages links to all 4 legal pages + contact email
 
@@ -23,7 +23,8 @@
 ## Phase 3: Security Hardening ✅
 - Security headers middleware (CSP, X-Frame-Options, X-Content-Type-Options, Referrer-Policy, HSTS)
 - CORS tightened (explicit methods and headers, no wildcards)
-- COOKIE_SECURE documented (False for dev, True for prod)
+- Session cookies use `SameSite=None; Secure`; config forces `COOKIE_SECURE=true`
+- Google/Facebook social sign-in uses existing provider credentials; linked provider IDs are deleted with the account
 - Account deletion endpoint (`DELETE /api/auth/me`)
 - Credential encryption at rest (Fernet using SECRET_KEY)
 - PRAGMA foreign_keys=ON on every SQLite connection

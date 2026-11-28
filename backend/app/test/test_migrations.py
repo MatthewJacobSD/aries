@@ -22,6 +22,7 @@ EXPECTED_TABLES = {
     "integration_deliveries",
     "integration_events",
     "integrations",
+    "oauth_accounts",
     "invoices",
     "password_reset_tokens",
     "payouts",
@@ -81,7 +82,7 @@ def test_initial_migration_creates_all_tables(tmp_path, monkeypatch):
     tables = _table_names(db_path)
     assert EXPECTED_TABLES.issubset(tables)
     assert "alembic_version" in tables
-    assert _revision(db_path) == "b4e8c1a6f0d2"
+    assert _revision(db_path) == "c7f3a1d9e2b4"
 
 
 def test_initial_migration_downgrade(tmp_path, monkeypatch):
@@ -108,6 +109,8 @@ def test_search_indexes_are_created(tmp_path, monkeypatch):
         "ix_creators_name",
         "ix_devices_name",
         "ix_tasks_title",
+        "ix_oauth_accounts_user_id",
+        "ix_oauth_accounts_provider",
     }.issubset(_index_names(db_path))
 
 
@@ -137,4 +140,4 @@ def test_legacy_database_is_upgraded_to_head(tmp_path, monkeypatch):
     _run_alembic_upgrade(config, _table_names(db_path))
 
     assert "files" in _table_names(db_path)
-    assert _revision(db_path) == "b4e8c1a6f0d2"
+    assert _revision(db_path) == "c7f3a1d9e2b4"

@@ -205,6 +205,73 @@ class TestEnvironmentWiring:
             "http://127.0.0.1:3000",
         ]
 
+    def test_production_is_inferred_and_forces_debug_off(self):
+        from app.config import Settings
+
+        s = Settings(
+            _env_file=None,
+            SECRET_KEY="test",
+            DATABASE_URL="sqlite+aiosqlite:///:memory:",
+            APP_ENV="auto",
+            APP_URL="https://aries.example",
+            DEBUG=True,
+        )
+        assert s.is_production is True
+        assert s.DEBUG is False
+
+    def test_app_env_development_overrides_production_inference(self):
+        from app.config import Settings
+
+        s = Settings(
+            _env_file=None,
+            SECRET_KEY="test",
+            DATABASE_URL="sqlite+aiosqlite:///:memory:",
+            APP_ENV="development",
+            APP_URL="https://aries.example",
+            DEBUG=True,
+        )
+        assert s.is_production is False
+        assert s.DEBUG is True
+
+    def test_samesite_none_forces_secure_cookie(self):
+        from app.config import Settings
+
+        s = Settings(
+            _env_file=None,
+            SECRET_KEY="test",
+            DATABASE_URL="sqlite+aiosqlite:///:memory:",
+            APP_ENV="development",
+            COOKIE_SAMESITE="none",
+            COOKIE_SECURE=False,
+        )
+        assert s.COOKIE_SAMESITE == "none"
+        assert s.COOKIE_SECURE is True
+
+    def test_oauth_redirect_uses_app_url_then_local_fallback(self):
+        from app.config import Settings
+
+        production = Settings(
+            _env_file=None,
+            SECRET_KEY="test",
+            DATABASE_URL="sqlite+aiosqlite:///:memory:",
+            APP_URL="https://aries.example/",
+        )
+        assert production.oauth_redirect_uri("google") == (
+            "https://aries.example/api/auth/oauth/google/callback"
+        )
+
+        local = Settings(
+            _env_file=None,
+            SECRET_KEY="test",
+            DATABASE_URL="sqlite+aiosqlite:///:memory:",
+            APP_URL="aries.example",
+            APP_URL_LOCAL_DEV="http://localhost:3000",
+        )
+        assert local.app_base_url == "http://localhost:3000"
+        assert local.oauth_redirect_uri("facebook") == (
+            "http://localhost:3000/api/auth/oauth/facebook/callback"
+        )
+
     def test_frontend_origins_ignore_schemeless_url(self, monkeypatch):
         from app.config import settings
 

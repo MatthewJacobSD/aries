@@ -48,7 +48,8 @@ async def client(test_engine):
 
     app.dependency_overrides[get_db] = _get_test_db
     transport = ASGITransport(app=app)
-    async with AsyncClient(transport=transport, base_url="http://test") as c:
+    # Secure session cookies require an HTTPS-shaped base URL in the test jar.
+    async with AsyncClient(transport=transport, base_url="https://test") as c:
         yield c
     app.dependency_overrides.clear()
 

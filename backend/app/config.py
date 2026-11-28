@@ -1,25 +1,53 @@
 from pathlib import Path
+from urllib.parse import urlsplit
 
-from pydantic import EmailStr, Field
+from pydantic import EmailStr, Field, model_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
+LOCAL_HOSTS = {"localhost", "127.0.0.1", "::1", "0.0.0.0"}
+DEV_ENVIRONMENTS = {"dev", "development", "local"}
+PROD_ENVIRONMENTS = {"prod", "production"}
+
+
+def _host_of(url: str | None) -> str:
+    if not url or "://" not in url:
+        return ""
+    return (urlsplit(url).hostname or "").lower()
+
+
 class Settings(BaseSettings):
-    model_config = SettingsConfigDict(env_file=".env", extra="ignore")
+    model_config = SettingsConfigDict(
+        env_file=".env",
+        extra="ignore",
+        populate_by_name=True,
+    )
 
     APP_NAME: str = "Aries"
+    # auto: infer production from APP_URL unless APP_ENV explicitly overrides.
+    APP_ENV: str = "auto"
     DEBUG: bool = False
     SECRET_KEY: str
     DATABASE_URL: str
     REDIS_URL: str = "redis://localhost:6379/0"
     APP_URL: str = "http://localhost:3000"
+    APP_URL_LOCAL_DEV: str | None = None
+    # Deprecated alias kept so older deployments do not silently lose an origin.
     APP_URL_DEV: str | None = None
     ACCESS_TOKEN_EXPIRE_MINUTES: int = 60
 
     COOKIE_NAME: str = "aries_session"
     COOKIE_MAX_AGE: int = 86400
-    COOKIE_SECURE: bool = False  # Set to True in production (HTTPS)
-    COOKIE_SAMESITE: str = "lax"
+    COOKIE_SECURE: bool = True
+    COOKIE_SAMESITE: str = "none"
+
+    # Provider credentials. The aliases match the existing local .env keys.
+    GOOGLE_CLIENT_ID: str | None = Field(default=None, alias="CLIENT_ID")
+    GOOGLE_CLIENT_SECRET: str | None = Field(default=None, alias="CLIENT_SECRET")
+    FACEBOOK_APP_ID: str | None = Field(default=None, alias="APP_ID")
+    FACEBOOK_APP_SECRET: str | None = Field(default=None, alias="APP_SECRET")
+    FACEBOOK_GRAPH_VERSION: str = ""
+    OAUTH_STATE_EXPIRE_MINUTES: int = 10
 
     STRIPE_SECRET_KEY: str | None = None
     STRIPE_WEBHOOK_SECRET: str | None = None
@@ -33,18 +61,61 @@ class Settings(BaseSettings):
     UPLOAD_DIR: Path = Path("./uploads")
     MAX_UPLOAD_SIZE: int = Field(default=10 * 1024 * 1024, gt=0)
 
+    @model_validator(mode="after")
+    def apply_runtime_policy(self) -> "Settings":
+        """Enforce production-safe debug and cookie flags.
+
+        Production is inferred from a non-local APP_URL unless APP_ENV says
+        otherwise. SameSite=None always requires Secure.
+        """
+        if self.is_production:
+            self.DEBUG = False
+        if (self.COOKIE_SAMESITE or "").lower() == "none":
+            self.COOKIE_SECURE = True
+        return self
+
+    @property
+    def environment(self) -> str:
+        value = (self.APP_ENV or "auto").strip().lower()
+        return value or "auto"
+
+    @property
+    def is_production(self) -> bool:
+        env = self.environment
+        if env in PROD_ENVIRONMENTS:
+            return True
+        if env in DEV_ENVIRONMENTS:
+            return False
+        return _host_of(self.APP_URL) not in LOCAL_HOSTS
+
+    @property
+    def app_base_url(self) -> str:
+        """Public frontend origin used for OAuth redirects and links."""
+        for candidate in (
+            self.APP_URL,
+            self.APP_URL_LOCAL_DEV,
+            self.APP_URL_DEV,
+            "http://localhost:3000",
+        ):
+            if candidate and "://" in candidate:
+                return candidate.rstrip("/")
+        return "http://localhost:3000"
+
+    def oauth_redirect_uri(self, provider: str) -> str:
+        return f"{self.app_base_url}/api/auth/oauth/{provider}/callback"
+
     @property
     def frontend_origins(self) -> list[str]:
         """Browser origins allowed by CORS and WebSocket origin checks.
 
-        APP_URL is the public deployment origin. APP_URL_DEV is an optional
-        testing origin, so local development can fall back to localhost.
-        Values without a scheme are ignored: browsers send fully qualified
-        Origin headers.
+        APP_URL is the production origin and is always first. APP_URL_LOCAL_DEV
+        is the local-development origin; APP_URL_DEV is accepted for backward
+        compatibility. Plain localhost fallbacks cover static local pages.
         """
         origins: list[str] = []
         for candidate in (
             self.APP_URL,
+            self.APP_URL_LOCAL_DEV,
             self.APP_URL_DEV,
             "http://localhost:3000",
             "http://127.0.0.1:3000",

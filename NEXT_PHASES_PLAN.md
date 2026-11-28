@@ -2,7 +2,7 @@
 
 **Date:** 2026-11-28  
 **Repository:** https://github.com/MatthewJacobSD/aries  
-**Status:** Phases 1-5 of legal/compliance complete. Core product (prompts 02-10) re-implemented. Next up: Phase 6 (WebSocket).
+**Status:** Phases 1-5 of legal/compliance complete. Core product (prompts 02-10) re-implemented. Phase 6 (WebSocket) and post-Phase-6 config/OAuth hardening complete. Next up: Phase 7 (ADB).
 
 ---
 
@@ -220,7 +220,7 @@
 **Priority:** Medium-Low  
 **Effort:** 6-8 hours  
 **Goal:** Implement real-time updates for device status and notifications.
-**Status:** Complete — cookie-authenticated `/ws`, in-process connection manager, heartbeat/ping-pong, dashboard client with reconnect/status UI, and device status events. 136 tests passing.
+**Status:** Complete — cookie-authenticated `/ws`, in-process connection manager, heartbeat/ping-pong, dashboard client with reconnect/status UI, and device status events. 158 tests passing after the config/OAuth hardening work below.
 
 ### 6.1 Backend
 - [x] Add WebSocket endpoint (`/ws`) in FastAPI
@@ -243,6 +243,32 @@
 **Deliverable:** Real-time device status updates on dashboard.
 
 **Scope notes:** The manager is in-process only; a multi-worker deployment would need a shared broker (Redis remains unused). Device status payloads go only to manager roles. Campaign/task events are intentionally data-free invalidation notices, so the normal API role scoping still decides what each user sees. The browser-side "Desk room" chat remains a local demo and is not a real-time messaging feature. Agent-side `/ws/device` is not implemented.
+
+---
+
+## Phase 6.1: Deployment Config and OAuth Hardening
+
+**Priority:** High
+**Effort:** 6-8 hours
+**Goal:** Make deployment configuration explicit and add real Google/Facebook sign-in without weakening the existing session model.
+**Status:** Complete — 158 tests passing; Alembic head `c7f3a1d9e2b4`.
+
+### 6.1.1 Configuration
+- [x] `APP_URL` is the primary public origin; `APP_URL_LOCAL_DEV` and `APP_URL_DEV` are fallbacks
+- [x] Production is inferred from a non-local `APP_URL`; `APP_ENV` can override; production forces `DEBUG=false`
+- [x] Session cookies use `SameSite=None; Secure`; the config forces `COOKIE_SECURE=true` when `SameSite=none`
+- [x] Vercel deployment keeps same-origin `/api` and `/ws` proxying; frontend config remains empty for deployed pages
+
+### 6.1.2 OAuth
+- [x] Google uses `CLIENT_ID`/`CLIENT_SECRET`; Facebook uses `APP_ID`/`APP_SECRET`
+- [x] Callback URLs derive from `APP_URL`: `/api/auth/oauth/google/callback` and `/api/auth/oauth/facebook/callback`
+- [x] Signed short-lived state is bound to a browser cookie and consumed on callback
+- [x] Google links only when `email_verified=true`; Facebook uses explicit linking from Settings
+- [x] OAuth-only users get a random unusable password until the normal reset flow is used
+- [x] Account deletion removes linked OAuth identity records
+- [x] Legal pages and README disclose Google/Facebook as identity processors and the deletion scope
+
+**Deliverable:** Working social sign-in/link UI and hardened env wiring. Exact production callback URIs still need to be registered in the Google/Facebook dashboards; no live provider round trip was performed by this workspace.
 
 ---
 
@@ -373,7 +399,7 @@ Phase 2 (Alembic) ────────────────────�
   ↓                                                   │
 Phase 3 (Email) ──→ Phase 4 (File Upload) ──→ Phase 5 (Search)
   ↓
-Phase 6 (WebSocket) ──→ Phase 7 (ADB) ──→ Phase 8 (Automation)
+Phase 6 (WebSocket) ──→ Phase 6.1 (Config/OAuth) ──→ Phase 7 (ADB) ──→ Phase 8 (Automation)
   ↓
 Phase 9 (Stripe) ──→ Phase 10 (Fanvue/Telegram)
 ```

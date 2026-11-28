@@ -89,6 +89,22 @@
             <div id="passwordAlert" class="alert" role="status" style="margin-top: 0.75rem"></div>
           </section>
 
+          <section class="settings-section" aria-labelledby="oauth-heading">
+            <div class="settings-section-head">
+              <div>
+                <span class="kicker">Connected accounts</span>
+                <h3 id="oauth-heading">Social sign-in</h3>
+              </div>
+              <span class="settings-status" id="oauthStatus">Loading...</span>
+            </div>
+            <button class="cta" type="button" data-oauth-link="google">Link Google</button>
+            <button class="cta" type="button" data-oauth-link="facebook" style="margin-top: 0.5rem;">Link Facebook</button>
+            <p style="font-size:0.72rem;color:rgba(244,239,230,0.5);margin-top:0.5rem;">
+              Google links a verified matching email automatically. Facebook does not expose a
+              verified-email flag, so use these buttons while signed in to link it explicitly.
+            </p>
+          </section>
+
           <section class="settings-section" aria-labelledby="sessions-heading">
             <div class="settings-section-head">
               <div>
@@ -99,8 +115,8 @@
             <button class="cta" type="button" id="signOutBtn" style="border-color: rgba(229, 80, 80, 0.5); color: #e55;">Sign out</button>
             <button class="cta" type="button" id="deleteAccountBtn" style="border-color: rgba(229, 80, 80, 0.5); color: #e55; margin-top: 0.5rem;">Delete account</button>
             <p style="font-size:0.72rem;color:rgba(244,239,230,0.5);margin-top:0.5rem;">
-              Deleting your account removes your user record and password reset tokens,
-              clears task assignments and your session, but keeps workspace records and
+              Deleting your account removes your user record, password reset tokens, and
+              linked social sign-ins; clears task assignments and your session; but keeps workspace records and
               activity logs. See the <a href="data-deletion.html">data deletion instructions</a>
               for details. This action cannot be undone.
             </p>
@@ -181,12 +197,43 @@
           }
         });
 
+        const loadLinkedProviders = async () => {
+          const data = await api("/api/auth/oauth/links");
+          if (!data || !Array.isArray(data.linked)) {return;}
+          const labels = { google: "Google", facebook: "Facebook" };
+          document.getElementById("oauthStatus").textContent = data.linked.length
+            ? `Linked: ${data.linked.map((p) => labels[p] || p).join(", ")}`
+            : "No providers linked";
+          document.querySelectorAll("[data-oauth-link]").forEach((btn) => {
+            const provider = btn.getAttribute("data-oauth-link");
+            const linked = data.linked.includes(provider);
+            btn.textContent = linked ? `${labels[provider] || provider} linked` : `Link ${labels[provider] || provider}`;
+            btn.disabled = linked;
+          });
+        };
+
+        document.querySelectorAll("[data-oauth-link]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const provider = btn.getAttribute("data-oauth-link");
+            window.location.assign(`${window.Aries.API_URL}/api/auth/oauth/${provider}?link=1`);
+          });
+        });
+
+        const oauthLinked = new URLSearchParams(window.location.search).get("oauth_linked");
+        if (oauthLinked) {
+          showAlert(
+            document.getElementById("oauthStatus"),
+            "ok",
+            `${oauthLinked === "google" ? "Google" : "Facebook"} account linked.`
+          );
+        }
+
         document.getElementById("signOutBtn").addEventListener("click", () => {
           window.AriesSession.signOut();
         });
 
         document.getElementById("deleteAccountBtn").addEventListener("click", async () => {
-          if (!confirm("Delete your account? Your user record and reset tokens will be removed, task assignments cleared, and workspace records kept. This cannot be undone.")) return;
+          if (!confirm("Delete your account? Your user record, reset tokens, and linked social sign-ins will be removed; task assignments cleared; workspace records kept. This cannot be undone.")) return;
           try {
             const res = await fetch(`${window.Aries.API_URL}/api/auth/me`, {
               method: "DELETE",
@@ -203,6 +250,7 @@
         });
 
         loadProfile();
+        loadLinkedProviders();
       })();
     </script>
       <script src="js/cookie-consent.js"></script>

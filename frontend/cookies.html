@@ -64,6 +64,12 @@
               <td>Authentication session. Stores a signed JWT so you stay logged in. HTTP-only (not accessible via JavaScript).</td>
               <td>24 hours</td>
             </tr>
+            <tr>
+              <td><code>aries_oauth_state</code></td>
+              <td>Necessary</td>
+              <td>Used only while signing in or linking Google/Facebook. Binds the sign-in request to your browser and is cleared when the provider returns.</td>
+              <td>10 minutes</td>
+            </tr>
           </tbody>
         </table>
 
@@ -71,7 +77,8 @@
         <p>
           The <code>aries_session</code> cookie is strictly necessary for the service
           to function. It cannot be disabled while using Aries. Without it, you cannot
-          log in or access your workspace.
+          log in or access your workspace. The <code>aries_oauth_state</code> cookie is
+          only set during social sign-in and is cleared by the callback.
         </p>
 
         <h2>4. Analytics and marketing cookies</h2>

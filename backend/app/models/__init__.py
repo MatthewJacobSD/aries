@@ -12,6 +12,7 @@ from app.models.integration import Integration
 from app.models.integration_event import IntegrationDelivery, IntegrationEvent
 from app.models.invoice import Invoice
 from app.models.file import File
+from app.models.oauth_account import OAuthAccount
 
 __all__ = [
     "Activity",
@@ -28,4 +29,5 @@ __all__ = [
     "Integration",
     "IntegrationDelivery",
     "IntegrationEvent",
+    "OAuthAccount",
 ]

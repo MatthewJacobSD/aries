@@ -291,7 +291,7 @@ Aries is a full-stack web application for managing creator agencies. It provides
 
 ## API Endpoints
 
-### Auth (12 endpoints)
+### Auth (15 endpoints)
 
 | Method | Endpoint | Auth | Description |
 |--------|----------|------|-------------|
@@ -300,13 +300,16 @@ Aries is a full-stack web application for managing creator agencies. It provides
 | POST | `/api/auth/logout` | Yes | Clear session cookie |
 | GET | `/api/auth/me` | Yes | Get current user profile |
 | PUT | `/api/auth/me` | Yes | Update profile (name, email) |
-| DELETE | `/api/auth/me` | Yes | Delete account: remove user + reset tokens, clear task assignments and session cookie; workspace records retained |
+| DELETE | `/api/auth/me` | Yes | Delete account: remove user + reset tokens + linked OAuth identities, clear task assignments and session cookie; workspace records retained |
 | POST | `/api/auth/forgot-password` | No | Request password reset |
 | POST | `/api/auth/reset-password` | No | Reset with token |
 | POST | `/api/auth/change-password` | Yes | Change password |
 | GET | `/api/auth/users` | Admin | List users (search, filter, sort, paginate) |
 | PUT | `/api/auth/users/{user_id}/role` | Admin | Assign a role (self-demotion blocked) |
 | POST | `/api/auth/complete-onboarding` | Yes | Mark onboarding complete (does not assign a role) |
+| GET | `/api/auth/oauth/links` | Yes | List linked providers for the current user |
+| GET | `/api/auth/oauth/{provider}` | No | Start Google/Facebook sign-in; add `?link=1` while signed in to link |
+| GET | `/api/auth/oauth/{provider}/callback` | No | Provider callback; sets the session cookie and redirects |
 
 ### Realtime
 
@@ -587,9 +590,13 @@ mobile-agent/ios/
 |---------|-------|---------|
 | Name | `aries_session` | Cookie identifier |
 | HttpOnly | `true` | Not accessible via JavaScript |
-| Secure | `false` (dev) | `true` in production (HTTPS) |
-| SameSite | `lax` | Sends on navigation |
+| Secure | `true` | Required by `SameSite=None`; use HTTPS (including local HTTPS proxy) |
+| SameSite | `none` | Allows the cookie on cross-site provider callbacks |
 | Max-Age | 86400 | 24 hours |
+
+OAuth starts also set a short-lived `aries_oauth_state` cookie scoped to
+`/api/auth/oauth`. It binds the signed state value to the browser and is cleared
+by the callback, so a state value cannot be replayed from another browser.
 
 ---
 
@@ -639,8 +646,13 @@ same file to the backend container via `env_file`.
   the backend runs inside Compose, Postgres is reachable at host `db`, not
   `localhost`.
 - `APP_URL` is the public frontend origin, including the scheme (for example
-  `https://your-frontend.example`). `APP_URL_DEV` is an optional second origin
-  for local testing. Both feed CORS; values without a scheme are ignored.
+  `https://your-frontend.example`). It is tried first for CORS, WebSocket
+  origins, and OAuth redirect URLs. `APP_URL_LOCAL_DEV` is the local fallback;
+  `APP_URL_DEV` is still accepted for older deployments. Values without a
+  scheme are ignored.
+- `APP_ENV=auto` infers production from a non-local `APP_URL` and forces
+  `DEBUG=false`. Set `APP_ENV=development` for local runs that need debug
+  logging, or `APP_ENV=production` to force production behavior explicitly.
 - Frontend API/WS endpoints live in `frontend/js/config.js`, which loads before
   `js/core.js`. Empty `API_URL`/`WS_URL` means the frontend calls `/api` and
   `/ws` through a **same-origin reverse proxy**, which is the recommended
@@ -650,12 +662,19 @@ same file to the backend container via `env_file`.
   or set explicit HTTPS/WSS URLs.
 - The backend CSP allows `connect-src 'self'` plus the localhost HTTP/WS URLs
   for development. Same-origin proxy traffic is covered by `'self'`.
-- With a same-origin proxy, `COOKIE_SAMESITE=lax` is sufficient; set
-  `COOKIE_SECURE=true` for HTTPS deployments. A genuinely cross-site setup
-  would need `SameSite=None; Secure` and explicit CORS origins.
-- `REDIS_URL`, Stripe keys, and the reserved OAuth keys (`CLIENT_ID`,
-  `CLIENT_SECRET`, `APP_ID`, `APP_SECRET`) are not used by any current code.
-  SMTP is implemented but disabled until its host is configured.
+- Session cookies use `SameSite=None; Secure`. `COOKIE_SAMESITE=none` always
+  forces `COOKIE_SECURE=true`. Keep `/api` and `/ws` on a same-origin proxy
+  where possible; any genuinely cross-site origin must still be listed in
+  `frontend_origins`. `SameSite=None` removes the browser's CSRF backstop, so
+  keep state-changing endpoints JSON-only and consider explicit CSRF tokens
+  before adding cookie-authenticated form posts.
+- Google OAuth uses `CLIENT_ID`/`CLIENT_SECRET`; Facebook uses `APP_ID`/
+  `APP_SECRET`. Callback URLs are derived from `APP_URL`:
+  `/api/auth/oauth/google/callback` and `/api/auth/oauth/facebook/callback`.
+  Register those exact URLs with each provider. `FACEBOOK_GRAPH_VERSION` may
+  be left blank to use Facebook's default version.
+- `REDIS_URL` and Stripe keys are reserved and not used by current code. SMTP
+  is implemented but disabled until its host is configured.
 
 `backend/.env` is gitignored and must never be committed; `.env.example`
 contains placeholders only.
@@ -681,6 +700,30 @@ proxy, no extra CORS or cookie configuration is needed; for local development
   backoff. Policy rejections (close code 1008) are not retried.
 - Agent-side `/ws/device` is not implemented. The "Desk room" chat on the
   dashboard is a local demo, not a real-time messaging channel.
+
+### OAuth sign-in
+
+Google and Facebook sign-in are wired to the credentials in `backend/.env`.
+The login/register buttons redirect to `/api/auth/oauth/{provider}` on the
+backend. The callback exchanges the code server-side, sets the normal Aries
+session cookie, and redirects to the dashboard (or to Settings after an
+explicit link).
+
+- Google links to an existing Aries user only when the provider reports
+  `email_verified=true`. Otherwise it creates a new user if that email is free.
+- Facebook does not expose an email-verified claim in the profile endpoint.
+  It creates a new user; to link it to an existing account, sign in first and
+  use **Settings → Connected accounts → Link Facebook**.
+- OAuth-only users get a random, unusable password. Password login is not
+  possible until the user goes through the normal password reset flow.
+- The OAuth `state` value is a short-lived JWT signed with `SECRET_KEY`, bound
+  to the provider and expiry, and compared with a browser-scoped state cookie.
+  Mismatched providers, expired values, and replayed states are rejected.
+- Account deletion removes linked OAuth identity records as well as the user,
+  reset tokens, and task assignments. Provider-side accounts are not deleted.
+- Provider API calls are not mocked in production. Local automated tests mock
+  the provider exchange; no live Google/Facebook round trip is performed by
+  the test suite.
 
 ### First User
 
@@ -788,7 +831,7 @@ conn.close()
 The backend applies migrations on startup via `app.database.apply_migrations()`.
 Legacy databases created by the old `create_all()` path are stamped at the
 initial-schema revision and then upgraded to head, so later migrations are not
-skipped. Back up your database before upgrading. Current head: `b4e8c1a6f0d2`
+skipped. Back up your database before upgrading. Current head: `c7f3a1d9e2b4`
 (search indexes); earlier revisions are `3f60114d7440` (initial schema) and
 `69dc51f303ce` (files table).
 
@@ -825,7 +868,7 @@ Sort fields are allowlisted per endpoint; a leading `-` means descending
 default. Search is case-insensitive SQL `LIKE` substring matching, not
 full-text search. Integration lists do not expose encrypted `config` values to
 search. Database indexes for the searchable fields are applied by migration
-`b4e8c1a6f0d2`.
+`b4e8c1a6f0d2`, and the OAuth identity table is added by `c7f3a1d9e2b4`.
 
 The dashboard and the standalone payouts/invoices pages provide search boxes,
 status/priority/sort controls, a debounced (300 ms) loader with a stale-response
@@ -845,7 +888,7 @@ guard, "No results found" states, and prev/next pagers.
 - [x] Payment pages (invoices, payouts)
 - [x] Settings page (profile, password, session, account deletion)
 - [x] Backend API (60+ endpoints across 10 modules)
-- [x] SQLAlchemy models (14 tables: users, creators, campaigns, tasks, clients, devices, automation_jobs, payouts, invoices, integrations, activities, password_reset_tokens, integration_events, integration_deliveries)
+- [x] SQLAlchemy models (15 tables: users, creators, campaigns, tasks, clients, devices, automation_jobs, payouts, invoices, files, integrations, activities, password_reset_tokens, oauth_accounts, integration_events, integration_deliveries)
 - [x] JWT authentication with HTTP-only cookies
 - [x] RBAC system (admin, creator, buyer) with record-level scoping
 - [x] Role-based dashboard navigation
@@ -873,14 +916,19 @@ guard, "No results found" states, and prev/next pagers.
 - [x] Skip-to-content + aria-live (accessibility)
 - [x] Demo data labeling on marketing pages
 - [x] PRAGMA foreign_keys=ON for SQLite
-- [x] Comprehensive backend test suite (136 tests, isolated in-memory SQLite)
-- [x] Alembic migrations (initial 14 tables + files table + search indexes, upgrade/downgrade tested)
+- [x] Comprehensive backend test suite (158 tests, isolated in-memory SQLite; provider HTTP calls mocked)
+- [x] Alembic migrations (initial 14 tables + files table + search indexes + OAuth identities, upgrade/downgrade tested)
 - [x] SMTP email notifications (password reset; templates + structured logs)
 - [x] Campaign file uploads (local disk, content validation, RBAC, audit metadata)
 - [x] Alembic files-table migration (`69dc51f303ce`)
 - [x] Search/filter/sort/pagination on list endpoints with a shared whitelisted query helper
 - [x] Dashboard and standalone payout/invoice list toolbars with debounced search, filters, sort, and pagers
 - [x] Alembic search-index migration (`b4e8c1a6f0d2`)
+- [x] Alembic OAuth-account migration (`c7f3a1d9e2b4`)
+- [x] Google/Facebook OAuth sign-in with verified-email Google linking and explicit account linking
+- [x] OAuth state bound to a short-lived browser cookie and consumed on callback
+- [x] Production inference from `APP_URL` with `APP_ENV` override and forced `DEBUG=false`
+- [x] `SameSite=None; Secure` session cookies with config guardrails
 - [x] Cookie-authenticated WebSocket `/ws` with origin validation and heartbeat
 - [x] Dashboard live-update client with reconnect/backoff and connection status
 - [x] Real-time device status events and devices pane refresh

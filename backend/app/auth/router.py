@@ -3,10 +3,13 @@ import logging
 from datetime import date
 
 from fastapi import APIRouter, Depends, HTTPException, Query, Request, Response, status
+from fastapi.responses import RedirectResponse
 from sqlalchemy import func, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
+from app.auth import oauth as oauth_provider
 from app.auth.dependencies import get_current_user
+from app.auth.oauth_service import OAuthLinkError, linked_providers, resolve_oauth_user
 from app.auth.policies import Role, require_role
 from app.auth.schemas import (
     ChangePasswordRequest,
@@ -88,6 +91,105 @@ async def login(
 async def logout(response: Response):
     clear_session_cookie(response)
     return {"message": "Logged out"}
+
+
+def _oauth_redirect(page: str, error: str | None = None) -> RedirectResponse:
+    url = f"{settings.app_base_url}/{page}"
+    if error:
+        url += f"?oauth_error={error}"
+    return RedirectResponse(url, status_code=status.HTTP_303_SEE_OTHER)
+
+
+@router.get("/oauth/links")
+async def oauth_links(
+    user: User = Depends(get_current_user),
+    db: AsyncSession = Depends(get_db),
+):
+    """Provider names linked to the signed-in user."""
+    return {"linked": await linked_providers(db, user.id)}
+
+
+@router.get("/oauth/{provider}")
+async def oauth_start(
+    provider: str,
+    request: Request,
+    link: bool = Query(False, description="Link to the signed-in user"),
+    db: AsyncSession = Depends(get_db),
+):
+    """Start a Google or Facebook sign-in/link flow."""
+    if not oauth_provider.is_supported_provider(provider):
+        return _oauth_redirect("login.html", "unsupported_provider")
+    if not oauth_provider.is_configured(provider):
+        return _oauth_redirect("login.html", "not_configured")
+
+    link_user_id = None
+    if link:
+        try:
+            current = await get_current_user(request, db)
+        except HTTPException:
+            return _oauth_redirect("login.html", "auth_required")
+        link_user_id = current.id
+
+    state = oauth_provider.create_state(provider, link_user_id)
+    redirect = RedirectResponse(
+        oauth_provider.authorization_url(provider, state),
+        status_code=status.HTTP_303_SEE_OTHER,
+    )
+    oauth_provider.set_state_cookie(redirect, state)
+    return redirect
+
+
+def _oauth_callback_redirect(page: str, error: str | None = None) -> RedirectResponse:
+    redirect = _oauth_redirect(page, error)
+    oauth_provider.clear_state_cookie(redirect)
+    return redirect
+
+
+@router.get("/oauth/{provider}/callback")
+async def oauth_callback(
+    provider: str,
+    request: Request,
+    code: str | None = Query(None),
+    state: str | None = Query(None),
+    error: str | None = Query(None),
+    db: AsyncSession = Depends(get_db),
+):
+    """Finish the provider flow, set the session cookie, and redirect back."""
+    if error or not code or not state:
+        return _oauth_callback_redirect("login.html", "denied" if error else "invalid_state")
+    if not oauth_provider.is_supported_provider(provider):
+        return _oauth_callback_redirect("login.html", "unsupported_provider")
+    if not oauth_provider.state_matches(request.cookies.get(oauth_provider.STATE_COOKIE), state):
+        return _oauth_callback_redirect("login.html", "invalid_state")
+
+    try:
+        payload = oauth_provider.decode_state(state)
+        if payload.get("provider") != provider:
+            raise oauth_provider.OAuthStateError("provider mismatch")
+        profile = await oauth_provider.exchange_code_for_profile(provider, code)
+        user = await resolve_oauth_user(
+            db,
+            profile,
+            link_user_id=payload.get("link_user_id"),
+        )
+    except oauth_provider.OAuthStateError:
+        logger.info("Rejected OAuth callback with invalid state for %s", provider)
+        return _oauth_callback_redirect("login.html", "invalid_state")
+    except oauth_provider.OAuthError:
+        logger.warning("OAuth provider exchange failed for %s", provider)
+        return _oauth_callback_redirect("login.html", "provider_error")
+    except OAuthLinkError as exc:
+        logger.info("OAuth link rejected for %s: %s", provider, exc.code)
+        return _oauth_callback_redirect("login.html", exc.code)
+
+    token = create_access_token(data={"sub": user.email, "role": user.role})
+    if payload.get("link_user_id"):
+        page = f"settings.html?oauth_linked={provider}"
+    else:
+        page = "dashboard.html"
+    redirect = _oauth_callback_redirect(page)
+    set_session_cookie(redirect, token)
+    return redirect
 
 
 @router.get("/me", response_model=UserResponse)
