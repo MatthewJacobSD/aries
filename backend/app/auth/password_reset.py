@@ -39,7 +39,11 @@ async def validate_reset_token(db: AsyncSession, raw_token: str) -> User | None:
     reset_token = result.scalar_one_or_none()
     if not reset_token:
         return None
-    if reset_token.expires_at < datetime.now(timezone.utc):
+    expires_at = reset_token.expires_at
+    # SQLite returns naive datetimes for DateTime columns without timezone=True.
+    if expires_at.tzinfo is None:
+        expires_at = expires_at.replace(tzinfo=timezone.utc)
+    if expires_at < datetime.now(timezone.utc):
         return None
 
     # Mark as used

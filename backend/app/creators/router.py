@@ -4,6 +4,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from app.auth.policies import Role, require_permission
 from app.creators.schemas import (
     CreateCreatorRequest,
+    CreatorListResponse,
     CreatorResponse,
     CreatorStatsResponse,
     UpdateCreatorRequest,
@@ -22,7 +23,7 @@ from app.models.user import User
 router = APIRouter(prefix="/api/creators", tags=["creators"])
 
 
-@router.get("", response_model=dict)
+@router.get("", response_model=CreatorListResponse)
 async def list_all(
     page: int = Query(1, ge=1),
     limit: int = Query(20, ge=1, le=100),

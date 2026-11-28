@@ -4,6 +4,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from app.auth.policies import require_permission
 from app.database import get_db
 from app.devices.schemas import (
+    DeviceListResponse,
     DeviceLogsResponse,
     DeviceResponse,
     RegisterDeviceRequest,
@@ -11,8 +12,10 @@ from app.devices.schemas import (
 )
 from app.devices.service import (
     get_device,
+    get_device_by_token,
     get_device_logs,
     list_devices,
+    record_heartbeat,
     register_device,
     remove_device,
     update_device_status,
@@ -22,7 +25,7 @@ from app.models.user import User
 router = APIRouter(prefix="/api/devices", tags=["devices"])
 
 
-@router.get("", response_model=dict)
+@router.get("", response_model=DeviceListResponse)
 async def list_all(
     page: int = Query(1, ge=1),
     limit: int = Query(20, ge=1, le=100),

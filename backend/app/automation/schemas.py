@@ -23,5 +23,12 @@ class JobResponse(BaseModel):
     model_config = {"from_attributes": True}
 
 
+class JobListResponse(BaseModel):
+    items: list[JobResponse]
+    total: int
+    page: int
+    limit: int
+
+
 class JobLogsResponse(BaseModel):
     logs: list[dict]

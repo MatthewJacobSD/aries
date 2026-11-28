@@ -713,13 +713,13 @@ conn.close()
 - [x] Skip-to-content + aria-live (accessibility)
 - [x] Demo data labeling on marketing pages
 - [x] PRAGMA foreign_keys=ON for SQLite
+- [x] Comprehensive backend test suite (80 tests, isolated in-memory SQLite)
 
 ### In Progress
 
 - [ ] WebSocket real-time updates
 - [ ] Phone farm device control (ADB integration)
 - [ ] Content automation engine
-- [ ] Comprehensive test suite (only 3 health-check tests)
 
 ### Planned
 

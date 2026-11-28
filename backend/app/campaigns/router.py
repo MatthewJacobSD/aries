@@ -62,6 +62,18 @@ async def list_campaign_tasks(
     return tasks
 
 
+@router.get("/{campaign_id}", response_model=CampaignResponse)
+async def get_one(
+    campaign_id: str,
+    db: AsyncSession = Depends(get_db),
+    _user: User = Depends(require_permission("campaigns", "read")),
+):
+    campaign = await get_campaign(db, campaign_id)
+    if not campaign:
+        raise HTTPException(status_code=404, detail="Campaign not found")
+    return campaign
+
+
 @router.put("/{campaign_id}", response_model=CampaignResponse)
 async def update(
     campaign_id: str,

@@ -1,0 +1,406 @@
+# Aries — Next Phases Plan (Post-Legal/Compliance)
+
+**Date:** 2026-11-28  
+**Repository:** https://github.com/MatthewJacobSD/aries  
+**Status:** Phases 1-5 of legal/compliance complete. Core product (prompts 02-10) re-implemented.
+
+---
+
+## Guiding Principles
+
+1. **Verify before building** — Every change must be tested against the running application.
+2. **Smallest viable change** — Do not over-engineer. Match the existing architecture.
+3. **No new frameworks** — Keep FastAPI + SQLAlchemy + vanilla JS.
+4. **Honest labeling** — If a feature is partial, label it. Never fake functionality.
+5. **Test as you go** — Every new endpoint gets a test. Every security change gets a test.
+
+---
+
+## Phase 1: Test Suite (Foundation)
+
+**Priority:** Highest  
+**Effort:** 8-12 hours  
+**Goal:** Establish test coverage for all security-critical and core functionality.
+**Status:** Complete — 80 tests passing (`cd backend && python -m pytest -q`).
+
+### 1.1 Test Infrastructure
+- [x] Configure pytest-asyncio with proper event loop scope
+- [x] Create shared fixtures: test user (admin), test user (creator), test user (buyer)
+- [x] Create isolated test database (SQLite in-memory or temp file)
+- [x] Add `conftest.py` with proper fixtures (currently unused)
+- [x] Add `pytest.ini` or `pyproject.toml` with test configuration
+
+### 1.2 Authentication Tests
+- [x] Register first user → gets admin role
+- [x] Register second user → gets creator role
+- [x] Login with valid credentials → 200 + cookie set
+- [x] Login with invalid credentials → 401
+- [x] Login rate limiting → 429 after 10 attempts
+- [x] Logout → cookie cleared
+- [x] GET /me without auth → 401
+- [x] GET /me with valid cookie → 200 + user data
+- [x] Password change with correct current password → 200
+- [x] Password change with wrong current password → 400
+- [x] Forgot password → 200 (anti-enumeration)
+- [x] Reset password with valid token → 200
+- [x] Reset password with expired token → 400
+- [x] Reset password with invalid token → 400
+
+### 1.3 RBAC Tests
+- [x] Admin can access all endpoints
+- [x] Creator can read campaigns, tasks, clients
+- [x] Creator can create/update campaigns and tasks
+- [x] Creator cannot create clients (admin only)
+- [x] Creator cannot create payouts (admin only)
+- [x] Buyer can read campaigns, tasks, creators
+- [x] Buyer cannot create/update/delete anything
+- [x] Buyer cannot access devices, automation, integrations
+- [x] Role escalation: PUT /api/auth/me/role → 404 (endpoint removed)
+- [x] Onboarding with role=admin → role stays as-is (not escalated)
+
+### 1.4 Security Tests
+- [x] CORS headers are present on responses
+- [x] Security headers (CSP, X-Frame-Options, etc.) present
+- [x] Rate limiting returns 429 with Retry-After header
+- [x] Credential encryption: stored value != plaintext
+- [x] Credential decryption: round-trips correctly
+- [x] Account deletion: user removed, related data handled
+
+### 1.5 Core CRUD Tests
+- [x] Create campaign with brief → 201
+- [x] Get campaign → includes brief, created_by
+- [x] Update campaign brief → 200, activity logged
+- [x] Create task with description, blocked_reason → 201
+- [x] Update task status to blocked with reason → 200
+- [x] Task filtering: by assigned_to, campaign_id, status, due_date
+- [x] Campaign tasks endpoint returns linked tasks
+- [x] Campaign activity endpoint returns activity log
+- [x] Revenue endpoint returns calculated values (not zeros)
+- [x] Device register → returns token
+- [x] Device heartbeat → updates last_seen_at
+
+### 1.6 Integration Tests
+- [x] Campaign status change → creates integration event
+- [x] Delivery retry endpoint works
+- [x] Webhook delivery with mock endpoint (success)
+- [x] Webhook delivery with 500 → failed status
+
+**Deliverable:** 50+ tests passing, pytest configured in CI-ready state
+
+---
+
+## Phase 2: Alembic Migrations (Database Hygiene)
+
+**Priority:** High  
+**Effort:** 4-6 hours  
+**Goal:** Replace `create_all()` with proper migration-based schema management.
+
+### 2.1 Alembic Setup
+- [ ] Initialize Alembic in `backend/` (alembic.ini, env.py already exist)
+- [ ] Configure env.py for async SQLAlchemy
+- [ ] Set up migration directory structure
+- [ ] Add `apply_migrations()` to lifespan (replace `create_tables()`)
+
+### 2.2 Initial Migration
+- [ ] Generate initial migration from current models
+- [ ] Include all 14 tables
+- [ ] Include all foreign keys
+- [ ] Include all indexes
+- [ ] Test migration on fresh SQLite database
+- [ ] Test migration on existing database (upgrade path)
+
+### 2.3 Migration Workflow
+- [ ] Document migration commands (alembic revision, upgrade, downgrade)
+- [ ] Add migration check to CI (alembic check)
+- [ ] Ensure migrations are idempotent
+
+**Deliverable:** `alembic/versions/0001_initial.py` created and tested
+
+---
+
+## Phase 3: Email Notifications (Quick Win)
+
+**Priority:** Medium  
+**Effort:** 2-3 hours  
+**Goal:** Wire SMTP into password reset and add notification framework.
+
+### 3.1 Password Reset Email
+- [ ] Update forgot-password endpoint to send email via SMTP when configured
+- [ ] Add email template (HTML + plain text)
+- [ ] Fallback to debug logging when SMTP not configured
+- [ ] Test with mock SMTP server
+
+### 3.2 Notification Framework
+- [ ] Create `app/notifications/` module
+- [ ] Add `send_email()` helper using SMTP settings
+- [ ] Add notification templates (password reset, welcome, etc.)
+- [ ] Add notification logging (what was sent, when, to whom)
+
+### 3.3 Configuration
+- [ ] Update .env.example with SMTP settings (already done)
+- [ ] Add email validation in config
+- [ ] Document SMTP setup in README
+
+**Deliverable:** Password reset emails sent via SMTP when configured
+
+---
+
+## Phase 4: File Upload (Client Workspace Foundation)
+
+**Priority:** Medium  
+**Effort:** 4-6 hours  
+**Goal:** Add file upload capability for campaign briefs and deliverables.
+
+### 4.1 Backend
+- [ ] Add `python-multipart` (already in requirements)
+- [ ] Create `app/files/` module (router, service, schemas)
+- [ ] Add `File` model (id, filename, content_type, size, path, entity_type, entity_id, uploaded_by, created_at)
+- [ ] Add `POST /api/files` endpoint (multipart upload)
+- [ ] Add `GET /api/files/{id}` endpoint (download)
+- [ ] Add `DELETE /api/files/{id}` endpoint
+- [ ] Add file size limit (e.g., 10MB)
+- [ ] Add file type validation (allowlist: pdf, docx, xlsx, png, jpg, etc.)
+- [ ] Store files on local disk (configurable directory)
+- [ ] Add `GET /api/campaigns/{id}/files` endpoint
+
+### 4.2 Frontend
+- [ ] Add file upload component (drag-and-drop or file input)
+- [ ] Show uploaded files on campaign detail page
+- [ ] Show file size, type, upload date
+- [ ] Delete file button (admin/creator)
+
+### 4.3 Security
+- [ ] Validate file type by content, not just extension
+- [ ] Sanitize filenames
+- [ ] Prevent path traversal
+- [ ] Rate limit uploads
+
+**Deliverable:** Users can upload and view files attached to campaigns
+
+---
+
+## Phase 5: Search and Filtering
+
+**Priority:** Medium  
+**Effort:** 4-6 hours  
+**Goal:** Add search and filtering across all entities.
+
+### 5.1 Backend
+- [ ] Add `search` query parameter to list endpoints
+- [ ] Implement case-insensitive LIKE search on name/title fields
+- [ ] Add filters: status, priority, date range, assigned_to, creator_id, client_id
+- [ ] Add sort options: created_at, updated_at, name, priority, due_date
+- [ ] Add pagination metadata (total, page, limit, has_next, has_prev)
+
+### 5.2 Frontend
+- [ ] Add search bar to dashboard panes
+- [ ] Add filter dropdowns (status, priority, date range)
+- [ ] Add sort controls
+- [ ] Debounce search input (300ms)
+- [ ] Show "No results found" empty state
+
+### 5.3 Performance
+- [ ] Add database indexes on searchable fields
+- [ ] Limit search results (max 100 per page)
+
+**Deliverable:** Users can search and filter across all entities
+
+---
+
+## Phase 6: WebSocket Real-Time Updates
+
+**Priority:** Medium-Low  
+**Effort:** 6-8 hours  
+**Goal:** Implement real-time updates for device status and notifications.
+
+### 6.1 Backend
+- [ ] Add WebSocket endpoint (`/ws`) in FastAPI
+- [ ] Add connection manager (track connected clients)
+- [ ] Add authentication for WebSocket (cookie-based)
+- [ ] Implement event broadcasting (device status, campaign updates, etc.)
+- [ ] Add heartbeat/ping-pong for connection health
+
+### 6.2 Frontend
+- [ ] Add WebSocket client in JS
+- [ ] Auto-reconnect on disconnect
+- [ ] Update dashboard panes on real-time events
+- [ ] Show connection status indicator
+
+### 6.3 Device Integration
+- [ ] Broadcast device online/offline events
+- [ ] Broadcast device status changes
+- [ ] Update dashboard devices pane in real-time
+
+**Deliverable:** Real-time device status updates on dashboard
+
+---
+
+## Phase 7: Device Control (ADB)
+
+**Priority:** Medium-Low  
+**Effort:** 8-12 hours  
+**Goal:** Implement basic Android device control via ADB.
+
+### 7.1 Backend
+- [ ] Add `adbutils` integration (already in requirements)
+- [ ] Implement device discovery (list connected ADB devices)
+- [ ] Implement screenshot capture
+- [ ] Implement command execution (tap, swipe, type, launch app)
+- [ ] Add command attribution (user, device, timestamp, job, result)
+- [ ] Add command logging (audit trail)
+
+### 7.2 Frontend
+- [ ] Device detail page: show screenshot, status, last seen
+- [ ] Remote control panel: tap, swipe, type, launch app
+- [ ] Command history log
+- [ ] Device health indicators
+
+### 7.3 Security
+- [ ] Device commands require admin role
+- [ ] Commands are logged with full attribution
+- [ ] Rate limit device commands
+- [ ] Validate command parameters
+
+**Deliverable:** Admin can control one Android device remotely
+
+---
+
+## Phase 8: Content Automation Engine
+
+**Priority:** Low  
+**Effort:** 8-12 hours  
+**Goal:** Implement job scheduling and execution.
+
+### 8.1 Backend
+- [ ] Add job scheduler (APScheduler or similar)
+- [ ] Implement job state machine (PENDING → RUNNING → COMPLETED/FAILED/CANCELLED)
+- [ ] Add job execution (run job handler based on type)
+- [ ] Add job retry logic (configurable max retries)
+- [ ] Add job timeout handling
+- [ ] Persist job state across restarts
+
+### 8.2 Frontend
+- [ ] Automation page: list jobs with status
+- [ ] Create job form (name, type, schedule, payload)
+- [ ] Pause/resume/cancel buttons
+- [ ] Job detail page: show logs, status, result
+
+### 8.3 Safety
+- [ ] No anti-detect or evasion features
+- [ ] Use official APIs only
+- [ ] Rate limiting on job execution
+- [ ] Audit log for all job actions
+
+**Deliverable:** Scheduled jobs can be created and executed
+
+---
+
+## Phase 9: Stripe Payment Processing
+
+**Priority:** Low  
+**Effort:** 6-8 hours  
+**Goal:** Implement real Stripe payment processing.
+
+### 9.1 Backend
+- [ ] Add Stripe SDK (already in requirements)
+- [ ] Implement webhook signature verification
+- [ ] Handle `checkout.session.completed` event
+- [ ] Handle `invoice.paid` event
+- [ ] Handle `payment_intent.succeeded` event
+- [ ] Update invoice status on payment
+- [ ] Create payout records on payment
+
+### 9.2 Frontend
+- [ ] Stripe Checkout integration
+- [ ] Payment status display
+- [ ] Invoice payment link
+
+### 9.3 Security
+- [ ] Verify webhook signatures (STRIPE_WEBHOOK_SECRET)
+- [ ] Idempotent event processing
+- [ ] Rate limit webhook endpoint
+
+**Deliverable:** Real payments processed via Stripe
+
+---
+
+## Phase 10: Fanvue & Telegram Integrations
+
+**Priority:** Low  
+**Effort:** 6-8 hours  
+**Goal:** Implement real API calls for Fanvue and Telegram.
+
+### 10.1 Fanvue
+- [ ] Implement Fanvue API client (using stored API key)
+- [ ] Fetch subscriber count
+- [ ] Fetch revenue data
+- [ ] Sync on schedule
+- [ ] Handle API errors and rate limits
+
+### 10.2 Telegram
+- [ ] Implement Telegram Bot API client (using stored bot token)
+- [ ] Send messages to configured chat
+- [ ] Handle API errors
+- [ ] Rate limit messages
+
+### 10.3 Security
+- [ ] Decrypt credentials only when needed
+- [ ] Never log credentials
+- [ ] Rate limit external API calls
+- [ ] Handle credential rotation
+
+**Deliverable:** Real Fanvue stats and Telegram messages
+
+---
+
+## Implementation Order
+
+```
+Phase 1 (Tests) ─────────────────────────────────────┐
+  ↓                                                   │
+Phase 2 (Alembic) ────────────────────────────────────┤
+  ↓                                                   │
+Phase 3 (Email) ──→ Phase 4 (File Upload) ──→ Phase 5 (Search)
+  ↓
+Phase 6 (WebSocket) ──→ Phase 7 (ADB) ──→ Phase 8 (Automation)
+  ↓
+Phase 9 (Stripe) ──→ Phase 10 (Fanvue/Telegram)
+```
+
+## Total Estimated Effort: 52-74 hours
+
+## What Can Be Done Via Code (Summary)
+
+| Category | Items | Code-Friendly? |
+|---|---|---|
+| Tests | 50+ tests | ✅ Yes |
+| Alembic | Initial migration | ✅ Yes |
+| Email | SMTP wiring | ✅ Yes |
+| File upload | Upload endpoint + UI | ✅ Yes |
+| Search/filter | Full-text search | ✅ Yes |
+| WebSocket | Real-time updates | ✅ Yes |
+| ADB | Device control | ✅ Yes (needs device) |
+| Automation | Job scheduler | ✅ Yes |
+| Stripe | Payment processing | ✅ Yes (needs account) |
+| Fanvue/Telegram | API calls | ✅ Yes (needs credentials) |
+| Credential KMS | Key rotation | ⚠️ Needs infrastructure |
+| Accessibility audit | Professional review | ❌ Human |
+| DPA | Legal document | ❌ Legal |
+| Incident response | Organizational | ❌ Human |
+| Sub-processor register | Ongoing maintenance | ❌ Human |
+
+---
+
+## Notes
+
+1. **No framework migration** — keep vanilla JS
+2. **No new dependencies** unless absolutely necessary
+3. **Progressive enhancement** — pages work without JS
+4. **Empty states** — every list has a "no data" message
+5. **Error handling** — every API call has error handling
+6. **Loading states** — show loading indicators during fetch
+7. **Honest labeling** — if a feature is partial, label it
+
+---
+
+*End of plan.*

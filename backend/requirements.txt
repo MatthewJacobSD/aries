@@ -13,3 +13,5 @@ stripe==11.3.0
 adbutils==2.8.0
 alembic==1.14.0
 aiosqlite==0.20.0
+pytest==9.2.0
+pytest-asyncio==1.5.0

@@ -2,7 +2,12 @@ from fastapi import APIRouter, Depends, HTTPException, Query, status
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.auth.policies import require_permission
-from app.automation.schemas import CreateJobRequest, JobLogsResponse, JobResponse
+from app.automation.schemas import (
+    CreateJobRequest,
+    JobListResponse,
+    JobLogsResponse,
+    JobResponse,
+)
 from app.automation.service import (
     cancel_job,
     create_job,
@@ -17,7 +22,7 @@ from app.models.user import User
 router = APIRouter(prefix="/api/automation", tags=["automation"])
 
 
-@router.get("/jobs", response_model=dict)
+@router.get("/jobs", response_model=JobListResponse)
 async def list_all(
     page: int = Query(1, ge=1),
     limit: int = Query(20, ge=1, le=100),

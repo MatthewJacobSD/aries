@@ -31,6 +31,13 @@ class CreatorResponse(BaseModel):
     model_config = {"from_attributes": True}
 
 
+class CreatorListResponse(BaseModel):
+    items: list[CreatorResponse]
+    total: int
+    page: int
+    limit: int
+
+
 class CreatorStatsResponse(BaseModel):
     id: str
     name: str

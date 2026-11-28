@@ -34,6 +34,8 @@ async def get_device_by_token(db: AsyncSession, token: str) -> Device | None:
 
 
 async def register_device(db: AsyncSession, **kwargs) -> tuple[Device, str]:
+    # Devices always start offline; ignore any client-supplied status.
+    kwargs.pop("status", None)
     raw_token = secrets.token_urlsafe(32)
     token_hash = hashlib.sha256(raw_token.encode()).hexdigest()
     device = Device(**kwargs, device_token=token_hash, status="offline")

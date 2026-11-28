@@ -24,5 +24,12 @@ class DeviceResponse(BaseModel):
     model_config = {"from_attributes": True}
 
 
+class DeviceListResponse(BaseModel):
+    items: list[DeviceResponse]
+    total: int
+    page: int
+    limit: int
+
+
 class DeviceLogsResponse(BaseModel):
     logs: list[dict]
