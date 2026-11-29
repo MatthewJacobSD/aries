@@ -376,6 +376,9 @@ h2.display {
   gap: 0.8rem;
   margin-top: 1.7rem;
 }
+.return-home-wrap {
+  padding: 0 7vw 2rem;
+}
 .return-home {
   display: inline-flex;
   align-items: center;
