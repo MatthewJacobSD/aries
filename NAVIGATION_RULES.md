@@ -1,0 +1,316 @@
+# Aries – Navigation Rules and Access Specification
+
+**Document:** `NAVIGATION_RULES.md`
+**Scope:** Public website, authentication navigation and dashboard navigation
+**Status:** Project-wide implementation rule
+
+---
+
+## 1. Core navigation principles
+
+All Aries pages and dashboard components must follow these rules:
+
+1. Navigation must remain consistent across the website.
+2. Public navigation and authenticated navigation must reflect the user's actual session state.
+3. Authentication-dependent links must never be displayed incorrectly.
+4. Dashboard pane navigation must use buttons, not ordinary page links.
+5. Navigation visibility must respect the user's assigned role.
+6. Hiding a navigation item is not a security measure. Backend authorization must independently protect restricted resources.
+7. Navigation destinations must use the existing project filenames and routes.
+8. Do not create duplicate navigation systems or alternative destinations without approval.
+9. Preserve responsive navigation behaviour across desktop, tablet and mobile.
+10. Any changes to navigation must be reflected in this document.
+
+---
+
+## 2. Root navigation
+
+The root navigation is the primary website header.
+
+It must be consistent across every page that uses the site header.
+
+### 2.1 Standard navigation
+
+| Label | Destination | Behaviour |
+|---|---|---|
+| Home | `index.html` | Navigate to homepage |
+| About | `about.html` | Navigate to About page |
+| Auth slot | Dynamic | Depends on authentication state |
+
+The currently active public page must be visually indicated.
+
+### 2.2 Homepage-only navigation
+
+The following navigation items are exclusive to the homepage.
+
+| Label | Destination | Behaviour |
+|---|---|---|
+| Platform | `#platform` | Scroll to homepage section |
+| How it works | `#how` | Scroll to homepage section |
+| Trust | `#trust` | Scroll to homepage section |
+| Partners | `#partners` | Scroll to homepage section |
+| Integrations | `integration.html` | Navigate to page |
+| Tasks | `tasks.html` | Navigate to page |
+| Clients | `clients.html` | Navigate to page |
+| Revenue | `revenue.html` | Navigate to page |
+| Campaigns | `campaigns.html` | Navigate to page |
+
+**Product** is a dropdown trigger, not a navigation link.
+
+It must not navigate to a separate destination when clicked. Its purpose is to open and close its associated dropdown.
+
+Homepage-only navigation must not be copied indiscriminately into every public page header.
+
+`Integrations`, `Tasks`, `Clients`, `Revenue` and `Campaigns` are top-level homepage links. The `Product` dropdown contains only the homepage section anchors (`Platform`, `How it works`, `Trust`, `Partners`).
+
+### 2.3 Guest authentication slot
+
+When no valid authenticated session exists, display:
+
+| Label | Destination | Behaviour |
+|---|---|---|
+| Sign in | `login.html` | Navigate to login |
+
+Do not display authenticated-user navigation items to guests.
+
+### 2.4 Authenticated-user navigation slot
+
+When a valid authenticated session exists, display:
+
+| Label | Destination | Behaviour |
+|---|---|---|
+| Role badge | None | Informational, not clickable |
+| Username | `profile.html` | Open user profile |
+| Dashboard | `dashboard.html` | Open dashboard |
+| Settings | `settings.html` | Open settings |
+| Sign out | `#` | Execute logout handler |
+
+The Sign In link must be hidden for authenticated users.
+
+The role badge must be informational and must not behave like a link.
+
+Sign out must execute the existing authentication logout process, invalidate the session and update the interface.
+
+Do not implement logout as a simple page navigation.
+
+---
+
+## 3. Dashboard navigation
+
+Dashboard navigation is separate from the public root navigation.
+
+It consists of two navigation groups:
+
+1. Dashboard pane navigation.
+2. Workspace navigation links.
+
+These groups must remain logically distinct.
+
+### 3.1 Dashboard pane buttons
+
+Dashboard pane buttons switch the active dashboard view without navigating to a separate HTML page.
+
+They must be implemented as buttons.
+
+| Label | Pane identifier | Minimum role |
+|---|---|---|
+| Overview | `overview` | All roles |
+| Revenue | `revenue` | Creator |
+| Creators | `creators` | Admin |
+| Campaigns | `campaigns` | Creator |
+| Tasks | `tasks` | Creator |
+| Clients | `clients` | Admin |
+| Devices | `devices` | Creator |
+| Automation | `automation` | Admin |
+| Integrations | `integrations` | Admin |
+| Settings | `settings` | Creator |
+
+Requirements:
+
+- Use the exact pane identifiers listed above.
+- Switching panes must not trigger a full-page navigation.
+- The active pane must be visually identifiable.
+- Only display panes permitted by the user's role.
+- Preserve the existing dashboard state-management architecture.
+- Do not duplicate pane identifiers or introduce inconsistent naming.
+
+### 3.2 Workspace links
+
+Workspace links navigate to separate HTML pages.
+
+| Label | Destination | Minimum role |
+|---|---|---|
+| Home | `index.html` | All roles |
+| Profile | `profile.html` | Creator |
+| Desk Room | `desk.html` | All roles |
+| Settings | `settings.html` | Creator |
+| Invoices | `invoices.html` | Admin |
+| Payouts | `payouts.html` | Admin |
+
+Requirements:
+
+- Workspace links must navigate to their specified destinations.
+- Role restrictions must be applied before displaying restricted links.
+- The active workspace destination should be visually identifiable where appropriate.
+- Do not confuse workspace links with dashboard pane buttons.
+
+---
+
+## 4. Role-based navigation
+
+Navigation visibility is determined by the user's authenticated role.
+
+### 4.1 Role visibility
+
+| Role | Permitted navigation |
+|---|---|
+| All roles | Overview, Home, Desk Room |
+| Creator | Overview, Revenue, Campaigns, Tasks, Devices, Settings, Profile, Desk Room, Home |
+| Admin | Overview, Revenue, Creators, Campaigns, Tasks, Clients, Devices, Automation, Integrations, Settings, Profile, Invoices, Payouts, Home, Desk Room |
+
+The role table above follows the minimum-role definitions in the navigation tables. Admin inherits every Creator row and adds the Admin-only rows.
+
+### 4.2 Implementation requirements
+
+- `dashboard.js` is responsible for applying dashboard role-based navigation visibility, following the existing architecture.
+- Do not display navigation items above the authenticated user's assigned role.
+- Do not infer roles from usernames, page URLs or frontend-only flags.
+- Use the authenticated user's actual role from the existing authentication system.
+- If the role cannot be verified, do not expose restricted navigation.
+- The backend must enforce the same authorization restrictions independently.
+
+### 4.3 Role badge
+
+The authenticated root navigation must display the user's role badge.
+
+The badge must reflect the verified role assigned to the authenticated account.
+
+It must not be clickable.
+
+---
+
+## 5. Authentication-aware navigation
+
+All root navigation components must respond to the actual authentication state.
+
+### Guest state
+
+Display:
+- Home
+- About
+- Homepage-only navigation where applicable
+- Sign in
+
+Do not display:
+- Username
+- Role badge
+- Dashboard
+- Authenticated Settings
+- Sign out
+
+### Authenticated state
+
+Display:
+- Home
+- About
+- Homepage-only navigation where applicable
+- Role badge
+- Username
+- Dashboard
+- Settings
+- Sign out
+
+Do not display:
+- Sign in
+
+### Session handling
+
+- Validate the session using the existing backend authentication mechanism.
+- Do not trust local storage or a frontend boolean as proof of authentication.
+- Handle expired sessions.
+- Update navigation after login and logout.
+- Avoid inconsistent navigation between pages.
+- Preserve the existing Google and Facebook OAuth implementations.
+
+---
+
+## 6. Dashboard access protection
+
+The dashboard is a protected area.
+
+Requirements:
+
+1. Guests must not access protected dashboard pages.
+2. Direct navigation to `dashboard.html` must validate authentication.
+3. Refreshing a dashboard page must preserve a valid session.
+4. Expired sessions must be handled correctly.
+5. Unauthenticated users must be redirected to `login.html`.
+6. Where supported, preserve the original requested destination for post-login redirection.
+7. Backend APIs must independently validate authentication and role permissions.
+
+Frontend navigation visibility must never be treated as an access-control mechanism.
+
+---
+
+## 7. Responsive navigation
+
+All navigation must support:
+
+- Desktop
+- Tablet
+- Mobile
+
+Requirements:
+
+- Mobile navigation must have an accessible open/close control.
+- Dropdowns must work on touch devices.
+- Navigation must not overflow the viewport.
+- Navigation must not permanently obstruct dashboard content.
+- Authenticated navigation must remain usable on smaller screens.
+- Interactive controls must have accessible labels and keyboard support.
+- Active navigation states must remain identifiable.
+
+---
+
+## 8. Development rules for OpenCode
+
+Before modifying navigation:
+
+1. Read this document.
+2. Inspect the existing HTML navigation structures.
+3. Inspect the existing authentication/session implementation.
+4. Inspect `dashboard.js` and the existing role handling.
+5. Identify shared headers and duplicated navigation components.
+6. Verify all destinations exist before linking to them.
+7. Preserve existing authentication and OAuth behaviour.
+
+When implementing navigation changes:
+
+- Follow this specification.
+- Reuse existing components and styles.
+- Avoid duplicate authentication checks.
+- Do not invent additional roles or destinations.
+- Do not silently change page filenames.
+- Do not convert dashboard pane buttons into page links.
+- Do not convert ordinary workspace links into pane buttons.
+- Update this specification only when a navigation change has been explicitly approved.
+
+### Final verification
+
+After implementation, verify:
+
+- Guest navigation.
+- Authenticated navigation.
+- Creator navigation.
+- Admin navigation.
+- Sign-in and sign-out transitions.
+- Direct dashboard access.
+- Role-based visibility.
+- Mobile navigation.
+- All navigation destinations.
+
+Report any missing pages, inconsistent destinations, unsupported roles or backend authorization gaps instead of silently working around them.
+
+---
+
+**This document is the authoritative navigation specification for Aries.**

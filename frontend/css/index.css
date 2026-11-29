@@ -190,6 +190,14 @@ nav.primary a:hover::after {
   transform: scaleX(1);
   transform-origin: left;
 }
+nav.primary a[aria-current="page"] {
+  opacity: 1;
+  color: var(--gold);
+}
+nav.primary a[aria-current="page"]::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
 
 /* ------------------------[Role Badge]------------------------ */
 .role-badge {
