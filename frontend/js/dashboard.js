@@ -490,4 +490,12 @@
       if (window.innerWidth <= 800) {closeMobileMenu();}
     });
   });
+
+  window.addEventListener("resize", () => {
+    if (window.innerWidth > 800 && dashSide?.classList.contains("open")) {closeMobileMenu();}
+  });
+
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && dashSide?.classList.contains("open")) {closeMobileMenu();}
+  });
 })();

@@ -31,6 +31,7 @@
         <a href="dashboard.html" aria-current="page">Dashboard</a>
         <a href="settings.html" data-min-role="creator">Settings</a>
         <a href="profile.html" data-min-role="creator">Profile</a>
+        <a href="desk.html">Desk Room</a>
         <a href="invoices.html" data-min-role="admin">Invoices</a>
         <a href="payouts.html" data-min-role="admin">Payouts</a>
         <span id="authSlot"></span>
@@ -57,6 +58,7 @@
           <nav class="dash-nav-secondary" aria-label="Workspace links">
             <a href="index.html">Home</a>
             <a href="profile.html" data-min-role="creator">Profile</a>
+            <a href="desk.html">Desk Room</a>
             <a href="settings.html" data-min-role="creator">Settings</a>
             <a href="invoices.html" data-min-role="admin">Invoices</a>
             <a href="payouts.html" data-min-role="admin">Payouts</a>
@@ -69,7 +71,7 @@
           </div>
 
           <div class="pane on" id="pane-overview">
-            <p class="subhead">Cash, work in flight, and rooms that need a reply.</p>
+            <p class="subhead">Cash, work in flight, and recent activity.</p>
             <div class="empty-state" id="overview-empty">
               <div class="empty-state-icon">
                 <svg viewBox="0 0 24 24">
@@ -82,22 +84,24 @@
             </div>
             <div class="filled" id="overview-filled" style="display: none">
               <div class="metrics" id="overview-metrics"></div>
-              <table class="ledger">
-                <thead>
-                  <tr>
-                    <th>Area</th>
-                    <th>Activity</th>
-                    <th>Status</th>
-                    <th>Value</th>
-                  </tr>
-                </thead>
-                <tbody id="overview-activity"></tbody>
-              </table>
+              <div class="table-wrap" tabindex="0" role="region" aria-label="Recent activity">
+                <table class="ledger">
+                  <thead>
+                    <tr>
+                      <th>Area</th>
+                      <th>Activity</th>
+                      <th>Status</th>
+                      <th>Due</th>
+                    </tr>
+                  </thead>
+                  <tbody id="overview-activity"></tbody>
+                </table>
+              </div>
             </div>
           </div>
 
           <div class="pane" id="pane-revenue">
-            <p class="subhead">Gross, fees, and what is still sitting.</p>
+            <p class="subhead">Gross, fees, and outstanding amounts.</p>
             <div class="empty-state" id="revenue-empty">
               <div class="empty-state-icon">
                 <svg viewBox="0 0 24 24">
@@ -114,7 +118,7 @@
           </div>
 
           <div class="pane" id="pane-creators">
-            <p class="subhead">People on the book.</p>
+            <p class="subhead">Creators and their current status.</p>
             <div class="empty-state" id="creators-empty">
               <div class="empty-state-icon">
                 <svg viewBox="0 0 24 24">
@@ -132,23 +136,25 @@
                 <label><span>Sort</span><select data-control="sort" aria-label="Sort creators"><option value="-created_at">Newest</option><option value="created_at">Oldest</option><option value="name">Name A–Z</option><option value="-name">Name Z–A</option></select></label>
               </div>
               <div class="no-results" id="creators-no-results" hidden>No results found. Try a different search or filter.</div>
-              <table class="ledger">
-                <thead>
-                  <tr>
-                    <th>Creator</th>
-                    <th>Platform</th>
-                    <th>Status</th>
-                    <th>Share</th>
-                  </tr>
-                </thead>
-                <tbody id="creators-list"></tbody>
-              </table>
+              <div class="table-wrap" tabindex="0" role="region" aria-label="Creators">
+                <table class="ledger">
+                  <thead>
+                    <tr>
+                      <th>Creator</th>
+                      <th>Platform</th>
+                      <th>Status</th>
+                      <th>Share</th>
+                    </tr>
+                  </thead>
+                  <tbody id="creators-list"></tbody>
+                </table>
+              </div>
               <div class="list-pager" data-pager="creators" hidden><span data-role="summary" aria-live="polite"></span><div class="pager-actions"><button type="button" data-role="prev">Previous</button><button type="button" data-role="next">Next</button></div></div>
             </div>
           </div>
 
           <div class="pane" id="pane-campaigns">
-            <p class="subhead">Work with a name.</p>
+            <p class="subhead">Campaigns and their current status.</p>
             <div class="empty-state" id="campaigns-empty">
               <div class="empty-state-icon">
                 <svg viewBox="0 0 24 24">
@@ -173,7 +179,7 @@
           </div>
 
           <div class="pane" id="pane-tasks">
-            <p class="subhead">What still needs an owner.</p>
+            <p class="subhead">Tasks with owners, priorities, and due dates.</p>
             <div class="empty-state" id="tasks-empty">
               <div class="empty-state-icon">
                 <svg viewBox="0 0 24 24">
@@ -206,7 +212,7 @@
           </div>
 
           <div class="pane" id="pane-clients">
-            <p class="subhead">Rooms, not inboxes.</p>
+            <p class="subhead">Client records and their current status.</p>
             <div class="empty-state" id="clients-empty">
               <div class="empty-state-icon">
                 <svg viewBox="0 0 24 24">
@@ -247,23 +253,25 @@
                 <label><span>Sort</span><select data-control="sort" aria-label="Sort devices"><option value="-last_seen_at">Recently seen</option><option value="name">Name A–Z</option><option value="-name">Name Z–A</option><option value="status">Status</option></select></label>
               </div>
               <div class="no-results" id="devices-no-results" hidden>No results found. Try a different search or filter.</div>
-              <table class="ledger">
-                <thead>
-                  <tr>
-                    <th>Device</th>
-                    <th>Platform</th>
-                    <th>Status</th>
-                    <th>Last seen</th>
-                  </tr>
-                </thead>
-                <tbody id="devices-list"></tbody>
-              </table>
+              <div class="table-wrap" tabindex="0" role="region" aria-label="Devices">
+                <table class="ledger">
+                  <thead>
+                    <tr>
+                      <th>Device</th>
+                      <th>Platform</th>
+                      <th>Status</th>
+                      <th>Last seen</th>
+                    </tr>
+                  </thead>
+                  <tbody id="devices-list"></tbody>
+                </table>
+              </div>
               <div class="list-pager" data-pager="devices" hidden><span data-role="summary" aria-live="polite"></span><div class="pager-actions"><button type="button" data-role="prev">Previous</button><button type="button" data-role="next">Next</button></div></div>
             </div>
           </div>
 
           <div class="pane" id="pane-integrations">
-            <p class="subhead">Connected services and event delivery.</p>
+            <p class="subhead">Integration records and delivery state.</p>
             <div class="empty-state" id="integrations-empty">
               <div class="empty-state-icon">
                 <svg viewBox="0 0 24 24">

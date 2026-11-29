@@ -93,10 +93,36 @@ body.app header.site {
 
 .subhead {
   max-width: 48rem;
-  margin: -0.4rem 0 1rem;
+  margin: 0 0 var(--space-md);
   color: var(--muted);
-  font-size: 0.78rem;
+  font-size: var(--fs-body);
   line-height: 1.55;
+}
+
+/* One shared header rhythm for all ten dashboard panes. */
+.app-shell .pane {
+  min-width: 0;
+}
+
+.app-shell .pane > .subhead:first-child {
+  padding-bottom: var(--space-sm);
+  border-bottom: 1px solid var(--line);
+}
+
+.app-shell .pane .filled {
+  min-width: 0;
+}
+
+.app-shell .pane .filled > * {
+  max-width: 100%;
+}
+
+.dash-top > div {
+  min-width: 0;
+}
+
+.dash-top h3 {
+  overflow-wrap: anywhere;
 }
 
 /**------------------------[Queue]--------------------**/
@@ -141,6 +167,7 @@ body.app header.site {
 .queue-item b {
   min-width: 0;
   font-weight: 500;
+  overflow-wrap: anywhere;
 }
 
 .queue-item b a {
@@ -148,8 +175,10 @@ body.app header.site {
 }
 
 .queue-item span {
-  flex-shrink: 0;
+  min-width: 0;
   color: var(--muted);
+  overflow-wrap: anywhere;
+  text-align: right;
 }
 
 .badge {
@@ -337,10 +366,12 @@ body.app[data-desk="demo"] .empty-state {
 
 .app-shell .metric strong {
   display: block;
-  font-family: "Cormorant Garamond", serif;
+  font-family: var(--font-display);
   font-size: 1.8rem;
   font-weight: 400;
   line-height: 1;
+  white-space: normal;
+  overflow-wrap: anywhere;
 }
 
 /**------------------------[Dashboard ledger]--------------------**/
@@ -364,6 +395,22 @@ body.app[data-desk="demo"] .empty-state {
   padding-right: 0;
 }
 
+/* Tables scroll inside a labelled region instead of stretching the pane. */
+.app-shell .table-wrap {
+  max-width: 100%;
+  border: 1px solid var(--line);
+  scrollbar-width: thin;
+}
+
+.app-shell .table-wrap:focus-visible {
+  outline: 2px solid var(--gold-line);
+  outline-offset: 2px;
+}
+
+.app-shell .table-wrap table.ledger {
+  min-width: 32rem;
+}
+
 /**------------------------[Dashboard chat]--------------------**/
 
 .app-shell .dash-chat {
@@ -380,6 +427,12 @@ body.app[data-desk="demo"] .empty-state {
 
 .app-shell .composer {
   flex-shrink: 0;
+}
+
+.app-shell .dash-chat > #deskSupport {
+  flex: 1;
+  min-height: 0;
+  padding: var(--space-sm);
 }
 
 /**------------------------[Automated support]--------------------**/
@@ -544,6 +597,15 @@ body.app[data-desk="demo"] .empty-state {
     overflow: visible;
   }
 
+  .app-shell .metrics {
+    grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
+  }
+
+  .dash-top h3 {
+    white-space: normal;
+  }
+
   .app-shell .dash-chat {
     min-height: 320px;
   }
@@ -567,6 +629,15 @@ body.app[data-desk="demo"] .empty-state {
     align-items: flex-start;
     flex-direction: column;
   }
+
+  .dash-top .live-dot {
+    max-width: 100%;
+    white-space: normal;
+  }
+
+  .list-toolbar label {
+    flex-basis: 12rem;
+  }
 }
 
 @media (max-width: 560px) {
@@ -578,16 +649,33 @@ body.app[data-desk="demo"] .empty-state {
     grid-template-columns: 1fr;
   }
 
+  .list-toolbar label {
+    flex-basis: 100%;
+  }
+
+  .list-toolbar input,
+  .list-toolbar select {
+    min-height: 44px;
+  }
+
+  .empty-state {
+    padding: var(--space-md);
+  }
+
   .queue-item {
     align-items: flex-start;
     flex-direction: column;
     gap: 0.35rem;
   }
 
-  .app-shell table.ledger {
-    display: block;
-    overflow-x: auto;
-    white-space: nowrap;
+  .queue-item span {
+    text-align: left;
+  }
+
+  .app-shell .table-wrap table.ledger {
+    display: table;
+    min-width: 32rem;
+    white-space: normal;
   }
 }
 
@@ -595,7 +683,11 @@ body.app[data-desk="demo"] .empty-state {
 
 @media (prefers-reduced-motion: reduce) {
   .app-shell .dash-nav button,
-  .queue-item {
+  .queue-item,
+  .task-filter-btn,
+  .pager-actions button,
+  .support-close,
+  .support-quick button {
     transition: none;
   }
   .queue-item {
@@ -735,7 +827,10 @@ body.app[data-desk="demo"] .empty-state {
     padding: 1.5rem;
   }
   .app-shell .pane {
-    padding: 2rem;
+    padding: 0;
+  }
+  .app-shell .metrics {
+    grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
   }
   .metric {
     padding: 1.5rem;
@@ -763,42 +858,22 @@ body.app[data-desk="demo"] .empty-state {
   }
 }
 
-/* ------------------------[Responsive: Small Phone (<375px)]------------------------ */
-@media (max-width: 374px) {
+/* ------------------------[Responsive: Small Phone (<=400px)]------------------------ */
+@media (max-width: 400px) {
   .app-shell {
     padding: 3.8rem 0.5rem 0.5rem;
   }
   .app-shell .dash {
-    grid-template-columns: 1fr;
     gap: 0.5rem;
   }
   .app-shell .dash-side {
-    position: fixed;
-    bottom: 0;
-    left: 0;
-    right: 0;
-    top: auto;
-    z-index: 50;
-    flex-direction: row;
-    overflow-x: auto;
-    padding: 0.5rem;
-    border-right: none;
-    border-top: 1px solid var(--line);
-  }
-  .app-shell .dash-side .dash-nav {
-    display: flex;
-    flex-direction: row;
-    gap: 0.25rem;
-  }
-  .app-shell .dash-side .dash-nav button {
-    flex-shrink: 0;
-    font-size: 0.55rem;
-    padding: 0.4rem 0.6rem;
+    width: min(260px, 90vw);
+    padding: 3.8rem 0.75rem 0.75rem;
   }
   .app-shell .dash-main {
-    padding-bottom: 4rem;
+    padding: 0.75rem;
   }
-  .app-shell .dash-chat {
+  body.app .dash-chat {
     display: none;
   }
   .metric {
@@ -818,8 +893,8 @@ body.app[data-desk="demo"] .empty-state {
   }
 }
 
-/* ------------------------[Responsive: Tablet (768-1024px)]------------------------ */
-@media (min-width: 768px) and (max-width: 1024px) {
+/* ------------------------[Responsive: Tablet (801-1080px)]------------------------ */
+@media (min-width: 801px) and (max-width: 1080px) {
   .app-shell {
     padding: 4.2rem 0.75rem 0.75rem;
   }
@@ -827,7 +902,19 @@ body.app[data-desk="demo"] .empty-state {
     grid-template-columns: 180px minmax(0, 1fr);
     gap: 0.75rem;
   }
-  .app-shell .dash-chat {
+  .app-shell .dash-side {
+    position: relative;
+    transform: none;
+    padding: 1rem 0.75rem;
+  }
+  .app-shell .dash-nav {
+    grid-template-columns: 1fr;
+  }
+  .app-shell .dash-nav button {
+    font-size: 0.72rem;
+    padding: 0.6rem 0.55rem;
+  }
+  body.app .dash-chat {
     display: none;
   }
   .app-shell .dash-main {
@@ -842,6 +929,10 @@ body.app[data-desk="demo"] .empty-state {
     padding: 0.75rem;
   }
   .queue-item {
+    min-height: 44px;
+  }
+  .list-toolbar input,
+  .list-toolbar select {
     min-height: 44px;
   }
   .cta, button {
