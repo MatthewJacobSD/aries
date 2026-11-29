@@ -701,6 +701,9 @@ Current rewrites:
 | `/api` | `https://aries-production-a963b479.up.railway.app/api` |
 | `/ws` | `https://aries-production-a963b479.up.railway.app/ws` |
 
+The backend Dockerfile starts Uvicorn on `${PORT:-8000}`: Railway injects
+`PORT` for its health checks, while local Docker runs keep port 8000.
+
 Deployment checklist:
 
 1. Set Railway `APP_URL=https://aries-frontend-eight.vercel.app` (no trailing

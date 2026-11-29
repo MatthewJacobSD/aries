@@ -18,7 +18,7 @@ logger = logging.getLogger(__name__)
 LEGACY_SCHEMA_REVISION = "3f60114d7440"
 
 database_url = settings.async_database_url
-engine = create_async_engine(database_url, echo=settings.DEBUG)
+engine = create_async_engine(database_url, echo=settings.DEBUG, pool_pre_ping=True)
 
 
 # Enable foreign key enforcement for SQLite
