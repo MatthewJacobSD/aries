@@ -143,6 +143,10 @@
     }
   };
 
+  // A mounted panel must start closed even though .support-panel is a flex
+  // container; without this reset, CSS precedence could leave it visible.
+  toggleChat(false);
+
   openBtn?.addEventListener("click", () => toggleChat(!panel.classList.contains("open")));
   if (compactQuery.addEventListener) {
     compactQuery.addEventListener("change", updateScrollLock);

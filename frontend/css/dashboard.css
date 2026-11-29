@@ -574,16 +574,25 @@ body.app[data-desk="demo"] .empty-state {
   text-transform: uppercase;
 }
 
-.live-panel.support-panel {
-  padding: 0.85rem;
-}
-
-.support-panel {
+.support-panel:not(.live-panel) {
   display: flex;
   flex-direction: column;
   gap: var(--space-sm);
   min-height: 0;
   height: 100%;
+}
+
+.live-panel.support-panel {
+  display: none;
+  padding: 0.85rem;
+}
+
+.live-panel.support-panel.open {
+  display: flex;
+}
+
+.live-panel.support-panel[aria-hidden="true"] {
+  display: none;
 }
 
 .support-head {
