@@ -233,6 +233,41 @@ class TestEnvironmentWiring:
         assert s.is_production is False
         assert s.DEBUG is True
 
+    def test_async_database_url_normalizes_plain_postgres_schemes(self):
+        from app.config import Settings
+
+        for raw, expected in (
+            (
+                "postgresql://aries:pass@host:5432/aries",
+                "postgresql+asyncpg://aries:pass@host:5432/aries",
+            ),
+            (
+                "postgres://aries:pass@host:5432/aries",
+                "postgresql+asyncpg://aries:pass@host:5432/aries",
+            ),
+        ):
+            s = Settings(
+                _env_file=None,
+                SECRET_KEY="test",
+                DATABASE_URL=raw,
+            )
+            assert s.DATABASE_URL == raw
+            assert s.async_database_url == expected
+
+    def test_async_database_url_preserves_explicit_async_and_sqlite(self):
+        from app.config import Settings
+
+        for raw in (
+            "postgresql+asyncpg://aries:pass@host:5432/aries",
+            "sqlite+aiosqlite:///:memory:",
+        ):
+            s = Settings(
+                _env_file=None,
+                SECRET_KEY="test",
+                DATABASE_URL=raw,
+            )
+            assert s.async_database_url == raw
+
     def test_samesite_none_forces_secure_cookie(self):
         from app.config import Settings
 

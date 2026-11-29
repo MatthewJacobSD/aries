@@ -641,10 +641,11 @@ The backend reads `backend/.env` through `pydantic-settings`; copy `.env.example
 and run commands from `backend/` so the file is found. Docker Compose passes the
 same file to the backend container via `env_file`.
 
-- `DATABASE_URL` must use an **async** driver: `postgresql+asyncpg://…` (driver
-  pinned in `requirements.txt`) or `sqlite+aiosqlite:///…` for local work. When
-  the backend runs inside Compose, Postgres is reachable at host `db`, not
-  `localhost`.
+- `DATABASE_URL` must resolve to an **async** driver: `postgresql+asyncpg://…`
+  (driver pinned in `requirements.txt`) or `sqlite+aiosqlite:///…` for local
+  work. Plain Railway `postgresql://…` and `postgres://…` URLs are normalized
+  to `postgresql+asyncpg://…` at runtime and for Alembic. When the backend runs
+  inside Compose, Postgres is reachable at host `db`, not `localhost`.
 - `APP_URL` is the public frontend origin, including the scheme (for example
   `https://your-frontend.example`). It is tried first for CORS, WebSocket
   origins, and OAuth redirect URLs. `APP_URL_LOCAL_DEV` is the local fallback;

@@ -89,6 +89,20 @@ class Settings(BaseSettings):
         return _host_of(self.APP_URL) not in LOCAL_HOSTS
 
     @property
+    def async_database_url(self) -> str:
+        """Return a SQLAlchemy-compatible async database URL.
+
+        Railway supplies a plain `postgresql://` URL, but SQLAlchemy's async
+        engine needs the asyncpg driver. Normalize both common PostgreSQL
+        scheme spellings without changing the configured value itself.
+        """
+        database_url = self.DATABASE_URL
+        for prefix in ("postgresql://", "postgres://"):
+            if database_url.startswith(prefix):
+                return f"postgresql+asyncpg://{database_url[len(prefix):]}"
+        return database_url
+
+    @property
     def app_base_url(self) -> str:
         """Public frontend origin used for OAuth redirects and links."""
         for candidate in (

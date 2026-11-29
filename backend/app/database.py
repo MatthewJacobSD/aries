@@ -17,12 +17,15 @@ logger = logging.getLogger(__name__)
 # are not silently skipped.
 LEGACY_SCHEMA_REVISION = "3f60114d7440"
 
-engine = create_async_engine(settings.DATABASE_URL, echo=settings.DEBUG)
+database_url = settings.async_database_url
+engine = create_async_engine(database_url, echo=settings.DEBUG)
 
 
 # Enable foreign key enforcement for SQLite
 @event.listens_for(engine.sync_engine, "connect")
 def _set_sqlite_pragma(dbapi_connection, connection_record):
+    if engine.dialect.name != "sqlite":
+        return
     cursor = dbapi_connection.cursor()
     cursor.execute("PRAGMA foreign_keys=ON")
     cursor.close()
@@ -58,7 +61,7 @@ async def apply_migrations() -> None:
     """Apply Alembic migrations to the configured database."""
     alembic_ini = Path(__file__).resolve().parents[1] / "alembic.ini"
     config = Config(str(alembic_ini))
-    config.set_main_option("sqlalchemy.url", settings.DATABASE_URL.replace("%", "%%"))
+    config.set_main_option("sqlalchemy.url", database_url.replace("%", "%%"))
 
     async with engine.begin() as conn:
         tables = await conn.run_sync(
