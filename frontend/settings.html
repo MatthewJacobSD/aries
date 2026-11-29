@@ -53,6 +53,7 @@
             <span class="live-dot" id="roleBadge"></span>
           </div>
 
+          <!-- 1. Profile -->
           <section class="settings-section" aria-labelledby="profile-heading">
             <div class="settings-section-head">
               <div>
@@ -70,14 +71,16 @@
               <div class="settings-field">
                 <label for="email">Email</label>
                 <input id="email" name="email" type="email" readonly />
+                <span id="emailVerifiedBadge" class="settings-status" style="margin-top:0.25rem;display:none;">Verified</span>
               </div>
               <p style="font-size:0.72rem;color:rgba(244,239,230,0.5);margin-top:0.25rem;">
-                Email changes require confirmation. Use the "Change email" section below.
+                Email changes require confirmation. Use the Email section below.
               </p>
-              <button class="cta" type="submit" style="margin-top: 0.75rem">Save changes</button>
+              <button class="cta" type="submit" id="saveProfileBtn" style="margin-top: 0.75rem" disabled>Save changes</button>
             </form>
           </section>
 
+          <!-- 2. Security: Email -->
           <section class="settings-section" aria-labelledby="email-change-heading">
             <div class="settings-section-head">
               <div>
@@ -99,6 +102,7 @@
             <div id="emailChangeAlert" class="alert" role="status" style="margin-top: 0.75rem"></div>
           </section>
 
+          <!-- 2. Security: Password -->
           <section class="settings-section" aria-labelledby="password-heading">
             <div class="settings-section-head">
               <div>
@@ -115,12 +119,35 @@
               <div class="settings-field">
                 <label for="newPassword">New password</label>
                 <input id="newPassword" name="new_password" type="password" autocomplete="new-password" />
+                <div id="passwordStrength" style="font-size:0.72rem;margin-top:0.25rem;color:rgba(244,239,230,0.5);"></div>
               </div>
-              <button class="cta" type="submit" style="margin-top: 0.75rem">Change password</button>
+              <div class="settings-field">
+                <label for="confirmPassword">Confirm new password</label>
+                <input id="confirmPassword" name="confirm_password" type="password" autocomplete="new-password" />
+              </div>
+              <button class="cta" type="submit" style="margin-top: 0.75rem">Update password</button>
             </form>
+            <p style="font-size:0.72rem;color:rgba(244,239,230,0.5);margin-top:0.5rem;">
+              Other sessions will be signed out after a successful change.
+            </p>
             <div id="passwordAlert" class="alert" role="status" style="margin-top: 0.75rem"></div>
           </section>
 
+          <!-- 2. Security: Active sessions (teaser) -->
+          <section class="settings-section" aria-labelledby="sessions-heading">
+            <div class="settings-section-head">
+              <div>
+                <span class="kicker">Security</span>
+                <h3 id="sessions-heading">Active sessions</h3>
+              </div>
+              <span class="settings-status" id="sessionsStatus">Coming soon — session management</span>
+            </div>
+            <p style="font-size:0.78rem;color:rgba(244,239,230,0.6);">
+              Session listing and “sign out all other sessions” will be available in a future update.
+            </p>
+          </section>
+
+          <!-- 3. Connected Accounts -->
           <section class="settings-section" aria-labelledby="oauth-heading">
             <div class="settings-section-head">
               <div>
@@ -129,28 +156,74 @@
               </div>
               <span class="settings-status" id="oauthStatus">Loading...</span>
             </div>
-            <button class="cta" type="button" data-oauth-link="google">Link Google</button>
-            <button class="cta" type="button" data-oauth-link="facebook" style="margin-top: 0.5rem;">Link Facebook</button>
+            <div style="display:flex;flex-direction:column;gap:0.5rem;">
+              <div style="display:flex;align-items:center;justify-content:space-between;gap:1rem;">
+                <span>Google</span>
+                <div style="display:flex;align-items:center;gap:0.5rem;">
+                  <span id="googleStatus" class="settings-status">Not linked</span>
+                  <button class="cta" type="button" data-oauth-link="google" style="padding:0.4rem 0.8rem;font-size:0.62rem;">Link Google</button>
+                  <button class="cta" type="button" data-oauth-unlink="google" style="padding:0.4rem 0.8rem;font-size:0.62rem;display:none;">Unlink</button>
+                </div>
+              </div>
+              <div style="display:flex;align-items:center;justify-content:space-between;gap:1rem;">
+                <span>Facebook</span>
+                <div style="display:flex;align-items:center;gap:0.5rem;">
+                  <span id="facebookStatus" class="settings-status">Not linked</span>
+                  <button class="cta" type="button" data-oauth-link="facebook" style="padding:0.4rem 0.8rem;font-size:0.62rem;">Link Facebook</button>
+                </div>
+              </div>
+            </div>
             <p style="font-size:0.72rem;color:rgba(244,239,230,0.5);margin-top:0.5rem;">
-              Google links a verified matching email automatically. Facebook does not expose a
-              verified-email flag, so use these buttons while signed in to link it explicitly.
+              Google links a verified matching email automatically. Facebook sign-in is temporarily
+              unavailable while we finish troubleshooting. You'll see a notice if you try to link it.
             </p>
           </section>
 
-          <section class="settings-section" aria-labelledby="sessions-heading">
+          <!-- 4. Preferences (teaser) -->
+          <section class="settings-section" aria-labelledby="prefs-heading">
             <div class="settings-section-head">
               <div>
-                <span class="kicker">Session</span>
-                <h3 id="sessions-heading">Account actions</h3>
+                <span class="kicker">Preferences</span>
+                <h3 id="prefs-heading">Workspace preferences</h3>
+              </div>
+              <span class="settings-status">More preferences coming soon</span>
+            </div>
+            <p style="font-size:0.78rem;color:rgba(244,239,230,0.6);">
+              Theme (Dark — locked), language, and notification preferences will be available in a future update.
+            </p>
+          </section>
+
+          <!-- 5. Data & Privacy -->
+          <section class="settings-section" aria-labelledby="data-heading">
+            <div class="settings-section-head">
+              <div>
+                <span class="kicker">Data & Privacy</span>
+                <h3 id="data-heading">Your data</h3>
+              </div>
+            </div>
+            <p style="font-size:0.78rem;color:rgba(244,239,230,0.6);">
+              Workspace records and activity logs are retained according to our data retention policy.
+              Accounts can be recovered for 30 days after deletion.
+            </p>
+            <p style="font-size:0.78rem;margin-top:0.5rem;">
+              <a href="data-deletion.html" style="color:var(--gold);">View data deletion policy</a>
+            </p>
+          </section>
+
+          <!-- 6. Danger Zone -->
+          <section class="settings-section" aria-labelledby="danger-heading" style="border:1px solid rgba(229,80,80,0.35);background:rgba(229,80,80,0.04);">
+            <div class="settings-section-head">
+              <div>
+                <span class="kicker" style="color:#e55;">Danger zone</span>
+                <h3 id="danger-heading" style="color:#e55;">Dangerous actions</h3>
               </div>
             </div>
             <button class="cta" type="button" id="signOutBtn" style="border-color: rgba(229, 80, 80, 0.5); color: #e55;">Sign out</button>
             <button class="cta" type="button" id="deleteAccountBtn" style="border-color: rgba(229, 80, 80, 0.5); color: #e55; margin-top: 0.5rem;">Delete account</button>
             <p style="font-size:0.72rem;color:rgba(244,239,230,0.5);margin-top:0.5rem;">
-              Deleting your account removes your user record, password reset tokens, and
-              linked social sign-ins; clears task assignments and your session; but keeps workspace records and
-              activity logs. See the <a href="data-deletion.html">data deletion instructions</a>
-              for details. This action cannot be undone.
+              Deleting your account schedules it for deletion with a 30-day recovery window. Your user record,
+              password-reset tokens, and linked social sign-ins will be removed; task assignments cleared;
+              workspace records and activity logs retained. This cannot be undone after the recovery window closes.
             </p>
           </section>
         </main>
@@ -165,8 +238,7 @@
     <script>
       (function () {
         "use strict";
-        const { showToast, confirmDialog } = window.Aries;
-        const api = window.Aries.api;
+        const { api, showToast, openModal, closeModal } = window.Aries;
 
         const showAlert = (el, type, text) => {
           if (!el) return;
@@ -182,24 +254,32 @@
           document.getElementById("workspaceName").textContent = user.full_name || user.email;
           document.getElementById("roleBadge").textContent = user.role;
           document.getElementById("profileStatus").textContent = "Active";
+          const badge = document.getElementById("emailVerifiedBadge");
+          if (user.email_verified) { badge.style.display = ""; } else { badge.style.display = "none"; }
         };
 
-        document.getElementById("profileForm").addEventListener("submit", async (e) => {
+        // Dirty-state tracking for Save changes button
+        const profileForm = document.getElementById("profileForm");
+        const saveBtn = document.getElementById("saveProfileBtn");
+        const initialName = () => document.getElementById("fullName").value;
+        let baselineName = "";
+        const updateDirty = () => {
+          const dirty = document.getElementById("fullName").value.trim() !== baselineName.trim();
+          saveBtn.disabled = !dirty;
+        };
+        document.getElementById("fullName").addEventListener("input", updateDirty);
+
+        profileForm.addEventListener("submit", async (e) => {
           e.preventDefault();
-          const body = {
-            full_name: document.getElementById("fullName").value.trim(),
-            email: document.getElementById("email").value.trim(),
-          };
+          const body = { full_name: document.getElementById("fullName").value.trim() };
           const submit = e.currentTarget.querySelector('[type="submit"]');
           const originalText = submit?.textContent || "";
           if (submit) {submit.disabled = true; submit.setAttribute("aria-busy", "true"); submit.textContent = "Saving…";}
           try {
             const result = await api("/api/auth/me", { method: "PUT", body: JSON.stringify(body) });
             if (result && result.id) {
-              const session = JSON.parse(localStorage.getItem("aries_session") || "{}");
-              session.name = body.full_name;
-              session.email = body.email;
-              localStorage.setItem("aries_session", JSON.stringify(session));
+              baselineName = result.full_name || "";
+              updateDirty();
               document.getElementById("profileStatus").textContent = "Saved";
               setTimeout(() => { document.getElementById("profileStatus").textContent = "Active"; }, 2000);
               showToast("ok", "Profile saved", "Your profile details were updated.");
@@ -210,47 +290,20 @@
             showToast("err", "Profile not saved", err.message || "Please try again.");
           } finally {
             if (submit) {submit.disabled = false; submit.removeAttribute("aria-busy"); submit.textContent = originalText;}
+            updateDirty();
           }
         });
 
-        document.getElementById("passwordForm").addEventListener("submit", async (e) => {
-          e.preventDefault();
-          const alertBox = document.getElementById("passwordAlert");
-          const current = document.getElementById("currentPassword").value;
-          const newPwd = document.getElementById("newPassword").value;
-          if (newPwd.length < 8) {
-            showAlert(alertBox, "err", "Password must be at least 8 characters.");
-            return;
-          }
-          const submit = e.currentTarget.querySelector('[type="submit"]');
-          const originalText = submit?.textContent || "";
-          if (submit) {submit.disabled = true; submit.setAttribute("aria-busy", "true"); submit.textContent = "Changing…";}
-          try {
-            const result = await api("/api/auth/change-password", {
-              method: "POST",
-              body: JSON.stringify({ current_password: current, new_password: newPwd }),
-            });
-            if (result && result.message) {
-              showAlert(alertBox, "ok", "Password changed.");
-              showToast("ok", "Password changed", "Use the new password next time you sign in.");
-              document.getElementById("currentPassword").value = "";
-              document.getElementById("newPassword").value = "";
-            } else {
-              showAlert(alertBox, "err", "Failed to change password.");
-            }
-          } catch (err) {
-            showAlert(alertBox, "err", err.message || "Failed to change password.");
-          } finally {
-            if (submit) {submit.disabled = false; submit.removeAttribute("aria-busy"); submit.textContent = originalText;}
-          }
-        });
+        // Set baseline after load
+        const origLoad = loadProfile;
+        const wrappedLoad = async () => { await origLoad(); baselineName = document.getElementById("fullName").value; updateDirty(); };
+        wrappedLoad();
 
-        const emailChangeAlert = document.getElementById("emailChangeAlert");
         document.getElementById("emailChangeForm").addEventListener("submit", async (e) => {
           e.preventDefault();
+          const alertBox = document.getElementById("emailChangeAlert");
           const newEmail = document.getElementById("newEmail").value.trim();
           const currentPassword = document.getElementById("emailCurrentPassword").value;
-          const alertBox = emailChangeAlert;
           const submit = e.currentTarget.querySelector('[type="submit"]');
           const originalText = submit?.textContent || "";
           if (submit) {submit.disabled = true; submit.setAttribute("aria-busy", "true"); submit.textContent = "Requesting…";}
@@ -274,6 +327,61 @@
           }
         });
 
+        // Password strength
+        const strengthEl = document.getElementById("passwordStrength");
+        document.getElementById("newPassword").addEventListener("input", (e) => {
+          const v = e.target.value;
+          let score = 0;
+          if (v.length >= 8) score++;
+          if (/[A-Z]/.test(v)) score++;
+          if (/[a-z]/.test(v)) score++;
+          if (/[0-9]/.test(v)) score++;
+          if (/[^A-Za-z0-9]/.test(v)) score++;
+          const labels = ["Too weak", "Weak", "Fair", "Good", "Strong"];
+          const colors = ["#e55", "#e55", "#d8b878", "#7bc96f", "#7bc96f"];
+          strengthEl.textContent = v ? (labels[score - 1] || "Too weak") : "";
+          strengthEl.style.color = v ? (colors[score - 1] || "#e55") : "rgba(244,239,230,0.5)";
+        });
+
+        document.getElementById("passwordForm").addEventListener("submit", async (e) => {
+          e.preventDefault();
+          const alertBox = document.getElementById("passwordAlert");
+          const current = document.getElementById("currentPassword").value;
+          const newPwd = document.getElementById("newPassword").value;
+          const confirmPwd = document.getElementById("confirmPassword").value;
+          if (newPwd.length < 8) {
+            showAlert(alertBox, "err", "Password must be at least 8 characters.");
+            return;
+          }
+          if (newPwd !== confirmPwd) {
+            showAlert(alertBox, "err", "Passwords do not match.");
+            return;
+          }
+          const submit = e.currentTarget.querySelector('[type="submit"]');
+          const originalText = submit?.textContent || "";
+          if (submit) {submit.disabled = true; submit.setAttribute("aria-busy", "true"); submit.textContent = "Changing…";}
+          try {
+            const result = await api("/api/auth/change-password", {
+              method: "POST",
+              body: JSON.stringify({ current_password: current, new_password: newPwd }),
+            });
+            if (result && result.message) {
+              showAlert(alertBox, "ok", "Password changed.");
+              showToast("ok", "Password changed", "Use the new password next time you sign in.");
+              document.getElementById("currentPassword").value = "";
+              document.getElementById("newPassword").value = "";
+              document.getElementById("confirmPassword").value = "";
+              document.getElementById("passwordStrength").textContent = "";
+            } else {
+              showAlert(alertBox, "err", "Failed to change password.");
+            }
+          } catch (err) {
+            showAlert(alertBox, "err", err.message || "Failed to change password.");
+          } finally {
+            if (submit) {submit.disabled = false; submit.removeAttribute("aria-busy"); submit.textContent = originalText;}
+          }
+        });
+
         const loadLinkedProviders = async () => {
           const data = await api("/api/auth/oauth/links");
           if (!data || !Array.isArray(data.linked)) {return;}
@@ -286,12 +394,25 @@
             const linked = data.linked.includes(provider);
             btn.textContent = linked ? `${labels[provider] || provider} linked` : `Link ${labels[provider] || provider}`;
             btn.disabled = linked;
+            // Show unlink for google if linked
+            const unlinkBtn = document.querySelector(`[data-oauth-unlink="${provider}"]`);
+            if (unlinkBtn) { unlinkBtn.style.display = linked ? "" : "none"; }
           });
         };
 
         document.querySelectorAll("[data-oauth-link]").forEach((btn) => {
           btn.addEventListener("click", () => {
             const provider = btn.getAttribute("data-oauth-link");
+            if (provider === "facebook") {
+              const message = "Facebook sign-in is temporarily unavailable while we finish troubleshooting. You'll see a notice if you try to link it.";
+              // reuse the global modal helper if present
+              if (window.Aries && typeof window.Aries.confirmDialog === "function") {
+                window.Aries.confirmDialog("Facebook sign-in", message, { confirmLabel: "OK", cancelLabel: "Close" });
+              } else {
+                showToast("err", "Facebook sign-in", message);
+              }
+              return;
+            }
             window.location.assign(`${window.Aries.API_URL}/api/auth/oauth/${provider}?link=1`);
           });
         });
@@ -310,32 +431,35 @@
         });
 
         document.getElementById("deleteAccountBtn").addEventListener("click", async () => {
-          const confirmed = await confirmDialog(
-            "Delete your account?",
-            "Your account will be scheduled for deletion with a 30-day recovery window. Your user record, reset tokens, and linked social sign-ins will be removed; task assignments cleared; workspace records kept. You can recover within 30 days via the email sent to you.",
-            { confirmLabel: "Schedule deletion", danger: true }
-          );
-          if (!confirmed) {return;}
+          const password = prompt("Enter your current password to confirm deletion:");
+          if (password === null) {return;}
+          const confirmation = prompt('Type "DELETE" to confirm account deletion:');
+          if (confirmation !== "DELETE") {
+            showToast("err", "Account not deleted", "Confirmation did not match.");
+            return;
+          }
           try {
-            const res = await fetch(`${window.Aries.API_URL}/api/auth/me`, {
-              method: "DELETE",
+            const res = await fetch(`${window.Aries.API_URL}/api/auth/account/delete/request`, {
+              method: "POST",
               credentials: "include",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({ password, confirmation: "DELETE" }),
             });
             if (res.ok) {
-              showToast("ok", "Account deleted", "Signing you out…");
+              showToast("ok", "Account scheduled for deletion", "Signing you out…");
               window.AriesSession.signOut();
             } else {
-              showToast("err", "Account not deleted", "Please try again.");
+              const data = await res.json().catch(() => ({}));
+              showToast("err", "Account not deleted", data.detail || "Please try again.");
             }
           } catch {
             showToast("err", "Account not deleted", "Network error. Please try again.");
           }
         });
 
-        loadProfile();
         loadLinkedProviders();
       })();
     </script>
-      <script src="js/cookie-consent.js"></script>
+    <script src="js/cookie-consent.js"></script>
   </body>
 </html>
