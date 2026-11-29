@@ -66,6 +66,28 @@ class ForgotPasswordRequest(BaseModel):
     email: EmailStr
 
 
+class EmailChangeRequest(BaseModel):
+    new_email: EmailStr
+    current_password: str
+
+
+class EmailChangeConfirmRequest(BaseModel):
+    token: str
+
+
+class DeleteAccountRequest(BaseModel):
+    password: str
+    confirmation: str
+
+
+class AccountRecoverRequest(BaseModel):
+    email: EmailStr
+
+
+class AccountRecoverConfirmRequest(BaseModel):
+    token: str
+
+
 class ResetPasswordRequest(BaseModel):
     token: str
     new_password: str

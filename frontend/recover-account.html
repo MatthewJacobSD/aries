@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Recover account — Aries</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600&family=Inter:wght@300;400;500&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/aries.css" />
+  </head>
+  <body>
+    <a href="#main" class="skip-to-content" style="position:absolute;left:-9999px;top:0;z-index:9999;padding:0.5rem 1rem;background:#d6b36a;color:#0c0b09;font-size:0.78rem;font-weight:600;text-decoration:none;" onfocus="this.style.left='0'" onblur="this.style.left='-9999px'">Skip to content</a>
+    <div class="auth-shell">
+      <aside class="auth-visual">
+        <img src="images/auth-desk.jpg" alt="" />
+        <div class="auth-visual-copy">
+          <a class="logo" href="index.html">Aries</a>
+          <h1>Restore your account.</h1>
+          <p>Recover a deleted account within the 30-day window.</p>
+        </div>
+      </aside>
+      <main id="main" class="auth-panel">
+        <p class="note"><a href="index.html">Return to Home</a></p>
+        <header>
+          <p class="kicker">Account recovery</p>
+          <h2 id="heading">Recover account</h2>
+          <p class="lede" id="lede">Enter the email of the deleted account.</p>
+        </header>
+        <div id="authAlert" class="alert" role="status"></div>
+        <form id="requestForm">
+          <div class="field">
+            <label for="email">Email</label>
+            <input id="email" name="email" type="email" required />
+          </div>
+          <button class="btn" type="submit">Send recovery link</button>
+        </form>
+        <form id="confirmForm" style="display:none;">
+          <div class="field">
+            <label for="token">Recovery token</label>
+            <input id="token" name="token" type="text" required />
+          </div>
+          <button class="btn" type="submit">Restore account</button>
+        </form>
+        <p class="note">Remember your password? <a href="login.html">Sign in</a></p>
+      </main>
+    </div>
+    <div id="toast-region" aria-live="polite" aria-atomic="true" style="position:fixed;top:1rem;right:1rem;z-index:9999;"></div>
+    <script src="js/config.js"></script>
+    <script src="js/core.js"></script>
+    <script src="js/session.js"></script>
+    <script>
+      (function () {
+        "use strict";
+        const API_URL = window.Aries.API_URL;
+        const alertBox = document.getElementById("authAlert");
+        const params = new URLSearchParams(window.location.search);
+        const token = params.get("token");
+        const requestForm = document.getElementById("requestForm");
+        const confirmForm = document.getElementById("confirmForm");
+        if (token) {
+          document.getElementById("heading").textContent = "Restore account";
+          document.getElementById("lede").textContent = "Confirm to restore your account.";
+          requestForm.style.display = "none";
+          confirmForm.style.display = "";
+          document.getElementById("token").value = token;
+          document.getElementById("token").closest(".field").style.display = "none";
+        }
+        requestForm.addEventListener("submit", async (e) => {
+          e.preventDefault();
+          const email = document.getElementById("email").value.trim();
+          const submit = requestForm.querySelector('[type="submit"]');
+          const originalText = submit?.textContent || "";
+          if (submit) {submit.disabled = true; submit.setAttribute("aria-busy", "true"); submit.textContent = "Sending…";}
+          try {
+            const res = await fetch(`${API_URL}/api/auth/account/recover/request`, {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({ email }),
+            });
+            const data = await res.json();
+            alertBox.className = "alert show ok";
+            alertBox.textContent = data.message || "If the account exists, a recovery link has been sent.";
+          } catch {
+            alertBox.className = "alert show err";
+            alertBox.textContent = "Something went wrong. Try again.";
+          } finally {
+            if (submit) {submit.disabled = false; submit.removeAttribute("aria-busy"); submit.textContent = originalText;}
+          }
+        });
+        confirmForm.addEventListener("submit", async (e) => {
+          e.preventDefault();
+          const t = document.getElementById("token").value.trim();
+          const submit = confirmForm.querySelector('[type="submit"]');
+          const originalText = submit?.textContent || "";
+          if (submit) {submit.disabled = true; submit.setAttribute("aria-busy", "true"); submit.textContent = "Restoring…";}
+          try {
+            const res = await fetch(`${API_URL}/api/auth/account/recover/confirm`, {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({ token: t }),
+            });
+            const data = await res.json();
+            if (res.ok) {
+              alertBox.className = "alert show ok";
+              alertBox.textContent = data.message || "Account restored. Sign in.";
+              setTimeout(() => { window.location.href = "login.html"; }, 2000);
+            } else {
+              alertBox.className = "alert show err";
+              alertBox.textContent = data.detail || "Recovery failed.";
+            }
+          } catch {
+            alertBox.className = "alert show err";
+            alertBox.textContent = "Something went wrong. Try again.";
+          } finally {
+            if (submit) {submit.disabled = false; submit.removeAttribute("aria-busy"); submit.textContent = originalText;}
+          }
+        });
+      })();
+    </script>
+    <script src="js/cookie-consent.js"></script>
+  </body>
+</html>

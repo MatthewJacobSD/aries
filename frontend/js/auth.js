@@ -19,6 +19,7 @@
     already_linked: "That provider identity is already linked to another account.",
     link_failed: "Account linking failed. Sign in and try again.",
     conflict: "Account linking could not be completed. Please try again.",
+    facebook_troubleshooting: "Facebook sign-in troubleshooting is still in the making. Please use email and password or Google for now.",
     auth_required: "Sign in before linking a provider.",
     unsupported_provider: "That sign-in provider is not supported.",
   };
@@ -51,11 +52,42 @@
 
   const oauthError = new URLSearchParams(window.location.search).get("oauth_error");
   if (oauthError) {
-    showToast(
-      "err",
-      "Social sign-in failed",
-      OAUTH_ERRORS[oauthError] || "Please try again."
-    );
+    const message = OAUTH_ERRORS[oauthError] || "Please try again.";
+    if (oauthError === "facebook_troubleshooting") {
+      const overlay = document.createElement("div");
+      overlay.className = "modal-overlay aries-confirm-overlay";
+      const box = document.createElement("div");
+      box.className = "modal";
+      const head = document.createElement("div");
+      head.className = "modal-head";
+      const heading = document.createElement("h3");
+      heading.textContent = "Facebook sign-in";
+      const dismiss = document.createElement("button");
+      dismiss.type = "button";
+      dismiss.className = "modal-close";
+      dismiss.setAttribute("aria-label", "Close");
+      dismiss.textContent = "×";
+      head.append(heading, dismiss);
+      const body = document.createElement("p");
+      body.className = "toast-message";
+      body.textContent = message;
+      const actions = document.createElement("div");
+      actions.className = "modal-actions";
+      const ok = document.createElement("button");
+      ok.type = "button";
+      ok.className = "btn";
+      ok.textContent = "OK";
+      actions.append(ok);
+      box.append(head, body, actions);
+      overlay.appendChild(box);
+      document.body.appendChild(overlay);
+      const close = () => overlay.remove();
+      dismiss.addEventListener("click", close);
+      ok.addEventListener("click", close);
+      overlay.addEventListener("click", (e) => { if (e.target === overlay) {close();} });
+    } else {
+      showToast("err", "Social sign-in failed", message);
+    }
   }
 
   /* Login */
@@ -138,7 +170,42 @@
   document.querySelectorAll("[data-provider]").forEach((btn) => {
     btn.addEventListener("click", () => {
       const provider = btn.getAttribute("data-provider");
-      if (provider !== "google" && provider !== "facebook") {return;}
+      if (provider === "facebook") {
+        const message = "Facebook sign-in troubleshooting is still in the making. Please use email and password or Google for now.";
+        const overlay = document.createElement("div");
+        overlay.className = "modal-overlay aries-confirm-overlay";
+        const box = document.createElement("div");
+        box.className = "modal";
+        const head = document.createElement("div");
+        head.className = "modal-head";
+        const heading = document.createElement("h3");
+        heading.textContent = "Facebook sign-in";
+        const dismiss = document.createElement("button");
+        dismiss.type = "button";
+        dismiss.className = "modal-close";
+        dismiss.setAttribute("aria-label", "Close");
+        dismiss.textContent = "×";
+        head.append(heading, dismiss);
+        const body = document.createElement("p");
+        body.className = "toast-message";
+        body.textContent = message;
+        const actions = document.createElement("div");
+        actions.className = "modal-actions";
+        const ok = document.createElement("button");
+        ok.type = "button";
+        ok.className = "btn";
+        ok.textContent = "OK";
+        actions.append(ok);
+        box.append(head, body, actions);
+        overlay.appendChild(box);
+        document.body.appendChild(overlay);
+        const close = () => overlay.remove();
+        dismiss.addEventListener("click", close);
+        ok.addEventListener("click", close);
+        overlay.addEventListener("click", (e) => { if (e.target === overlay) {close();} });
+        return;
+      }
+      if (provider !== "google") {return;}
       const next = safeNext(getParam("next"));
       const suffix = next ? `?next=${encodeURIComponent(next)}` : "";
       window.location.assign(`${window.Aries.API_URL}/api/auth/oauth/${provider}${suffix}`);

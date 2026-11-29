@@ -1,3 +1,4 @@
+import uuid
 from datetime import date, datetime, timedelta, timezone
 
 from fastapi import Response
@@ -31,7 +32,8 @@ def create_access_token(data: dict) -> str:
     expire = datetime.now(timezone.utc) + timedelta(
         minutes=settings.ACCESS_TOKEN_EXPIRE_MINUTES
     )
-    to_encode.update({"exp": expire})
+    jti = str(uuid.uuid4())
+    to_encode.update({"exp": expire, "jti": jti})
     return jwt.encode(to_encode, settings.SECRET_KEY, algorithm=ALGORITHM)
 
 
@@ -86,19 +88,25 @@ async def authenticate_user(db: AsyncSession, email: str, password: str) -> User
     user = await get_user_by_email(db, email)
     if user is None:
         return None
+    if getattr(user, "deleted_at", None) is not None:
+        return None
     if not verify_password(password, user.hashed_password):
         return None
+    user.last_login_at = datetime.now(timezone.utc)
+    await db.commit()
     return user
 
 
-async def delete_user_account(db: AsyncSession, user: User) -> None:
-    """Delete an account and the personal rows directly linked to it.
+async def soft_delete_user(db: AsyncSession, user: User) -> str | None:
+    """Soft-delete an account: set deleted_at, clear assignments, issue recovery token.
 
-    Removes the user row, password reset tokens, and linked OAuth identities,
-    and clears task assignments. Workspace records and the append-only activity
-    log are kept. Historical author/actor IDs are stored as plain strings and become
-    unresolvable once the account no longer exists.
+    Returns the raw recovery token (or None).
     """
+    from datetime import timedelta
+
+    now = datetime.now(timezone.utc)
+    user.deleted_at = now
+    user.deletion_scheduled_at = now + timedelta(days=30)
     await db.execute(
         delete(PasswordResetToken).where(PasswordResetToken.user_id == user.id)
     )
@@ -108,8 +116,20 @@ async def delete_user_account(db: AsyncSession, user: User) -> None:
     await db.execute(
         update(Task).where(Task.assigned_to == user.id).values(assigned_to=None)
     )
-    await db.delete(user)
     await db.commit()
+
+    try:
+        from app.auth.tokens import issue_token
+
+        raw = await issue_token("account_recovery", str(user.id), timedelta(days=7))
+        return raw
+    except Exception:
+        return None
+
+
+async def delete_user_account(db: AsyncSession, user: User) -> None:
+    """Backward-compatible soft delete."""
+    await soft_delete_user(db, user)
 
 
 async def list_users(

@@ -69,10 +69,34 @@
               </div>
               <div class="settings-field">
                 <label for="email">Email</label>
-                <input id="email" name="email" type="email" />
+                <input id="email" name="email" type="email" readonly />
               </div>
+              <p style="font-size:0.72rem;color:rgba(244,239,230,0.5);margin-top:0.25rem;">
+                Email changes require confirmation. Use the "Change email" section below.
+              </p>
               <button class="cta" type="submit" style="margin-top: 0.75rem">Save changes</button>
             </form>
+          </section>
+
+          <section class="settings-section" aria-labelledby="email-change-heading">
+            <div class="settings-section-head">
+              <div>
+                <span class="kicker">Security</span>
+                <h3 id="email-change-heading">Change email</h3>
+              </div>
+            </div>
+            <form id="emailChangeForm">
+              <div class="settings-field">
+                <label for="newEmail">New email</label>
+                <input id="newEmail" name="new_email" type="email" />
+              </div>
+              <div class="settings-field">
+                <label for="emailCurrentPassword">Current password</label>
+                <input id="emailCurrentPassword" name="current_password" type="password" autocomplete="current-password" />
+              </div>
+              <button class="cta" type="submit" style="margin-top: 0.75rem">Request email change</button>
+            </form>
+            <div id="emailChangeAlert" class="alert" role="status" style="margin-top: 0.75rem"></div>
           </section>
 
           <section class="settings-section" aria-labelledby="password-heading">
@@ -221,6 +245,35 @@
           }
         });
 
+        const emailChangeAlert = document.getElementById("emailChangeAlert");
+        document.getElementById("emailChangeForm").addEventListener("submit", async (e) => {
+          e.preventDefault();
+          const newEmail = document.getElementById("newEmail").value.trim();
+          const currentPassword = document.getElementById("emailCurrentPassword").value;
+          const alertBox = emailChangeAlert;
+          const submit = e.currentTarget.querySelector('[type="submit"]');
+          const originalText = submit?.textContent || "";
+          if (submit) {submit.disabled = true; submit.setAttribute("aria-busy", "true"); submit.textContent = "Requesting…";}
+          try {
+            const result = await api("/api/auth/email-change/request", {
+              method: "POST",
+              body: JSON.stringify({ new_email: newEmail, current_password: currentPassword }),
+            });
+            if (result && result.message) {
+              showAlert(alertBox, "ok", "Check the new address for a confirmation link.");
+              showToast("ok", "Email change requested", "Confirm via the new address.");
+              document.getElementById("newEmail").value = "";
+              document.getElementById("emailCurrentPassword").value = "";
+            } else {
+              showAlert(alertBox, "err", "Failed to request email change.");
+            }
+          } catch (err) {
+            showAlert(alertBox, "err", err.message || "Failed to request email change.");
+          } finally {
+            if (submit) {submit.disabled = false; submit.removeAttribute("aria-busy"); submit.textContent = originalText;}
+          }
+        });
+
         const loadLinkedProviders = async () => {
           const data = await api("/api/auth/oauth/links");
           if (!data || !Array.isArray(data.linked)) {return;}
@@ -259,8 +312,8 @@
         document.getElementById("deleteAccountBtn").addEventListener("click", async () => {
           const confirmed = await confirmDialog(
             "Delete your account?",
-            "Your user record, reset tokens, and linked social sign-ins will be removed; task assignments cleared; workspace records kept. This cannot be undone.",
-            { confirmLabel: "Delete account", danger: true }
+            "Your account will be scheduled for deletion with a 30-day recovery window. Your user record, reset tokens, and linked social sign-ins will be removed; task assignments cleared; workspace records kept. You can recover within 30 days via the email sent to you.",
+            { confirmLabel: "Schedule deletion", danger: true }
           );
           if (!confirmed) {return;}
           try {

@@ -82,7 +82,7 @@ def test_initial_migration_creates_all_tables(tmp_path, monkeypatch):
     tables = _table_names(db_path)
     assert EXPECTED_TABLES.issubset(tables)
     assert "alembic_version" in tables
-    assert _revision(db_path) == "c7f3a1d9e2b4"
+    assert _revision(db_path) == "d1a2b3c4e5f6"
 
 
 def test_initial_migration_downgrade(tmp_path, monkeypatch):
@@ -140,4 +140,4 @@ def test_legacy_database_is_upgraded_to_head(tmp_path, monkeypatch):
     _run_alembic_upgrade(config, _table_names(db_path))
 
     assert "files" in _table_names(db_path)
-    assert _revision(db_path) == "c7f3a1d9e2b4"
+    assert _revision(db_path) == "d1a2b3c4e5f6"

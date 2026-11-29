@@ -164,7 +164,8 @@ class TestAccountDeletion:
 
         async with AsyncSession(test_engine, expire_on_commit=False) as db:
             users = (await db.execute(select(User).where(User.id == user_id))).scalars().all()
-            assert users == []
+            assert len(users) == 1
+            assert users[0].deleted_at is not None
             tokens = (
                 await db.execute(
                     select(PasswordResetToken).where(PasswordResetToken.user_id == user_id)

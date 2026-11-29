@@ -3,6 +3,8 @@ import logging
 from datetime import date
 from urllib.parse import urlparse
 
+from datetime import datetime, timezone
+
 from fastapi import APIRouter, Depends, HTTPException, Query, Request, Response, status
 from fastapi.responses import RedirectResponse
 from sqlalchemy import func, select
@@ -13,8 +15,13 @@ from app.auth.dependencies import get_current_user
 from app.auth.oauth_service import OAuthLinkError, linked_providers, resolve_oauth_user
 from app.auth.policies import Role, require_role
 from app.auth.schemas import (
+    AccountRecoverConfirmRequest,
+    AccountRecoverRequest,
     ChangePasswordRequest,
     CompleteOnboardingRequest,
+    DeleteAccountRequest,
+    EmailChangeConfirmRequest,
+    EmailChangeRequest,
     ForgotPasswordRequest,
     LoginRequest,
     RegisterRequest,
@@ -31,6 +38,7 @@ from app.auth.service import (
     create_user,
     delete_user_account,
     get_user_by_email,
+    soft_delete_user,
     hash_password,
     set_session_cookie,
     verify_password,
@@ -144,6 +152,8 @@ async def oauth_start(
     """Start a Google or Facebook sign-in/link flow."""
     if not oauth_provider.is_supported_provider(provider):
         return _oauth_redirect("login.html", "unsupported_provider")
+    if provider == "facebook":
+        return _oauth_redirect("login.html", "facebook_troubleshooting")
     if not oauth_provider.is_configured(provider):
         return _oauth_redirect("login.html", "not_configured")
 
@@ -195,7 +205,9 @@ async def oauth_callback(
         payload = oauth_provider.decode_state(state)
         if payload.get("provider") != provider:
             raise oauth_provider.OAuthStateError("provider mismatch")
-        profile = await oauth_provider.exchange_code_for_profile(provider, code)
+        profile = await oauth_provider.exchange_code_for_profile(
+            provider, code, code_verifier=payload.get("code_verifier")
+        )
         user = await resolve_oauth_user(
             db,
             profile,
@@ -234,14 +246,7 @@ async def update_me(
 ):
     if body.full_name is not None:
         user.full_name = body.full_name
-    if body.email is not None:
-        existing = await get_user_by_email(db, body.email)
-        if existing and existing.id != user.id:
-            raise HTTPException(
-                status_code=status.HTTP_409_CONFLICT,
-                detail="Email already in use",
-            )
-        user.email = body.email
+    # Email changes go through the two-step /email-change flow; direct edit is not allowed.
     await db.commit()
     await db.refresh(user)
     return user
@@ -291,16 +296,24 @@ async def reset_password(
             detail="Invalid or expired reset token",
         )
 
-    # Password validation happens in the schema
     from app.auth.service import hash_password
     user.hashed_password = hash_password(body.new_password)
+    user.password_changed_at = datetime.now(timezone.utc)
     await db.commit()
+
+    try:
+        from app.auth.tokens import deny_user_sessions
+
+        await deny_user_sessions(str(user.id))
+    except Exception:
+        pass
     return {"message": "Password has been reset"}
 
 
 @router.post("/change-password")
 async def change_password(
     body: ChangePasswordRequest,
+    response: Response,
     user: User = Depends(get_current_user),
     db: AsyncSession = Depends(get_db),
 ):
@@ -310,8 +323,209 @@ async def change_password(
             detail="Current password is incorrect",
         )
     user.hashed_password = hash_password(body.new_password)
+    user.password_changed_at = datetime.now(timezone.utc)
     await db.commit()
+
+    try:
+        from app.auth.tokens import deny_user_sessions
+
+        await deny_user_sessions(str(user.id))
+    except Exception:
+        pass
+    clear_session_cookie(response)
     return {"message": "Password changed"}
+
+
+# ---------------------------------------------------------------------------
+# Email change (two-step)
+# ---------------------------------------------------------------------------
+
+
+@router.post("/email-change/request")
+async def email_change_request(
+    body: EmailChangeRequest,
+    request: Request,
+    user: User = Depends(get_current_user),
+    db: AsyncSession = Depends(get_db),
+):
+    from app.auth.rate_limit import limit_auth
+    from app.auth.tokens import issue_token
+    from datetime import timedelta
+
+    limit_auth(request, "email_change_request", user.email)
+
+    if not verify_password(body.current_password, user.hashed_password):
+        raise HTTPException(status_code=400, detail="Current password is incorrect")
+
+    existing = await get_user_by_email(db, body.new_email)
+    if existing and existing.id != user.id:
+        raise HTTPException(status_code=409, detail="Email already in use")
+
+    raw = await issue_token(
+        "email_change", str(user.id), timedelta(hours=24), {"new_email": body.new_email}
+    )
+    confirm_url = f"{settings.app_base_url}/confirm-email.html?token={raw}"
+
+    try:
+        await asyncio.to_thread(
+            send_templated_email,
+            "email_change",
+            body.new_email,
+            reset_url=confirm_url,
+        )
+    except Exception:
+        pass
+
+    return {"message": "Check the new address for a confirmation link"}
+
+
+@router.post("/email-change/confirm")
+async def email_change_confirm(
+    body: EmailChangeConfirmRequest,
+    response: Response,
+    db: AsyncSession = Depends(get_db),
+):
+    from app.auth.tokens import consume_token
+
+    payload = await consume_token("email_change", body.token)
+    if not payload:
+        raise HTTPException(status_code=400, detail="Invalid or expired token")
+
+    user_id = payload["user_id"]
+    new_email = (payload.get("extra") or {}).get("new_email")
+    if not new_email:
+        raise HTTPException(status_code=400, detail="Invalid token payload")
+
+    result = await db.execute(select(User).where(User.id == user_id))
+    user = result.scalar_one_or_none()
+    if user is None or getattr(user, "deleted_at", None) is not None:
+        raise HTTPException(status_code=400, detail="Invalid or expired token")
+
+    existing = await get_user_by_email(db, new_email)
+    if existing and existing.id != user.id:
+        raise HTTPException(status_code=409, detail="Email already in use")
+
+    user.email = new_email
+    user.email_verified = True
+    await db.commit()
+
+    try:
+        from app.auth.tokens import deny_user_sessions
+
+        await deny_user_sessions(str(user.id))
+    except Exception:
+        pass
+    clear_session_cookie(response)
+    return {"message": "Email changed"}
+
+
+@router.post("/email-change/cancel")
+async def email_change_cancel(user: User = Depends(get_current_user)):
+    return {"message": "Cancelled"}
+
+
+# ---------------------------------------------------------------------------
+# Account deletion (soft-delete + recovery)
+# ---------------------------------------------------------------------------
+
+
+@router.post("/account/delete/request")
+async def account_delete_request(
+    body: DeleteAccountRequest,
+    request: Request,
+    response: Response,
+    user: User = Depends(get_current_user),
+    db: AsyncSession = Depends(get_db),
+):
+    from app.auth.rate_limit import limit_auth
+
+    limit_auth(request, "account_delete", user.email)
+
+    if body.confirmation != "DELETE":
+        raise HTTPException(status_code=400, detail="Confirmation must be DELETE")
+    if not verify_password(body.password, user.hashed_password):
+        raise HTTPException(status_code=400, detail="Current password is incorrect")
+
+    raw_recovery = await soft_delete_user(db, user)
+
+    if raw_recovery:
+        recovery_url = f"{settings.app_base_url}/recover-account.html?token={raw_recovery}"
+        try:
+            await asyncio.to_thread(
+                send_templated_email,
+                "account_deleted",
+                user.email,
+                reset_url=recovery_url,
+            )
+        except Exception:
+            pass
+
+    try:
+        from app.auth.tokens import deny_user_sessions
+
+        await deny_user_sessions(str(user.id))
+    except Exception:
+        pass
+    clear_session_cookie(response)
+    return {"message": "Account scheduled for deletion"}
+
+
+# ---------------------------------------------------------------------------
+# Account recovery
+# ---------------------------------------------------------------------------
+
+
+@router.post("/account/recover/request")
+async def account_recover_request(
+    body: AccountRecoverRequest,
+    request: Request,
+    db: AsyncSession = Depends(get_db),
+):
+    from app.auth.rate_limit import limit_auth
+
+    limit_auth(request, "account_recover", body.email)
+
+    user = await get_user_by_email(db, body.email)
+    if user is not None and getattr(user, "deleted_at", None) is not None:
+        # still inside recovery window?
+        if user.deletion_scheduled_at is None or user.deletion_scheduled_at >= datetime.now(timezone.utc):
+            try:
+                from app.auth.tokens import issue_token
+
+                raw = await issue_token("account_recovery", str(user.id), __import__("datetime").timedelta(days=7))
+                recovery_url = f"{settings.app_base_url}/recover-account.html?token={raw}"
+                await asyncio.to_thread(
+                    send_templated_email,
+                    "account_recovered",
+                    user.email,
+                    reset_url=recovery_url,
+                )
+            except Exception:
+                pass
+
+    return {"message": "If the account exists, a recovery link has been sent"}
+
+
+@router.post("/account/recover/confirm")
+async def account_recover_confirm(
+    body: AccountRecoverConfirmRequest,
+    db: AsyncSession = Depends(get_db),
+):
+    from app.auth.tokens import consume_token
+
+    payload = await consume_token("account_recovery", body.token)
+    if not payload:
+        raise HTTPException(status_code=400, detail="Invalid or expired token")
+
+    result = await db.execute(select(User).where(User.id == payload["user_id"]))
+    user = result.scalar_one_or_none()
+    if user is None:
+        raise HTTPException(status_code=400, detail="Invalid or expired token")
+
+    user.deleted_at = None
+    user.deletion_scheduled_at = None
+    await db.commit()
+    return {"message": "Account restored"}
 
 
 @router.get("/users", response_model=UserListResponse)
@@ -386,7 +600,13 @@ async def delete_account(
     user: User = Depends(get_current_user),
     db: AsyncSession = Depends(get_db),
 ):
-    """Delete the current user's account and directly linked personal data."""
-    await delete_user_account(db, user)
+    """Soft-delete the current user's account."""
+    await soft_delete_user(db, user)
+    try:
+        from app.auth.tokens import deny_user_sessions
+
+        await deny_user_sessions(str(user.id))
+    except Exception:
+        pass
     clear_session_cookie(response)
     return None

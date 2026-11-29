@@ -4,6 +4,8 @@ Only browser sign-in/link flows are implemented here. Provider tokens are
 exchanged server-side with httpx; the browser never sees client secrets.
 """
 
+import base64
+import hashlib
 import secrets
 from dataclasses import dataclass
 from datetime import datetime, timedelta, timezone
@@ -87,6 +89,7 @@ def create_state(
     payload = {
         "provider": provider,
         "nonce": secrets.token_urlsafe(24),
+        "code_verifier": secrets.token_urlsafe(64),
         "exp": datetime.now(timezone.utc)
         + timedelta(minutes=settings.OAUTH_STATE_EXPIRE_MINUTES),
     }
@@ -137,8 +140,19 @@ def state_matches(request_cookie: str | None, state: str | None) -> bool:
     return bool(state and request_cookie and secrets.compare_digest(request_cookie, state))
 
 
+def _code_challenge(verifier: str) -> str:
+    digest = hashlib.sha256(verifier.encode("ascii")).digest()
+    return base64.urlsafe_b64encode(digest).rstrip(b"=").decode("ascii")
+
+
 def authorization_url(provider: str, state: str) -> str:
     redirect_uri = settings.oauth_redirect_uri(provider)
+    code_verifier = None
+    try:
+        code_verifier = decode_state(state).get("code_verifier")
+    except Exception:
+        code_verifier = None
+
     if provider == "google":
         params = {
             "client_id": settings.GOOGLE_CLIENT_ID,
@@ -149,6 +163,9 @@ def authorization_url(provider: str, state: str) -> str:
             "access_type": "online",
             "prompt": "select_account",
         }
+        if code_verifier:
+            params["code_challenge"] = _code_challenge(code_verifier)
+            params["code_challenge_method"] = "S256"
         return f"{GOOGLE_AUTHORIZE_URL}?{urlencode(params)}"
 
     if provider == "facebook":
@@ -160,6 +177,9 @@ def authorization_url(provider: str, state: str) -> str:
             "scope": "email",
             "state": state,
         }
+        if code_verifier:
+            params["code_challenge"] = _code_challenge(code_verifier)
+            params["code_challenge_method"] = "S256"
         return f"{auth_url}?{urlencode(params)}"
 
     raise OAuthError("unsupported provider")
@@ -192,7 +212,7 @@ def _normalize_profile(provider: str, provider_user_id: str, email: str, verifie
     )
 
 
-async def exchange_code_for_profile(provider: str, code: str) -> OAuthProfile:
+async def exchange_code_for_profile(provider: str, code: str, code_verifier: str | None = None) -> OAuthProfile:
     """Exchange an authorization code and fetch the provider's profile."""
     async with httpx.AsyncClient(timeout=10.0) as client:
         if provider == "google":
@@ -205,6 +225,7 @@ async def exchange_code_for_profile(provider: str, code: str) -> OAuthProfile:
                         "code": code,
                         "grant_type": "authorization_code",
                         "redirect_uri": settings.oauth_redirect_uri(provider),
+                        **({"code_verifier": code_verifier} if code_verifier else {}),
                     },
                 )
             )
@@ -235,6 +256,7 @@ async def exchange_code_for_profile(provider: str, code: str) -> OAuthProfile:
                         "client_secret": settings.FACEBOOK_APP_SECRET,
                         "code": code,
                         "redirect_uri": settings.oauth_redirect_uri(provider),
+                        **({"code_verifier": code_verifier} if code_verifier else {}),
                     },
                 )
             )

@@ -39,7 +39,7 @@ def _configure(monkeypatch, *, google=True, facebook=True):
 
 
 def _mock_profile(monkeypatch, profile):
-    async def fake_exchange(provider, code):
+    async def fake_exchange(provider, code, code_verifier=None):
         assert code == "valid-code"
         return profile
 
@@ -148,15 +148,11 @@ class TestOAuthStart:
         assert payload["provider"] == "google"
         assert "link_user_id" not in payload
 
-    async def test_start_redirects_to_facebook(self, client, monkeypatch):
+    async def test_start_facebook_is_placeholder(self, client, monkeypatch):
         _configure(monkeypatch)
         r = await client.get("/api/auth/oauth/facebook", follow_redirects=False)
         assert r.status_code == 303
-        params = _query(r.headers["location"])
-        assert params["redirect_uri"] == [
-            "https://aries.example/api/auth/oauth/facebook/callback"
-        ]
-        assert params["scope"] == ["email"]
+        assert r.headers["location"].endswith("oauth_error=facebook_troubleshooting")
 
     async def test_start_rejects_unsupported_and_unconfigured_providers(self, client, monkeypatch):
         _configure(monkeypatch, google=False)
@@ -387,7 +383,7 @@ class TestOAuthCallback:
         _configure(monkeypatch)
         called = []
 
-        async def fake_exchange(provider, code):
+        async def fake_exchange(provider, code, code_verifier=None):
             called.append(code)
             return _google_profile()
 
@@ -431,7 +427,7 @@ class TestOAuthCallback:
     async def test_callback_clears_state_and_handles_provider_error(self, client, monkeypatch):
         _configure(monkeypatch)
 
-        async def failing_exchange(provider, code):
+        async def failing_exchange(provider, code, code_verifier=None):
             raise OAuthError("provider failed")
 
         monkeypatch.setattr(
@@ -473,7 +469,8 @@ class TestOAuthCallback:
         r = await client.delete("/api/auth/me")
         assert r.status_code == 204, r.text
         assert not await _linked_accounts(test_engine, me["id"])
-        assert await _count_users(test_engine) == 0
+        # Soft-deleted: the user row remains but is marked deleted.
+        assert await _count_users(test_engine) == 1
 
 
 class TestOAuthLinks:
