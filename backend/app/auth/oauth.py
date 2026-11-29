@@ -43,8 +43,18 @@ class OAuthProfile:
 
 
 def _facebook_base() -> str:
+    """Normalize the optional Graph API version to Meta's ``/vX.Y`` form.
+
+    Both ``27.0`` and ``v27.0`` are accepted; anything else is left untouched.
+    """
     version = (settings.FACEBOOK_GRAPH_VERSION or "").strip().strip("/")
-    return f"/{version}" if version else ""
+    if not version:
+        return ""
+    if version[:1].lower() == "v":
+        version = f"v{version[1:]}"
+    else:
+        version = f"v{version}"
+    return f"/{version}"
 
 
 def _facebook_urls() -> tuple[str, str, str]:

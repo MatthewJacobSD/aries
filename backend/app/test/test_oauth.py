@@ -35,6 +35,7 @@ def _configure(monkeypatch, *, google=True, facebook=True):
     monkeypatch.setattr(
         settings, "FACEBOOK_APP_SECRET", "test-facebook-secret" if facebook else None
     )
+    monkeypatch.setattr(settings, "FACEBOOK_GRAPH_VERSION", "")
 
 
 def _mock_profile(monkeypatch, profile):
@@ -64,6 +65,26 @@ def _facebook_profile(*, email=FACEBOOK_EMAIL):
         email=email,
         email_verified=False,
         full_name="Facebook User",
+    )
+
+
+@pytest.mark.parametrize(
+    ("configured", "prefix"),
+    [
+        ("", ""),
+        ("27.0", "/v27.0"),
+        ("v27.0", "/v27.0"),
+        ("/v27.0/", "/v27.0"),
+        ("V27.0", "/v27.0"),
+    ],
+)
+def test_facebook_graph_version_normalization(monkeypatch, configured, prefix):
+    monkeypatch.setattr(settings, "FACEBOOK_GRAPH_VERSION", configured)
+
+    assert oauth_provider._facebook_urls() == (
+        f"https://www.facebook.com{prefix}/dialog/oauth",
+        f"https://graph.facebook.com{prefix}/oauth/access_token",
+        f"https://graph.facebook.com{prefix}/me",
     )
 
 

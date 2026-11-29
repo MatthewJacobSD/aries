@@ -675,8 +675,13 @@ same file to the backend container via `env_file`.
   On the deployed frontend these are:
   `https://aries-frontend-eight.vercel.app/api/auth/oauth/google/callback` and
   `https://aries-frontend-eight.vercel.app/api/auth/oauth/facebook/callback`.
-  Register those exact URLs with each provider. `FACEBOOK_GRAPH_VERSION` may
-  be left blank to use Facebook's default version.
+  Register those exact URLs with each provider. For Meta, add
+  `aries-frontend-eight.vercel.app` to **App Domains** and set **Site URL** to
+  `https://aries-frontend-eight.vercel.app/`. The Valid OAuth Redirect URI is
+  the `/callback` URL above, not the `/api/auth/oauth/facebook` initiation
+  endpoint. `FACEBOOK_GRAPH_VERSION` may be left blank to use Facebook's
+  default version; set `v27.0` or `27.0` to pin a version (both normalize to
+  `/v27.0` URLs).
 - `REDIS_URL` and Stripe keys are reserved and not used by current code. SMTP
   is implemented but disabled until its host is configured.
 
