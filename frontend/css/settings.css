@@ -156,6 +156,49 @@
 }
 
 /* ------------------------[Footnote]------------------------ */
+.assistant-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: var(--space-md);
+  margin-top: var(--space-md);
+}
+
+.assistant-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+
+.assistant-card .creator-profile {
+  padding-bottom: var(--space-md);
+  border-bottom: 1px solid var(--line);
+}
+
+.assistant-card .creator-avatar {
+  width: 2.6rem;
+  height: 2.6rem;
+  font-size: var(--fs-strong);
+}
+
+.assistant-card .creator-identity h2 {
+  margin: 0.25rem 0 0.35rem;
+  font-family: var(--font-display);
+  font-size: var(--fs-heading-sm);
+  font-weight: 400;
+  line-height: 1.1;
+}
+
+.assistant-card p {
+  margin: 0;
+  color: var(--muted);
+  font-size: var(--fs-body-sm);
+}
+
+.assistant-card .cta {
+  align-self: flex-start;
+  margin-top: auto;
+}
+
 .settings-footnote {
   margin-top: 0.75rem;
   padding: 0.75rem 1rem;

@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Profile — Aries</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/aries.css" />
+  </head>
+
+  <body class="app">
+    <header class="site">
+      <a class="logo" href="index.html">Aries</a>
+      <button class="mobile-menu-toggle" type="button" aria-label="Toggle menu" aria-expanded="false" aria-controls="primary-nav" onclick="window.Aries.toggleSiteNav(this)"><span></span><span></span><span></span></button>
+      <nav class="primary" aria-label="Primary" id="primary-nav">
+        <a href="index.html">Home</a>
+        <a href="dashboard.html">Dashboard</a>
+        <a href="profile.html" aria-current="page">Profile</a>
+        <a href="desk.html">Desk Room</a>
+        <span id="authSlot"></span>
+      </nav>
+    </header>
+
+    <div class="app-shell" id="main">
+      <div class="dash settings-shell">
+        <aside class="dash-side">
+          <div class="mark">ARIES</div>
+          <nav class="dash-nav" aria-label="Profile navigation">
+            <a class="dash-nav-link" href="dashboard.html">Overview</a>
+            <button class="active" type="button">Profile</button>
+            <a class="dash-nav-link" href="settings.html">Settings</a>
+            <a class="dash-nav-link" href="desk.html">Desk Room</a>
+          </nav>
+          <nav class="dash-nav-secondary" aria-label="Workspace links">
+            <a href="index.html">Home</a>
+            <a href="dashboard.html">Dashboard</a>
+            <a href="settings.html">Settings</a>
+          </nav>
+        </aside>
+
+        <main class="dash-main">
+          <div class="dash-top">
+            <div>
+              <h3>Profile</h3>
+              <p class="subhead">Your account and the guides that help you use Aries.</p>
+            </div>
+          </div>
+
+          <section class="settings-section" aria-labelledby="account-heading">
+            <div class="settings-section-head">
+              <div>
+                <span class="kicker">Your account</span>
+                <h2 id="account-heading">Account details</h2>
+                <p class="settings-status">Managed in Settings</p>
+              </div>
+              <a class="cta" href="settings.html">Open Settings</a>
+            </div>
+            <p>
+              Your name, email, password, connected sign-in providers, and account deletion
+              controls are in Settings. Profile changes stay on that page after saving.
+            </p>
+          </section>
+
+          <section class="settings-section" aria-labelledby="assistants-heading">
+            <div class="settings-section-head">
+              <div>
+                <span class="kicker">Aries guides</span>
+                <h2 id="assistants-heading">Assistants in your workspace</h2>
+                <p class="settings-status">Automated guides · not people</p>
+              </div>
+            </div>
+            <p class="settings-footnote">
+              These guides are documented navigation and support aids. They are not staff
+              members, no live agent is connected, and they cannot change account data for you.
+            </p>
+
+            <div class="assistant-grid">
+              <article class="settings-section assistant-card">
+                <div class="creator-profile">
+                  <div class="creator-avatar" aria-hidden="true">DG</div>
+                  <div class="creator-identity">
+                    <span class="kicker">Automated guide</span>
+                    <h2>Desk Guide</h2>
+                    <p>Answers documented questions about Aries and its workspace.</p>
+                  </div>
+                </div>
+                <p>
+                  Handles questions about navigation, account basics, integrations, and
+                  common issues. When it cannot answer from documentation, it shows a direct
+                  email handoff instead of guessing.
+                </p>
+                <p><span class="badge">Interactive assistant</span></p>
+                <a class="cta" href="desk.html">Open Desk Room</a>
+              </article>
+
+              <article class="settings-section assistant-card">
+                <div class="creator-profile">
+                  <div class="creator-avatar" aria-hidden="true">AG</div>
+                  <div class="creator-identity">
+                    <span class="kicker">Automated guide</span>
+                    <h2>Account Guide</h2>
+                    <p>Points you to the real account controls in Settings.</p>
+                  </div>
+                </div>
+                <p>
+                  Explains where to change your name or email, update your password, link
+                  Google or Facebook, and delete your account. It does not perform those
+                  changes itself.
+                </p>
+                <p><span class="badge">Settings navigation</span></p>
+                <a class="cta" href="settings.html">Go to Settings</a>
+              </article>
+
+              <article class="settings-section assistant-card">
+                <div class="creator-profile">
+                  <div class="creator-avatar" aria-hidden="true">IG</div>
+                  <div class="creator-identity">
+                    <span class="kicker">Automated guide</span>
+                    <h2>Integration Guide</h2>
+                    <p>Shows the documented status of Aries integrations.</p>
+                  </div>
+                </div>
+                <p>
+                  Uses the integration page to explain what is available, what is marked
+                  Partial, and which services are reserved but not used. It does not claim
+                  that a connector is live when the code does not support it.
+                </p>
+                <p><span class="badge">Documentation</span></p>
+                <a class="cta" href="integration.html">View integrations</a>
+              </article>
+            </div>
+          </section>
+
+          <section class="settings-section settings-security" aria-labelledby="human-heading">
+            <div class="settings-section-head">
+              <div>
+                <span class="kicker">Human support</span>
+                <h2 id="human-heading">Contact Aries support</h2>
+              </div>
+            </div>
+            <p>
+              There is no live agent, ticket queue, or saved conversation connected to the
+              Desk Room. For account-specific help, email
+              <a href="mailto:contact@aries.example">contact@aries.example</a>.
+            </p>
+          </section>
+        </main>
+      </div>
+    </div>
+
+    <div id="toast-region" aria-live="polite" aria-atomic="true" style="position:fixed;top:1rem;right:1rem;z-index:9999;"></div>
+    <script src="js/config.js"></script>
+    <script src="js/core.js"></script>
+    <script src="js/session.js"></script>
+    <script src="js/cookie-consent.js"></script>
+  </body>
+</html>
