@@ -133,18 +133,22 @@
             <div id="passwordAlert" class="alert" role="status" style="margin-top: 0.75rem"></div>
           </section>
 
-          <!-- 2. Security: Active sessions (teaser) -->
+          <!-- 2. Security: Active sessions -->
           <section class="settings-section" aria-labelledby="sessions-heading">
             <div class="settings-section-head">
               <div>
                 <span class="kicker">Security</span>
                 <h3 id="sessions-heading">Active sessions</h3>
               </div>
-              <span class="settings-status" id="sessionsStatus">Coming soon — session management</span>
+              <span class="settings-status" id="sessionsStatus">Loading...</span>
             </div>
-            <p style="font-size:0.78rem;color:rgba(244,239,230,0.6);">
-              Session listing and “sign out all other sessions” will be available in a future update.
-            </p>
+            <div id="sessionsList" style="display:flex;flex-direction:column;gap:0.5rem;margin-top:0.5rem;"></div>
+            <div style="margin-top:0.75rem;display:flex;align-items:center;gap:0.75rem;flex-wrap:wrap;">
+              <button class="cta" type="button" id="revokeOthersBtn" style="padding:0.4rem 0.8rem;font-size:0.62rem;">Sign out all other sessions</button>
+              <label style="font-size:0.72rem;color:rgba(244,239,230,0.6);">
+                <input type="checkbox" id="showIpToggle" checked /> Show IP address
+              </label>
+            </div>
           </section>
 
           <!-- 3. Connected Accounts -->
@@ -455,6 +459,57 @@
             `${oauthLinked === "google" ? "Google" : "Facebook"} account linked.`
           );
         }
+
+        const loadSessions = async () => {
+          const data = await api("/api/auth/sessions");
+          const list = document.getElementById("sessionsList");
+          const status = document.getElementById("sessionsStatus");
+          if (!data || !Array.isArray(data.sessions)) {
+            list.innerHTML = '<p style="font-size:0.78rem;color:rgba(244,239,230,0.6);">No session data available.</p>';
+            return;
+          }
+          const showIp = document.getElementById("showIpToggle").checked;
+          status.textContent = `${data.sessions.length} session${data.sessions.length === 1 ? "" : "s"}`;
+          list.innerHTML = data.sessions.map((s) => {
+            const created = s.created_at ? new Date(s.created_at).toLocaleString() : "—";
+            const ipLine = (showIp && s.ip) ? `<span style="font-size:0.7rem;color:rgba(244,239,230,0.45);margin-left:0.5rem;">${s.ip}</span>` : "";
+            const badge = s.current ? '<span class="settings-status" style="color:#7bc96f;">This device</span>' : "";
+            const revokeBtn = s.current ? "" : `<button class="cta" type="button" data-revoke-session="${s.jti}" style="padding:0.3rem 0.6rem;font-size:0.6rem;">Sign out</button>`;
+            return `<div style="display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:0.5rem 0;border-bottom:1px solid rgba(244,239,230,0.08);">
+              <div>
+                <div style="font-size:0.82rem;">${s.label || "Unknown device"} ${badge}</div>
+                <div style="font-size:0.7rem;color:rgba(244,239,230,0.45);">Created ${created}${ipLine}</div>
+              </div>
+              ${revokeBtn}
+            </div>`;
+          }).join("");
+          list.querySelectorAll("[data-revoke-session]").forEach((btn) => {
+            btn.addEventListener("click", async () => {
+              const jti = btn.getAttribute("data-revoke-session");
+              const confirmed = await confirmDialog("Sign out this session?", "This device will be signed out.", { confirmLabel: "Sign out", danger: true });
+              if (!confirmed) {return;}
+              try {
+                const res = await fetch(`${window.Aries.API_URL}/api/auth/sessions/${encodeURIComponent(jti)}`, { method: "DELETE", credentials: "include" });
+                if (res.ok) { showToast("ok", "Session revoked", "The session was signed out."); loadSessions(); }
+                else { const d = await res.json().catch(() => ({})); showToast("err", "Failed", d.detail || "Please try again."); }
+              } catch { showToast("err", "Failed", "Network error."); }
+            });
+          });
+        };
+
+        document.getElementById("showIpToggle").addEventListener("change", loadSessions);
+        document.getElementById("revokeOthersBtn").addEventListener("click", async () => {
+          const confirmed = await confirmDialog("Sign out all other sessions?", "All other devices will be signed out.", { confirmLabel: "Sign out all", danger: true });
+          if (!confirmed) {return;}
+          try {
+            const res = await fetch(`${window.Aries.API_URL}/api/auth/sessions/revoke-others`, { method: "POST", credentials: "include" });
+            const data = await res.json().catch(() => ({}));
+            if (res.ok) { showToast("ok", "Sessions revoked", data.message || "Other sessions signed out."); loadSessions(); }
+            else { showToast("err", "Failed", data.detail || "Please try again."); }
+          } catch { showToast("err", "Failed", "Network error."); }
+        });
+
+        loadSessions();
 
         document.getElementById("signOutBtn").addEventListener("click", () => {
           window.AriesSession.signOut();

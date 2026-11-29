@@ -36,6 +36,7 @@ from app.auth.service import (
     clear_session_cookie,
     create_access_token,
     create_user,
+    decode_access_token,
     delete_user_account,
     get_user_by_email,
     soft_delete_user,
@@ -92,6 +93,12 @@ async def login(
             detail="Invalid email or password",
         )
     token = create_access_token(data={"sub": user.email, "role": user.role})
+    payload = decode_access_token(token)
+    jti = payload.get("jti") if payload else None
+    if jti:
+        from app.auth.sessions import register_session
+
+        await register_session(str(user.id), jti, request)
     set_session_cookie(response, token)
     return {"message": "Logged in", "user": {"id": user.id, "email": user.email, "name": user.full_name, "role": user.role}}
 
@@ -245,6 +252,12 @@ async def oauth_callback(
         return _oauth_callback_redirect("login.html", exc.code)
 
     token = create_access_token(data={"sub": user.email, "role": user.role})
+    _token_payload = decode_access_token(token)
+    _jti = _token_payload.get("jti") if _token_payload else None
+    if _jti:
+        from app.auth.sessions import register_session
+
+        await register_session(str(user.id), _jti, request)
     if payload.get("link_user_id"):
         page = f"settings.html?oauth_linked={provider}"
     else:
@@ -549,6 +562,75 @@ async def account_recover_confirm(
     user.deletion_scheduled_at = None
     await db.commit()
     return {"message": "Account restored"}
+
+
+# ---------------------------------------------------------------------------
+# Session management
+# ---------------------------------------------------------------------------
+
+
+def _current_jti(request: Request) -> str | None:
+    token = request.cookies.get(settings.COOKIE_NAME)
+    if not token:
+        return None
+    payload = decode_access_token(token)
+    if not payload:
+        return None
+    return payload.get("jti")
+
+
+@router.get("/sessions")
+async def list_sessions_endpoint(
+    request: Request,
+    user: User = Depends(get_current_user),
+):
+    from app.auth.rate_limit import limit_auth
+
+    limit_auth(request, "sessions_list", user.email)
+    from app.auth.sessions import list_sessions
+
+    current = _current_jti(request)
+    sessions = await list_sessions(str(user.id))
+    out = []
+    for s in sessions:
+        out.append({
+            "jti": s.get("jti"),
+            "label": s.get("label") or "Unknown device",
+            "user_agent": s.get("user_agent") or "",
+            "ip": s.get("ip") or "",
+            "created_at": s.get("created_at"),
+            "current": s.get("jti") == current,
+        })
+    return {"sessions": out, "current_jti": current}
+
+
+@router.delete("/sessions/{jti}")
+async def revoke_session_endpoint(
+    jti: str,
+    request: Request,
+    user: User = Depends(get_current_user),
+):
+    from app.auth import sessions as sess
+
+    current = _current_jti(request)
+    if current and jti == current:
+        raise HTTPException(status_code=400, detail="Cannot revoke the current session")
+    await sess.revoke_session(str(user.id), jti)
+    return {"message": "Session revoked"}
+
+
+@router.post("/sessions/revoke-others")
+async def revoke_other_sessions_endpoint(
+    request: Request,
+    user: User = Depends(get_current_user),
+):
+    from app.auth import sessions as sess
+
+    current = _current_jti(request)
+    if not current:
+        raise HTTPException(status_code=400, detail="No current session")
+    count = await sess.revoke_other_sessions(str(user.id), current)
+    return {"message": "Other sessions revoked", "revoked": count}
 
 
 @router.get("/users", response_model=UserListResponse)
