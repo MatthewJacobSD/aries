@@ -302,15 +302,12 @@
             </div>
           </div>
         </div>
-        <aside class="dash-chat">
-          <div class="chat-head">Desk room</div>
-          <div class="msgs" id="deskMsgs">
-            <div class="bubble in">This room stays empty until a client is invited.</div>
+        <aside class="dash-chat" aria-label="Automated support">
+          <div class="chat-head">
+            <span>Desk room</span>
+            <a href="desk.html">Open</a>
           </div>
-          <form class="composer" id="deskForm">
-            <input id="deskInput" type="text" placeholder="Write in this room…" />
-            <button type="submit">Send</button>
-          </form>
+          <div id="deskSupport"></div>
         </aside>
       </div>
     </div>
@@ -319,6 +316,7 @@
     <script src="js/core.js"></script>
     <script src="js/session.js"></script>
     <script src="js/ws.js"></script>
+    <script src="js/support.js"></script>
     <script src="js/dashboard.js"></script>
       <script src="js/cookie-consent.js"></script>
   </body>

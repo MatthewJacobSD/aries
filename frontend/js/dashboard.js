@@ -445,30 +445,8 @@
 
   initDashboard();
 
-  /* Chat */
-  const form = document.getElementById("deskForm");
-  const input = document.getElementById("deskInput");
-  const msgs = document.getElementById("deskMsgs");
-  if (form && input && msgs) {
-    form.addEventListener("submit", (e) => {
-      e.preventDefault();
-      const text = input.value.trim();
-      if (!text) {return;}
-      const out = document.createElement("div");
-      out.className = "bubble out";
-      out.textContent = text;
-      msgs.appendChild(out);
-      input.value = "";
-      msgs.scrollTop = msgs.scrollHeight;
-      setTimeout(() => {
-        const inn = document.createElement("div");
-        inn.className = "bubble in";
-        inn.textContent = "Noted. The relevant workspace record is the best place to continue.";
-        msgs.appendChild(inn);
-        msgs.scrollTop = msgs.scrollHeight;
-      }, 600);
-    });
-  }
+  /* Automated support */
+  window.AriesSupport?.mount(document.getElementById("deskSupport"), { compact: true });
 
   /* Mobile menu */
   const menuToggle = document.querySelector(".mobile-menu-toggle");

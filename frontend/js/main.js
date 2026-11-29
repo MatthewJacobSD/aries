@@ -117,77 +117,20 @@
   if (!panel) {return;}
 
   const openBtn = document.getElementById("openChat");
-  const closeBtn = document.getElementById("closeChat");
-  const form = document.getElementById("liveForm");
-  const input = document.getElementById("liveInput");
-  const msgs = document.getElementById("liveMsgs");
-
-  const conversation = [
-    { keywords: ["campaign", "atlas", "content", "approval", "approved"], reply: "The Atlas campaign is currently marked as approved. If you need the approval history, open the campaign activity log." },
-    { keywords: ["payout", "payment", "money", "revenue", "paid"], reply: "I can help you check that. Payout status and the related revenue events are available from the Revenue workspace." },
-    { keywords: ["creator", "creator profile", "onboarding"], reply: "Creator onboarding is handled from the Creators workspace. You can see outstanding tasks, assigned owners, and the current onboarding status there." },
-    { keywords: ["client", "brief", "feedback"], reply: "Client updates stay attached to the relevant workspace. The latest brief, feedback, and campaign activity can be reviewed from the client record." },
-    { keywords: ["task", "tasks", "deadline", "due"], reply: "You can review outstanding tasks from the Tasks workspace. Each task includes its owner, status, due date, and related campaign." },
-  ];
+  const support = window.AriesSupport?.mount(panel, {
+    compact: true,
+    onClose: () => toggleChat(false),
+  });
 
   const toggleChat = (open) => {
     panel.classList.toggle("open", open);
     panel.setAttribute("aria-hidden", open ? "false" : "true");
-    if (open && input) {setTimeout(() => input.focus(), 100);}
-  };
-
-  const addMessage = (text, type) => {
-    if (!msgs) {return null;}
-    const el = document.createElement("div");
-    el.className = `bubble ${type}`;
-    el.textContent = text;
-    msgs.appendChild(el);
-    msgs.scrollTop = msgs.scrollHeight;
-    return el;
-  };
-
-  const addTypingIndicator = () => {
-    if (!msgs) {return null;}
-    const typing = document.createElement("div");
-    typing.className = "bubble in typing";
-    typing.setAttribute("aria-label", "Aries desk is typing");
-    for (let i = 0; i < 3; i++) {typing.appendChild(document.createElement("span"));}
-    msgs.appendChild(typing);
-    msgs.scrollTop = msgs.scrollHeight;
-    return typing;
-  };
-
-  const findReply = (text) => {
-    const normalized = text.toLowerCase();
-    for (const item of conversation) {
-      if (item.keywords.some((k) => normalized.includes(k))) {return item.reply;}
+    if (open) {
+      window.setTimeout(() => support?.focus(), 100);
     }
-    return "Thanks. I've added that to the conversation. For account-specific changes, the relevant workspace record is the best place to continue.";
   };
 
   openBtn?.addEventListener("click", () => toggleChat(!panel.classList.contains("open")));
-  closeBtn?.addEventListener("click", () => {
-    toggleChat(false);
-    openBtn?.focus();
-  });
-
-  if (form && input && msgs) {
-    form.addEventListener("submit", (e) => {
-      e.preventDefault();
-      const text = input.value.trim();
-      if (!text) {return;}
-      addMessage(text, "out");
-      input.value = "";
-      input.focus();
-      const typing = addTypingIndicator();
-      const reply = findReply(text);
-      setTimeout(() => {
-        typing?.remove();
-        addMessage(reply, "in");
-      }, prefersReduced ? 0 : 700);
-    });
-  }
-
   document.addEventListener("keydown", (e) => {
     if (e.key === "Escape" && panel.classList.contains("open")) {
       toggleChat(false);
