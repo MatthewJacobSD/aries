@@ -3033,6 +3033,10 @@ body {
   nav.primary.open {
     display: flex;
   }
+  /* Keep the authenticated menu compact on small screens. */
+  nav.primary .nav-user {
+    display: none;
+  }
   /* Adjust header for mobile */
   header.site {
     position: relative;

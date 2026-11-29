@@ -45,6 +45,11 @@ body.app header.site {
   gap: 0.2rem;
 }
 
+/* Only exposed inside the mobile drawer to avoid duplicate desktop links. */
+.dash-nav-secondary {
+  display: none;
+}
+
 .app-shell .dash-nav button {
   width: 100%;
   border: 1px solid transparent;
@@ -409,8 +414,9 @@ body.app[data-desk="demo"] .empty-state {
 }
 
 @media (max-width: 800px) {
+  /* The drawer supplies dashboard navigation; keep the public nav collapsed. */
   body.app nav.primary {
-    display: flex;
+    display: none;
   }
 
   .app-shell {
@@ -538,6 +544,28 @@ body.app[data-desk="demo"] .empty-state {
 
   .app-shell .dash-nav {
     grid-template-columns: 1fr;
+  }
+
+  .dash-nav-secondary {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+    margin-top: var(--space-lg);
+    padding-top: var(--space-md);
+    border-top: 1px solid var(--line);
+  }
+
+  .dash-nav-secondary a {
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+    padding: 0 var(--space-sm);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-sm);
+    color: var(--cream);
+    font-size: 0.78rem;
+    letter-spacing: 0.04em;
+    text-decoration: none;
   }
 
   .mobile-nav-overlay {

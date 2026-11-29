@@ -172,7 +172,7 @@
       return ROLE_HIERARCHY.indexOf(userRole) >= ROLE_HIERARCHY.indexOf(required);
     };
 
-    document.querySelectorAll("nav.primary a[data-min-role]").forEach((link) => {
+    document.querySelectorAll("nav.primary a[data-min-role], .dash-nav-secondary a[data-min-role]").forEach((link) => {
       const minRole = link.getAttribute("data-min-role");
       if (minRole && !hasMinRole(minRole)) {link.hidden = true;}
     });
@@ -503,6 +503,12 @@
 
   document.querySelectorAll(".dash-nav button[data-pane]").forEach((btn) => {
     btn.addEventListener("click", () => {
+      if (window.innerWidth <= 800) {closeMobileMenu();}
+    });
+  });
+
+  document.querySelectorAll(".dash-nav-secondary a").forEach((link) => {
+    link.addEventListener("click", () => {
       if (window.innerWidth <= 800) {closeMobileMenu();}
     });
   });

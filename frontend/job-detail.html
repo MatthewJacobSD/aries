@@ -179,8 +179,15 @@
           try {
             const result = await api(`/api/automation/jobs/${id}`, { method: "DELETE" });
             if (!result) {throw new Error("The job could not be cancelled.");}
-            showToast("ok", "Job cancelled", "Returning to the workspace…");
-            setTimeout(() => {window.location.href = "dashboard.html#automation";}, 600);
+            document.getElementById("job-status").textContent = "cancelled";
+            document.getElementById("job-metrics").innerHTML =
+              `<div class="metric"><span>Type</span><strong>${escapeHtml(jobData.type)}</strong></div>` +
+              `<div class="metric"><span>Status</span><strong>cancelled</strong></div>`;
+            const status = document.createElement("span");
+            status.className = "badge";
+            status.textContent = "Cancelled";
+            button.parentElement.replaceChildren(status);
+            showToast("ok", "Job cancelled", "You stayed on the job detail page. The job is no longer active.");
           } catch (err) {
             showToast("err", "Job not cancelled", err.message || "Please try again.");
             button.disabled = false;
