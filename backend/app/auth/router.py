@@ -12,7 +12,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.auth import oauth as oauth_provider
 from app.auth.dependencies import get_current_user
-from app.auth.oauth_service import OAuthLinkError, linked_providers, resolve_oauth_user
+from app.auth.oauth_service import OAuthLinkError, linked_providers, resolve_oauth_user, unlink_provider
 from app.auth.policies import Role, require_role
 from app.auth.schemas import (
     AccountRecoverConfirmRequest,
@@ -139,6 +139,27 @@ async def oauth_links(
 ):
     """Provider names linked to the signed-in user."""
     return {"linked": await linked_providers(db, user.id)}
+
+
+@router.delete("/oauth/{provider}")
+async def oauth_unlink(
+    provider: str,
+    request: Request,
+    user: User = Depends(get_current_user),
+    db: AsyncSession = Depends(get_db),
+):
+    from app.auth.rate_limit import limit_auth
+
+    limit_auth(request, "oauth_unlink", user.email)
+
+    if provider not in ("google", "facebook"):
+        raise HTTPException(status_code=400, detail="unsupported_provider")
+
+    try:
+        await unlink_provider(db, user, provider)
+    except OAuthLinkError as exc:
+        raise HTTPException(status_code=400, detail=exc.code)
+    return {"message": f"{provider} unlinked", "linked": await linked_providers(db, user.id)}
 
 
 @router.get("/oauth/{provider}")
@@ -299,6 +320,7 @@ async def reset_password(
     from app.auth.service import hash_password
     user.hashed_password = hash_password(body.new_password)
     user.password_changed_at = datetime.now(timezone.utc)
+    user.has_password = True
     await db.commit()
 
     try:
@@ -324,6 +346,7 @@ async def change_password(
         )
     user.hashed_password = hash_password(body.new_password)
     user.password_changed_at = datetime.now(timezone.utc)
+    user.has_password = True
     await db.commit()
 
     try:

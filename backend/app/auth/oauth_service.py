@@ -108,6 +108,7 @@ async def resolve_oauth_user(
         full_name=full_name,
         hashed_password=hash_password(secrets.token_urlsafe(48)),
         role=role,
+        has_password=False,
     )
     db.add(user)
     await db.flush()
@@ -126,6 +127,34 @@ async def resolve_oauth_user(
         raise OAuthLinkError("conflict") from exc
     await db.refresh(user)
     return user
+
+
+async def unlink_provider(db: AsyncSession, user: User, provider: str) -> None:
+    if provider not in ("google", "facebook"):
+        raise OAuthLinkError("unsupported_provider")
+
+    result = await db.execute(
+        select(OAuthAccount).where(
+            OAuthAccount.user_id == user.id,
+            OAuthAccount.provider == provider,
+        )
+    )
+    account = result.scalar_one_or_none()
+    if account is None:
+        raise OAuthLinkError("not_linked")
+
+    # Count remaining login methods
+    remaining = await db.execute(
+        select(OAuthAccount.provider).where(OAuthAccount.user_id == user.id)
+    )
+    other_providers = [p for p in remaining.scalars().all() if p != provider]
+
+    has_usable_password = getattr(user, "has_password", True)
+    if not has_usable_password and not other_providers:
+        raise OAuthLinkError("last_method")
+
+    await db.delete(account)
+    await db.commit()
 
 
 async def linked_providers(db: AsyncSession, user_id: str) -> list[str]:

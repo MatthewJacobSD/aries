@@ -405,7 +405,6 @@
             const provider = btn.getAttribute("data-oauth-link");
             if (provider === "facebook") {
               const message = "Facebook sign-in is temporarily unavailable while we finish troubleshooting. You'll see a notice if you try to link it.";
-              // reuse the global modal helper if present
               if (window.Aries && typeof window.Aries.confirmDialog === "function") {
                 window.Aries.confirmDialog("Facebook sign-in", message, { confirmLabel: "OK", cancelLabel: "Close" });
               } else {
@@ -414,6 +413,37 @@
               return;
             }
             window.location.assign(`${window.Aries.API_URL}/api/auth/oauth/${provider}?link=1`);
+          });
+        });
+
+        document.querySelectorAll("[data-oauth-unlink]").forEach((btn) => {
+          btn.addEventListener("click", async () => {
+            const provider = btn.getAttribute("data-oauth-unlink");
+            const labels = { google: "Google", facebook: "Facebook" };
+            const confirmed = await confirmDialog(
+              `Unlink ${labels[provider] || provider}?`,
+              "This removes the linked sign-in method from your account.",
+              { confirmLabel: "Unlink", danger: true }
+            );
+            if (!confirmed) {return;}
+            try {
+              const res = await fetch(`${window.Aries.API_URL}/api/auth/oauth/${provider}`, {
+                method: "DELETE",
+                credentials: "include",
+              });
+              const data = await res.json().catch(() => ({}));
+              if (res.ok) {
+                showToast("ok", "Unlinked", `${labels[provider] || provider} was unlinked.`);
+                loadLinkedProviders();
+              } else {
+                const msg = data.detail === "last_method"
+                  ? "You can't unlink your only sign-in method. Set a password first."
+                  : (data.detail || "Failed to unlink.");
+                showToast("err", "Unlink failed", msg);
+              }
+            } catch {
+              showToast("err", "Unlink failed", "Network error. Please try again.");
+            }
           });
         });
 
