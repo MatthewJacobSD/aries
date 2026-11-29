@@ -319,9 +319,13 @@ async def forgot_password(
 
 @router.post("/reset-password")
 async def reset_password(
+    request: Request,
     body: ResetPasswordRequest,
     db: AsyncSession = Depends(get_db),
 ):
+    from app.auth.rate_limit import limit_auth
+
+    limit_auth(request, "reset_password", "")
     from app.auth.password_reset import validate_reset_token
 
     user = await validate_reset_token(db, body.token)
@@ -348,11 +352,15 @@ async def reset_password(
 
 @router.post("/change-password")
 async def change_password(
+    request: Request,
     body: ChangePasswordRequest,
     response: Response,
     user: User = Depends(get_current_user),
     db: AsyncSession = Depends(get_db),
 ):
+    from app.auth.rate_limit import limit_auth
+
+    limit_auth(request, "change_password", user.email)
     if not verify_password(body.current_password, user.hashed_password):
         raise HTTPException(
             status_code=status.HTTP_400_BAD_REQUEST,
@@ -418,10 +426,14 @@ async def email_change_request(
 
 @router.post("/email-change/confirm")
 async def email_change_confirm(
+    request: Request,
     body: EmailChangeConfirmRequest,
     response: Response,
     db: AsyncSession = Depends(get_db),
 ):
+    from app.auth.rate_limit import limit_auth
+
+    limit_auth(request, "email_change_confirm", "")
     from app.auth.tokens import consume_token
 
     payload = await consume_token("email_change", body.token)
@@ -545,9 +557,13 @@ async def account_recover_request(
 
 @router.post("/account/recover/confirm")
 async def account_recover_confirm(
+    request: Request,
     body: AccountRecoverConfirmRequest,
     db: AsyncSession = Depends(get_db),
 ):
+    from app.auth.rate_limit import limit_auth
+
+    limit_auth(request, "account_recover_confirm", "")
     from app.auth.tokens import consume_token
 
     payload = await consume_token("account_recovery", body.token)
@@ -615,7 +631,9 @@ async def revoke_session_endpoint(
     user: User = Depends(get_current_user),
 ):
     from app.auth import sessions as sess
+    from app.auth.rate_limit import limit_auth
 
+    limit_auth(request, "session_revoke", user.email)
     current = _current_jti(request)
     if current and jti == current:
         raise HTTPException(status_code=400, detail="Cannot revoke the current session")
@@ -629,7 +647,9 @@ async def revoke_other_sessions_endpoint(
     user: User = Depends(get_current_user),
 ):
     from app.auth import sessions as sess
+    from app.auth.rate_limit import limit_auth
 
+    limit_auth(request, "session_revoke_others", user.email)
     current = _current_jti(request)
     if not current:
         raise HTTPException(status_code=400, detail="No current session")
