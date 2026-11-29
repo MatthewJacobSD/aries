@@ -24,6 +24,7 @@ from app.auth.schemas import (
     EmailChangeRequest,
     ForgotPasswordRequest,
     LoginRequest,
+    PreferencesUpdateRequest,
     RegisterRequest,
     ResetPasswordRequest,
     UpdateProfileRequest,
@@ -631,6 +632,46 @@ async def revoke_other_sessions_endpoint(
         raise HTTPException(status_code=400, detail="No current session")
     count = await sess.revoke_other_sessions(str(user.id), current)
     return {"message": "Other sessions revoked", "revoked": count}
+
+
+DEFAULT_PREFERENCES = {
+    "language": "en",
+    "email_notifications": True,
+    "show_session_ip": True,
+}
+
+
+def _merged_preferences(user: User) -> dict:
+    prefs = dict(getattr(user, "preferences", None) or {})
+    merged = dict(DEFAULT_PREFERENCES)
+    merged.update({k: v for k, v in prefs.items() if v is not None})
+    return merged
+
+
+@router.get("/preferences")
+async def get_preferences(user: User = Depends(get_current_user)):
+    return _merged_preferences(user)
+
+
+@router.put("/preferences")
+async def update_preferences(
+    body: PreferencesUpdateRequest,
+    user: User = Depends(get_current_user),
+    db: AsyncSession = Depends(get_db),
+):
+    prefs = dict(getattr(user, "preferences", None) or {})
+    if body.language is not None:
+        if body.language not in ("en",):
+            raise HTTPException(status_code=400, detail="Unsupported language")
+        prefs["language"] = body.language
+    if body.email_notifications is not None:
+        prefs["email_notifications"] = bool(body.email_notifications)
+    if body.show_session_ip is not None:
+        prefs["show_session_ip"] = bool(body.show_session_ip)
+    user.preferences = {**DEFAULT_PREFERENCES, **prefs}
+    await db.commit()
+    await db.refresh(user)
+    return _merged_preferences(user)
 
 
 @router.get("/users", response_model=UserListResponse)

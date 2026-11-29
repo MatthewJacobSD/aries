@@ -183,18 +183,41 @@
             </p>
           </section>
 
-          <!-- 4. Preferences (teaser) -->
+          <!-- 4. Preferences -->
           <section class="settings-section" aria-labelledby="prefs-heading">
             <div class="settings-section-head">
               <div>
                 <span class="kicker">Preferences</span>
                 <h3 id="prefs-heading">Workspace preferences</h3>
               </div>
-              <span class="settings-status">More preferences coming soon</span>
+              <span class="settings-status" id="prefsStatus">Loading...</span>
             </div>
-            <p style="font-size:0.78rem;color:rgba(244,239,230,0.6);">
-              Theme (Dark — locked), language, and notification preferences will be available in a future update.
-            </p>
+            <div class="settings-field">
+              <label for="themePref">Theme</label>
+              <input id="themePref" type="text" value="Dark" readonly />
+              <p style="font-size:0.72rem;color:rgba(244,239,230,0.5);margin-top:0.25rem;">Theme is fixed to dark for now.</p>
+            </div>
+            <div class="settings-field">
+              <label for="languagePref">Language</label>
+              <select id="languagePref">
+                <option value="en" selected>English</option>
+                <option value="es" disabled>Spanish (coming soon)</option>
+                <option value="fr" disabled>French (coming soon)</option>
+                <option value="zh" disabled>Chinese (coming soon)</option>
+              </select>
+            </div>
+            <div class="settings-field">
+              <label>
+                <input type="checkbox" id="emailNotifPref" checked /> Email notifications (security & account)
+              </label>
+            </div>
+            <div class="settings-field">
+              <label>
+                <input type="checkbox" id="showIpPref" checked /> Show IP address in Active sessions
+              </label>
+            </div>
+            <button class="cta" type="button" id="savePrefsBtn" style="margin-top:0.75rem;">Save preferences</button>
+            <div id="prefsAlert" class="alert" role="status" style="margin-top:0.75rem"></div>
           </section>
 
           <!-- 5. Data & Privacy -->
@@ -385,6 +408,45 @@
             if (submit) {submit.disabled = false; submit.removeAttribute("aria-busy"); submit.textContent = originalText;}
           }
         });
+
+        const loadPrefs = async () => {
+          const data = await api("/api/auth/preferences");
+          if (!data) return;
+          document.getElementById("languagePref").value = data.language || "en";
+          document.getElementById("emailNotifPref").checked = data.email_notifications !== false;
+          document.getElementById("showIpPref").checked = data.show_session_ip !== false;
+          document.getElementById("showIpToggle").checked = data.show_session_ip !== false;
+          document.getElementById("prefsStatus").textContent = "Loaded";
+        };
+
+        document.getElementById("savePrefsBtn").addEventListener("click", async () => {
+          const alertBox = document.getElementById("prefsAlert");
+          const body = {
+            language: document.getElementById("languagePref").value,
+            email_notifications: document.getElementById("emailNotifPref").checked,
+            show_session_ip: document.getElementById("showIpPref").checked,
+          };
+          const submit = document.getElementById("savePrefsBtn");
+          const originalText = submit?.textContent || "";
+          if (submit) {submit.disabled = true; submit.setAttribute("aria-busy", "true"); submit.textContent = "Saving…";}
+          try {
+            const result = await api("/api/auth/preferences", { method: "PUT", body: JSON.stringify(body) });
+            if (result) {
+              showAlert(alertBox, "ok", "Preferences saved.");
+              showToast("ok", "Preferences saved", "Your preferences were updated.");
+              document.getElementById("showIpToggle").checked = result.show_session_ip !== false;
+              loadSessions();
+            } else {
+              showAlert(alertBox, "err", "Failed to save preferences.");
+            }
+          } catch (err) {
+            showAlert(alertBox, "err", err.message || "Failed to save preferences.");
+          } finally {
+            if (submit) {submit.disabled = false; submit.removeAttribute("aria-busy"); submit.textContent = originalText;}
+          }
+        });
+
+        loadPrefs();
 
         const loadLinkedProviders = async () => {
           const data = await api("/api/auth/oauth/links");

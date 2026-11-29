@@ -88,6 +88,18 @@ class AccountRecoverConfirmRequest(BaseModel):
     token: str
 
 
+class PreferencesResponse(BaseModel):
+    language: str = "en"
+    email_notifications: bool = True
+    show_session_ip: bool = True
+
+
+class PreferencesUpdateRequest(BaseModel):
+    language: str | None = None
+    email_notifications: bool | None = None
+    show_session_ip: bool | None = None
+
+
 class ResetPasswordRequest(BaseModel):
     token: str
     new_password: str
