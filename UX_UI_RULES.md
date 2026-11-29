@@ -79,7 +79,8 @@ The distinctive geometric Return-to-Home SVG (long horizontal line → 90° curv
 
 ### 3.2 Visual & behaviour rules (already partially specified in NAVIGATION_RULES)
 
-- Use the approved geometric SVG; no plain ← or text-only link.
+- Use a standard Aries button (`.cta`), consistent with the About page; no custom SVG or icon.
+- Label: "Return to Home".
 - Colours from the design system (`--cream` / `--gold` on hover).
 - Subtle hover/focus treatment consistent with `UX_ANIMATION_BACKLOG.md`.
 - Respect `prefers-reduced-motion`.

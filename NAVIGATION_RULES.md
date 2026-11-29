@@ -20,8 +20,13 @@ All Aries pages and dashboard components must follow these rules:
 8. Do not create duplicate navigation systems or alternative destinations without approval.
 9. Preserve responsive navigation behaviour across desktop, tablet and mobile.
 10. Any changes to navigation must be reflected in this document.
+11. Navigation must never leave the user without a clear path back to the public homepage or to human support.
 
 ---
+
+## Related documents
+
+- `UX_UI_RULES.md` — assistants (Workspace Guide vs Aries Desk), Return-to-Home placement, live-update states, empty states, Profile/Settings clarity.
 
 ## 2. Root navigation
 
@@ -60,6 +65,8 @@ The following navigation items are exclusive to the homepage.
 It must not navigate to a separate destination when clicked. Its purpose is to open and close its associated dropdown.
 
 Homepage-only navigation must not be copied indiscriminately into every public page header.
+
+On non-homepage public pages and on all authenticated pages, do **not** render the homepage-only items (Platform, How it works, Trust, Partners, or the top-level Integrations/Tasks/Clients/Revenue/Campaigns links) unless the page is the homepage itself.
 
 `Integrations`, `Tasks`, `Clients`, `Revenue` and `Campaigns` are top-level homepage links. The `Product` dropdown contains only the homepage section anchors (`Platform`, `How it works`, `Trust`, `Partners`).
 
@@ -106,18 +113,16 @@ The following public pages must provide a clearly visible **Return to Home** lin
 | `login.html` | Return to Home | `index.html` |
 | `integration.html` | Return to Home | `index.html` |
 
-### Visual design (Concept A)
+### Visual design
 
-The Return to Home element must use a distinctive geometric return-arrow design:
+The Return to Home element is a standard Aries button (`.cta`), consistent with the buttons used on the About page and elsewhere:
 
-- A long horizontal line that curves smoothly around a 90-degree corner.
-- The path continues downward into a clear arrowhead pointing back toward the left.
-- Prefer rounded corners or carefully aligned geometric strokes.
-- Avoid a plain left-arrow icon, a simple text-only link, or decorative arrow arrangements.
-- Include the label "Return to Home" alongside the design.
-- Keep the entire element clickable and accessible.
-
-Use an inline SVG (or an existing icon implementation) and existing Aries design tokens and colours. Do not introduce an animation library.
+- Label: "Return to Home".
+- Styled as a `.cta` button, using existing Aries design tokens and typography.
+- No SVG or custom icon; use the existing button styling.
+- Keep the entire element clickable and accessible (`<a href="index.html">`).
+- Subtle hover/focus treatment consistent with `UX_ANIMATION_BACKLOG.md`.
+- Respect `prefers-reduced-motion`.
 
 ### Behaviour and presentation
 
@@ -199,6 +204,7 @@ Requirements:
 - Role restrictions must be applied before displaying restricted links.
 - The active workspace destination should be visually identifiable where appropriate.
 - Do not confuse workspace links with dashboard pane buttons.
+- Workspace links that open a full page (Desk Room, Profile, Settings, Invoices, Payouts) must **not** be styled or behave like pane-switcher buttons.
 
 ---
 
@@ -215,6 +221,8 @@ Navigation visibility is determined by the user's authenticated role.
 | Admin | Overview, Revenue, Creators, Campaigns, Tasks, Clients, Devices, Automation, Integrations, Settings, Profile, Invoices, Payouts, Home, Desk Room |
 
 The role table above follows the minimum-role definitions in the navigation tables. Admin inherits every Creator row and adds the Admin-only rows.
+
+Buyer is intentionally limited to the "All roles" set (Overview, Home, Desk Room). If a future change grants Buyers additional navigation, add an explicit Buyer row here.
 
 ### 4.2 Implementation requirements
 
@@ -354,6 +362,8 @@ After implementation, verify:
 - Role-based visibility.
 - Mobile navigation.
 - All navigation destinations.
+- Return-to-Home placement matches the placement table in §2.5.
+- Workspace Guide and Aries Desk (if present on the page) respect the scope rules in `UX_UI_RULES.md`.
 
 Report any missing pages, inconsistent destinations, unsupported roles or backend authorization gaps instead of silently working around them.
 
