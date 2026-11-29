@@ -93,6 +93,35 @@ Sign out must execute the existing authentication logout process, invalidate the
 
 Do not implement logout as a simple page navigation.
 
+## 2.5 Return-to-Home navigation
+
+The following public pages must provide a clearly visible **Return to Home** link:
+
+| Page | Link label | Destination |
+|---|---|---|
+| `tasks.html` | Return to Home | `index.html` |
+| `clients.html` | Return to Home | `index.html` |
+| `revenue.html` | Return to Home | `index.html` |
+| `campaigns.html` | Return to Home | `index.html` |
+| `login.html` | Return to Home | `index.html` |
+
+### Behaviour and presentation
+
+- The link must navigate directly to `index.html`.
+- It must remain visible and accessible on desktop, tablet and mobile.
+- On the login page, place it in a clearly identifiable position without interfering with the login form.
+- On the Tasks, Clients, Revenue and Campaigns pages, keep it visually consistent with the existing Aries navigation and design system.
+- Use a normal navigation link, not a JavaScript-only button.
+- Do not redirect users to the dashboard instead of the homepage.
+- Preserve the user's authentication session when returning home.
+- The homepage must then display the appropriate guest or authenticated navigation based on the actual session.
+
+### OpenCode implementation rule
+
+When modifying any of these five pages, verify that the Return to Home link exists, points to `index.html`, and works correctly.
+
+Do not assume that the root navigation header alone satisfies this requirement. Each specified page must provide an accessible return-to-home route.
+
 ---
 
 ## 3. Dashboard navigation

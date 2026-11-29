@@ -376,6 +376,24 @@ h2.display {
   gap: 0.8rem;
   margin-top: 1.7rem;
 }
+.return-home {
+  margin: 0 0 1.2rem;
+}
+.return-home a {
+  font-size: 0.68rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--cream);
+  opacity: 0.72;
+  transition:
+    opacity 0.25s var(--ease),
+    color 0.25s var(--ease);
+}
+.return-home a:hover {
+  opacity: 1;
+  color: var(--gold);
+}
 .cta {
   display: inline-flex;
   align-items: center;
