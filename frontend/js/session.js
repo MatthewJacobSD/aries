@@ -39,14 +39,12 @@
       slot.innerHTML = `
         ${roleLabel ? `<span class="role-badge">${escapeHtml(roleLabel)}</span>` : ""}
         <a href="profile.html" class="nav-user">${displayName}</a>
+        <a href="dashboard.html">Dashboard</a>
         <a href="settings.html">Settings</a>
         <a href="#" data-sign-out>Sign out</a>
       `;
     } else {
-      slot.innerHTML = `
-        <a href="login.html">Sign in</a>
-        <a href="register.html">Create account</a>
-      `;
+      slot.innerHTML = `<a href="login.html">Sign in</a>`;
     }
     bindSignOut(slot);
   }
