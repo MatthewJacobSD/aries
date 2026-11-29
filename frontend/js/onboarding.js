@@ -1,17 +1,16 @@
 (function () {
   "use strict";
 
-  const { api, checkSession, showToast, ONBOARD_KEY, DRAFT_KEY } = window.Aries;
+  const { api, getSession, safeNext, getParam, showToast, ONBOARD_KEY, DRAFT_KEY } = window.Aries;
+
+  const afterOnboarding = () => safeNext(getParam("next")) || "dashboard.html";
 
   async function init() {
-    const user = await checkSession();
-    if (!user) {
-      window.location.href = "login.html";
-      return;
-    }
+    const user = await getSession();
+    if (!user) {return;}
 
     if (localStorage.getItem(ONBOARD_KEY) === "complete") {
-      window.location.href = "dashboard.html";
+      window.location.replace(afterOnboarding());
       return;
     }
 
@@ -120,7 +119,7 @@
         localStorage.removeItem(DRAFT_KEY);
         showToast("ok", "You're all set", "Taking you to the dashboard…");
         setTimeout(() => {
-          window.location.href = "dashboard.html";
+          window.location.replace(afterOnboarding());
         }, 700);
       } catch (err) {
         showToast("err", "Could not finish setup", err.message || "Please try again.");

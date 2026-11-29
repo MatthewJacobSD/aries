@@ -182,6 +182,61 @@ class TestOAuthStart:
         payload = oauth_provider.decode_state(state)
         assert payload["link_user_id"] == user["id"]
 
+    @pytest.mark.parametrize(
+        "next_path",
+        [
+            "/dashboard.html",
+            "/settings.html?tab=providers",
+            "/dashboard.html#tasks",
+        ],
+    )
+    async def test_start_carries_safe_next_in_state(self, client, monkeypatch, next_path):
+        _configure(monkeypatch)
+        r = await client.get(
+            "/api/auth/oauth/google",
+            params={"next": next_path},
+            follow_redirects=False,
+        )
+        assert r.status_code == 303
+        state = _query(r.headers["location"])["state"][0]
+        assert oauth_provider.decode_state(state)["next"] == next_path
+
+    @pytest.mark.parametrize(
+        "next_path",
+        [
+            "https://evil.example/dashboard.html",
+            "//evil.example/dashboard.html",
+            "/\\evil.example/dashboard.html",
+            "dashboard.html",
+            "/login.html",
+            "/register.html",
+            "/forgot-password.html",
+            "/reset-password.html",
+            "/dashboard/../login.html",
+        ],
+    )
+    async def test_start_ignores_unsafe_next(self, client, monkeypatch, next_path):
+        _configure(monkeypatch)
+        r = await client.get(
+            "/api/auth/oauth/google",
+            params={"next": next_path},
+            follow_redirects=False,
+        )
+        assert r.status_code == 303
+        state = _query(r.headers["location"])["state"][0]
+        assert "next" not in oauth_provider.decode_state(state)
+
+    async def test_start_link_does_not_carry_next(self, client, monkeypatch):
+        _configure(monkeypatch)
+        await _register_and_login(client, "link-next@test.com")
+        r = await client.get(
+            "/api/auth/oauth/google",
+            params={"link": "1", "next": "/dashboard.html"},
+            follow_redirects=False,
+        )
+        state = _query(r.headers["location"])["state"][0]
+        assert "next" not in oauth_provider.decode_state(state)
+
 
 class TestOAuthCallback:
     async def test_google_creates_user_and_session(self, client, monkeypatch, test_engine):
@@ -206,6 +261,36 @@ class TestOAuthCallback:
         assert me.json()["email"] == GOOGLE_EMAIL
         assert await _count_users(test_engine) == 1
         assert len(await _linked_accounts(test_engine, me.json()["id"])) == 1
+
+    async def test_callback_redirects_to_signed_next_path(self, client, monkeypatch):
+        _configure(monkeypatch)
+        _mock_profile(monkeypatch, _google_profile())
+        state = oauth_provider.create_state(
+            "google", next_path="/settings.html?tab=integrations#delivery"
+        )
+        _set_state_cookie(client, state)
+
+        r = await client.get(
+            f"/api/auth/oauth/google/callback?code=valid-code&state={state}",
+            follow_redirects=False,
+        )
+        assert r.status_code == 303
+        assert r.headers["location"] == (
+            "https://aries.example/settings.html?tab=integrations#delivery"
+        )
+
+    async def test_callback_ignores_unsafe_next_in_state(self, client, monkeypatch):
+        _configure(monkeypatch)
+        _mock_profile(monkeypatch, _google_profile())
+        state = oauth_provider.create_state("google", next_path="//evil.example/steal")
+        _set_state_cookie(client, state)
+
+        r = await client.get(
+            f"/api/auth/oauth/google/callback?code=valid-code&state={state}",
+            follow_redirects=False,
+        )
+        assert r.status_code == 303
+        assert r.headers["location"] == "https://aries.example/dashboard.html"
 
     async def test_google_links_verified_matching_email(self, client, monkeypatch, test_engine):
         _configure(monkeypatch)

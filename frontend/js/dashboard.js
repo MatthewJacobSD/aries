@@ -1,7 +1,7 @@
 (function () {
   "use strict";
 
-  const { api, formatNum, escapeHtml } = window.Aries;
+  const { api, getSession, formatNum, escapeHtml, setScrollLock } = window.Aries;
 
   const showFilled = (pane) => {
     const empty = document.getElementById(`${pane}-empty`);
@@ -26,6 +26,24 @@
   };
 
   const SEARCH_DEBOUNCE_MS = 300;
+
+  const PANE_LABELS = {
+    overview: "Overview",
+    revenue: "Revenue",
+    creators: "Creators",
+    campaigns: "Campaigns",
+    tasks: "Tasks",
+    clients: "Clients",
+    devices: "Devices",
+    automation: "Automations",
+    integrations: "Integrations",
+    settings: "Settings",
+  };
+
+  const setWorkspaceContext = (id) => {
+    if (!PANE_LABELS[id]) {return;}
+    window.AriesWorkspaceAssistant?.setContext(PANE_LABELS[id]);
+  };
 
   /**
    * Wire one dashboard list to its toolbar and pager.
@@ -158,11 +176,10 @@
   let userData = null;
 
   async function initDashboard() {
-    userData = await api("/api/auth/me");
-    if (!userData) {
-      window.location.href = "login.html";
-      return;
-    }
+    // core.js already redirects unauthenticated visitors using this same
+    // backend-verified session; no separate localStorage flag is trusted.
+    userData = await getSession();
+    if (!userData) {return;}
 
     const workspaceName = userData.full_name || "Workspace";
     const userRole = userData.role || "buyer";
@@ -198,6 +215,7 @@
         buttons.forEach((b) => b.classList.toggle("active", b === btn));
         panes.forEach((p) => p.classList.toggle("on", p.id === `pane-${id}`));
         if (title) {title.textContent = `${workspaceName} · ${btn.textContent.trim()}`;}
+        setWorkspaceContext(id);
         history.pushState(null, "", `#${id}`);
         if (!loaded[id]) {
           loaded[id] = true;
@@ -416,10 +434,12 @@
       else if (firstVisiblePane) {
         loaded[firstVisiblePane] = true;
         loadPane(firstVisiblePane);
+        setWorkspaceContext(firstVisiblePane);
       }
     } else if (firstVisiblePane) {
       loaded[firstVisiblePane] = true;
       loadPane(firstVisiblePane);
+      setWorkspaceContext(firstVisiblePane);
     }
 
     // Live-event handlers only refresh panes that have already been loaded.
@@ -440,13 +460,14 @@
       window.AriesWS.connect();
     }
 
-    window.addEventListener("hashchange", () => openPane(location.hash.replace("#", "")));
+    window.addEventListener("hashchange", () => {
+      const id = location.hash.replace("#", "");
+      openPane(id);
+      setWorkspaceContext(id);
+    });
   }
 
   initDashboard();
-
-  /* Automated support */
-  window.AriesSupport?.mount(document.getElementById("deskSupport"), { compact: true });
 
   /* Mobile menu */
   const menuToggle = document.querySelector(".mobile-menu-toggle");
@@ -458,7 +479,7 @@
     menuToggle?.setAttribute("aria-expanded", "false");
     dashSide?.classList.remove("open");
     overlay?.classList.remove("open");
-    document.body.style.overflow = "";
+    setScrollLock("dashboard-nav", false);
   };
 
   const openMobileMenu = () => {
@@ -472,7 +493,7 @@
     menuToggle?.setAttribute("aria-expanded", "true");
     dashSide?.classList.add("open");
     overlay.classList.add("open");
-    document.body.style.overflow = "hidden";
+    setScrollLock("dashboard-nav", true);
   };
 
   menuToggle?.addEventListener("click", () => {

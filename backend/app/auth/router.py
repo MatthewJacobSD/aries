@@ -1,6 +1,7 @@
 import asyncio
 import logging
 from datetime import date
+from urllib.parse import urlparse
 
 from fastapi import APIRouter, Depends, HTTPException, Query, Request, Response, status
 from fastapi.responses import RedirectResponse
@@ -93,10 +94,33 @@ async def logout(response: Response):
     return {"message": "Logged out"}
 
 
+_AUTH_PAGES = {
+    "login.html",
+    "register.html",
+    "forgot-password.html",
+    "reset-password.html",
+}
+
+
+def _safe_next_path(value: str | None) -> str | None:
+    """Keep OAuth return paths same-origin and away from auth pages."""
+    if not value or not value.startswith("/") or value.startswith("//") or "\\" in value:
+        return None
+    parsed = urlparse(value)
+    if parsed.scheme or parsed.netloc or parsed.path.split("/")[-1] in _AUTH_PAGES:
+        return None
+    suffix = f"?{parsed.query}" if parsed.query else ""
+    if parsed.fragment:
+        suffix += f"#{parsed.fragment}"
+    return f"{parsed.path}{suffix}"
+
+
 def _oauth_redirect(page: str, error: str | None = None) -> RedirectResponse:
-    url = f"{settings.app_base_url}/{page}"
+    path = page if page.startswith("/") else f"/{page}"
+    url = f"{settings.app_base_url}{path}"
     if error:
-        url += f"?oauth_error={error}"
+        separator = "&" if "?" in url else "?"
+        url += f"{separator}oauth_error={error}"
     return RedirectResponse(url, status_code=status.HTTP_303_SEE_OTHER)
 
 
@@ -114,6 +138,7 @@ async def oauth_start(
     provider: str,
     request: Request,
     link: bool = Query(False, description="Link to the signed-in user"),
+    next: str | None = Query(None, description="Same-origin page to open after sign-in"),
     db: AsyncSession = Depends(get_db),
 ):
     """Start a Google or Facebook sign-in/link flow."""
@@ -130,7 +155,11 @@ async def oauth_start(
             return _oauth_redirect("login.html", "auth_required")
         link_user_id = current.id
 
-    state = oauth_provider.create_state(provider, link_user_id)
+    state = oauth_provider.create_state(
+        provider,
+        link_user_id,
+        next_path=_safe_next_path(next) if not link_user_id else None,
+    )
     redirect = RedirectResponse(
         oauth_provider.authorization_url(provider, state),
         status_code=status.HTTP_303_SEE_OTHER,
@@ -186,7 +215,7 @@ async def oauth_callback(
     if payload.get("link_user_id"):
         page = f"settings.html?oauth_linked={provider}"
     else:
-        page = "dashboard.html"
+        page = _safe_next_path(payload.get("next")) or "dashboard.html"
     redirect = _oauth_callback_redirect(page)
     set_session_cookie(redirect, token)
     return redirect

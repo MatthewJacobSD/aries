@@ -21,6 +21,19 @@ body.app header.site {
   box-shadow: none;
 }
 
+/* The workspace guide floats, so the main dashboard does not reserve a chat column. */
+.app-shell .dash.dashboard-shell {
+  grid-template-columns: 210px minmax(0, 1fr);
+}
+
+/* Protected shells stay out of view until the backend session check returns. */
+body.auth-checking > header.site,
+body.auth-checking > .app-shell,
+body.auth-checking > main,
+body.auth-checking > .workspace-assistant {
+  visibility: hidden;
+}
+
 .app-shell .pane {
   display: none;
 }
@@ -435,6 +448,116 @@ body.app[data-desk="demo"] .empty-state {
   padding: var(--space-sm);
 }
 
+/**------------------------[Workspace assistant]--------------------**/
+
+.workspace-assistant {
+  position: fixed;
+  inset: 0;
+  z-index: 70;
+  pointer-events: none;
+}
+
+.workspace-assistant-launcher {
+  position: absolute;
+  right: 1.25rem;
+  bottom: 1.25rem;
+  z-index: 72;
+  min-height: 44px;
+  padding: 0.7rem 1rem;
+  border: 1px solid var(--gold-border-hover);
+  border-radius: var(--radius-md);
+  background: var(--gold);
+  color: var(--ink);
+  font: inherit;
+  font-size: var(--fs-badge);
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  cursor: pointer;
+  pointer-events: auto;
+  box-shadow: var(--shadow-card);
+  transition:
+    transform var(--transition-fast),
+    box-shadow var(--transition-fast);
+}
+
+.workspace-assistant-launcher:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-dropdown);
+}
+
+.workspace-assistant-panel {
+  position: absolute;
+  right: 1.25rem;
+  bottom: 4.6rem;
+  z-index: 72;
+  display: none;
+  flex-direction: column;
+  gap: var(--space-sm);
+  width: min(380px, calc(100vw - 2rem));
+  height: min(520px, 72vh);
+  padding: 0.85rem;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-md);
+  background: var(--panel);
+  box-shadow: var(--shadow-overlay);
+  pointer-events: auto;
+}
+
+.workspace-assistant.open .workspace-assistant-panel {
+  display: flex;
+}
+
+.workspace-assistant.open .workspace-assistant-launcher {
+  transform: none;
+}
+
+.workspace-assistant-backdrop {
+  display: none;
+}
+
+.workspace-assistant-head {
+  border-bottom: 1px solid var(--line);
+  padding-bottom: var(--space-sm);
+}
+
+.workspace-assistant-context {
+  color: var(--gold);
+}
+
+.workspace-assistant-panel .support-notice,
+.workspace-assistant-panel .support-log {
+  color: var(--muted-strong);
+}
+
+.workspace-assistant-panel .support-log {
+  min-height: 0;
+}
+
+@media (max-width: 800px) {
+  .workspace-assistant-launcher {
+    right: 0.75rem;
+    bottom: max(0.75rem, env(safe-area-inset-bottom));
+  }
+
+  .workspace-assistant-panel {
+    right: 0.75rem;
+    bottom: 4.2rem;
+    left: 0.75rem;
+    width: auto;
+    height: min(70dvh, 520px);
+  }
+
+  .workspace-assistant.open .workspace-assistant-backdrop {
+    display: block;
+    position: absolute;
+    inset: 0;
+    z-index: 71;
+    background: rgba(0, 0, 0, 0.42);
+    pointer-events: auto;
+  }
+}
+
 /**------------------------[Automated support]--------------------**/
 
 .dash-chat .chat-head {
@@ -687,7 +810,8 @@ body.app[data-desk="demo"] .empty-state {
   .task-filter-btn,
   .pager-actions button,
   .support-close,
-  .support-quick button {
+  .support-quick button,
+  .workspace-assistant-launcher {
     transition: none;
   }
   .queue-item {
@@ -823,6 +947,9 @@ body.app[data-desk="demo"] .empty-state {
     grid-template-columns: 260px minmax(0, 1fr) 360px;
     gap: 2rem;
   }
+  .app-shell .dash.dashboard-shell {
+    grid-template-columns: 260px minmax(0, 1fr);
+  }
   .app-shell .dash-side {
     padding: 1.5rem;
   }
@@ -855,6 +982,9 @@ body.app[data-desk="demo"] .empty-state {
   .app-shell .dash {
     grid-template-columns: 300px minmax(0, 1fr) 400px;
     gap: 2.5rem;
+  }
+  .app-shell .dash.dashboard-shell {
+    grid-template-columns: 300px minmax(0, 1fr);
   }
 }
 
@@ -946,7 +1076,8 @@ body.app[data-desk="demo"] .empty-state {
   body.app .dash-side,
   body.app .dash-chat,
   body.app .chat-fab,
-  body.app .live-panel {
+  body.app .live-panel,
+  body.app .workspace-assistant {
     display: none !important;
   }
   body.app .app-shell {

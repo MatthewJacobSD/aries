@@ -119,18 +119,36 @@
   const openBtn = document.getElementById("openChat");
   const support = window.AriesSupport?.mount(panel, {
     compact: true,
-    onClose: () => toggleChat(false),
+    onClose: () => {
+      toggleChat(false);
+      openBtn?.focus();
+    },
   });
+
+  const compactQuery = window.matchMedia("(max-width: 800px)");
+  const updateScrollLock = () => {
+    window.Aries.setScrollLock(
+      "public-chat",
+      panel.classList.contains("open") && compactQuery.matches
+    );
+  };
 
   const toggleChat = (open) => {
     panel.classList.toggle("open", open);
     panel.setAttribute("aria-hidden", open ? "false" : "true");
+    openBtn?.setAttribute("aria-expanded", String(open));
+    updateScrollLock();
     if (open) {
       window.setTimeout(() => support?.focus(), 100);
     }
   };
 
   openBtn?.addEventListener("click", () => toggleChat(!panel.classList.contains("open")));
+  if (compactQuery.addEventListener) {
+    compactQuery.addEventListener("change", updateScrollLock);
+  } else {
+    compactQuery.addListener?.(updateScrollLock);
+  }
   document.addEventListener("keydown", (e) => {
     if (e.key === "Escape" && panel.classList.contains("open")) {
       toggleChat(false);

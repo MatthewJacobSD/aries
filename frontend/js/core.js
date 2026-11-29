@@ -16,6 +16,10 @@
   const ONBOARD_KEY = "aries_onboarding";
   const DRAFT_KEY = "aries_onboarding_draft";
 
+  // One owner can hold a scroll lock without unlocking another owner's lock.
+  const scrollLocks = new Set();
+  let sessionPromise = null;
+
   /* ------------------------[API]------------------------ */
   async function api(endpoint, opts = {}) {
     try {
@@ -31,7 +35,11 @@
       });
 
       if (response.status === 401) {
-        window.location.href = "login.html";
+        // Only protected pages should bounce on an expired/invalid session.
+        // Login failures stay on the form so the user sees the error.
+        if (document.body?.dataset.protected === "true") {
+          redirectToLogin(currentLocation());
+        }
         return null;
       }
 
@@ -64,6 +72,72 @@
     return null;
   }
 
+  /** Cache one backend session lookup per page load. */
+  function getSession(options = {}) {
+    if (options.refresh || !sessionPromise) {
+      sessionPromise = checkSession();
+    }
+    return sessionPromise;
+  }
+
+  function currentLocation() {
+    const value = `${window.location.pathname}${window.location.search}${window.location.hash}`;
+    return value.startsWith("/") && !value.startsWith("//") ? value : "dashboard.html";
+  }
+
+  /**
+   * Accept only same-origin page paths as a post-login destination. Auth pages
+   * are rejected to avoid login -> login loops.
+   */
+  function safeNext(value) {
+    if (!value || typeof value !== "string") {return null;}
+    if (!value.startsWith("/") || value.startsWith("//") || value.includes("\\")) {return null;}
+    try {
+      const url = new URL(value, window.location.origin);
+      if (url.origin !== window.location.origin) {return null;}
+      const file = url.pathname.split("/").pop();
+      if (["login.html", "register.html", "forgot-password.html", "reset-password.html"].includes(file)) {
+        return null;
+      }
+      return `${url.pathname}${url.search}${url.hash}` || null;
+    } catch {
+      return null;
+    }
+  }
+
+  function loginHref(next) {
+    const target = safeNext(next);
+    return target ? `login.html?next=${encodeURIComponent(target)}` : "login.html";
+  }
+
+  function redirectToLogin(next) {
+    if (window.location.pathname.endsWith("/login.html")) {return;}
+    window.location.replace(loginHref(next || currentLocation()));
+  }
+
+  /**
+   * Gate protected static pages on the real backend session. The page shell is
+   * hidden while the lookup runs; the backend remains the source of truth.
+   */
+  async function protectPage() {
+    if (document.body?.dataset.protected !== "true") {
+      return getSession();
+    }
+    document.body.classList.add("auth-checking");
+    try {
+      const user = await getSession();
+      if (!user) {
+        redirectToLogin(currentLocation());
+        return null;
+      }
+      document.body.classList.remove("auth-checking");
+      return user;
+    } catch {
+      redirectToLogin(currentLocation());
+      return null;
+    }
+  }
+
   async function signOut() {
     try {
       await fetch(`${API_URL}/api/auth/logout`, {
@@ -73,6 +147,7 @@
     } catch {}
     localStorage.removeItem(ONBOARD_KEY);
     localStorage.removeItem(DRAFT_KEY);
+    sessionPromise = Promise.resolve(null);
     window.location.href = "login.html";
   }
 
@@ -329,6 +404,16 @@
     return new URLSearchParams(window.location.search).get(name);
   }
 
+  function setScrollLock(owner, locked) {
+    if (locked) {scrollLocks.add(owner);}
+    else {scrollLocks.delete(owner);}
+    document.body.style.overflow = scrollLocks.size ? "hidden" : "";
+  }
+
+  function isCompactViewport() {
+    return window.matchMedia("(max-width: 800px)").matches;
+  }
+
   function toggleSiteNav(button) {
     const nav = button.parentElement?.querySelector("nav.primary") || document.querySelector("nav.primary");
     const isOpen = button.classList.toggle("open");
@@ -344,6 +429,14 @@
     DRAFT_KEY,
     api,
     checkSession,
+    getSession,
+    protectPage,
+    currentLocation,
+    safeNext,
+    loginHref,
+    redirectToLogin,
+    setScrollLock,
+    isCompactViewport,
     signOut,
     showToast,
     openModal,
@@ -354,4 +447,7 @@
     getParam,
     toggleSiteNav,
   };
+
+  // Protected pages opt in with data-protected="true" on <body>.
+  window.Aries.protectPage();
 })();

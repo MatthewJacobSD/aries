@@ -78,7 +78,11 @@ def is_configured(provider: str) -> bool:
     return False
 
 
-def create_state(provider: str, link_user_id: str | None = None) -> str:
+def create_state(
+    provider: str,
+    link_user_id: str | None = None,
+    next_path: str | None = None,
+) -> str:
     """Create a short-lived signed state value bound to the provider."""
     payload = {
         "provider": provider,
@@ -88,6 +92,8 @@ def create_state(provider: str, link_user_id: str | None = None) -> str:
     }
     if link_user_id:
         payload["link_user_id"] = link_user_id
+    if next_path:
+        payload["next"] = next_path
     return jwt.encode(payload, settings.SECRET_KEY, algorithm=ALGORITHM)
 
 

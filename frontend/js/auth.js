@@ -1,7 +1,12 @@
 (function () {
   "use strict";
 
-  const { api, checkSession, showToast, ONBOARD_KEY } = window.Aries;
+  const { api, getSession, showToast, safeNext, getParam, ONBOARD_KEY } = window.Aries;
+
+  function targetAfterAuth() {
+    return safeNext(getParam("next")) ||
+      (localStorage.getItem(ONBOARD_KEY) === "complete" ? "dashboard.html" : "onboarding.html");
+  }
 
   const OAUTH_ERRORS = {
     not_configured: "Social sign-in is not configured on the backend.",
@@ -36,10 +41,9 @@
   };
 
   async function init() {
-    const existingUser = await checkSession();
+    const existingUser = await getSession();
     if (existingUser) {
-      const onboarded = localStorage.getItem(ONBOARD_KEY) === "complete";
-      window.location.href = onboarded ? "dashboard.html" : "onboarding.html";
+      window.location.replace(targetAfterAuth());
     }
   }
 
@@ -74,8 +78,7 @@
         setSubmitBusy(loginForm, true, "Redirecting…");
         showToast("ok", "Signed in", "Taking you through…");
         setTimeout(() => {
-          const onboarded = localStorage.getItem(ONBOARD_KEY) === "complete";
-          window.location.href = onboarded ? "dashboard.html" : "onboarding.html";
+          window.location.replace(targetAfterAuth());
         }, 700);
       } catch (err) {
         showToast("err", "Sign-in failed", err.message || "Check your email and password.");
@@ -121,7 +124,7 @@
         localStorage.removeItem(ONBOARD_KEY);
         showToast("ok", "Account created", "Next: a short setup…");
         setTimeout(() => {
-          window.location.href = "onboarding.html";
+          window.location.replace(safeNext(getParam("next")) || "onboarding.html");
         }, 800);
       } catch (err) {
         showToast("err", "Registration failed", err.message || "Something went wrong.");
@@ -136,7 +139,9 @@
     btn.addEventListener("click", () => {
       const provider = btn.getAttribute("data-provider");
       if (provider !== "google" && provider !== "facebook") {return;}
-      window.location.assign(`${window.Aries.API_URL}/api/auth/oauth/${provider}`);
+      const next = safeNext(getParam("next"));
+      const suffix = next ? `?next=${encodeURIComponent(next)}` : "";
+      window.location.assign(`${window.Aries.API_URL}/api/auth/oauth/${provider}${suffix}`);
     });
   });
 })();
