@@ -1,6 +1,6 @@
 """Search, filtering, sorting, and pagination tests for list endpoints."""
 
-from datetime import date, timedelta
+from datetime import date, datetime, timedelta, timezone
 
 from sqlalchemy.ext.asyncio import AsyncSession
 
@@ -278,7 +278,7 @@ class TestPagination:
 
     async def test_created_range(self, admin_client):
         await _campaign(admin_client, "Dated Campaign")
-        today = date.today()
+        today = datetime.now(timezone.utc).date()
         tomorrow = (today + timedelta(days=1)).isoformat()
         yesterday = (today - timedelta(days=1)).isoformat()
 
