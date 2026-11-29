@@ -593,7 +593,7 @@
               body: JSON.stringify({ password, confirmation: "DELETE" }),
             });
             if (res.ok) {
-              showToast("ok", "Account scheduled for deletion", "Signing you out…");
+              showToast("ok", "Account scheduled for deletion", "A recovery link was sent to your email. Signing you out…");
               window.AriesSession.signOut();
             } else {
               const data = await res.json().catch(() => ({}));

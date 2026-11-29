@@ -559,6 +559,9 @@ async def account_recover_confirm(
     if user is None:
         raise HTTPException(status_code=400, detail="Invalid or expired token")
 
+    if user.deletion_scheduled_at is not None and user.deletion_scheduled_at < datetime.now(timezone.utc):
+        raise HTTPException(status_code=400, detail="Recovery window expired")
+
     user.deleted_at = None
     user.deletion_scheduled_at = None
     await db.commit()
