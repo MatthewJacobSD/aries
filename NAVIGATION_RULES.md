@@ -111,6 +111,7 @@ The following public pages must provide a clearly visible **Return to Home** lin
 | `revenue.html` | Return to Home | `index.html` |
 | `campaigns.html` | Return to Home | `index.html` |
 | `login.html` | Return to Home | `index.html` |
+| `register.html` | Return to Home | `index.html` |
 | `integration.html` | Return to Home | `index.html` |
 
 ### Visual design
