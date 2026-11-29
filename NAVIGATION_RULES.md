@@ -104,6 +104,20 @@ The following public pages must provide a clearly visible **Return to Home** lin
 | `revenue.html` | Return to Home | `index.html` |
 | `campaigns.html` | Return to Home | `index.html` |
 | `login.html` | Return to Home | `index.html` |
+| `integration.html` | Return to Home | `index.html` |
+
+### Visual design (Concept A)
+
+The Return to Home element must use a distinctive geometric return-arrow design:
+
+- A long horizontal line that curves smoothly around a 90-degree corner.
+- The path continues downward into a clear arrowhead pointing back toward the left.
+- Prefer rounded corners or carefully aligned geometric strokes.
+- Avoid a plain left-arrow icon, a simple text-only link, or decorative arrow arrangements.
+- Include the label "Return to Home" alongside the design.
+- Keep the entire element clickable and accessible.
+
+Use an inline SVG (or an existing icon implementation) and existing Aries design tokens and colours. Do not introduce an animation library.
 
 ### Behaviour and presentation
 
@@ -111,7 +125,10 @@ The following public pages must provide a clearly visible **Return to Home** lin
 - It must remain visible and accessible on desktop, tablet and mobile.
 - On the login page, place it in a clearly identifiable position without interfering with the login form.
 - On the Tasks, Clients, Revenue and Campaigns pages, keep it visually consistent with the existing Aries navigation and design system.
-- Use a normal navigation link, not a JavaScript-only button.
+- Use a semantic anchor (`<a href="index.html">`), not a JavaScript-only button.
+- Add a subtle hover/focus interaction consistent with `UX_ANIMATION_BACKLOG.md`.
+- Respect `prefers-reduced-motion`.
+- Use an inline SVG or an existing icon implementation.
 - Do not redirect users to the dashboard instead of the homepage.
 - Preserve the user's authentication session when returning home.
 - The homepage must then display the appropriate guest or authenticated navigation based on the actual session.
