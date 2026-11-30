@@ -1,3 +1,4 @@
+"use strict";
 /* Reusable Aries wordmark for the static frontend.
  *
  * The visual logo is the PNG asset at assets/brand/aries-logo.png. The inline <img>
@@ -15,9 +16,7 @@
  */
 (function () {
   "use strict";
-
   const DEFAULT_SRC = "assets/brand/aries-logo.png";
-
   function escapeAttr(value) {
     return String(value)
       .replace(/&/g, "&amp;")
@@ -25,7 +24,6 @@
       .replace(/</g, "&lt;")
       .replace(/>/g, "&gt;");
   }
-
   function AriesLogo(options) {
     const config = options || {};
     const className = config.className || "";
@@ -33,36 +31,25 @@
     const alt = config.alt === null || config.alt === undefined ? "Aries" : config.alt;
     const monochrome = Boolean(config.monochrome);
     const classes = `aries-logo${className ? ` ${className}` : ""}${monochrome ? " aries-logo--mono" : ""}`;
-
     if (monochrome) {
-      return `<span class="${escapeAttr(classes)}" role="img" aria-label="${escapeAttr(
-        alt
-      )}"></span>`;
+      return `<span class="${escapeAttr(classes)}" role="img" aria-label="${escapeAttr(alt)}"></span>`;
     }
-
-    return `<img class="${escapeAttr(classes)}" src="${escapeAttr(src)}" alt="${escapeAttr(
-      alt
-    )}" />`;
+    return `<img class="${escapeAttr(classes)}" src="${escapeAttr(src)}" alt="${escapeAttr(alt)}" />`;
   }
-
   window.AriesLogo = AriesLogo;
-
   function AriesLogoElement() {
     return Reflect.construct(HTMLElement, [], this.constructor);
   }
-
   AriesLogoElement.prototype = Object.create(HTMLElement.prototype);
   AriesLogoElement.prototype.constructor = AriesLogoElement;
   AriesLogoElement.prototype.connectedCallback = function () {
     if (this.getAttribute("data-logo-rendered") === "true") {
       return;
     }
-
     const className = this.getAttribute("class") || "";
     const src = this.getAttribute("src") || DEFAULT_SRC;
     const alt = this.getAttribute("alt") || "Aries";
     const monochrome = this.hasAttribute("monochrome");
-
     try {
       this.innerHTML = AriesLogo({
         className,
@@ -75,8 +62,8 @@
       // Keep the inline <img> fallback if rendering fails.
     }
   };
-
   if (typeof customElements !== "undefined" && !customElements.get("aries-logo")) {
     customElements.define("aries-logo", AriesLogoElement);
   }
 })();
+//# sourceMappingURL=logo.js.map

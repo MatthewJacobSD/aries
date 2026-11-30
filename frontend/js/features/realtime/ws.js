@@ -1,6 +1,6 @@
+"use strict";
 (function () {
   "use strict";
-
   /**
    * Browser WebSocket client for Aries live updates.
    *
@@ -19,14 +19,12 @@
     offline: "Live updates offline",
     unavailable: "Live updates unavailable"
   };
-
   const listeners = new Map();
   let socket = null;
   let reconnectTimer = null;
   let attempt = 0;
   let stopped = false;
   let status = "idle";
-
   function setStatus(next) {
     status = next;
     const indicator = document.getElementById("wsStatus");
@@ -36,18 +34,16 @@
     }
     window.dispatchEvent(new CustomEvent("aries:ws-status", {detail: {status: next}}));
   }
-
   function emit(type, message) {
     const handlers = listeners.get(type) || [];
     handlers.forEach((handler) => {
       try {
         handler(message);
       } catch {
-        console.error("Aries WS listener failed", error);
+        console.error("Aries WS listener failed");
       }
     });
   }
-
   function scheduleReconnect() {
     if (stopped || !WS_URL) {
       return;
@@ -59,7 +55,6 @@
     clearTimeout(reconnectTimer);
     reconnectTimer = setTimeout(connect, exponential + jitter);
   }
-
   function connect() {
     if (stopped) {
       return;
@@ -70,22 +65,19 @@
     }
     clearTimeout(reconnectTimer);
     setStatus(attempt ? "reconnecting" : "connecting");
-
     let candidate;
     try {
       candidate = new WebSocket(WS_URL);
     } catch {
-      console.error("Aries WS could not open", error);
+      console.error("Aries WS could not open");
       scheduleReconnect();
       return;
     }
     socket = candidate;
-
     candidate.addEventListener("open", () => {
       attempt = 0;
       setStatus("live");
     });
-
     candidate.addEventListener("message", (event) => {
       let message;
       try {
@@ -107,7 +99,6 @@
       }
       emit(message.type || "message", message);
     });
-
     candidate.addEventListener("close", (event) => {
       if (socket === candidate) {
         socket = null;
@@ -120,7 +111,6 @@
       }
       scheduleReconnect();
     });
-
     candidate.addEventListener("error", () => {
       try {
         candidate.close();
@@ -129,7 +119,6 @@
       }
     });
   }
-
   function stop() {
     stopped = true;
     clearTimeout(reconnectTimer);
@@ -139,13 +128,11 @@
     socket = null;
     setStatus("offline");
   }
-
   function reconnect() {
     stopped = false;
     attempt = 0;
     connect();
   }
-
   function on(type, handler) {
     if (!type || typeof handler !== "function") {
       return;
@@ -155,11 +142,9 @@
     }
     listeners.get(type).add(handler);
   }
-
   function off(type, handler) {
     listeners.get(type)?.delete(handler);
   }
-
   window.AriesWS = {
     connect,
     stop,
@@ -168,6 +153,6 @@
     off,
     getStatus: () => status
   };
-
   window.addEventListener("beforeunload", stop);
 })();
+//# sourceMappingURL=ws.js.map

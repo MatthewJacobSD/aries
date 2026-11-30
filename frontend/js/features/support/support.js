@@ -1,6 +1,6 @@
+"use strict";
 (function () {
   "use strict";
-
   /**
    * Automated Aries support.
    *
@@ -13,7 +13,6 @@
   const UNKNOWN_FALLBACK =
     "I don't currently have verified information about that Aries feature. I don't want to give you incorrect instructions. Please contact Aries support for further assistance.";
   const SUPPORT_EMAIL = window.AriesKnowledge?.supportEmail || DEFAULT_EMAIL;
-
   function element(tag, className, text) {
     const node = document.createElement(tag);
     if (className) {
@@ -24,14 +23,12 @@
     }
     return node;
   }
-
   async function answerFor(text) {
     if (!window.AriesKnowledge) {
       return {answer: UNKNOWN_FALLBACK, known: false, id: "fallback.unknown", category: null};
     }
     return window.AriesKnowledge.answerFor(text, {categories: ["website", "support"]});
   }
-
   function addBubble(log, text, type, author) {
     const bubble = element("div", `bubble ${type}`);
     if (author) {
@@ -41,7 +38,6 @@
     log.appendChild(bubble);
     log.scrollTop = log.scrollHeight;
   }
-
   function mount(container, options) {
     if (!container) {
       return null;
@@ -52,7 +48,6 @@
     let escalateButton = null;
     container.replaceChildren();
     container.classList.add("support-panel");
-
     const head = element("div", "support-head");
     const dot = element("span", "live-dot");
     dot.setAttribute("aria-hidden", "true");
@@ -68,7 +63,6 @@
       head.appendChild(close);
     }
     container.appendChild(head);
-
     container.appendChild(
       element(
         "p",
@@ -76,11 +70,9 @@
         "Automated answers come from Aries documentation. No live agent is connected."
       )
     );
-
     const quick = element("div", "support-quick");
     quick.setAttribute("aria-label", "Suggested questions");
     container.appendChild(quick);
-
     const log = element("div", "support-log");
     log.setAttribute("role", "log");
     log.setAttribute("aria-live", "polite");
@@ -92,7 +84,6 @@
       "Automated assistant"
     );
     container.appendChild(log);
-
     const form = element("form", "composer support-composer");
     const input = element("input");
     input.type = "text";
@@ -107,7 +98,6 @@
       ask(input.value);
     });
     container.appendChild(form);
-
     const escalation = element("div", "support-escalation");
     escalation.hidden = true;
     const escalationClose = element("button", "support-escalation-close", "×");
@@ -131,11 +121,9 @@
     mail.href = `mailto:${SUPPORT_EMAIL}`;
     escalation.appendChild(mail);
     container.appendChild(escalation);
-
     function showEscalation() {
       escalation.hidden = false;
     }
-
     async function renderQuick() {
       const version = ++quickVersion;
       await window.AriesKnowledge?.ready();
@@ -162,7 +150,6 @@
       });
       quick.appendChild(escalateButton);
     }
-
     async function ask(text) {
       const question = String(text || "").trim();
       if (!question) {
@@ -179,10 +166,9 @@
         input.focus();
       }
     }
-
     renderQuick();
     return {ask, showEscalation, focus: () => input.focus()};
   }
-
   window.AriesSupport = {answerFor, mount, SUPPORT_EMAIL};
 })();
+//# sourceMappingURL=support.js.map

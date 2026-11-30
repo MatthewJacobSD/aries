@@ -1,6 +1,6 @@
+"use strict";
 (function () {
   "use strict";
-
   /**
    * Authenticated dashboard workspace guide.
    *
@@ -12,7 +12,6 @@
   const UNKNOWN_FALLBACK =
     "I don't currently have verified information about that Aries feature. I don't want to give you incorrect instructions. Please contact Aries support for further assistance.";
   const SUPPORT_EMAIL = window.AriesKnowledge?.supportEmail || DEFAULT_EMAIL;
-
   const PANE_LABELS = {
     overview: "Overview",
     revenue: "Revenue",
@@ -25,7 +24,6 @@
     integrations: "Integrations",
     settings: "Settings"
   };
-
   const PAGE_LABELS = {
     "dashboard.html": "Overview",
     "settings.html": "Settings",
@@ -39,10 +37,8 @@
     "job-detail.html": "Automations",
     "onboarding.html": "Settings"
   };
-
   let context = "Overview";
   let api = null;
-
   function element(tag, className, text) {
     const node = document.createElement(tag);
     if (className) {
@@ -53,16 +49,16 @@
     }
     return node;
   }
-
   function resolveContext(value) {
     return window.AriesKnowledge?.resolveContext(value) || value || "Overview";
   }
-
   function detectContext() {
     const active = document.querySelector(".dash-nav button[data-pane].active");
     if (active) {
       const raw =
-        PANE_LABELS[active.getAttribute("data-pane")] || active.textContent.trim() || "Overview";
+        PANE_LABELS[active.getAttribute("data-pane") || ""] ||
+        active.textContent.trim() ||
+        "Overview";
       return resolveContext(raw);
     }
     const hash = window.location.hash.replace("#", "");
@@ -70,9 +66,8 @@
       return resolveContext(PANE_LABELS[hash]);
     }
     const file = window.location.pathname.split("/").pop();
-    return resolveContext(PAGE_LABELS[file] || "Overview");
+    return resolveContext(PAGE_LABELS[file || ""] || "Overview");
   }
-
   async function answerFor(text, currentContext = context) {
     if (!window.AriesKnowledge) {
       return {answer: UNKNOWN_FALLBACK, known: false, id: "fallback.unknown", category: null};
@@ -82,7 +77,6 @@
       context: currentContext
     });
   }
-
   function addBubble(log, text, type, author) {
     const bubble = element("div", `bubble ${type}`);
     if (author) {
@@ -92,7 +86,6 @@
     log.appendChild(bubble);
     log.scrollTop = log.scrollHeight;
   }
-
   function mount() {
     if (api || !document.body) {
       return api;
@@ -100,17 +93,14 @@
     if (document.body.dataset.protected !== "true") {
       return null;
     }
-
     const root = element("div", "workspace-assistant");
     const backdrop = element("div", "workspace-assistant-backdrop");
     backdrop.setAttribute("aria-hidden", "true");
-
     const panel = element("section", "workspace-assistant-panel");
     panel.id = "workspaceAssistantPanel";
     panel.setAttribute("role", "dialog");
     panel.setAttribute("aria-labelledby", "workspaceAssistantTitle");
     panel.setAttribute("aria-hidden", "true");
-
     const head = element("div", "support-head workspace-assistant-head");
     const dot = element("span", "live-dot");
     dot.setAttribute("aria-hidden", "true");
@@ -125,16 +115,13 @@
     closeButton.type = "button";
     closeButton.setAttribute("aria-label", "Close workspace assistant");
     head.append(dot, title, closeButton);
-
     const notice = element(
       "p",
       "support-notice",
       "Automated navigation guide. No AI backend is connected; I can’t access private records or make changes."
     );
-
     const quick = element("div", "support-quick");
     quick.setAttribute("aria-label", "Suggested workspace questions");
-
     const log = element("div", "support-log");
     log.setAttribute("role", "log");
     log.setAttribute("aria-live", "polite");
@@ -145,7 +132,6 @@
       "in",
       "Automated guide"
     );
-
     const form = element("form", "composer support-composer");
     const input = element("input");
     input.type = "text";
@@ -155,7 +141,6 @@
     const submit = element("button", "", "Ask");
     submit.type = "submit";
     form.append(input, submit);
-
     const escalation = element("div", "support-escalation");
     escalation.hidden = true;
     const escalationClose = element("button", "support-escalation-close", "×");
@@ -178,31 +163,25 @@
     const mail = element("a", "cta", `Email ${SUPPORT_EMAIL}`);
     mail.href = `mailto:${SUPPORT_EMAIL}`;
     escalation.appendChild(mail);
-
     panel.append(head, notice, quick, log, form, escalation);
-
     const launcher = element("button", "workspace-assistant-launcher", "Workspace guide");
     launcher.type = "button";
     launcher.id = "workspaceAssistantLauncher";
     launcher.setAttribute("aria-controls", panel.id);
     launcher.setAttribute("aria-expanded", "false");
     launcher.setAttribute("aria-label", "Open workspace guide");
-
     root.append(backdrop, panel, launcher);
     document.body.appendChild(root);
-
     const compactQuery = window.matchMedia("(max-width: 800px)");
     let lastFocus = null;
     let quickVersion = 0;
     let escalateButton = null;
-
     const updateScrollLock = () => {
       window.Aries.setScrollLock(
         "workspace-assistant",
         root.classList.contains("open") && compactQuery.matches
       );
     };
-
     async function renderQuick() {
       const version = ++quickVersion;
       await window.AriesKnowledge?.ready();
@@ -233,14 +212,12 @@
       });
       quick.appendChild(escalateButton);
     }
-
     async function initialize() {
       await window.AriesKnowledge?.ready();
       context = detectContext();
       contextLabel.textContent = `Section: ${context}`;
       renderQuick();
     }
-
     function open() {
       if (root.classList.contains("open")) {
         return;
@@ -253,7 +230,6 @@
       updateScrollLock();
       window.setTimeout(() => input.focus(), 100);
     }
-
     function close(restoreFocus = true) {
       if (!root.classList.contains("open")) {
         return;
@@ -267,7 +243,6 @@
         lastFocus.focus();
       }
     }
-
     async function ask(text) {
       const question = String(text || "").trim();
       if (!question) {
@@ -280,7 +255,6 @@
       log.scrollTop = log.scrollHeight;
       input.focus();
     }
-
     function setContext(label) {
       const next = resolveContext(label);
       if (next === context) {
@@ -290,7 +264,6 @@
       contextLabel.textContent = `Section: ${context}`;
       renderQuick();
     }
-
     launcher.addEventListener("click", () => {
       root.classList.contains("open") ? close() : open();
     });
@@ -310,7 +283,6 @@
     } else {
       compactQuery.addListener?.(updateScrollLock);
     }
-
     api = {
       open,
       close,
@@ -323,7 +295,6 @@
     initialize();
     return api;
   }
-
   window.AriesWorkspaceAssistant = {
     mount,
     answerFor,
@@ -335,3 +306,4 @@
   };
   mount();
 })();
+//# sourceMappingURL=workspace-assistant.js.map

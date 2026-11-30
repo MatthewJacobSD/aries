@@ -1,6 +1,6 @@
+"use strict";
 (function () {
   "use strict";
-
   const page = (window.location.pathname.split("/").pop() || "").toLowerCase();
   const data = {
     "creators.html": {
@@ -167,12 +167,10 @@
       ]
     }
   };
-
   const config = data[page];
   if (!config) {
     return;
   }
-
   function esc(value) {
     return String(value ?? "").replace(
       /[&<>"']/g,
@@ -186,7 +184,6 @@
         })[char]
     );
   }
-
   function renderItems(items, query) {
     const needle = query.trim().toLowerCase();
     const filtered = items.filter((item) => {
@@ -212,7 +209,6 @@
       )
       .join("");
   }
-
   function mount() {
     if (document.querySelector(".demo-viewport")) {
       return;
@@ -245,7 +241,6 @@
       </div>
     `;
     anchor.parentNode.insertBefore(section, anchor);
-
     const tabs = Array.from(section.querySelectorAll(".demo-viewport__tab"));
     const panels = Array.from(section.querySelectorAll(".demo-viewport__panel"));
     tabs.forEach((tab) => {
@@ -260,7 +255,6 @@
         });
       });
     });
-
     panels.forEach((panel) => {
       const input = panel.querySelector(".demo-viewport__search");
       const items = panel.querySelector(".demo-viewport__items");
@@ -272,10 +266,10 @@
       }
     });
   }
-
   if (document.readyState === "loading") {
     document.addEventListener("DOMContentLoaded", mount);
   } else {
     mount();
   }
 })();
+//# sourceMappingURL=demo-viewport.js.map

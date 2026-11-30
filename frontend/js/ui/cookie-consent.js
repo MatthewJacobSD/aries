@@ -1,21 +1,18 @@
+"use strict";
 // Cookie consent banner — ready for future analytics
 (function () {
   "use strict";
-
   const CONSENT_KEY = "aries_cookie_consent";
-
   function getConsent() {
     try {
-      return JSON.parse(localStorage.getItem(CONSENT_KEY));
+      return JSON.parse(localStorage.getItem(CONSENT_KEY) || "null");
     } catch {
       return null;
     }
   }
-
   function setConsent(value) {
     localStorage.setItem(CONSENT_KEY, JSON.stringify(value));
   }
-
   function showBanner() {
     const banner = document.createElement("div");
     banner.id = "cookie-banner";
@@ -27,7 +24,6 @@
       "padding:1rem 1.5rem;display:flex;flex-wrap:wrap;align-items:center;" +
       "justify-content:space-between;gap:1rem;font-family:Inter,sans-serif;" +
       "font-size:0.78rem;color:rgba(var(--cream-rgb),0.85);";
-
     banner.innerHTML =
       '<div style="flex:1;min-width:200px;">' +
       "Aries uses only essential cookies for authentication. " +
@@ -45,20 +41,16 @@
       "Reject non-essential" +
       "</button>" +
       "</div>";
-
     document.body.appendChild(banner);
-
-    document.getElementById("cookie-accept").addEventListener("click", () => {
+    document.getElementById("cookie-accept")?.addEventListener("click", () => {
       setConsent({necessary: true, analytics: true, marketing: true, timestamp: Date.now()});
       banner.remove();
     });
-
-    document.getElementById("cookie-reject").addEventListener("click", () => {
+    document.getElementById("cookie-reject")?.addEventListener("click", () => {
       setConsent({necessary: true, analytics: false, marketing: false, timestamp: Date.now()});
       banner.remove();
     });
   }
-
   // Only show banner if consent hasn't been given
   if (!getConsent()) {
     if (document.readyState === "loading") {
@@ -68,3 +60,4 @@
     }
   }
 })();
+//# sourceMappingURL=cookie-consent.js.map

@@ -1,15 +1,13 @@
+"use strict";
 (function () {
   "use strict";
-
   const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
   const nav = document.querySelector("header.site");
   if (nav) {
     const updateNav = () => nav.classList.toggle("scrolled", window.scrollY > 24);
     updateNav();
     window.addEventListener("scroll", updateNav, {passive: true});
   }
-
   const motionImages = document.querySelectorAll(".hero img");
   const markReady = (img) => img.classList.add("is-ready");
   motionImages.forEach((img) => {
@@ -20,7 +18,6 @@
       img.addEventListener("error", () => markReady(img), {once: true});
     }
   });
-
   if (!prefersReduced && motionImages.length) {
     let ticking = false;
     const onScroll = () => {
@@ -46,7 +43,6 @@
     window.addEventListener("resize", onScroll, {passive: true});
     onScroll();
   }
-
   const bridge = document.getElementById("heroBridge");
   if (bridge) {
     if (prefersReduced || !("IntersectionObserver" in window)) {
@@ -67,7 +63,6 @@
       obs.observe(bridge);
     }
   }
-
   const revealEls = document.querySelectorAll(".reveal");
   if (prefersReduced || !("IntersectionObserver" in window)) {
     revealEls.forEach((el) => el.classList.add("visible"));
@@ -87,12 +82,10 @@
     );
     revealEls.forEach((el) => obs.observe(el));
   }
-
   const panel = document.getElementById("livePanel");
   if (!panel) {
     return;
   }
-
   const openBtn = document.getElementById("openChat");
   const support = window.AriesSupport?.mount(panel, {
     compact: true,
@@ -101,7 +94,6 @@
       openBtn?.focus();
     }
   });
-
   const compactQuery = window.matchMedia("(max-width: 800px)");
   const updateScrollLock = () => {
     window.Aries.setScrollLock(
@@ -109,7 +101,6 @@
       panel.classList.contains("open") && compactQuery.matches
     );
   };
-
   const toggleChat = (open) => {
     panel.classList.toggle("open", open);
     panel.setAttribute("aria-hidden", open ? "false" : "true");
@@ -119,11 +110,9 @@
       window.setTimeout(() => support?.focus(), 100);
     }
   };
-
   // A mounted panel must start closed even though .support-panel is a flex
   // container; without this reset, CSS precedence could leave it visible.
   toggleChat(false);
-
   openBtn?.addEventListener("click", () => toggleChat(!panel.classList.contains("open")));
   if (compactQuery.addEventListener) {
     compactQuery.addEventListener("change", updateScrollLock);
@@ -137,3 +126,4 @@
     }
   });
 })();
+//# sourceMappingURL=main.js.map
