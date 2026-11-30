@@ -266,13 +266,13 @@
       if (el) {
         el.innerHTML = `
           <div class="metric"><span>Gross (from invoices)</span><strong>$${formatNum(data.gross)}</strong></div>
-          <div class="metric"><span>Fees</span><strong>${data.fees !== null ? "$" + formatNum(data.fees) : "Not calculated"}</strong></div>
-          <div class="metric"><span>Net</span><strong>${data.net !== null ? "$" + formatNum(data.net) : "Not calculated"}</strong></div>
+          <div class="metric"><span>Fees</span><strong class="${data.fees !== null ? "" : "is-text"}">${data.fees !== null ? "$" + formatNum(data.fees) : "Not calculated"}</strong></div>
+          <div class="metric"><span>Net</span><strong class="${data.net !== null ? "" : "is-text"}">${data.net !== null ? "$" + formatNum(data.net) : "Not calculated"}</strong></div>
           <div class="metric"><span>Outstanding (unpaid payouts)</span><strong>$${formatNum(data.outstanding)}</strong></div>
           <div class="metric"><span>Invoices</span><strong>${data.invoice_count || 0}</strong></div>
           <div class="metric"><span>Payouts</span><strong>${data.payout_count || 0}</strong></div>
-          ${data.source ? `<div class="metric"><span>Source</span><strong style="font-size:0.62rem;">${escapeHtml(data.source)}</strong></div>` : ""}
-          ${data.as_of ? `<div class="metric"><span>As of</span><strong style="font-size:0.62rem;">${new Date(data.as_of).toLocaleString()}</strong></div>` : ""}`;
+          ${data.source ? `<div class="metric"><span>Source</span><strong class="is-text">${escapeHtml(data.source)}</strong></div>` : ""}
+          ${data.as_of ? `<div class="metric"><span>As of</span><strong class="is-text">${new Date(data.as_of).toLocaleString()}</strong></div>` : ""}`;
       }
     };
 
@@ -393,8 +393,8 @@
       const el = document.getElementById("settings-metrics");
       if (el && user) {
         el.innerHTML = `
-          <div class="metric"><span>Signed in as</span><strong>${escapeHtml(user.full_name)}</strong></div>
-          <div class="metric"><span>Role</span><strong>${escapeHtml(user.role)}</strong></div>`;
+          <div class="metric"><span>Signed in as</span><strong class="is-text">${escapeHtml(user.full_name)}</strong></div>
+          <div class="metric"><span>Role</span><strong class="is-text">${escapeHtml(user.role)}</strong></div>`;
       }
     };
 

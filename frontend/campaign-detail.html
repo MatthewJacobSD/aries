@@ -196,7 +196,7 @@
           document.getElementById("campaign-name").textContent = campaign.name;
           document.getElementById("campaign-desc").textContent = campaign.brief || `Client: ${campaign.client_id.slice(0, 8)}`;
           document.getElementById("campaign-status").textContent = campaign.status;
-          document.getElementById("campaign-metrics").innerHTML = `<div class="metric"><span>Budget</span><strong>$${Number(campaign.budget).toLocaleString()}</strong></div><div class="metric"><span>Status</span><strong>${escapeHtml(campaign.status)}</strong></div>`;
+          document.getElementById("campaign-metrics").innerHTML = `<div class="metric"><span>Budget</span><strong>$${Number(campaign.budget).toLocaleString()}</strong></div><div class="metric"><span>Status</span><strong class="is-text">${escapeHtml(campaign.status)}</strong></div>`;
           document.getElementById("campaign-details").innerHTML = `<tr><td>Brief</td><td>${escapeHtml(campaign.brief) || "\u2014"}</td></tr><tr><td>Client</td><td>${campaign.client_id.slice(0, 8)}</td></tr><tr><td>Start date</td><td>${campaign.start_date || "\u2014"}</td></tr><tr><td>End date</td><td>${campaign.end_date || "\u2014"}</td></tr><tr><td>Creators</td><td>${campaign.creator_ids || "None"}</td></tr>`;
           // Fetch campaign tasks
           (async () => {

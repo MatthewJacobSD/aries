@@ -359,33 +359,7 @@ body.app[data-desk="demo"] .empty-state {
 }
 
 /**------------------------[Dashboard metrics]--------------------**/
-
-.app-shell .metrics {
-  margin-bottom: 1rem;
-}
-
-.app-shell .metric {
-  min-width: 0;
-}
-
-.app-shell .metric span {
-  display: block;
-  margin-bottom: 0.45rem;
-  color: var(--muted);
-  font-size: 0.68rem;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-}
-
-.app-shell .metric strong {
-  display: block;
-  font-family: var(--font-display);
-  font-size: 1.8rem;
-  font-weight: 400;
-  line-height: 1;
-  white-space: normal;
-  overflow-wrap: anywhere;
-}
+/* Number-card styles are centralized in index.css [Number cards]. */
 
 /**------------------------[Dashboard ledger]--------------------**/
 
@@ -729,11 +703,6 @@ body.app[data-desk="demo"] .empty-state {
     overflow: visible;
   }
 
-  .app-shell .metrics {
-    grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
-  }
-
   .dash-top h3 {
     white-space: normal;
   }
@@ -775,10 +744,6 @@ body.app[data-desk="demo"] .empty-state {
 @media (max-width: 560px) {
   .app-shell .dash-nav {
     grid-template-columns: 1fr 1fr;
-  }
-
-  .app-shell .metrics {
-    grid-template-columns: 1fr;
   }
 
   .list-toolbar label {
@@ -965,15 +930,6 @@ body.app[data-desk="demo"] .empty-state {
   .app-shell .pane {
     padding: 0;
   }
-  .app-shell .metrics {
-    grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
-  }
-  .metric {
-    padding: 1.5rem;
-  }
-  .metric strong {
-    font-size: 2rem;
-  }
   .queue-item {
     padding: 1rem 1.25rem;
   }
@@ -1014,12 +970,6 @@ body.app[data-desk="demo"] .empty-state {
   }
   body.app .dash-chat {
     display: none;
-  }
-  .metric {
-    padding: 0.75rem;
-  }
-  .metric strong {
-    font-size: 1.2rem;
   }
   .queue-item {
     padding: 0.6rem 0.75rem;

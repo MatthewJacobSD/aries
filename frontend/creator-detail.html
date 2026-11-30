@@ -117,7 +117,7 @@
           document.getElementById("creator-desc").textContent = `${creator.platform} · ${creator.handle}`;
           document.getElementById("creator-status").textContent = creator.status;
           document.getElementById("creator-meta").innerHTML = `<span>${escapeHtml(creator.platform)}</span><span>${escapeHtml(creator.status)}</span><span class="mono">${escapeHtml(creator.id.slice(0, 12))}</span>`;
-          document.getElementById("creator-metrics").innerHTML = `<div class="metric"><span>Revenue share</span><strong>${Math.round(creator.revenue_share * 100)}%</strong></div><div class="metric"><span>Platform</span><strong>${escapeHtml(creator.platform)}</strong></div>`;
+          document.getElementById("creator-metrics").innerHTML = `<div class="metric"><span>Revenue share</span><strong>${Math.round(creator.revenue_share * 100)}%</strong></div><div class="metric"><span>Platform</span><strong class="is-text">${escapeHtml(creator.platform)}</strong></div>`;
           document.getElementById("creator-campaigns").innerHTML = "<tr><td colspan='3'>Loading...</td></tr>";
           document.getElementById("creator-earnings").innerHTML = "<div class='metric'><span>Earnings</span><strong>Loading...</strong></div>";
           document.title = `${creator.name} — Aries`;

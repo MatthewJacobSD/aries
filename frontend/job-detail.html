@@ -120,7 +120,7 @@
           document.getElementById("job-name").textContent = jobData.name;
           document.getElementById("job-desc").textContent = `${jobData.type} · ${jobData.schedule || "once"}`;
           document.getElementById("job-status").textContent = jobData.status;
-          document.getElementById("job-metrics").innerHTML = `<div class="metric"><span>Type</span><strong>${escapeHtml(jobData.type)}</strong></div><div class="metric"><span>Status</span><strong>${escapeHtml(jobData.status)}</strong></div>`;
+          document.getElementById("job-metrics").innerHTML = `<div class="metric"><span>Type</span><strong class="is-text">${escapeHtml(jobData.type)}</strong></div><div class="metric"><span>Status</span><strong class="is-text">${escapeHtml(jobData.status)}</strong></div>`;
           document.getElementById("job-details").innerHTML = `<tr><td>Creator</td><td>${jobData.creator_id.slice(0, 8)}</td></tr><tr><td>Device</td><td>${jobData.device_id.slice(0, 8)}</td></tr><tr><td>Schedule</td><td>${escapeHtml(jobData.schedule || "Once")}</td></tr><tr><td>Payload</td><td class="mono">${escapeHtml(jobData.payload).slice(0, 80)}</td></tr>`;
           if (jobData.status === "running") {
             document.getElementById("pauseBtn").style.display = "";
@@ -182,8 +182,8 @@
             if (!result) {throw new Error("The job could not be cancelled.");}
             document.getElementById("job-status").textContent = "cancelled";
             document.getElementById("job-metrics").innerHTML =
-              `<div class="metric"><span>Type</span><strong>${escapeHtml(jobData.type)}</strong></div>` +
-              `<div class="metric"><span>Status</span><strong>cancelled</strong></div>`;
+              `<div class="metric"><span>Type</span><strong class="is-text">${escapeHtml(jobData.type)}</strong></div>` +
+              `<div class="metric"><span>Status</span><strong class="is-text">cancelled</strong></div>`;
             const status = document.createElement("span");
             status.className = "badge";
             status.textContent = "Cancelled";

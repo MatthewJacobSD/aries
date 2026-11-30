@@ -76,21 +76,7 @@
 .campaign-metrics {
   margin-top: 0.5rem;
 }
-.campaign-metrics .metric span {
-  display: block;
-  margin-bottom: 0.45rem;
-  color: var(--muted);
-  font-size: 0.68rem;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-}
-.campaign-metrics .metric strong {
-  display: block;
-  font-family: "Cormorant Garamond", serif;
-  font-size: 1.8rem;
-  font-weight: 400;
-  line-height: 1;
-}
+/* Metric typography unified in index.css */
 
 /* ------------------------[Campaign Table]------------------------ */
 .campaign-table {
@@ -306,9 +292,6 @@
   .detail-section {
     padding: 2rem;
   }
-  .metrics {
-    gap: 1.5rem;
-  }
 }
 
 /* ------------------------[Responsive: Small Phone (<375px)]------------------------ */
@@ -321,10 +304,6 @@
   }
   .detail-top h1 {
     font-size: 1.4rem;
-  }
-  .metrics {
-    grid-template-columns: 1fr;
-    gap: 0.5rem;
   }
   .table-wrap {
     overflow-x: auto;
@@ -392,9 +371,6 @@
 @media (min-width: 768px) and (max-width: 1024px) {
   .detail-shell {
     padding: 1rem;
-  }
-  .metrics {
-    grid-template-columns: repeat(2, 1fr);
   }
 }
 

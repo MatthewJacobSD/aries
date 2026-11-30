@@ -113,7 +113,7 @@
           document.getElementById("device-name").textContent = device.name;
           document.getElementById("device-desc").textContent = `${device.platform} · ${device.serial}`;
           document.getElementById("device-status").textContent = device.status;
-          document.getElementById("device-metrics").innerHTML = `<div class="metric"><span>Platform</span><strong>${escapeHtml(device.platform)}</strong></div><div class="metric"><span>Status</span><strong>${escapeHtml(device.status)}</strong></div>`;
+          document.getElementById("device-metrics").innerHTML = `<div class="metric"><span>Platform</span><strong class="is-text">${escapeHtml(device.platform)}</strong></div><div class="metric"><span>Status</span><strong class="is-text">${escapeHtml(device.status)}</strong></div>`;
           document.getElementById("device-details").innerHTML = `<tr><td>Serial</td><td class="mono">${escapeHtml(device.serial)}</td></tr><tr><td>Platform</td><td>${escapeHtml(device.platform)}</td></tr><tr><td>Creator</td><td>${device.creator_id ? device.creator_id.slice(0, 8) : "\u2014"}</td></tr>`;
           const logs = await api(`/api/devices/${id}/logs?limit=20`);
           if (logs && logs.logs && logs.logs.length > 0) {

@@ -100,21 +100,7 @@
 .creator-metrics {
   margin-top: 0.5rem;
 }
-.creator-metrics .metric span {
-  display: block;
-  margin-bottom: 0.45rem;
-  color: var(--muted);
-  font-size: 0.68rem;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-}
-.creator-metrics .metric strong {
-  display: block;
-  font-family: "Cormorant Garamond", serif;
-  font-size: 1.8rem;
-  font-weight: 400;
-  line-height: 1;
-}
+/* Metric typography unified in index.css */
 
 /* ------------------------[Creator Table]------------------------ */
 .creator-table {
@@ -269,9 +255,6 @@
   .detail-top h1 {
     font-size: 1.4rem;
   }
-  .metrics {
-    grid-template-columns: 1fr;
-  }
   .table-wrap {
     overflow-x: auto;
     -webkit-overflow-scrolling: touch;
@@ -285,9 +268,6 @@
 @media (min-width: 768px) and (max-width: 1024px) {
   .detail-shell {
     padding: 1rem;
-  }
-  .metrics {
-    grid-template-columns: repeat(2, 1fr);
   }
 }
 

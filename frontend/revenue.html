@@ -365,7 +365,7 @@
         const { api, formatNum, escapeHtml } = window.Aries;
         const markUnavailable = () => {
           document.querySelectorAll(".metrics").forEach((el) => {
-            el.innerHTML = '<div class="metric"><span>Live figures</span><strong>Not available</strong></div>';
+            el.innerHTML = '<div class="metric"><span>Live figures</span><strong class="is-text">Not available</strong></div>';
           });
         };
         (async () => {
@@ -377,7 +377,7 @@
             if (metricsEl) {
               metricsEl.innerHTML = `
                 <div class="metric"><span>Gross (from invoices)</span><strong>$${formatNum(data.gross)}</strong></div>
-                <div class="metric"><span>Fees</span><strong>${data.fees !== null ? "$" + formatNum(data.fees) : "Not calculated"}</strong></div>
+                <div class="metric"><span>Fees</span><strong class="${data.fees !== null ? "" : "is-text"}">${data.fees !== null ? "$" + formatNum(data.fees) : "Not calculated"}</strong></div>
                 <div class="metric"><span>Outstanding (unpaid payouts)</span><strong>$${formatNum(data.outstanding)}</strong></div>`;
             }
             // Update second metrics row
@@ -386,7 +386,7 @@
               metrics2.innerHTML = `
                 <div class="metric"><span>Invoices</span><strong>${data.invoice_count || 0}</strong></div>
                 <div class="metric"><span>Payouts</span><strong>${data.payout_count || 0}</strong></div>
-                <div class="metric"><span>Source</span><strong style="font-size:0.62rem;">${escapeHtml(data.source || "—")}</strong></div>`;
+                <div class="metric"><span>Source</span><strong class="is-text">${escapeHtml(data.source || "—")}</strong></div>`;
             }
           } catch {
             markUnavailable();
