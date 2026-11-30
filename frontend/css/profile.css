@@ -1,0 +1,699 @@
+/* Aries profile workspace.
+   Scoped to body.profile-page so the shared dashboard foundation stays intact. */
+
+body.profile-page {
+  --pf-bg: #0b0a08;
+  --pf-panel: #12110e;
+  --pf-panel-raised: #17140f;
+  --pf-line: rgba(244, 239, 230, 0.12);
+  --pf-line-strong: rgba(244, 239, 230, 0.22);
+  --pf-gold: #d6b36a;
+  --pf-gold-bright: #f0c078;
+  --pf-gold-line: rgba(214, 179, 106, 0.32);
+  --pf-muted: rgba(244, 239, 230, 0.66);
+  --pf-muted-strong: rgba(244, 239, 230, 0.84);
+  --pf-good: #7dcea0;
+
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at 94% 0%, rgba(214, 179, 106, 0.075), transparent 30rem),
+    radial-gradient(circle at 0% 100%, rgba(125, 206, 160, 0.03), transparent 32rem),
+    var(--pf-bg);
+  color: var(--cream);
+  overflow-x: hidden;
+}
+
+body.profile-page [hidden] {
+  display: none !important;
+}
+
+body.profile-page :focus-visible {
+  outline: 2px solid var(--pf-gold);
+  outline-offset: 2px;
+}
+
+/* ------------------------------ Skip link ------------------------------ */
+body.profile-page .pf-skip {
+  position: fixed;
+  top: 0;
+  left: 50%;
+  z-index: 110;
+  padding: 0.7rem 1rem;
+  background: var(--pf-gold);
+  color: var(--pf-bg);
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  transform: translate(-50%, -120%);
+  transition: transform 0.2s var(--ease);
+}
+body.profile-page .pf-skip:focus {
+  transform: translate(-50%, 0);
+}
+
+/* ------------------------------ Navigation ----------------------------- */
+body.profile-page header.site {
+  padding: 1rem clamp(1rem, 2.4vw, 2rem);
+  background: rgba(11, 10, 8, 0.7);
+  border-bottom-color: var(--pf-line);
+}
+body.profile-page header.site.scrolled {
+  background: rgba(11, 10, 8, 0.94);
+  border-bottom-color: var(--pf-gold-line);
+}
+body.profile-page .logo {
+  color: var(--cream);
+  font-size: 1.12rem;
+  letter-spacing: 0.36em;
+}
+body.profile-page nav.primary a {
+  color: var(--cream);
+}
+body.profile-page .mobile-menu-toggle {
+  color: var(--cream);
+}
+body.profile-page .mobile-menu-toggle span {
+  background: currentColor;
+}
+
+/* --------------------------- Shell and sidebar ------------------------- */
+body.profile-page .pf-shell {
+  min-height: 100vh;
+  padding: 4.75rem clamp(0.75rem, 2vw, 1.5rem) 1.5rem;
+}
+body.profile-page .app-shell .dash.pf-dash {
+  grid-template-columns: 232px minmax(0, 1fr);
+  min-height: calc(100vh - 6.25rem);
+  background: rgba(16, 15, 13, 0.96);
+  border: 1px solid var(--pf-line);
+  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.24);
+}
+body.profile-page .pf-side {
+  min-width: 0;
+  padding: 1.4rem 1rem 1rem;
+  background:
+    radial-gradient(circle at 0% 0%, rgba(214, 179, 106, 0.09), transparent 17rem),
+    #14120f;
+  border-right: 1px solid var(--pf-line);
+}
+body.profile-page .pf-side .mark {
+  margin: 0 0 1.4rem;
+  padding: 0 0.5rem 1.1rem;
+  border-bottom: 1px solid var(--pf-line);
+  color: var(--cream);
+  font-family: var(--font-display);
+  font-size: 1rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+}
+body.profile-page .pf-side .dash-nav {
+  display: grid;
+  gap: 0.3rem;
+}
+body.profile-page .pf-side .dash-nav a {
+  width: 100%;
+  min-height: 42px;
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.6rem 0.7rem;
+  border: 1px solid transparent;
+  border-left: 2px solid transparent;
+  background: transparent;
+  color: var(--pf-muted);
+  font-family: var(--font-body);
+  font-size: 0.73rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-align: left;
+  text-decoration: none;
+  transition:
+    color 0.2s var(--ease),
+    background 0.2s var(--ease),
+    border-color 0.2s var(--ease);
+}
+body.profile-page .pf-side .dash-nav a::before {
+  content: "";
+  width: 5px;
+  height: 5px;
+  flex: 0 0 5px;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+  opacity: 0.55;
+}
+body.profile-page .pf-side .dash-nav a:hover {
+  background: rgba(244, 239, 230, 0.04);
+  color: var(--cream);
+}
+body.profile-page .pf-side .dash-nav a.active {
+  background: linear-gradient(90deg, rgba(214, 179, 106, 0.13), rgba(214, 179, 106, 0.02));
+  border-color: transparent;
+  border-left-color: var(--pf-gold);
+  color: var(--cream);
+}
+body.profile-page .pf-side .dash-nav a.active::before {
+  border-color: var(--pf-gold);
+  background: var(--pf-gold);
+  box-shadow: 0 0 8px rgba(214, 179, 106, 0.35);
+  opacity: 1;
+}
+body.profile-page .pf-side .dash-side-close {
+  display: none;
+}
+
+/* ------------------------------- Main area ----------------------------- */
+body.profile-page .pf-main {
+  min-width: 0;
+  padding: 1.6rem clamp(1rem, 2.4vw, 2rem) 2.5rem;
+  overflow: visible;
+}
+body.profile-page .pf-top {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+  margin-bottom: 1.35rem;
+  padding-bottom: 1.1rem;
+  border-bottom: 1px solid var(--pf-line);
+}
+body.profile-page .pf-top > div {
+  min-width: 0;
+}
+body.profile-page .pf-top .kicker {
+  margin-bottom: 0.3rem;
+  color: var(--pf-gold);
+  font-family: var(--font-mono);
+  font-size: 0.58rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+body.profile-page .pf-top h3 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.45rem;
+  font-weight: 400;
+  line-height: 1.2;
+}
+body.profile-page .pf-top .subhead {
+  max-width: 42rem;
+  margin: 0.35rem 0 0;
+  color: var(--pf-muted);
+  font-size: 0.72rem;
+  line-height: 1.55;
+}
+body.profile-page .pf-session {
+  flex: 0 0 auto;
+  margin-left: auto;
+  padding: 0.35rem 0.6rem;
+  border: 1px solid var(--pf-gold-line);
+  border-radius: var(--radius-sm);
+  background: rgba(214, 179, 106, 0.06);
+  color: var(--pf-gold);
+  font-family: var(--font-mono);
+  font-size: 0.56rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+body.profile-page .pf-menu {
+  display: none;
+}
+
+/* ------------------------------ Account card --------------------------- */
+body.profile-page .pf-account {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(14rem, 18rem);
+  gap: 1.75rem;
+  align-items: start;
+  margin-bottom: 1.35rem;
+  padding: 1.5rem 1.6rem;
+  background:
+    linear-gradient(120deg, rgba(214, 179, 106, 0.09), rgba(214, 179, 106, 0.01) 55%),
+    var(--pf-panel);
+  border: 1px solid var(--pf-line);
+  border-left: 3px solid var(--pf-gold);
+  overflow: hidden;
+}
+body.profile-page .pf-account-main {
+  min-width: 0;
+}
+body.profile-page .pf-account .kicker {
+  margin-bottom: 0.45rem;
+  color: var(--pf-gold);
+  font-family: var(--font-mono);
+  font-size: 0.58rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+body.profile-page .pf-account h1 {
+  max-width: 24ch;
+  margin: 0 0 0.75rem;
+  color: var(--cream);
+  font-family: var(--font-display);
+  font-size: clamp(1.8rem, 3.4vw, 2.6rem);
+  font-weight: 400;
+  line-height: 1.08;
+  overflow-wrap: anywhere;
+}
+body.profile-page .pf-account p {
+  max-width: 46rem;
+  margin: 0;
+  color: var(--pf-muted);
+  font-size: 0.76rem;
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+}
+body.profile-page .pf-account-links {
+  display: grid;
+  gap: 0.5rem;
+}
+body.profile-page .pf-link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  min-height: 42px;
+  padding: 0.6rem 0.75rem;
+  border: 1px solid var(--pf-line);
+  border-radius: var(--radius-sm);
+  background: rgba(244, 239, 230, 0.025);
+  color: var(--pf-muted-strong);
+  font-size: 0.68rem;
+  text-decoration: none;
+  transition:
+    border-color 0.2s var(--ease),
+    background 0.2s var(--ease),
+    color 0.2s var(--ease);
+}
+body.profile-page .pf-link::after {
+  content: "→";
+  color: var(--pf-gold);
+  font-family: var(--font-mono);
+}
+body.profile-page .pf-link:hover {
+  border-color: var(--pf-gold-line);
+  background: rgba(214, 179, 106, 0.06);
+  color: var(--cream);
+}
+body.profile-page .pf-link.primary {
+  border-color: var(--pf-gold);
+  background: var(--pf-gold);
+  color: var(--pf-bg);
+  font-weight: 600;
+}
+body.profile-page .pf-link.primary::after {
+  color: inherit;
+}
+body.profile-page .pf-link.primary:hover {
+  border-color: var(--pf-gold-bright);
+  background: var(--pf-gold-bright);
+  color: var(--pf-bg);
+}
+
+/* ------------------------------ Guide section -------------------------- */
+body.profile-page .pf-section-head {
+  margin-bottom: 1rem;
+}
+body.profile-page .pf-section-head .kicker {
+  margin-bottom: 0.35rem;
+  color: var(--pf-gold);
+  font-family: var(--font-mono);
+  font-size: 0.58rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+body.profile-page .pf-section-head h2 {
+  margin: 0;
+  color: var(--cream);
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 2.8vw, 2rem);
+  font-weight: 400;
+  line-height: 1.12;
+}
+body.profile-page .pf-section-note {
+  max-width: 48rem;
+  margin: 0.6rem 0 0;
+  color: var(--pf-muted);
+  font-size: 0.72rem;
+  line-height: 1.65;
+}
+body.profile-page .pf-guide-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+  align-items: stretch;
+}
+body.profile-page .pf-guide-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  min-width: 0;
+  padding: 1.25rem;
+  background: rgba(18, 17, 14, 0.88);
+  border: 1px solid var(--pf-line);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.16);
+}
+body.profile-page .pf-guide-card::before {
+  content: "";
+  position: absolute;
+  top: -1px;
+  left: -1px;
+  width: 3rem;
+  height: 1px;
+  background: var(--pf-gold);
+}
+body.profile-page .pf-guide-identity {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  min-width: 0;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--pf-line);
+}
+body.profile-page .pf-avatar {
+  width: 2.9rem;
+  height: 2.9rem;
+  flex: 0 0 2.9rem;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--pf-gold-line);
+  border-radius: var(--radius-sm);
+  background: rgba(214, 179, 106, 0.07);
+  color: var(--pf-gold);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+}
+body.profile-page .pf-guide-identity > div {
+  min-width: 0;
+}
+body.profile-page .pf-guide-identity .kicker {
+  display: block;
+  margin-bottom: 0.25rem;
+  color: var(--pf-gold);
+  font-family: var(--font-mono);
+  font-size: 0.55rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+body.profile-page .pf-guide-identity h3 {
+  margin: 0;
+  color: var(--cream);
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 400;
+  line-height: 1.15;
+}
+body.profile-page .pf-guide-identity p {
+  margin: 0.2rem 0 0;
+  color: var(--pf-muted);
+  font-size: 0.68rem;
+  line-height: 1.5;
+}
+body.profile-page .pf-guide-card > p {
+  margin: 0;
+  color: var(--pf-muted);
+  font-size: 0.74rem;
+  line-height: 1.65;
+}
+body.profile-page .pf-badge {
+  align-self: flex-start;
+  padding: 0.3rem 0.5rem;
+  border: 1px solid var(--pf-gold-line);
+  border-radius: var(--radius-sm);
+  background: rgba(214, 179, 106, 0.06);
+  color: var(--pf-gold-bright);
+  font-family: var(--font-mono);
+  font-size: 0.55rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+body.profile-page .pf-guide-card .cta {
+  min-height: 40px;
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: auto;
+  padding: 0.55rem 0.9rem;
+  border: 1px solid var(--pf-line-strong);
+  border-radius: var(--radius-sm);
+  color: var(--cream);
+  font-size: 0.64rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  transition:
+    border-color 0.2s var(--ease),
+    background 0.2s var(--ease),
+    color 0.2s var(--ease);
+}
+body.profile-page .pf-guide-card .cta:hover {
+  border-color: var(--pf-gold);
+  background: var(--pf-gold);
+  color: var(--pf-bg);
+}
+
+/* ------------------------------ Support card --------------------------- */
+body.profile-page .pf-support {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: 1rem;
+  align-items: center;
+  margin-top: 1.35rem;
+  padding: 1.25rem 1.35rem;
+  background: #12110e;
+  border: 1px solid var(--pf-line);
+  border-left: 3px solid var(--pf-gold);
+}
+body.profile-page .pf-support-mark {
+  width: 3rem;
+  height: 3rem;
+  display: grid;
+  place-items: center;
+  border: 1px solid rgba(125, 206, 160, 0.34);
+  border-radius: var(--radius-sm);
+  background: rgba(125, 206, 160, 0.08);
+  color: var(--pf-good);
+  font-family: var(--font-mono);
+  font-size: 1.1rem;
+}
+body.profile-page .pf-support .kicker {
+  margin-bottom: 0.3rem;
+  color: var(--pf-gold);
+  font-family: var(--font-mono);
+  font-size: 0.55rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+body.profile-page .pf-support h2 {
+  margin: 0;
+  color: var(--cream);
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  font-weight: 400;
+  line-height: 1.15;
+}
+body.profile-page .pf-support p {
+  max-width: 48rem;
+  margin: 0.45rem 0 0;
+  color: var(--pf-muted);
+  font-size: 0.72rem;
+  line-height: 1.65;
+}
+body.profile-page .pf-support a {
+  color: var(--pf-gold);
+  text-decoration-color: var(--pf-gold-line);
+  text-underline-offset: 3px;
+}
+body.profile-page .pf-support a:hover {
+  color: var(--pf-gold-bright);
+}
+body.profile-page .pf-support .cta {
+  min-height: 40px;
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.55rem 0.9rem;
+  border: 1px solid var(--pf-gold);
+  border-radius: var(--radius-sm);
+  background: var(--pf-gold);
+  color: var(--pf-bg);
+  font-size: 0.64rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-decoration: none;
+  text-transform: uppercase;
+  transition:
+    border-color 0.2s var(--ease),
+    background 0.2s var(--ease);
+}
+body.profile-page .pf-support .cta:hover {
+  border-color: var(--pf-gold-bright);
+  background: var(--pf-gold-bright);
+  color: var(--pf-bg);
+}
+
+/* ------------------------------- Responsive ---------------------------- */
+@media (min-width: 1921px) {
+  body.profile-page .pf-main {
+    max-width: 1440px;
+    margin: 0 auto;
+  }
+}
+
+@media (max-width: 1180px) {
+  body.profile-page .pf-guide-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 1080px) {
+  body.profile-page .pf-shell {
+    padding: 4.4rem 0.8rem 0.8rem;
+  }
+  body.profile-page .app-shell .dash.pf-dash {
+    grid-template-columns: minmax(0, 1fr);
+    min-height: auto;
+  }
+  body.profile-page .pf-side {
+    padding: 1rem;
+    border-right: 0;
+    border-bottom: 1px solid var(--pf-line);
+  }
+  body.profile-page .pf-side .mark {
+    margin-bottom: 0.85rem;
+    padding-bottom: 0.8rem;
+  }
+  body.profile-page .pf-side .dash-nav {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  body.profile-page .pf-side .dash-nav a {
+    justify-content: center;
+    text-align: center;
+  }
+  body.profile-page .pf-main {
+    padding: 1.25rem 1rem 2rem;
+  }
+  body.profile-page .pf-menu {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 auto;
+    min-height: 38px;
+    padding: 0.45rem 0.7rem;
+    border: 1px solid var(--pf-line-strong);
+    border-radius: var(--radius-sm);
+    background: transparent;
+    color: var(--pf-muted-strong);
+    font-family: var(--font-body);
+    font-size: 0.62rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    cursor: pointer;
+  }
+}
+
+@media (max-width: 800px) {
+  body.profile-page header.site {
+    padding: 0.9rem 1rem;
+  }
+  body.profile-page .pf-side .dash-nav a {
+    font-size: 0.62rem;
+    letter-spacing: 0.05em;
+  }
+  body.profile-page .pf-top {
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+  body.profile-page .pf-session {
+    margin-left: 0;
+  }
+  body.profile-page .pf-account {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.25rem;
+    padding: 1.25rem 1.3rem;
+  }
+}
+
+@media (max-width: 560px) {
+  body.profile-page .pf-shell {
+    padding: 4.1rem 0.5rem 0.5rem;
+  }
+  body.profile-page .pf-side .dash-nav {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  body.profile-page .pf-main {
+    padding: 1rem 0.7rem 1.75rem;
+  }
+  body.profile-page .pf-top h3 {
+    font-size: 1.25rem;
+  }
+  body.profile-page .pf-top .subhead {
+    font-size: 0.66rem;
+  }
+  body.profile-page .pf-account {
+    padding: 1.05rem 1rem;
+  }
+  body.profile-page .pf-account h1 {
+    font-size: 1.7rem;
+  }
+  body.profile-page .pf-guide-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  body.profile-page .pf-support {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.85rem;
+    padding: 1.05rem 1rem;
+  }
+  body.profile-page .pf-support .cta {
+    width: 100%;
+  }
+}
+
+@media (max-width: 374px) {
+  body.profile-page .pf-account h1 {
+    font-size: 1.5rem;
+  }
+  body.profile-page .pf-guide-card {
+    padding: 0.9rem 0.75rem;
+  }
+  body.profile-page .pf-session {
+    font-size: 0.5rem;
+  }
+}
+
+@media (hover: none) and (pointer: coarse) {
+  body.profile-page .pf-menu,
+  body.profile-page .pf-link,
+  body.profile-page .pf-guide-card .cta,
+  body.profile-page .pf-support .cta {
+    min-height: 44px;
+    font-size: 16px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body.profile-page .pf-skip,
+  body.profile-page .pf-side .dash-nav a,
+  body.profile-page .pf-link,
+  body.profile-page .pf-guide-card .cta,
+  body.profile-page .pf-support .cta {
+    transition: none;
+  }
+}
+
+@media print {
+  body.profile-page header.site,
+  body.profile-page .pf-side,
+  body.profile-page .pf-menu {
+    display: none !important;
+  }
+  body.profile-page .pf-shell {
+    padding: 0;
+  }
+  body.profile-page .pf-dash {
+    border: 0;
+    box-shadow: none;
+  }
+}

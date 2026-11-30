@@ -4,6 +4,10 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Profile — Aries</title>
+    <meta
+      name="description"
+      content="Your Aries account overview, automated workspace guides, and support handoff."
+    />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -11,9 +15,12 @@
       rel="stylesheet"
     />
     <link rel="stylesheet" href="css/aries.css" />
+    <link rel="stylesheet" href="css/profile.css" />
   </head>
 
-  <body class="app" data-protected="true">
+  <body class="app profile-page" data-protected="true">
+    <a href="#main" class="pf-skip">Skip to profile</a>
+
     <header class="site">
       <a class="logo" href="index.html">Aries</a>
       <button class="mobile-menu-toggle" type="button" aria-label="Toggle menu" aria-expanded="false" aria-controls="primary-nav" onclick="window.Aries.toggleSiteNav(this)"><span></span><span></span><span></span></button>
@@ -24,9 +31,9 @@
       </nav>
     </header>
 
-    <div class="app-shell" id="main">
-      <div class="dash settings-shell">
-        <aside class="dash-side" id="account-side">
+    <div class="app-shell pf-shell" id="main">
+      <div class="dash settings-shell pf-dash">
+        <aside class="dash-side pf-side" id="account-side">
           <div class="mark">ARIES</div>
           <nav class="dash-nav account-nav" aria-label="Account navigation">
             <a class="dash-nav-link" href="dashboard.html">Overview</a>
@@ -37,56 +44,56 @@
           <button class="dash-side-close" type="button" aria-label="Close account navigation">×</button>
         </aside>
 
-        <main class="dash-main profile-main">
-          <div class="dash-top">
+        <main class="dash-main profile-main pf-main">
+          <div class="dash-top pf-top">
             <button
-              class="dash-drawer-toggle account-drawer-toggle"
+              class="dash-drawer-toggle account-drawer-toggle pf-menu"
               type="button"
               aria-label="Toggle account navigation"
               aria-expanded="false"
               aria-controls="account-side"
             >Account menu</button>
             <div>
+              <p class="kicker">Account workspace</p>
               <h3>Profile</h3>
               <p class="subhead">Your account and the guides that help you use Aries.</p>
             </div>
+            <span class="pf-session">Profile overview</span>
           </div>
 
-          <section class="settings-section" aria-labelledby="account-heading">
-            <div class="settings-section-head">
-              <div>
-                <span class="kicker">Your account</span>
-                <h2 id="account-heading">Account details</h2>
-                <p class="settings-status">Managed in Settings</p>
-              </div>
-              <a class="cta" href="settings.html">Open Settings</a>
+          <section class="pf-account" aria-labelledby="account-heading">
+            <div class="pf-account-main">
+              <p class="kicker">Your account</p>
+              <h1 id="account-heading">Account details.</h1>
+              <p>
+                Your name, email, password, connected sign-in providers, and account deletion
+                controls are in Settings. Profile changes stay on that page after saving.
+              </p>
             </div>
-            <p>
-              Your name, email, password, connected sign-in providers, and account deletion
-              controls are in Settings. Profile changes stay on that page after saving.
-            </p>
+            <div class="pf-account-links" aria-label="Account links">
+              <a class="pf-link primary" href="settings.html">Open Settings</a>
+              <a class="pf-link" href="privacy.html">Review privacy policy</a>
+              <a class="pf-link" href="data-deletion.html">Data deletion instructions</a>
+            </div>
           </section>
 
-          <section class="settings-section" aria-labelledby="assistants-heading">
-            <div class="settings-section-head">
-              <div>
-                <span class="kicker">Aries guides</span>
-                <h2 id="assistants-heading">Assistants in your workspace</h2>
-                <p class="settings-status">Automated guides · not people</p>
-              </div>
+          <section aria-labelledby="assistants-heading">
+            <div class="pf-section-head">
+              <p class="kicker">Aries guides</p>
+              <h2 id="assistants-heading">Assistants in your workspace</h2>
+              <p class="pf-section-note">
+                These guides are documented navigation and support aids. They are not staff
+                members, no live agent is connected, and they cannot change account data for you.
+              </p>
             </div>
-            <p class="settings-footnote">
-              These guides are documented navigation and support aids. They are not staff
-              members, no live agent is connected, and they cannot change account data for you.
-            </p>
 
-            <div class="assistant-grid">
-              <article class="settings-section assistant-card">
-                <div class="creator-profile">
-                  <div class="creator-avatar" aria-hidden="true">DG</div>
-                  <div class="creator-identity">
+            <div class="pf-guide-grid">
+              <article class="pf-guide-card">
+                <div class="pf-guide-identity">
+                  <div class="pf-avatar" aria-hidden="true">DG</div>
+                  <div>
                     <span class="kicker">Automated guide</span>
-                    <h2>Desk Guide</h2>
+                    <h3>Desk Guide</h3>
                     <p>Answers documented questions about Aries and its workspace.</p>
                   </div>
                 </div>
@@ -95,16 +102,16 @@
                   common issues. When it cannot answer from documentation, it shows a direct
                   email handoff instead of guessing.
                 </p>
-                <p><span class="badge">Interactive assistant</span></p>
+                <span class="pf-badge">Interactive assistant</span>
                 <a class="cta" href="desk.html">Open Desk Room</a>
               </article>
 
-              <article class="settings-section assistant-card">
-                <div class="creator-profile">
-                  <div class="creator-avatar" aria-hidden="true">AG</div>
-                  <div class="creator-identity">
+              <article class="pf-guide-card">
+                <div class="pf-guide-identity">
+                  <div class="pf-avatar" aria-hidden="true">AG</div>
+                  <div>
                     <span class="kicker">Automated guide</span>
-                    <h2>Account Guide</h2>
+                    <h3>Account Guide</h3>
                     <p>Points you to the real account controls in Settings.</p>
                   </div>
                 </div>
@@ -113,16 +120,16 @@
                   Google or Facebook, and delete your account. It does not perform those
                   changes itself.
                 </p>
-                <p><span class="badge">Settings navigation</span></p>
+                <span class="pf-badge">Settings navigation</span>
                 <a class="cta" href="settings.html">Go to Settings</a>
               </article>
 
-              <article class="settings-section assistant-card">
-                <div class="creator-profile">
-                  <div class="creator-avatar" aria-hidden="true">IG</div>
-                  <div class="creator-identity">
+              <article class="pf-guide-card">
+                <div class="pf-guide-identity">
+                  <div class="pf-avatar" aria-hidden="true">IG</div>
+                  <div>
                     <span class="kicker">Automated guide</span>
-                    <h2>Integration Guide</h2>
+                    <h3>Integration Guide</h3>
                     <p>Shows the documented status of Aries integrations.</p>
                   </div>
                 </div>
@@ -131,30 +138,31 @@
                   Partial, and which services are reserved but not used. It does not claim
                   that a connector is live when the code does not support it.
                 </p>
-                <p><span class="badge">Documentation</span></p>
+                <span class="pf-badge">Documentation</span>
                 <a class="cta" href="integration.html">View integrations</a>
               </article>
             </div>
           </section>
 
-          <section class="settings-section settings-security" aria-labelledby="human-heading">
-            <div class="settings-section-head">
-              <div>
-                <span class="kicker">Human support</span>
-                <h2 id="human-heading">Contact Aries support</h2>
-              </div>
+          <section class="pf-support" aria-labelledby="human-heading">
+            <div class="pf-support-mark" aria-hidden="true">✉</div>
+            <div>
+              <p class="kicker">Human support</p>
+              <h2 id="human-heading">Contact Aries support</h2>
+              <p>
+                There is no live agent, ticket queue, or saved conversation connected to the
+                Desk Room. For account-specific help, email
+                <a href="mailto:contact@aries.example">contact@aries.example</a>.
+              </p>
             </div>
-            <p>
-              There is no live agent, ticket queue, or saved conversation connected to the
-              Desk Room. For account-specific help, email
-              <a href="mailto:contact@aries.example">contact@aries.example</a>.
-            </p>
+            <a class="cta" href="mailto:contact@aries.example">Email support</a>
           </section>
         </main>
       </div>
     </div>
 
     <div id="toast-region" aria-live="polite" aria-atomic="true" style="position:fixed;top:1rem;right:1rem;z-index:9999;"></div>
+
     <script src="js/config.js"></script>
     <script src="js/core.js"></script>
     <script src="js/session.js"></script>
