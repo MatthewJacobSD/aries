@@ -104,6 +104,65 @@
   opacity: 0.6;
   cursor: default;
 }
+.settings-field select {
+  background: var(--ink);
+  border: 1px solid var(--line);
+  color: var(--cream);
+  padding: 0.65rem 0.75rem;
+  font-size: 0.82rem;
+  outline: none;
+  transition: border-color 0.2s ease;
+  cursor: pointer;
+}
+.settings-field select:focus {
+  border-color: var(--gold-line);
+}
+.settings-field select option {
+  background: var(--ink);
+  color: var(--cream);
+}
+.settings-field input[type="checkbox"] {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 1.05rem;
+  height: 1.05rem;
+  border: 1px solid var(--line);
+  background: var(--ink);
+  border-radius: 2px;
+  cursor: pointer;
+  vertical-align: middle;
+  margin-right: 0.5rem;
+  position: relative;
+  transition: border-color 0.2s ease, background 0.2s ease;
+}
+.settings-field input[type="checkbox"]:checked {
+  background: var(--gold);
+  border-color: var(--gold);
+}
+.settings-field input[type="checkbox"]:checked::after {
+  content: "";
+  position: absolute;
+  left: 0.3rem;
+  top: 0.05rem;
+  width: 0.3rem;
+  height: 0.6rem;
+  border: solid var(--ink);
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+.settings-field input[type="checkbox"]:focus {
+  outline: 2px solid var(--gold-line);
+  outline-offset: 2px;
+}
+.settings-field label:has(input[type="checkbox"]) {
+  text-transform: none;
+  letter-spacing: 0;
+  color: var(--cream);
+  font-size: 0.82rem;
+  display: inline-flex;
+  align-items: center;
+  cursor: pointer;
+}
 .settings-field p {
   color: var(--muted);
   font-size: 0.72rem;
