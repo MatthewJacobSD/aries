@@ -1,8 +1,8 @@
+"use strict";
 (function () {
   "use strict";
-
-  const {api, getSession, showToast, safeNext, getParam, ONBOARD_KEY, DRAFT_KEY} = window.Aries;
-
+  const {api, getSession, showToast, safeNext, getParam, ONBOARD_KEY, DRAFT_KEY} =
+    window.Aries || {};
   function targetAfterAuth(user) {
     // Server state is the source of truth. A requested next path never skips
     // setup for a brand-new account.
@@ -14,13 +14,11 @@
         return safeNext(getParam("next")) || "dashboard.html";
       }
     }
-
     return (
       safeNext(getParam("next")) ||
       (localStorage.getItem(ONBOARD_KEY) === "complete" ? "dashboard.html" : "onboarding.html")
     );
   }
-
   const OAUTH_ERRORS = {
     not_configured: "Social sign-in is not configured on the backend.",
     denied: "Provider sign-in was cancelled.",
@@ -37,7 +35,6 @@
     auth_required: "Sign in before linking a provider.",
     unsupported_provider: "That sign-in provider is not supported."
   };
-
   const setSubmitBusy = (form, busy, text) => {
     const submit = form.querySelector('[type="submit"]');
     if (!submit) {
@@ -60,7 +57,6 @@
       }
     }
   };
-
   function setAuthAlert(type, message) {
     const alert = document.getElementById("authAlert");
     if (!alert) {
@@ -70,13 +66,11 @@
     alert.textContent = message;
     return true;
   }
-
   function announceAuthError(title, message) {
     if (!setAuthAlert("err", message)) {
       showToast("err", title, message);
     }
   }
-
   function authErrorMessage(err, fallback) {
     const message = err && typeof err.message === "string" ? err.message.trim() : "";
     if (!message || message.includes("[object Object]")) {
@@ -84,7 +78,6 @@
     }
     return message;
   }
-
   async function init() {
     const existingUser = await getSession();
     window.Aries.renderSiteNav?.(existingUser);
@@ -92,9 +85,7 @@
       window.location.replace(targetAfterAuth(existingUser));
     }
   }
-
   init();
-
   const oauthError = new URLSearchParams(window.location.search).get("oauth_error");
   if (oauthError) {
     const message = OAUTH_ERRORS[oauthError] || "Please try again.";
@@ -103,7 +94,6 @@
       message
     );
   }
-
   /* Login */
   const loginForm = document.getElementById("loginForm");
   if (loginForm) {
@@ -112,9 +102,8 @@
       if (loginForm.dataset.busy === "true") {
         return;
       }
-      const email = (document.getElementById("email").value || "").trim().toLowerCase();
-      const password = document.getElementById("password").value || "";
-
+      const email = (document.getElementById("email")?.value || "").trim().toLowerCase();
+      const password = document.getElementById("password")?.value || "";
       let succeeded = false;
       loginForm.dataset.busy = "true";
       setSubmitBusy(loginForm, true, "Signing in…");
@@ -156,7 +145,6 @@
       }
     });
   }
-
   /* Register */
   const registerForm = document.getElementById("registerForm");
   if (registerForm) {
@@ -165,11 +153,10 @@
       if (registerForm.dataset.busy === "true") {
         return;
       }
-      const name = (document.getElementById("name").value || "").trim();
-      const email = (document.getElementById("email").value || "").trim().toLowerCase();
-      const password = document.getElementById("password").value || "";
-      const confirm = document.getElementById("confirm").value || "";
-
+      const name = (document.getElementById("name")?.value || "").trim();
+      const email = (document.getElementById("email")?.value || "").trim().toLowerCase();
+      const password = document.getElementById("password")?.value || "";
+      const confirm = document.getElementById("confirm")?.value || "";
       if (name.length < 2) {
         announceAuthError("Name too short", "Enter at least 2 characters for your name.");
         return;
@@ -189,7 +176,6 @@
         announceAuthError("Passwords do not match", "Check both password fields and try again.");
         return;
       }
-
       let succeeded = false;
       let registered = false;
       registerForm.dataset.busy = "true";
@@ -240,7 +226,6 @@
       }
     });
   }
-
   /* Social buttons */
   document.querySelectorAll("[data-provider]").forEach((btn) => {
     btn.addEventListener("click", () => {
@@ -261,3 +246,4 @@
     });
   });
 })();
+//# sourceMappingURL=auth.js.map

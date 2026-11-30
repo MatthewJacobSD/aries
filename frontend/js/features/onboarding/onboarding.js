@@ -1,45 +1,35 @@
+"use strict";
 (function () {
   "use strict";
-
   const {api, getSession, safeNext, getParam, showToast, ONBOARD_KEY, DRAFT_KEY} = window.Aries;
-
   const ROLE_VALUES = ["admin", "creator", "buyer"];
   const PLATFORM_VALUES = ["fanvue", "telegram", "whatsapp", "payments"];
   const TEAM_VALUES = ["solo", "small", "mid", "large"];
   const FOCUS_STEP = {role: 0, workspace: 1, platforms: 2, team: 3};
-
   const review = getParam("review") === "1";
   const afterOnboarding = () => safeNext(getParam("next")) || "dashboard.html";
-
   function allowed(value, values) {
     return typeof value === "string" && values.includes(value) ? value : "";
   }
-
   function emptyDraft() {
     return {role: "", workspace: "", platforms: [], team: ""};
   }
-
   function mergeDraft(target, source) {
     if (!source || typeof source !== "object") {
       return target;
     }
-
     target.role = allowed(source.role, ROLE_VALUES) || target.role;
-
     if (typeof source.workspace === "string" && source.workspace.trim()) {
       target.workspace = source.workspace.trim().slice(0, 255);
     }
-
     if (Array.isArray(source.platforms)) {
       target.platforms = Array.from(
         new Set(source.platforms.filter((value) => PLATFORM_VALUES.includes(value)))
       );
     }
-
     target.team = allowed(source.team, TEAM_VALUES) || target.team;
     return target;
   }
-
   function storedDraft() {
     const draft = emptyDraft();
     try {
@@ -49,10 +39,8 @@
     }
     return draft;
   }
-
   function draftFromUser(user, fallback) {
     const draft = {...fallback, platforms: [...fallback.platforms]};
-
     if (typeof user.onboarding_role === "string" && user.onboarding_role.trim()) {
       draft.role = allowed(user.onboarding_role, ROLE_VALUES);
     }
@@ -67,26 +55,21 @@
     if (typeof user.onboarding_team === "string" && user.onboarding_team.trim()) {
       draft.team = allowed(user.onboarding_team, TEAM_VALUES);
     }
-
     return draft;
   }
-
   async function init() {
     const user = await getSession();
     if (!user) {
       return;
     }
-
     const completed =
       typeof user.onboarding_completed === "boolean"
         ? user.onboarding_completed
         : localStorage.getItem(ONBOARD_KEY) === "complete";
-
     if (completed && !review) {
       window.location.replace(afterOnboarding());
       return;
     }
-
     const draft = draftFromUser(user, storedDraft());
     const alertEl = document.getElementById("authAlert");
     const workspace = document.getElementById("workspace");
@@ -97,7 +80,6 @@
     const finishBtn = document.getElementById("finishBtn");
     const backBtn = document.getElementById("backBtn");
     let index = 0;
-
     function setAlert(message, type = "err") {
       if (!alertEl) {
         return;
@@ -107,7 +89,6 @@
       alertEl.hidden = false;
       alertEl.setAttribute("role", type === "err" ? "alert" : "status");
     }
-
     function clearAlert() {
       if (!alertEl) {
         return;
@@ -117,7 +98,6 @@
       alertEl.className = "alert";
       alertEl.setAttribute("role", "status");
     }
-
     function persistDraft() {
       try {
         localStorage.setItem(DRAFT_KEY, JSON.stringify(draft));
@@ -125,41 +105,35 @@
         // Storage can be disabled; the in-memory draft still works.
       }
     }
-
     function syncWorkspaceFromInput() {
       draft.workspace = ((workspace && workspace.value) || "").trim().slice(0, 255);
       if (workspace) {
         workspace.value = draft.workspace;
       }
     }
-
     function syncChoices() {
       document.querySelectorAll(".choice[data-role]").forEach((button) => {
         const selected = button.getAttribute("data-role") === draft.role;
         button.classList.toggle("on", selected);
         button.setAttribute("aria-pressed", String(selected));
       });
-
       document.querySelectorAll(".choice[data-team]").forEach((button) => {
         const selected = button.getAttribute("data-team") === draft.team;
         button.classList.toggle("on", selected);
         button.setAttribute("aria-pressed", String(selected));
       });
-
       document.querySelectorAll(".choice[data-platform]").forEach((button) => {
         const selected = draft.platforms.includes(button.getAttribute("data-platform"));
         button.classList.toggle("on", selected);
         button.setAttribute("aria-pressed", String(selected));
       });
     }
-
     function show(i, options = {}) {
       if (i < 0 || i >= stepEls.length) {
         return;
       }
       index = i;
       clearAlert();
-
       stepEls.forEach((el, n) => {
         el.hidden = n !== i;
       });
@@ -172,7 +146,6 @@
         }
       });
       asideEls.forEach((el, n) => el.classList.toggle("on", n === i));
-
       const isLast = i === stepEls.length - 1;
       if (nextBtn) {
         nextBtn.hidden = isLast;
@@ -183,14 +156,12 @@
       if (backBtn) {
         backBtn.disabled = i === 0;
       }
-
       if (options.focus) {
         const heading = stepEls[i].querySelector(".ob-step-title") || stepEls[i];
-        heading.focus?.({preventScroll: true});
+        heading?.focus?.({preventScroll: true});
         stepEls[i].scrollIntoView?.({block: "nearest"});
       }
     }
-
     function validationMessage(i) {
       syncWorkspaceFromInput();
       if (i === 0 && !draft.role) {
@@ -207,7 +178,6 @@
       }
       return "";
     }
-
     function focusInvalid(i) {
       const selectors = [
         ".choice[data-role]",
@@ -217,7 +187,6 @@
       ];
       document.querySelector(selectors[i])?.focus();
     }
-
     document.querySelectorAll(".choice[data-role]").forEach((button) => {
       button.addEventListener("click", () => {
         draft.role = button.getAttribute("data-role");
@@ -226,7 +195,6 @@
         clearAlert();
       });
     });
-
     document.querySelectorAll(".choice[data-team]").forEach((button) => {
       button.addEventListener("click", () => {
         draft.team = button.getAttribute("data-team");
@@ -235,7 +203,6 @@
         clearAlert();
       });
     });
-
     document.querySelectorAll(".choice[data-platform]").forEach((button) => {
       button.addEventListener("click", () => {
         const value = button.getAttribute("data-platform");
@@ -250,7 +217,6 @@
         clearAlert();
       });
     });
-
     if (workspace) {
       workspace.value = draft.workspace;
       workspace.addEventListener("input", () => {
@@ -259,7 +225,6 @@
       });
       workspace.addEventListener("change", persistDraft);
     }
-
     nextBtn?.addEventListener("click", () => {
       const message = validationMessage(index);
       if (message) {
@@ -270,18 +235,15 @@
       persistDraft();
       show(index + 1, {focus: true});
     });
-
     backBtn?.addEventListener("click", () => {
       if (index > 0) {
         show(index - 1, {focus: true});
       }
     });
-
     finishBtn?.addEventListener("click", async () => {
       if (finishBtn.disabled) {
         return;
       }
-
       for (let i = 0; i < stepEls.length; i += 1) {
         const message = validationMessage(i);
         if (message) {
@@ -291,14 +253,12 @@
           return;
         }
       }
-
       persistDraft();
       const originalText = finishBtn.textContent;
       finishBtn.disabled = true;
       finishBtn.setAttribute("aria-busy", "true");
       finishBtn.textContent = "Saving…";
       clearAlert();
-
       try {
         // api() resolves to null on 401/network failure; never treat that as success.
         const result = await api("/api/auth/complete-onboarding", {
@@ -313,7 +273,6 @@
         if (!result || result.onboarding_completed !== true) {
           throw new Error("Your choices were not saved. Please try again.");
         }
-
         localStorage.setItem(ONBOARD_KEY, "complete");
         localStorage.removeItem(DRAFT_KEY);
         showToast("ok", "Setup saved", "Opening your workspace…");
@@ -331,12 +290,10 @@
         finishBtn.textContent = originalText;
       }
     });
-
     const hello = document.getElementById("helloName");
     if (hello) {
       hello.textContent = String(user.full_name || user.email || "there").trim();
     }
-
     const modeLabel = document.getElementById("modeLabel");
     const reviewNotice = document.getElementById("reviewNotice");
     const lede = document.querySelector(".ob-lede");
@@ -352,13 +309,12 @@
           "Your account is already set up. Update only what you missed, then save your choices.";
       }
     }
-
     syncChoices();
     const focus = getParam("focus");
     const hasFocus = review && Object.prototype.hasOwnProperty.call(FOCUS_STEP, focus);
     const start = hasFocus ? FOCUS_STEP[focus] : 0;
     show(start, {focus: hasFocus});
   }
-
   init();
 })();
+//# sourceMappingURL=onboarding.js.map

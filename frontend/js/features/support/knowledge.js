@@ -1,6 +1,6 @@
+"use strict";
 (function () {
   "use strict";
-
   /**
    * Shared, curated Aries assistant knowledge.
    *
@@ -33,11 +33,9 @@
     settings: "Settings",
     profile: "Profile"
   };
-
   let data = null;
   let attempted = false;
   let pending = null;
-
   function normalize(value) {
     return String(value || "")
       .replace(/[’‘]/g, "'")
@@ -45,18 +43,15 @@
       .replace(/\s+/g, " ")
       .trim();
   }
-
   function toArray(value) {
     if (Array.isArray(value)) {
       return value;
     }
     return value === undefined || value === null ? [] : [value];
   }
-
   function fallback(name) {
     return data?.fallbacks?.[name] || DEFAULT_FALLBACK;
   }
-
   function load() {
     if (attempted) {
       return pending || Promise.resolve(data);
@@ -85,7 +80,6 @@
       });
     return pending;
   }
-
   function allQuestions(categoryIds) {
     const categories = data?.categories || {};
     const ids = categoryIds && categoryIds.length ? categoryIds : Object.keys(categories);
@@ -94,7 +88,6 @@
       return toArray(category?.questions).map((question) => ({...question, id: question.id || id}));
     });
   }
-
   function resolveContext(raw) {
     const key = normalize(raw);
     const aliases = {...DEFAULT_ALIASES, ...(data?.contexts?.aliases || {})};
@@ -103,22 +96,18 @@
     }
     return aliases[key] || aliases[key.replace(/[-_]+/g, " ")] || key;
   }
-
   function interpolate(text, context) {
     return String(text || "").replace(/\{context\}/g, context || "current dashboard section");
   }
-
   function scoreQuestion(item, query, context) {
     const question = normalize(item.question);
     let score = 0;
     let keywordMatched = false;
-
     if (query === question) {
       score += 120;
     } else if (question.length > 8 && query.includes(question)) {
       score += 80;
     }
-
     toArray(item.keywords).forEach((rawKeyword) => {
       const keyword = normalize(rawKeyword);
       if (!keyword || !query.includes(keyword)) {
@@ -127,7 +116,6 @@
       keywordMatched = true;
       score += Math.min(30, 12 + keyword.length * 2);
     });
-
     if (keywordMatched && typeof item.priority === "number") {
       score += item.priority;
     }
@@ -136,7 +124,6 @@
     }
     return score;
   }
-
   async function answerFor(text, options = {}) {
     await load();
     const query = normalize(text);
@@ -151,7 +138,6 @@
     if (!query) {
       return miss;
     }
-
     let best = null;
     let bestScore = 0;
     allQuestions(categories).forEach((item) => {
@@ -161,7 +147,6 @@
         bestScore = score;
       }
     });
-
     if (!best || bestScore < 15) {
       return miss;
     }
@@ -176,7 +161,6 @@
         ) || null
     };
   }
-
   function questions(options = {}) {
     if (!data) {
       return [];
@@ -188,7 +172,6 @@
     const byId = new Map(pool.map((item) => [item.id, item]));
     const selected = [];
     const seen = new Set();
-
     const add = (item) => {
       if (!item || seen.has(item.id)) {
         return;
@@ -196,14 +179,12 @@
       seen.add(item.id);
       selected.push(item);
     };
-
     wantedIds.forEach((id) => add(byId.get(id)));
     if (context) {
       pool.filter((item) => item.featured && toArray(item.contexts).includes(context)).forEach(add);
     }
     pool.filter((item) => item.featured).forEach(add);
-    pool.forEach(add);
-
+    pool.forEach((item) => add(item));
     const limit =
       Number.isInteger(options.limit) && options.limit >= 0 ? options.limit : selected.length;
     return selected.slice(0, limit).map((item) => ({
@@ -213,12 +194,10 @@
       contexts: toArray(item.contexts)
     }));
   }
-
   function contextConfig(name) {
     const key = name ? resolveContext(name) : data?.contexts?.default || "Overview";
     return data?.contexts?.labels?.[key] || null;
   }
-
   window.AriesKnowledge = {
     DATA_URL,
     load,
@@ -238,3 +217,4 @@
     }
   };
 })();
+//# sourceMappingURL=knowledge.js.map
