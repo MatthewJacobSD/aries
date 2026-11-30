@@ -421,6 +421,227 @@
     button.setAttribute("aria-expanded", String(isOpen));
   }
 
+  /* ------------------------[Shared root navigation]------------------------ */
+  const FEATURE_NAV = [
+    { label: "Integration", file: "integration.html", description: "Connect external tools." },
+    { label: "Tasks", file: "tasks.html", description: "Plan and track work." },
+    { label: "Clients", file: "clients.html", description: "Manage client workspaces." },
+    { label: "Revenue", file: "revenue.html", description: "Review invoices and payouts." },
+    { label: "Campaigns", file: "campaigns.html", description: "Organise campaign work." },
+  ];
+
+  const PRODUCT_NAV = [
+    { label: "Platform", anchor: "platform" },
+    { label: "How it works", anchor: "how" },
+    { label: "Trust", anchor: "trust" },
+    { label: "Partners", anchor: "partners" },
+  ];
+
+  function currentPageFile() {
+    return window.location.pathname.split("/").pop() || "index.html";
+  }
+
+  function navItem(item, href, file, withDescription = false) {
+    const active = file === item.file ? ' aria-current="page"' : "";
+    const description = withDescription
+      ? `<span class="nav-item-desc">${escapeHtml(item.description)}</span>`
+      : "";
+    return `<a href="${href}"${active}><span class="nav-item-label">${escapeHtml(item.label)}</span>${description}</a>`;
+  }
+
+  /**
+   * Build the root navigation from one shared definition. The caller supplies
+   * the already-verified session user so authentication is never inferred here.
+   */
+  function renderSiteNav(user) {
+    const nav = document.getElementById("primary-nav");
+    if (!nav) {return;}
+
+    const file = currentPageFile();
+    const homeFile = file === "" || file === "index.html";
+    const home = (href) => (homeFile ? href : `index.html${href}`);
+    const current = (name) => (file === name ? ' aria-current="page"' : "");
+
+    const productItems = PRODUCT_NAV.map((item) =>
+      navItem(item, home(`#${item.anchor}`), file)
+    ).join("");
+
+    const featureItems = FEATURE_NAV.map((item) =>
+      navItem(item, item.file, file, true)
+    ).join("");
+
+    const account = user
+      ? `
+        <div class="nav-dropdown nav-dropdown--account" data-nav-dropdown>
+          <div class="nav-account-trigger-row">
+            <a
+              class="nav-account-trigger"
+              href="dashboard.html"
+              id="account-trigger"
+              ${current("dashboard.html")}
+            >Dashboard</a>
+            <button
+              class="nav-dropdown-trigger nav-account-toggle"
+              type="button"
+              aria-label="Open account menu"
+              aria-haspopup="true"
+              aria-expanded="false"
+              aria-controls="account-menu"
+            ><span class="nav-chevron"></span></button>
+          </div>
+          <div class="nav-dropdown-menu nav-account-menu" id="account-menu" role="group" aria-label="Account">
+            <div class="nav-account-identity">
+              <span class="nav-account-name">${escapeHtml(user.full_name || user.email || "Account")}</span>
+              ${
+                user.role
+                  ? `<span class="role-badge">${escapeHtml(
+                      user.role.charAt(0).toUpperCase() + user.role.slice(1)
+                    )}</span>`
+                  : ""
+              }
+            </div>
+            ${navItem({ label: "Profile", file: "profile.html" }, "profile.html", file)}
+            ${navItem({ label: "Settings", file: "settings.html" }, "settings.html", file)}
+            <a href="#" data-sign-out><span class="nav-item-label">Sign out</span></a>
+          </div>
+        </div>`
+      : `<a href="login.html" class="nav-sign-in">Sign in</a>`;
+
+    nav.innerHTML = `
+      <a href="index.html"${current("index.html") || (homeFile ? ' aria-current="page"' : "")}>Home</a>
+      <a href="about.html"${current("about.html")}>About</a>
+      <div class="nav-dropdown" data-nav-dropdown>
+        <button
+          class="nav-dropdown-trigger"
+          type="button"
+          id="product-trigger"
+          aria-haspopup="true"
+          aria-expanded="false"
+          aria-controls="product-menu"
+        >
+          Product
+          <span class="nav-chevron"></span>
+        </button>
+        <div class="nav-dropdown-menu" id="product-menu" role="group" aria-label="Product">
+          ${productItems}
+        </div>
+      </div>
+      <div class="nav-dropdown" data-nav-dropdown>
+        <button
+          class="nav-dropdown-trigger"
+          type="button"
+          id="workspace-trigger"
+          aria-haspopup="true"
+          aria-expanded="false"
+          aria-controls="workspace-menu"
+        >
+          Workspace
+          <span class="nav-chevron"></span>
+        </button>
+        <div class="nav-dropdown-menu nav-dropdown-menu--detailed" id="workspace-menu" role="group" aria-label="Workspace">
+          ${featureItems}
+        </div>
+      </div>
+      ${account}
+    `;
+  }
+
+  document.addEventListener("click", (event) => {
+    const button = event.target.closest?.("[data-sign-out]");
+    if (!button) {return;}
+    event.preventDefault();
+    signOut();
+  });
+
+  /* Root dropdowns use delegation so the shared nav renderer can replace them. */
+  const canHover = window.matchMedia("(hover: hover) and (pointer: fine)");
+
+  const setDropdownOpen = (dropdown, open) => {
+    dropdown.classList.toggle("open", open);
+    dropdown
+      .querySelector(".nav-dropdown-trigger")
+      ?.setAttribute("aria-expanded", String(open));
+  };
+
+  const closeDropdowns = (except = null) => {
+    document.querySelectorAll("[data-nav-dropdown]").forEach((dropdown) => {
+      if (dropdown !== except) {setDropdownOpen(dropdown, false);}
+    });
+  };
+
+  document.addEventListener("click", (event) => {
+    const trigger = event.target.closest?.(".nav-dropdown-trigger");
+    if (trigger && trigger.tagName === "BUTTON") {
+      event.stopPropagation();
+      const dropdown = trigger.closest("[data-nav-dropdown]");
+      if (!dropdown) {return;}
+      const wasOpen = dropdown.classList.contains("open");
+      closeDropdowns(dropdown);
+      setDropdownOpen(dropdown, !wasOpen);
+      return;
+    }
+
+    if (event.target.closest?.(".nav-account-trigger")) {
+      closeDropdowns();
+      return;
+    }
+
+    if (event.target.closest?.(".nav-dropdown-menu a")) {
+      closeDropdowns();
+      return;
+    }
+
+    if (!event.target.closest?.("[data-nav-dropdown]")) {
+      closeDropdowns();
+    }
+  });
+
+  document.addEventListener("keydown", (event) => {
+    if (event.key !== "Escape") {return;}
+    const openDropdown = document.querySelector("[data-nav-dropdown].open");
+    if (!openDropdown) {return;}
+    const focusWasInside = openDropdown.contains(document.activeElement);
+    closeDropdowns();
+    if (focusWasInside) {
+      openDropdown.querySelector(".nav-dropdown-trigger")?.focus();
+    }
+  });
+
+  document.addEventListener("focusin", (event) => {
+    if (!event.target.matches?.(":focus-visible")) {return;}
+    const dropdown = event.target.closest?.("[data-nav-dropdown]");
+    if (!dropdown) {
+      closeDropdowns();
+      return;
+    }
+    closeDropdowns(dropdown);
+    setDropdownOpen(dropdown, true);
+  });
+
+  document.addEventListener("focusout", () => {
+    requestAnimationFrame(() => {
+      if (!document.activeElement?.closest?.("[data-nav-dropdown]")) {
+        closeDropdowns();
+      }
+    });
+  });
+
+  if (canHover.matches) {
+    document.addEventListener("pointerover", (event) => {
+      const dropdown = event.target.closest?.("[data-nav-dropdown]");
+      if (!dropdown) {return;}
+      closeDropdowns(dropdown);
+      setDropdownOpen(dropdown, true);
+    });
+
+    document.addEventListener("pointerout", (event) => {
+      const dropdown = event.target.closest?.("[data-nav-dropdown]");
+      if (!dropdown) {return;}
+      if (event.relatedTarget && dropdown.contains(event.relatedTarget)) {return;}
+      setDropdownOpen(dropdown, false);
+    });
+  }
+
   /* ------------------------[Public API]------------------------ */
   window.Aries = {
     API_URL,
@@ -446,6 +667,7 @@
     escapeHtml,
     getParam,
     toggleSiteNav,
+    renderSiteNav,
   };
 
   // Protected pages opt in with data-protected="true" on <body>.

@@ -36,6 +36,18 @@ img {
   grid-template-columns: minmax(0, 1.05fr) minmax(320px, 480px);
 }
 
+body.auth-page .auth-shell {
+  padding-top: 4rem;
+}
+body.auth-page .auth-visual-copy .logo {
+  display: none;
+}
+@media (max-width: 800px) {
+  body.auth-page .auth-shell {
+    padding-top: 0;
+  }
+}
+
 .auth-visual {
   position: relative;
   min-height: 280px;

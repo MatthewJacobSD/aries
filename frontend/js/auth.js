@@ -43,6 +43,7 @@
 
   async function init() {
     const existingUser = await getSession();
+    window.Aries.renderSiteNav?.(existingUser);
     if (existingUser) {
       window.location.replace(targetAfterAuth());
     }

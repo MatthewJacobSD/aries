@@ -470,7 +470,7 @@
   initDashboard();
 
   /* Mobile menu */
-  const menuToggle = document.querySelector(".mobile-menu-toggle");
+  const menuToggle = document.querySelector(".dash-drawer-toggle");
   const dashSide = document.querySelector(".dash-side");
   let overlay = null;
 

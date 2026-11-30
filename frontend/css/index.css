@@ -155,10 +155,10 @@ header.site.scrolled {
 }
 nav.primary {
   display: flex;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
   align-items: center;
   justify-content: flex-end;
-  gap: 1.15rem;
+  gap: 0.9rem;
 }
 #authSlot {
   display: inline-flex;
@@ -202,6 +202,11 @@ nav.primary a[aria-current="page"]::after {
   transform: scaleX(1);
   transform-origin: left;
 }
+nav.primary a:focus-visible,
+.nav-dropdown-trigger:focus-visible {
+  outline: 1px solid var(--gold);
+  outline-offset: 4px;
+}
 
 /* ------------------------[Role Badge]------------------------ */
 .role-badge {
@@ -237,9 +242,19 @@ nav.primary a[aria-current="page"]::after {
     opacity 0.25s var(--ease),
     color 0.25s var(--ease);
 }
-.nav-dropdown-trigger:hover {
+.nav-dropdown-trigger:hover,
+.nav-dropdown.open .nav-dropdown-trigger,
+.nav-dropdown-trigger[aria-current="page"] {
   opacity: 1;
   color: var(--gold);
+}
+.nav-account-trigger-row {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.1rem;
+}
+.nav-account-toggle {
+  padding: 0.15rem 0.25rem;
 }
 .nav-chevron {
   display: inline-block;
@@ -296,6 +311,60 @@ nav.primary a[aria-current="page"]::after {
 .nav-dropdown-menu a:hover {
   color: var(--cream);
   background: rgba(255, 255, 255, 0.04);
+}
+.nav-dropdown-menu a[aria-current="page"] {
+  color: var(--gold);
+  background: var(--gold-subtle);
+}
+.nav-dropdown-menu--detailed {
+  min-width: 15rem;
+}
+.nav-dropdown-menu--detailed a {
+  display: block;
+  min-height: 0;
+  padding: 0.65rem 1rem;
+}
+.nav-item-label,
+.nav-item-desc {
+  display: block;
+}
+.nav-item-label {
+  color: var(--cream);
+  font-size: var(--fs-body);
+}
+.nav-item-desc {
+  margin-top: 0.15rem;
+  color: var(--muted);
+  font-size: var(--fs-badge);
+  letter-spacing: 0;
+  line-height: 1.35;
+  text-transform: none;
+}
+.nav-dropdown--account .nav-dropdown-menu {
+  left: auto;
+  right: 0;
+}
+.nav-account-identity {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  align-items: flex-start;
+  padding: 0.75rem 1rem;
+  border-bottom: 1px solid var(--line);
+}
+.nav-account-name {
+  max-width: 15rem;
+  overflow-wrap: anywhere;
+  color: var(--cream);
+  font-size: var(--fs-body);
+  line-height: 1.35;
+}
+.nav-account-menu a {
+  min-height: 40px;
+}
+.nav-account-menu a[data-sign-out] {
+  border-top: 1px solid var(--line);
+  color: var(--muted);
 }
 
 /* ------------------------[Hero]------------------------ */
@@ -2960,10 +3029,53 @@ body {
   }
   nav.primary.open {
     display: flex;
+    max-height: calc(100vh - 4rem);
+    overflow-y: auto;
   }
-  /* Keep the authenticated menu compact on small screens. */
-  nav.primary .nav-user {
+  nav.primary a,
+  .nav-dropdown-trigger {
+    min-height: 44px;
+  }
+  .nav-dropdown {
+    width: 100%;
+  }
+  .nav-dropdown > .nav-dropdown-trigger {
+    justify-content: space-between;
+    width: 100%;
+  }
+  .nav-account-trigger-row {
+    justify-content: space-between;
+    width: 100%;
+  }
+  .nav-account-trigger {
+    flex: 1;
+    padding: 0.5rem 0;
+  }
+  .nav-account-toggle {
+    justify-content: center;
+    min-width: 44px;
+    padding: 0.5rem;
+  }
+  .nav-dropdown-menu,
+  .nav-dropdown--account .nav-dropdown-menu {
+    position: static;
     display: none;
+    width: 100%;
+    min-width: 0;
+    margin: 0.25rem 0 0.5rem;
+    padding: 0.25rem 0 0.5rem 0.75rem;
+    border: 0;
+    border-left: 1px solid var(--line);
+    box-shadow: none;
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+  }
+  .nav-dropdown.open .nav-dropdown-menu {
+    display: block;
+  }
+  .nav-account-name {
+    max-width: none;
   }
   /* Adjust header for mobile */
   header.site {

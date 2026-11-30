@@ -21,6 +21,7 @@
         aria-label="Toggle navigation"
         aria-expanded="false"
         aria-controls="primary-nav"
+        onclick="window.Aries.toggleSiteNav(this)"
       >
         <span></span>
         <span></span>
@@ -34,7 +35,7 @@
     </header>
     <div class="app-shell" id="main">
       <div class="dash dashboard-shell" aria-label="Aries workspace">
-        <aside class="dash-side">
+        <aside class="dash-side" id="dash-side">
           <div class="mark">ARIES</div>
           <nav class="dash-nav">
             <button class="active" type="button" data-pane="overview">Overview</button>
@@ -61,6 +62,13 @@
         </aside>
         <div class="dash-main">
           <div class="dash-top">
+            <button
+              class="dash-drawer-toggle"
+              type="button"
+              aria-label="Toggle workspace navigation"
+              aria-expanded="false"
+              aria-controls="dash-side"
+            >Workspace menu</button>
             <h3 id="deskTitle">Workspace · Overview</h3>
             <span class="live-dot connecting" id="wsStatus" role="status" aria-live="polite">Connecting live updates…</span>
           </div>

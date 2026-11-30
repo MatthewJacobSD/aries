@@ -10,39 +10,6 @@
     window.addEventListener("scroll", updateNav, { passive: true });
   }
 
-  const dropdowns = document.querySelectorAll(".nav-dropdown");
-  dropdowns.forEach((dropdown) => {
-    const trigger = dropdown.querySelector(".nav-dropdown-trigger");
-    const menu = dropdown.querySelector(".nav-dropdown-menu");
-    if (!trigger || !menu) {return;}
-
-    trigger.addEventListener("click", (e) => {
-      e.stopPropagation();
-      const isOpen = dropdown.classList.contains("open");
-      dropdowns.forEach((d) => {
-        d.classList.remove("open");
-        d.querySelector(".nav-dropdown-trigger")?.setAttribute("aria-expanded", "false");
-      });
-      if (!isOpen) {
-        dropdown.classList.add("open");
-        trigger.setAttribute("aria-expanded", "true");
-      }
-    });
-
-    menu.addEventListener("click", (e) => {
-      if (e.target.tagName === "A") {
-        dropdown.classList.remove("open");
-        trigger.setAttribute("aria-expanded", "false");
-      }
-    });
-  });
-
-  document.addEventListener("click", () => {
-    dropdowns.forEach((d) => {
-      d.classList.remove("open");
-      d.querySelector(".nav-dropdown-trigger")?.setAttribute("aria-expanded", "false");
-    });
-  });
 
   const motionImages = document.querySelectorAll(".hero img");
   const markReady = (img) => img.classList.add("is-ready");

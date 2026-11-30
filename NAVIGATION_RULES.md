@@ -32,75 +32,86 @@ All Aries pages and dashboard components must follow these rules:
 
 The root navigation is the primary website header.
 
-It must be consistent across every page that uses the site header.
+It must be consistent across every page that uses the site header, including authentication-flow pages.
 
-### 2.1 Standard navigation
+### 2.1 Shared navigation renderer
+
+The root navigation is built by `renderSiteNav()` in `frontend/js/core.js`.
+
+All pages with a site header must use this shared renderer. Static header markup is a no-JavaScript fallback only and must not be treated as a second navigation system.
+
+The shared renderer receives the already-verified session user. It never infers authentication from local storage or page URLs.
+
+### 2.2 Fixed primary navigation
 
 | Label | Destination | Behaviour |
 |---|---|---|
 | Home | `index.html` | Navigate to homepage |
 | About | `about.html` | Navigate to About page |
-| Auth slot | Dynamic | Depends on authentication state |
 
-The currently active public page must be visually indicated.
+Both links stay directly visible on desktop, tablet and mobile. They are never placed inside a dropdown.
 
-### 2.2 Homepage-only navigation
+The active page is indicated with `aria-current="page"`.
 
-The following navigation items are exclusive to the homepage.
-
-| Label | Destination | Behaviour |
-|---|---|---|
-| Platform | `#platform` | Scroll to homepage section |
-| How it works | `#how` | Scroll to homepage section |
-| Trust | `#trust` | Scroll to homepage section |
-| Partners | `#partners` | Scroll to homepage section |
-| Integrations | `integration.html` | Navigate to page |
-| Tasks | `tasks.html` | Navigate to page |
-| Clients | `clients.html` | Navigate to page |
-| Revenue | `revenue.html` | Navigate to page |
-| Campaigns | `campaigns.html` | Navigate to page |
+### 2.3 Product dropdown
 
 **Product** is a dropdown trigger, not a navigation link.
 
-It must not navigate to a separate destination when clicked. Its purpose is to open and close its associated dropdown.
+| Label | Destination |
+|---|---|
+| Platform | `index.html#platform` |
+| How it works | `index.html#how` |
+| Trust | `index.html#trust` |
+| Partners | `index.html#partners` |
 
-Homepage-only navigation must not be copied indiscriminately into every public page header.
+On the homepage the renderer uses same-page anchors (`#platform`, `#how`, `#trust`, `#partners`). On every other page it uses `index.html#…` so the destinations remain available without duplicating page-specific menus.
 
-On non-homepage public pages and on all authenticated pages, do **not** render the homepage-only items (Platform, How it works, Trust, Partners, or the top-level Integrations/Tasks/Clients/Revenue/Campaigns links) unless the page is the homepage itself.
+### 2.4 Workspace dropdown
 
-`Integrations`, `Tasks`, `Clients`, `Revenue` and `Campaigns` are top-level homepage links. The `Product` dropdown contains only the homepage section anchors (`Platform`, `How it works`, `Trust`, `Partners`).
+The individual feature destinations belong to a separate group named **Workspace**. This name describes the actual purpose of these pages without merging their routes or identities.
 
-### 2.3 Guest authentication slot
+| Label | Description | Destination |
+|---|---|---|
+| Integration | Connect external tools. | `integration.html` |
+| Tasks | Plan and track work. | `tasks.html` |
+| Clients | Manage client workspaces. | `clients.html` |
+| Revenue | Review invoices and payouts. | `revenue.html` |
+| Campaigns | Organise campaign work. | `campaigns.html` |
 
-When no valid authenticated session exists, display:
+Requirements:
+
+- Each destination keeps its own name, route and behaviour.
+- The active destination is indicated with `aria-current="page"`.
+- The group is navigation-only; it must not merge or replace the individual page functionality.
+- Feature links are available according to the same access rules as their standalone pages.
+
+### 2.5 Authentication slot
+
+Guests see only:
 
 | Label | Destination | Behaviour |
 |---|---|---|
 | Sign in | `login.html` | Navigate to login |
 
-Do not display authenticated-user navigation items to guests.
+Authenticated users see a single **Dashboard** navigation item that links directly to `dashboard.html` and also opens the account dropdown.
 
-### 2.4 Authenticated-user navigation slot
-
-When a valid authenticated session exists, display:
-
-| Label | Destination | Behaviour |
+| Account item | Destination | Behaviour |
 |---|---|---|
+| Username / account identity | None | Informational display of the verified account |
 | Role badge | None | Informational, not clickable |
-| Username | `profile.html` | Open user profile |
-| Dashboard | `dashboard.html` | Open dashboard |
-| Settings | `settings.html` | Open settings |
-| Sign out | `#` | Execute logout handler |
+| Profile | `profile.html` | Open user profile |
+| Settings | `settings.html` | Open account settings |
+| Sign out | `#` | Execute existing logout handler |
 
-The Sign In link must be hidden for authenticated users.
+The authenticated identity uses the real session user (`full_name`, then `email` as fallback). It is an identity indicator, not a separate navigation destination.
 
-The role badge must be informational and must not behave like a link.
+The word **Dashboard** is a direct link to `dashboard.html`. A separate chevron button beside it toggles the account menu, so touch users can open the menu without losing direct dashboard access. On hover the whole Dashboard group opens the menu.
 
-Sign out must execute the existing authentication logout process, invalidate the session and update the interface.
+Profile and Settings remain explicit links in the account dropdown. Sign out appears once in this dropdown; the Settings Danger Zone sign-out control is a deliberate account-management action.
 
-Do not implement logout as a simple page navigation.
+Sign out must execute the existing authentication logout process, invalidate the session and update the interface. Do not implement logout as a simple page navigation.
 
-## 2.5 Return-to-Home navigation
+## 2.6 Return-to-Home navigation
 
 The following public pages must provide a clearly visible **Return to Home** link:
 
@@ -236,7 +247,7 @@ Buyer is intentionally limited to the "All roles" set (Overview, Home, Desk Room
 
 ### 4.3 Role badge
 
-The authenticated root navigation must display the user's role badge.
+The authenticated root navigation must display the user's role badge inside the account dropdown identity block.
 
 The badge must reflect the verified role assigned to the authenticated account.
 
@@ -253,13 +264,15 @@ All root navigation components must respond to the actual authentication state.
 Display:
 - Home
 - About
-- Homepage-only navigation where applicable
+- Product dropdown
+- Workspace dropdown
 - Sign in
 
 Do not display:
-- Username
-- Role badge
 - Dashboard
+- Account identity
+- Role badge
+- Profile
 - Authenticated Settings
 - Sign out
 
@@ -268,12 +281,9 @@ Do not display:
 Display:
 - Home
 - About
-- Homepage-only navigation where applicable
-- Role badge
-- Username
-- Dashboard
-- Settings
-- Sign out
+- Product dropdown
+- Workspace dropdown
+- Dashboard with account dropdown containing the account identity, role badge, Profile, Settings and Sign out
 
 Do not display:
 - Sign in
@@ -317,13 +327,20 @@ All navigation must support:
 
 Requirements:
 
+- Desktop dropdowns open on hover and close when the pointer leaves the dropdown.
+- Dropdown triggers and menus also open on keyboard focus.
+- Touch devices open and close dropdowns by click/tap; hover must not be the only interaction.
+- Clicking outside the header closes open dropdowns.
+- `Escape` closes open dropdowns and returns focus to the trigger when focus was inside a menu.
+- The Dashboard link remains directly clickable from its account trigger; its adjacent chevron button is the touch/focus menu control.
+- On the dashboard, the header hamburger controls the shared site nav and a separate Workspace menu button controls the dashboard drawer.
 - Mobile navigation must have an accessible open/close control.
-- Dropdowns must work on touch devices.
-- Navigation must not overflow the viewport.
+- Account identity must remain visible in the mobile account dropdown.
+- Dropdown menus render in the normal flow on mobile so they cannot cause horizontal overflow.
 - Navigation must not permanently obstruct dashboard content.
-- Authenticated navigation must remain usable on smaller screens.
-- Interactive controls must have accessible labels and keyboard support.
+- Visible focus states and appropriate ARIA attributes are required.
 - Active navigation states must remain identifiable.
+- Reduced-motion preferences must be respected.
 
 ---
 
@@ -342,6 +359,7 @@ Before modifying navigation:
 When implementing navigation changes:
 
 - Follow this specification.
+- Reuse `renderSiteNav()` instead of adding page-specific navigation markup.
 - Reuse existing components and styles.
 - Avoid duplicate authentication checks.
 - Do not invent additional roles or destinations.
@@ -363,7 +381,7 @@ After implementation, verify:
 - Role-based visibility.
 - Mobile navigation.
 - All navigation destinations.
-- Return-to-Home placement matches the placement table in §2.5.
+- Return-to-Home placement matches the placement table in §2.6.
 - Workspace Guide and Aries Desk (if present on the page) respect the scope rules in `UX_UI_RULES.md`.
 
 Report any missing pages, inconsistent destinations, unsupported roles or backend authorization gaps instead of silently working around them.

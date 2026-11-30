@@ -103,6 +103,9 @@ body.auth-checking > .workspace-assistant {
 .dash-top h3 {
   margin: 0;
 }
+.dash-drawer-toggle {
+  display: none;
+}
 
 .subhead {
   max-width: 48rem;
@@ -713,9 +716,18 @@ body.app[data-desk="demo"] .empty-state {
 }
 
 @media (max-width: 800px) {
-  /* The drawer supplies dashboard navigation; keep the public nav collapsed. */
-  body.app nav.primary {
-    display: none;
+  .dash-drawer-toggle {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0.45rem 0.75rem;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-sm);
+    background: rgba(214, 179, 106, 0.08);
+    color: var(--gold);
+    font-size: var(--fs-badge);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
   }
 
   .app-shell {
