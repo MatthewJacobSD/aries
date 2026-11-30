@@ -406,10 +406,6 @@ body.app[data-desk="empty"] .filled {
   display: none !important;
 }
 
-body.app[data-desk="demo"] .empty-state {
-  display: none !important;
-}
-
 /**------------------------[Dashboard metrics]--------------------**/
 /* Number-card styles are centralized in index.css [Number cards]. */
 

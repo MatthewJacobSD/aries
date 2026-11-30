@@ -118,14 +118,6 @@
           "featured": false
         },
         {
-          "id": "website-demo-data",
-          "question": "Are the public figures real?",
-          "answer": "No. Public figures on the homepage and sample workspace pages are labelled demo or sample data. Signed-in views read backend workspace records with role-gated access, not the marketing demo figures.",
-          "keywords": ["demo data", "sample data", "public figures", "real figures", "fake data"],
-          "contexts": [],
-          "featured": true
-        },
-        {
           "id": "website-social-login",
           "question": "How do social sign-ins work?",
           "answer": "Google can link to an existing account when Google reports a verified matching email. Facebook links only through the explicit flow in Settings → Social sign-in while you are signed in. Already linked identities can sign in normally.",
