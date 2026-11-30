@@ -3,16 +3,24 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Campaign — Aries</title>
+    <title>Campaign record — Aries</title>
+    <meta
+      name="description"
+      content="Open a campaign record to review its brief, tasks, files, and change history, with commands matched to your workspace role."
+    />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"
       rel="stylesheet"
     />
     <link rel="stylesheet" href="css/aries.css" />
+    <link rel="stylesheet" href="css/campaign-detail.css" />
   </head>
-  <body class="app" data-protected="true">
+
+  <body class="app campaign-detail-page" data-protected="true">
+    <a href="#main" class="cd-skip">Skip to workspace</a>
+
     <header class="site">
       <a class="logo" href="index.html">Aries</a>
       <button class="mobile-menu-toggle" type="button" aria-label="Toggle menu" aria-expanded="false" aria-controls="primary-nav" onclick="window.Aries.toggleSiteNav(this)"><span></span><span></span><span></span></button>
@@ -22,101 +30,262 @@
         <span id="authSlot"><a href="login.html">Sign in</a></span>
       </nav>
     </header>
-    <div class="app-shell" id="main">
-      <div class="dash">
-        <aside class="dash-side">
-          <div class="mark">ARIES</div>
-          <nav class="dash-nav">
+
+    <div class="app-shell cd-shell" id="main">
+      <div class="dash cd-dash">
+        <aside class="dash-side cd-side">
+          <div class="mark">Aries</div>
+          <p class="cd-side-label">Campaign workspace</p>
+
+          <nav class="dash-nav cd-nav" aria-label="Campaign workspace">
             <a class="dash-nav-link" href="dashboard.html">Overview</a>
             <a class="dash-nav-link" href="dashboard.html#campaigns">Campaigns</a>
-            <button class="active" type="button">Campaign</button>
+            <button class="active" type="button" aria-current="page">This record</button>
+            <button class="cd-nav-create" id="cd-new-campaign" type="button" hidden>New campaign</button>
           </nav>
-        </aside>
-        <div class="dash-main detail-shell">
-          <div id="loading" class="empty-state">
-            <p>Loading campaign...</p>
+
+          <div class="side-footer cd-side-foot">
+            <span class="cd-side-status" id="cd-access-label">Campaign access</span>
+            <small id="cd-role-note">Checking role</small>
           </div>
+        </aside>
+
+        <div class="dash-main cd-main detail-shell">
+          <div id="loading" class="empty-state cd-loading">
+            <div class="empty-state-icon">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h11l3 3v15H5z" /><path d="M16 3v4h4" /><path d="M8 12h8" /><path d="M8 16h5" /></svg>
+            </div>
+            <h3>Opening campaign</h3>
+            <p>Preparing the record and the work attached to it.</p>
+          </div>
+
           <div id="content" style="display: none">
-            <div class="detail-top">
-              <div>
-                <span class="kicker">Campaign record</span>
+            <div class="cd-record-line">
+              <span>Campaign dossier</span>
+              <span id="cd-record-id"></span>
+            </div>
+
+            <section class="cd-hero" aria-labelledby="campaign-name">
+              <div class="cd-hero-main">
+                <p class="kicker">Record overview</p>
                 <h1 id="campaign-name"></h1>
                 <p id="campaign-desc" class="subhead"></p>
               </div>
-              <span class="live-dot" id="campaign-status"></span>
+
+              <div class="cd-hero-side">
+                <div class="cd-status-block">
+                  <span class="cd-status-label">Current state</span>
+                  <span class="cd-badge cd-badge--neutral" id="campaign-status"></span>
+                </div>
+                <div class="cd-actions">
+                  <button class="cd-btn cd-btn--solid" id="cd-edit-campaign" type="button" hidden>Edit campaign</button>
+                  <button class="cd-btn cd-btn--danger" id="cd-delete-campaign" type="button" hidden>Delete campaign</button>
+                </div>
+                <p class="cd-permission-note" id="cd-permission-note" hidden>
+                  View-only access. Editing commands belong to campaign managers.
+                </p>
+              </div>
+            </section>
+
+            <section class="cd-section cd-overview" aria-labelledby="cd-overview-title">
+              <header class="cd-section-head">
+                <div>
+                  <p class="kicker">At a glance</p>
+                  <h2 id="cd-overview-title">Current campaign position</h2>
+                </div>
+                <p class="cd-section-note">Budget, dates, state, and assigned creators as recorded on this campaign.</p>
+              </header>
+              <div class="metrics cd-metrics" id="campaign-metrics"></div>
+            </section>
+
+            <div class="cd-columns">
+              <section class="cd-section cd-details" aria-labelledby="cd-details-title">
+                <header class="cd-section-head">
+                  <div>
+                    <p class="kicker">Record fields</p>
+                    <h2 id="cd-details-title">Campaign information</h2>
+                  </div>
+                </header>
+                <div class="table-wrap cd-table-wrap" tabindex="0" role="region" aria-label="Campaign information">
+                  <table class="ledger cd-ledger">
+                    <thead>
+                      <tr><th scope="col">Field</th><th scope="col">Recorded value</th></tr>
+                    </thead>
+                    <tbody id="campaign-details"></tbody>
+                  </table>
+                </div>
+              </section>
+
+              <section class="cd-section cd-tasks" aria-labelledby="cd-tasks-title">
+                <header class="cd-section-head">
+                  <div>
+                    <p class="kicker">Work</p>
+                    <h2 id="cd-tasks-title">Campaign tasks</h2>
+                  </div>
+                  <button class="cd-btn cd-btn--solid cd-btn--small" id="cd-add-task" type="button" hidden>Add task</button>
+                </header>
+                <p class="cd-section-note">Assignments attached to this campaign. Task deletion is limited to administrators.</p>
+                <div class="cd-items queue" id="campaign-tasks" aria-live="polite"></div>
+              </section>
             </div>
 
-            <section class="detail-section">
-              <div class="detail-section-head">
+            <section class="cd-section cd-files" aria-labelledby="cd-files-title">
+              <header class="cd-section-head">
                 <div>
-                  <span class="kicker">At a glance</span>
-                  <h3>Campaign position</h3>
+                  <p class="kicker">Workspace</p>
+                  <h2 id="cd-files-title">Campaign files</h2>
                 </div>
-              </div>
-              <div class="metrics" id="campaign-metrics"></div>
-            </section>
-
-            <section class="detail-section">
-              <div class="detail-section-head">
-                <div>
-                  <span class="kicker">Details</span>
-                  <h3>Campaign information</h3>
-                </div>
-              </div>
-              <div class="table-wrap">
-                <table class="ledger">
-                  <thead>
-                    <tr><th>Field</th><th>Value</th></tr>
-                  </thead>
-                  <tbody id="campaign-details"></tbody>
-                </table>
-              </div>
-            </section>
-
-            <section class="detail-section">
-              <div class="detail-section-head">
-                <div>
-                  <span class="kicker">Work</span>
-                  <h3>Campaign tasks</h3>
-                </div>
-              </div>
-              <div class="queue" id="campaign-tasks"></div>
-            </section>
-
-            <section class="detail-section">
-              <div class="detail-section-head">
-                <div>
-                  <span class="kicker">Workspace</span>
-                  <h3>Campaign files</h3>
-                </div>
-              </div>
-              <p class="file-hint">PDF, DOCX, XLSX, PNG or JPG. Maximum 10 MB per file.</p>
-              <div class="file-upload-bar" id="file-upload-controls">
+              </header>
+              <p class="cd-section-note">PDF, DOCX, XLSX, PNG or JPG. Maximum 10 MB per file.</p>
+              <div class="file-upload-bar cd-upload" id="file-upload-controls">
                 <input
                   id="campaign-file-input"
                   type="file"
                   accept=".pdf,.docx,.xlsx,.png,.jpg,.jpeg"
-                  aria-label="Choose a file"
+                  aria-label="Choose a campaign file"
                 />
-                <button class="cta solid" id="campaign-file-upload" type="button">Upload file</button>
+                <button class="cd-btn cd-btn--solid" id="campaign-file-upload" type="button">Attach file</button>
               </div>
-              <div class="queue" id="campaign-files"></div>
+              <div class="cd-items queue" id="campaign-files" aria-live="polite"></div>
             </section>
 
-            <section class="detail-section">
-              <div class="detail-section-head">
+            <section class="cd-section cd-activity" aria-labelledby="cd-activity-title">
+              <header class="cd-section-head">
                 <div>
-                  <span class="kicker">Activity</span>
-                  <h3>Change history</h3>
+                  <p class="kicker">History</p>
+                  <h2 id="cd-activity-title">Change history</h2>
                 </div>
-              </div>
-              <div class="queue" id="campaign-activity"></div>
+                <p class="cd-section-note">Campaign and task changes recorded in this workspace.</p>
+              </header>
+              <div class="cd-items cd-activity-list" id="campaign-activity" aria-live="polite"></div>
             </section>
           </div>
         </div>
       </div>
     </div>
+
     <div id="toast-region" aria-live="polite" aria-atomic="true" style="position:fixed;top:1rem;right:1rem;z-index:9999;"></div>
+
+    <div class="modal-overlay cd-modal-overlay" id="cd-campaign-modal" style="display: none" aria-labelledby="cd-campaign-modal-title">
+      <div class="modal cd-modal" role="document">
+        <div class="modal-head">
+          <div>
+            <p class="kicker" id="cd-campaign-modal-kicker">Campaign setup</p>
+            <h3 id="cd-campaign-modal-title">New campaign</h3>
+          </div>
+          <button class="modal-close cd-modal-close" type="button" data-close-modal="cd-campaign-modal" aria-label="Close campaign form">×</button>
+        </div>
+
+        <form id="cd-campaign-form">
+          <div class="cd-form-grid">
+            <label class="cd-field cd-field--wide">
+              <span>Campaign name</span>
+              <input id="cd-campaign-name" name="name" type="text" maxlength="160" required />
+            </label>
+            <label class="cd-field">
+              <span>Client ID</span>
+              <input id="cd-campaign-client" name="client_id" type="text" required />
+            </label>
+            <label class="cd-field">
+              <span>Status</span>
+              <select id="cd-campaign-status-select" name="status">
+                <option value="draft">Draft</option>
+                <option value="active">Active</option>
+                <option value="review">Review</option>
+                <option value="completed">Completed</option>
+                <option value="cancelled">Cancelled</option>
+              </select>
+            </label>
+            <label class="cd-field cd-field--wide">
+              <span>Brief</span>
+              <textarea id="cd-campaign-brief" name="brief" rows="4"></textarea>
+            </label>
+            <label class="cd-field">
+              <span>Creator IDs</span>
+              <input id="cd-campaign-creators" name="creator_ids" type="text" placeholder="Separate IDs with commas" />
+            </label>
+            <label class="cd-field">
+              <span>Budget</span>
+              <input id="cd-campaign-budget" name="budget" type="number" min="0" step="0.01" />
+            </label>
+            <label class="cd-field">
+              <span>Start date</span>
+              <input id="cd-campaign-start" name="start_date" type="date" />
+            </label>
+            <label class="cd-field">
+              <span>End date</span>
+              <input id="cd-campaign-end" name="end_date" type="date" />
+            </label>
+          </div>
+          <p class="cd-form-hint">Creator IDs are stored as a list. Enter existing IDs separated by commas.</p>
+          <div class="modal-actions cd-modal-actions">
+            <button class="cd-btn" type="button" data-close-modal="cd-campaign-modal">Cancel</button>
+            <button class="cd-btn cd-btn--solid" id="cd-campaign-save" type="submit">Create campaign</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <div class="modal-overlay cd-modal-overlay" id="cd-task-modal" style="display: none" aria-labelledby="cd-task-modal-title">
+      <div class="modal cd-modal" role="document">
+        <div class="modal-head">
+          <div>
+            <p class="kicker" id="cd-task-modal-kicker">Campaign work</p>
+            <h3 id="cd-task-modal-title">Add task</h3>
+          </div>
+          <button class="modal-close cd-modal-close" type="button" data-close-modal="cd-task-modal" aria-label="Close task form">×</button>
+        </div>
+
+        <form id="cd-task-form">
+          <div class="cd-form-grid">
+            <label class="cd-field cd-field--wide">
+              <span>Task title</span>
+              <input id="cd-task-title" name="title" type="text" maxlength="180" required />
+            </label>
+            <label class="cd-field">
+              <span>Status</span>
+              <select id="cd-task-status" name="status">
+                <option value="pending">Pending</option>
+                <option value="in_progress">In progress</option>
+                <option value="blocked">Blocked</option>
+                <option value="completed">Completed</option>
+                <option value="cancelled">Cancelled</option>
+              </select>
+            </label>
+            <label class="cd-field">
+              <span>Priority</span>
+              <select id="cd-task-priority" name="priority">
+                <option value="low">Low</option>
+                <option value="medium" selected>Medium</option>
+                <option value="high">High</option>
+                <option value="urgent">Urgent</option>
+              </select>
+            </label>
+            <label class="cd-field">
+              <span>Assigned to</span>
+              <input id="cd-task-assignee" name="assigned_to" type="text" placeholder="User ID, optional" />
+            </label>
+            <label class="cd-field">
+              <span>Due date</span>
+              <input id="cd-task-due" name="due_date" type="date" />
+            </label>
+            <label class="cd-field cd-field--wide">
+              <span>Description</span>
+              <textarea id="cd-task-description" name="description" rows="3"></textarea>
+            </label>
+            <label class="cd-field cd-field--wide" id="cd-task-blocked-field" hidden>
+              <span>Blocked reason</span>
+              <input id="cd-task-blocked" name="blocked_reason" type="text" maxlength="240" />
+            </label>
+          </div>
+          <div class="modal-actions cd-modal-actions">
+            <button class="cd-btn" type="button" data-close-modal="cd-task-modal">Cancel</button>
+            <button class="cd-btn cd-btn--solid" id="cd-task-save" type="submit">Add task</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
     <script src="js/config.js"></script>
     <script src="js/core.js"></script>
     <script src="js/session.js"></script>
@@ -127,13 +296,68 @@
       (function () {
         "use strict";
         const { api, getParam, escapeHtml, showContent } = window.AriesDetail;
-        const { showToast, checkSession, confirmDialog, API_URL } = window.Aries;
+        const { showToast, confirmDialog, openModal, closeModal, API_URL } = window.Aries;
         const id = getParam("id");
         if (!id) {
           window.location.href = "dashboard.html#campaigns";
           return;
         }
 
+        const MANAGER_ROLES = ["admin", "creator"];
+        const ADMIN_ROLES = ["admin"];
+        let sessionUser = null;
+        let campaign = null;
+        let taskCache = [];
+        let activeTaskId = null;
+        let campaignMode = "create";
+
+        const asText = (value) => (value === undefined || value === null ? "" : String(value));
+        const esc = (value) => escapeHtml(asText(value));
+        const dash = (value) => asText(value) || "\u2014";
+        const shortId = (value) => {
+          const text = asText(value);
+          return text.length > 8 ? `${text.slice(0, 8)}\u2026` : text || "\u2014";
+        };
+
+        const cleanList = (value) => {
+          if (Array.isArray(value)) {
+            return value.map(asText).map((item) => item.trim()).filter(Boolean);
+          }
+          if (typeof value !== "string") {return [];}
+          let parsed = value;
+          try {parsed = JSON.parse(value);} catch {}
+          if (Array.isArray(parsed)) {
+            return parsed.map(asText).map((item) => item.trim()).filter(Boolean);
+          }
+          return value.split(",").map((item) => item.trim()).filter(Boolean);
+        };
+
+        const badgeClass = (status) => {
+          const value = asText(status).toLowerCase();
+          return /^[a-z_]+$/.test(value) ? value : "neutral";
+        };
+        const statusBadge = (status) =>
+          `<span class="cd-badge cd-badge--${badgeClass(status)}">${esc(asText(status) || "pending")}</span>`;
+
+        const formatDate = (value) => {
+          if (!value) {return "Not set";}
+          const parsed = new Date(value);
+          if (Number.isNaN(parsed.getTime())) {return asText(value);}
+          return parsed.toLocaleDateString(undefined, { year: "numeric", month: "short", day: "numeric" });
+        };
+        const formatDateTime = (value, empty = "Not recorded") => {
+          if (!value) {return empty;}
+          const parsed = new Date(value);
+          if (Number.isNaN(parsed.getTime())) {return asText(value);}
+          return parsed.toLocaleString(undefined, {
+            year: "numeric", month: "short", day: "numeric", hour: "2-digit", minute: "2-digit",
+          });
+        };
+        const formatMoney = (value) => {
+          const amount = Number(value);
+          if (!Number.isFinite(amount) || amount === 0) {return "Not set";}
+          return `$${amount.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+        };
         const formatBytes = (bytes) => {
           const size = Number(bytes) || 0;
           if (size < 1024) {return `${size} B`;}
@@ -141,124 +365,442 @@
           return `${(size / (1024 * 1024)).toFixed(1)} MB`;
         };
 
-        async function loadFiles() {
-          const container = document.getElementById("campaign-files");
-          try {
-            const files = await api(`/api/campaigns/${id}/files`);
-            const session = await checkSession();
-            const canManage = session && ["admin", "creator"].includes(session.role);
-            document.getElementById("file-upload-controls").style.display = canManage ? "" : "none";
+        const currentRole = () => asText(sessionUser && sessionUser.role).toLowerCase();
+        const canManage = () => MANAGER_ROLES.includes(currentRole());
+        const canDeleteTasks = () => ADMIN_ROLES.includes(currentRole());
 
-            if (!files || !files.length) {
-              container.innerHTML = "<div class='queue-item'><b>No files yet</b><span>—</span></div>";
+        const emptyItem = (title, message) =>
+          `<div class="cd-empty-item"><b>${esc(title)}</b><span>${esc(message)}</span></div>`;
+        const errorItem = (title, message) =>
+          `<div class="cd-empty-item cd-empty-item--error"><b>${esc(title)}</b><span>${esc(message)}</span></div>`;
+
+        function applyPermissions() {
+          const manage = canManage();
+          const admin = canDeleteTasks();
+          ["cd-new-campaign", "cd-edit-campaign", "cd-delete-campaign", "cd-add-task"].forEach((buttonId) => {
+            const button = document.getElementById(buttonId);
+            if (button) {button.hidden = !manage;}
+          });
+          document.getElementById("file-upload-controls").hidden = !manage;
+          document.getElementById("cd-permission-note").hidden = manage;
+          document.getElementById("cd-access-label").textContent = manage ? "Campaign access" : "View access";
+          document.getElementById("cd-role-note").textContent = admin
+            ? "Administrator · campaign control"
+            : manage
+              ? "Creator · campaign management"
+              : "Buyer · read only";
+        }
+
+        function renderCampaign() {
+          const name = asText(campaign.name) || "Untitled campaign";
+          const brief = asText(campaign.brief);
+          const status = asText(campaign.status) || "draft";
+          const creators = cleanList(campaign.creator_ids);
+          const timeline = campaign.start_date || campaign.end_date
+            ? `${dash(campaign.start_date)} \u2192 ${dash(campaign.end_date)}`
+            : "No dates set";
+
+          document.getElementById("campaign-name").textContent = name;
+          document.getElementById("campaign-desc").textContent = brief || "No brief has been recorded for this campaign yet.";
+          document.getElementById("cd-record-id").textContent = `ID ${shortId(campaign.id || id)}`;
+          const statusEl = document.getElementById("campaign-status");
+          statusEl.textContent = status;
+          statusEl.className = `cd-badge cd-badge--${badgeClass(status)}`;
+
+          document.getElementById("campaign-metrics").innerHTML = `
+            <article class="metric cd-metric"><span>Budget</span><strong>${esc(formatMoney(campaign.budget))}</strong><small>Recorded allocation</small></article>
+            <article class="metric cd-metric"><span>State</span><strong class="is-text">${esc(status)}</strong><small>Current campaign status</small></article>
+            <article class="metric cd-metric"><span>Timeline</span><strong class="is-text cd-metric-text">${esc(timeline)}</strong><small>Start and end dates</small></article>
+            <article class="metric cd-metric"><span>Creators</span><strong>${creators.length}</strong><small>IDs on this record</small></article>
+          `;
+
+          const details = [
+            ["Campaign ID", esc(dash(campaign.id || id))],
+            ["Client ID", esc(dash(campaign.client_id))],
+            ["Brief", esc(dash(brief))],
+            ["Start date", esc(dash(campaign.start_date))],
+            ["End date", esc(dash(campaign.end_date))],
+            ["Creator IDs", creators.length ? creators.map(esc).join(", ") : "None"],
+            ["Created by", esc(dash(campaign.created_by))],
+            ["Modified by", esc(dash(campaign.modified_by))],
+          ];
+          document.getElementById("campaign-details").innerHTML = details
+            .map(([label, value]) => `<tr><th scope="row">${label}</th><td>${value}</td></tr>`)
+            .join("");
+
+          document.title = `${name} — Aries`;
+        }
+
+        async function loadCampaign() {
+          campaign = await api(`/api/campaigns/${encodeURIComponent(id)}`);
+          if (!campaign) {throw new Error("The campaign record could not be loaded.");}
+          renderCampaign();
+        }
+
+        async function loadTasks() {
+          const container = document.getElementById("campaign-tasks");
+          try {
+            const tasks = await api(`/api/campaigns/${encodeURIComponent(id)}/tasks`);
+            taskCache = Array.isArray(tasks) ? tasks : [];
+            if (!taskCache.length) {
+              container.innerHTML = emptyItem("No tasks on this campaign", "Managers can add the first assignment.");
               return;
             }
+            container.innerHTML = taskCache.map((task) => {
+              const description = asText(task.description);
+              const blocked = asText(task.blocked_reason);
+              const notes = [description, blocked ? `Blocked: ${blocked}` : ""].filter(Boolean).join(" \u00b7 ");
+              const taskId = esc(task.id);
+              const actions = [
+                canManage() ? `<button class="cd-btn cd-btn--small" type="button" data-task-edit="${taskId}">Edit</button>` : "",
+                canDeleteTasks() ? `<button class="cd-btn cd-btn--small cd-btn--danger" type="button" data-task-delete="${taskId}">Delete</button>` : "",
+              ].filter(Boolean).join("");
 
-            container.innerHTML = files.map((file) => {
-              const name = escapeHtml(file.filename);
-              const meta = `${formatBytes(file.size)} · ${escapeHtml(file.content_type)} · ${new Date(file.created_at).toLocaleDateString()}`;
-              const remove = canManage
-                ? `<button type="button" class="file-delete" data-id="${file.id}" aria-label="Delete ${name}">Delete</button>`
-                : "";
-              return `<div class="queue-item file-row"><b><a href="${API_URL}${file.download_url}" target="_blank" rel="noopener">${name}</a></b><span>${meta}</span>${remove}</div>`;
+              return `
+                <article class="cd-item cd-task-item">
+                  <div class="cd-item-main">
+                    <div class="cd-item-head"><b>${esc(task.title)}</b>${statusBadge(task.status)}</div>
+                    ${notes ? `<p>${esc(notes)}</p>` : ""}
+                    <div class="cd-item-meta">
+                      <span>Due ${esc(formatDate(task.due_date))}</span>
+                      <span>Priority ${esc(asText(task.priority) || "medium")}</span>
+                      <span>Owner ${esc(shortId(task.assigned_to))}</span>
+                    </div>
+                  </div>
+                  ${actions ? `<div class="cd-item-actions">${actions}</div>` : ""}
+                </article>
+              `;
             }).join("");
-
-            container.querySelectorAll(".file-delete").forEach((button) => {
-              button.addEventListener("click", async () => {
-                const confirmed = await confirmDialog(
-                  "Delete this file?",
-                  "The file will be removed from this campaign. This cannot be undone.",
-                  { confirmLabel: "Delete file", danger: true }
-                );
-                if (!confirmed) {return;}
-                try {
-                  await api(`/api/files/${button.dataset.id}`, { method: "DELETE" });
-                  await loadFiles();
-                  showToast("ok", "File deleted", "The file was removed.");
-                } catch (error) {
-                  showToast("err", "Delete failed", error.message);
-                }
-              });
-            });
-          } catch {
-            container.innerHTML = "<div class='queue-item'><b>Files unavailable</b><span>—</span></div>";
+          } catch (error) {
+            taskCache = [];
+            container.innerHTML = errorItem("Tasks unavailable", error.message);
           }
         }
 
-        (async () => {
-          const campaign = await api(`/api/campaigns/${id}`);
-          if (!campaign) {
-            document.getElementById("loading").innerHTML = "<p>Campaign not found.</p>";
-            return;
-          }
-          document.getElementById("loading").style.display = "none";
-          showContent("content");
-          document.getElementById("campaign-name").textContent = campaign.name;
-          document.getElementById("campaign-desc").textContent = campaign.brief || `Client: ${campaign.client_id.slice(0, 8)}`;
-          document.getElementById("campaign-status").textContent = campaign.status;
-          document.getElementById("campaign-metrics").innerHTML = `<div class="metric"><span>Budget</span><strong>$${Number(campaign.budget).toLocaleString()}</strong></div><div class="metric"><span>Status</span><strong class="is-text">${escapeHtml(campaign.status)}</strong></div>`;
-          document.getElementById("campaign-details").innerHTML = `<tr><td>Brief</td><td>${escapeHtml(campaign.brief) || "\u2014"}</td></tr><tr><td>Client</td><td>${campaign.client_id.slice(0, 8)}</td></tr><tr><td>Start date</td><td>${campaign.start_date || "\u2014"}</td></tr><tr><td>End date</td><td>${campaign.end_date || "\u2014"}</td></tr><tr><td>Creators</td><td>${campaign.creator_ids || "None"}</td></tr>`;
-          // Fetch campaign tasks
-          (async () => {
-            try {
-              const tasks = await api(`/api/campaigns/${id}/tasks`);
-              if (tasks && tasks.length) {
-                document.getElementById("campaign-tasks").innerHTML = tasks.map(t =>
-                  `<div class="queue-item"><b>${escapeHtml(t.title)}</b><span>${escapeHtml(t.status)}${t.blocked_reason ? " — " + escapeHtml(t.blocked_reason) : ""}${t.description ? " · " + escapeHtml(t.description.slice(0, 60)) : ""}</span></div>`
-                ).join("");
-              } else {
-                document.getElementById("campaign-tasks").innerHTML = "<div class='queue-item'><b>No tasks yet</b><span>\u2014</span></div>";
-              }
-            } catch {
-              document.getElementById("campaign-tasks").innerHTML = "<div class='queue-item'><b>Tasks unavailable</b><span>\u2014</span></div>";
-            }
-          })();
-          // Fetch campaign activity
-          (async () => {
-            try {
-              const activities = await api(`/api/campaigns/${id}/activity`);
-              if (activities && activities.length) {
-                document.getElementById("campaign-activity").innerHTML = activities.map(a =>
-                  `<div class="queue-item"><b>${escapeHtml(a.action)}</b><span>${escapeHtml(a.field || a.entity_type)}${a.old_value ? " (was: " + escapeHtml(a.old_value) + ")" : ""} · ${new Date(a.created_at).toLocaleString()}</span></div>`
-                ).join("");
-              } else {
-                document.getElementById("campaign-activity").innerHTML = "<div class='queue-item'><b>No changes recorded</b><span>\u2014</span></div>";
-              }
-            } catch {
-              document.getElementById("campaign-activity").innerHTML = "<div class='queue-item'><b>Activity unavailable</b><span>\u2014</span></div>";
-            }
-          })();
-          await loadFiles();
-
-          const fileInput = document.getElementById("campaign-file-input");
-          const uploadButton = document.getElementById("campaign-file-upload");
-          uploadButton.addEventListener("click", async () => {
-            if (!fileInput.files || !fileInput.files.length) {
-              showToast("err", "No file selected", "Choose a file before uploading.");
+        async function loadFiles() {
+          const container = document.getElementById("campaign-files");
+          document.getElementById("file-upload-controls").hidden = !canManage();
+          try {
+            const files = await api(`/api/campaigns/${encodeURIComponent(id)}/files`);
+            const list = Array.isArray(files) ? files : [];
+            if (!list.length) {
+              container.innerHTML = emptyItem("No files attached", "Campaign material can be attached here by managers.");
               return;
             }
-            const formData = new FormData();
-            formData.append("file", fileInput.files[0]);
-            formData.append("entity_type", "campaign");
-            formData.append("entity_id", id);
+            container.innerHTML = list.map((file) => {
+              const href = `${API_URL}${asText(file.download_url) || `/api/files/${asText(file.id)}`}`;
+              const meta = [
+                formatBytes(file.size),
+                asText(file.content_type),
+                formatDate(file.created_at),
+              ].filter(Boolean).join(" \u00b7 ");
+              const remove = canManage()
+                ? `<button class="cd-btn cd-btn--small cd-btn--danger" type="button" data-file-delete="${esc(file.id)}">Remove</button>`
+                : "";
+              return `
+                <article class="cd-item cd-file-item">
+                  <div class="cd-item-main">
+                    <div class="cd-item-head"><b><a href="${esc(href)}" target="_blank" rel="noopener">${esc(file.filename)}</a></b></div>
+                    <div class="cd-item-meta"><span>${esc(meta)}</span></div>
+                  </div>
+                  ${remove ? `<div class="cd-item-actions">${remove}</div>` : ""}
+                </article>
+              `;
+            }).join("");
+          } catch (error) {
+            container.innerHTML = errorItem("Files unavailable", error.message);
+          }
+        }
 
-            uploadButton.disabled = true;
+        async function loadActivity() {
+          const container = document.getElementById("campaign-activity");
+          try {
+            const activities = await api(`/api/campaigns/${encodeURIComponent(id)}/activity`);
+            const list = Array.isArray(activities) ? activities : [];
+            if (!list.length) {
+              container.innerHTML = emptyItem("No changes recorded", "Campaign and task updates will appear here.");
+              return;
+            }
+            container.innerHTML = list.map((activity) => {
+              const changes = [
+                asText(activity.field),
+                activity.old_value ? `from ${asText(activity.old_value)}` : "",
+                activity.new_value ? `to ${asText(activity.new_value)}` : "",
+              ].filter(Boolean).join(" \u00b7 ");
+              const meta = [
+                asText(activity.entity_type),
+                changes,
+                formatDateTime(activity.created_at, ""),
+                activity.actor_id ? `by ${shortId(activity.actor_id)}` : "",
+              ].filter(Boolean).join(" \u00b7 ");
+              return `
+                <article class="cd-item cd-activity-item">
+                  <div class="cd-item-main">
+                    <div class="cd-item-head"><b>${esc(asText(activity.action) || "Recorded change")}</b></div>
+                    <div class="cd-item-meta"><span>${esc(meta)}</span></div>
+                  </div>
+                </article>
+              `;
+            }).join("");
+          } catch (error) {
+            container.innerHTML = errorItem("History unavailable", error.message);
+          }
+        }
+
+        function openCampaignModal(mode) {
+          if (!canManage()) {return;}
+          campaignMode = mode;
+          const editing = mode === "edit" && campaign;
+          const form = document.getElementById("cd-campaign-form");
+          form.reset();
+          document.getElementById("cd-campaign-modal-title").textContent = editing ? "Edit campaign" : "New campaign";
+          document.getElementById("cd-campaign-modal-kicker").textContent = editing ? shortId(campaign.id) : "Campaign setup";
+          document.getElementById("cd-campaign-save").textContent = editing ? "Save changes" : "Create campaign";
+
+          if (editing) {
+            document.getElementById("cd-campaign-name").value = asText(campaign.name);
+            document.getElementById("cd-campaign-client").value = asText(campaign.client_id);
+            document.getElementById("cd-campaign-status-select").value = asText(campaign.status) || "draft";
+            document.getElementById("cd-campaign-brief").value = asText(campaign.brief);
+            document.getElementById("cd-campaign-creators").value = cleanList(campaign.creator_ids).join(", ");
+            document.getElementById("cd-campaign-budget").value = asText(campaign.budget);
+            document.getElementById("cd-campaign-start").value = asText(campaign.start_date);
+            document.getElementById("cd-campaign-end").value = asText(campaign.end_date);
+          }
+
+          openModal(document.getElementById("cd-campaign-modal"), {
+            labelledBy: "cd-campaign-modal-title",
+            initialFocus: document.getElementById("cd-campaign-name"),
+          });
+        }
+
+        function openTaskModal(task) {
+          if (!canManage()) {return;}
+          activeTaskId = task ? asText(task.id) : null;
+          const form = document.getElementById("cd-task-form");
+          form.reset();
+          document.getElementById("cd-task-modal-title").textContent = task ? "Edit task" : "Add task";
+          document.getElementById("cd-task-modal-kicker").textContent = task ? shortId(task.id) : "Campaign work";
+          document.getElementById("cd-task-save").textContent = task ? "Save changes" : "Add task";
+
+          if (task) {
+            document.getElementById("cd-task-title").value = asText(task.title);
+            document.getElementById("cd-task-status").value = asText(task.status) || "pending";
+            document.getElementById("cd-task-priority").value = asText(task.priority) || "medium";
+            document.getElementById("cd-task-assignee").value = asText(task.assigned_to);
+            document.getElementById("cd-task-due").value = asText(task.due_date);
+            document.getElementById("cd-task-description").value = asText(task.description);
+            document.getElementById("cd-task-blocked").value = asText(task.blocked_reason);
+          }
+          document.getElementById("cd-task-blocked-field").hidden = asText(task && task.status) !== "blocked";
+
+          openModal(document.getElementById("cd-task-modal"), {
+            labelledBy: "cd-task-modal-title",
+            initialFocus: document.getElementById("cd-task-title"),
+          });
+        }
+
+        async function submitCampaignForm(event) {
+          event.preventDefault();
+          if (!canManage()) {return;}
+          const name = document.getElementById("cd-campaign-name").value.trim();
+          const clientId = document.getElementById("cd-campaign-client").value.trim();
+          if (!name || !clientId) {
+            showToast("err", "Missing campaign details", "Campaign name and client ID are required.");
+            return;
+          }
+          const body = {
+            name,
+            client_id: clientId,
+            brief: document.getElementById("cd-campaign-brief").value.trim(),
+            creator_ids: cleanList(document.getElementById("cd-campaign-creators").value),
+            budget: Number(document.getElementById("cd-campaign-budget").value) || 0,
+            start_date: document.getElementById("cd-campaign-start").value,
+            end_date: document.getElementById("cd-campaign-end").value,
+            status: document.getElementById("cd-campaign-status-select").value,
+          };
+          const editing = campaignMode === "edit";
+          const endpoint = editing ? `/api/campaigns/${encodeURIComponent(id)}` : "/api/campaigns";
+          try {
+            const result = await api(endpoint, {
+              method: editing ? "PUT" : "POST",
+              body: JSON.stringify(body),
+            });
+            closeModal(document.getElementById("cd-campaign-modal"));
+            showToast(
+              "ok",
+              editing ? "Campaign updated" : "Campaign created",
+              editing ? "The campaign record now reflects your changes." : `${name} is ready to open.`
+            );
+            if (!editing && result && result.id && result.id !== id) {
+              window.location.href = `campaign-detail.html?id=${encodeURIComponent(result.id)}`;
+              return;
+            }
+            campaign = result || { ...(campaign || {}), ...body, creator_ids: JSON.stringify(body.creator_ids) };
+            renderCampaign();
+            await Promise.all([loadTasks(), loadFiles(), loadActivity()]);
+          } catch (error) {
+            showToast("err", editing ? "Update failed" : "Creation failed", error.message);
+          }
+        }
+
+        async function submitTaskForm(event) {
+          event.preventDefault();
+          if (!canManage()) {return;}
+          const title = document.getElementById("cd-task-title").value.trim();
+          if (!title) {
+            showToast("err", "Missing task title", "Give the task a short, clear name.");
+            return;
+          }
+          const status = document.getElementById("cd-task-status").value;
+          const body = {
+            title,
+            description: document.getElementById("cd-task-description").value.trim(),
+            blocked_reason: status === "blocked" ? document.getElementById("cd-task-blocked").value.trim() : "",
+            campaign_id: id,
+            assigned_to: document.getElementById("cd-task-assignee").value.trim() || null,
+            due_date: document.getElementById("cd-task-due").value,
+            priority: document.getElementById("cd-task-priority").value,
+            status,
+          };
+          try {
+            await api(activeTaskId ? `/api/tasks/${encodeURIComponent(activeTaskId)}` : "/api/tasks", {
+              method: activeTaskId ? "PUT" : "POST",
+              body: JSON.stringify(body),
+            });
+            closeModal(document.getElementById("cd-task-modal"));
+            showToast("ok", activeTaskId ? "Task updated" : "Task added", activeTaskId ? "The assignment now reflects your changes." : "The task is attached to this campaign.");
+            await Promise.all([loadTasks(), loadActivity()]);
+          } catch (error) {
+            showToast("err", activeTaskId ? "Task update failed" : "Task creation failed", error.message);
+          }
+        }
+
+        function wireEvents() {
+          document.querySelectorAll("[data-close-modal]").forEach((button) => {
+            button.addEventListener("click", () => {
+              closeModal(document.getElementById(button.dataset.closeModal));
+            });
+          });
+
+          document.getElementById("cd-new-campaign").addEventListener("click", () => openCampaignModal("create"));
+          document.getElementById("cd-edit-campaign").addEventListener("click", () => openCampaignModal("edit"));
+          document.getElementById("cd-add-task").addEventListener("click", () => openTaskModal(null));
+          document.getElementById("cd-campaign-form").addEventListener("submit", submitCampaignForm);
+          document.getElementById("cd-task-form").addEventListener("submit", submitTaskForm);
+          document.getElementById("cd-task-status").addEventListener("change", (event) => {
+            document.getElementById("cd-task-blocked-field").hidden = event.target.value !== "blocked";
+          });
+
+          document.getElementById("cd-delete-campaign").addEventListener("click", async () => {
+            if (!canManage()) {return;}
+            const confirmed = await confirmDialog(
+              "Delete this campaign?",
+              "The campaign record will be removed from this workspace. This cannot be undone.",
+              { confirmLabel: "Delete campaign", danger: true }
+            );
+            if (!confirmed) {return;}
             try {
-              await api("/api/files", { method: "POST", body: formData });
-              fileInput.value = "";
-              await loadFiles();
-              showToast("ok", "File uploaded", "The file is attached to this campaign.");
+              await api(`/api/campaigns/${encodeURIComponent(id)}`, { method: "DELETE" });
+              showToast("ok", "Campaign deleted", "You are returning to the campaign list.");
+              window.location.href = "dashboard.html#campaigns";
             } catch (error) {
-              showToast("err", "Upload failed", error.message);
-            } finally {
-              uploadButton.disabled = false;
+              showToast("err", "Delete failed", error.message);
             }
           });
 
-          document.title = `${campaign.name} — Aries`;
+          document.getElementById("campaign-tasks").addEventListener("click", async (event) => {
+            const editButton = event.target.closest("[data-task-edit]");
+            const deleteButton = event.target.closest("[data-task-delete]");
+            if (editButton) {
+              if (!canManage()) {return;}
+              const task = taskCache.find((item) => asText(item.id) === editButton.dataset.taskEdit);
+              if (task) {openTaskModal(task);}
+              return;
+            }
+            if (deleteButton) {
+              if (!canDeleteTasks()) {return;}
+              const confirmed = await confirmDialog(
+                "Delete this task?",
+                "The task will be removed from this campaign. This cannot be undone.",
+                { confirmLabel: "Delete task", danger: true }
+              );
+              if (!confirmed) {return;}
+              try {
+                await api(`/api/tasks/${encodeURIComponent(deleteButton.dataset.taskDelete)}`, { method: "DELETE" });
+                await Promise.all([loadTasks(), loadActivity()]);
+                showToast("ok", "Task deleted", "The task is no longer attached to this campaign.");
+              } catch (error) {
+                showToast("err", "Delete failed", error.message);
+              }
+            }
+          });
+
+          document.getElementById("campaign-files").addEventListener("click", async (event) => {
+            const button = event.target.closest("[data-file-delete]");
+            if (!button || !canManage()) {return;}
+            const confirmed = await confirmDialog(
+              "Remove this file?",
+              "The file will be removed from this campaign. This cannot be undone.",
+              { confirmLabel: "Remove file", danger: true }
+            );
+            if (!confirmed) {return;}
+            try {
+              await api(`/api/files/${encodeURIComponent(button.dataset.fileDelete)}`, { method: "DELETE" });
+              await Promise.all([loadFiles(), loadActivity()]);
+              showToast("ok", "File removed", "The attachment is no longer on this campaign.");
+            } catch (error) {
+              showToast("err", "Remove failed", error.message);
+            }
+          });
+
+          document.getElementById("campaign-file-upload").addEventListener("click", async () => {
+            if (!canManage()) {return;}
+            const input = document.getElementById("campaign-file-input");
+            if (!input.files || !input.files.length) {
+              showToast("err", "No file selected", "Choose a file before attaching it.");
+              return;
+            }
+            const formData = new FormData();
+            formData.append("file", input.files[0]);
+            formData.append("entity_type", "campaign");
+            formData.append("entity_id", id);
+            const button = document.getElementById("campaign-file-upload");
+            button.disabled = true;
+            try {
+              await api("/api/files", { method: "POST", body: formData });
+              input.value = "";
+              await Promise.all([loadFiles(), loadActivity()]);
+              showToast("ok", "File attached", "The file is now on this campaign.");
+            } catch (error) {
+              showToast("err", "Upload failed", error.message);
+            } finally {
+              button.disabled = false;
+            }
+          });
+        }
+
+        (async () => {
+          wireEvents();
+          sessionUser = await window.Aries.getSession();
+          if (!sessionUser) {return;}
+          applyPermissions();
+          try {
+            await loadCampaign();
+            document.getElementById("loading").style.display = "none";
+            showContent("content");
+            await Promise.all([loadTasks(), loadFiles(), loadActivity()]);
+          } catch (error) {
+            const loading = document.getElementById("loading");
+            loading.innerHTML = `
+              <div class="empty-state-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M12 8v5" /><path d="M12 16h.01" /></svg></div>
+              <h3>Campaign unavailable</h3>
+              <p>${esc(error.message)}</p>
+            `;
+          }
         })();
       })();
     </script>
-      <script src="js/cookie-consent.js"></script>
+    <script src="js/cookie-consent.js"></script>
   </body>
 </html>
