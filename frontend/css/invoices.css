@@ -666,6 +666,24 @@ body.invoices-page .inv-spin svg {
   stroke-linecap: round;
   stroke-linejoin: round;
 }
+body.invoices-page .inv-form input[type="date"] {
+  color-scheme: dark;
+}
+body.invoices-page .inv-form input[type="date"]::-webkit-calendar-picker-indicator {
+  width: 18px;
+  height: 18px;
+  margin: 0 0.15rem 0 0;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' viewBox='0 0 24 24'%3E%3Crect x='3' y='5' width='18' height='16' rx='2' fill='none' stroke='%23d6b36a' stroke-width='1.8'/%3E%3Cline x1='8' y1='3' x2='8' y2='7' stroke='%23d6b36a' stroke-width='1.8' stroke-linecap='round'/%3E%3Cline x1='16' y1='3' x2='16' y2='7' stroke='%23d6b36a' stroke-width='1.8' stroke-linecap='round'/%3E%3Cline x1='3' y1='10' x2='21' y2='10' stroke='%23d6b36a' stroke-width='1.8'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: 18px 18px;
+  opacity: 1;
+  cursor: pointer;
+  transition: filter 0.2s var(--ease);
+}
+body.invoices-page .inv-form input[type="date"]::-webkit-calendar-picker-indicator:hover {
+  filter: brightness(1.18);
+}
 body.invoices-page .inv-form-submit {
   min-height: 46px;
   margin-top: 0.25rem;
@@ -851,6 +869,7 @@ body.invoices-page .inv-form-submit:disabled {
   body.invoices-page .inv-pager button,
   body.invoices-page .modal-close,
   body.invoices-page .inv-spin,
+  body.invoices-page .inv-form input[type="date"]::-webkit-calendar-picker-indicator,
   body.invoices-page .inv-form-submit {
     transition: none;
   }
