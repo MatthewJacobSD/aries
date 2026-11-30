@@ -1,6 +1,6 @@
+"use strict";
 (function () {
   "use strict";
-
   const {
     API_URL,
     WS_URL,
@@ -20,8 +20,6 @@
     window.AriesUtils || {};
   const {renderSiteNav, renderAccountSidebar} = window.AriesNavigation || {};
   const {showToast, openModal, closeModal, confirmDialog} = window.AriesModal || {};
-
-  /* ------------------------[Public API]------------------------ */
   window.Aries = {
     API_URL,
     WS_URL,
@@ -49,7 +47,6 @@
     renderSiteNav,
     renderAccountSidebar
   };
-
-  // Protected pages opt in with data-protected="true" on <body>.
   window.Aries.protectPage();
 })();
+//# sourceMappingURL=core.js.map
