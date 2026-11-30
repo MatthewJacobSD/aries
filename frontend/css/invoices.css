@@ -1,0 +1,802 @@
+/* Aries invoice workspace.
+   Scoped to body.invoices-page so the shared dashboard foundation stays intact. */
+
+body.invoices-page {
+  --inv-bg: #0b0a08;
+  --inv-panel: #12110e;
+  --inv-panel-raised: #17140f;
+  --inv-line: rgba(244, 239, 230, 0.12);
+  --inv-line-strong: rgba(244, 239, 230, 0.22);
+  --inv-gold: #d6b36a;
+  --inv-gold-bright: #f0c078;
+  --inv-gold-line: rgba(214, 179, 106, 0.32);
+  --inv-muted: rgba(244, 239, 230, 0.66);
+  --inv-muted-strong: rgba(244, 239, 230, 0.82);
+  --inv-good: #7dcea0;
+
+  min-height: 100vh;
+  background: var(--inv-bg);
+  color: var(--cream);
+  overflow-x: hidden;
+}
+
+/* ------------------------------ Skip link ------------------------------ */
+body.invoices-page .inv-skip {
+  position: fixed;
+  top: 0;
+  left: 50%;
+  z-index: 110;
+  padding: 0.7rem 1rem;
+  background: var(--inv-gold);
+  color: var(--inv-bg);
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  transform: translate(-50%, -120%);
+  transition: transform 0.2s var(--ease);
+}
+body.invoices-page .inv-skip:focus {
+  transform: translate(-50%, 0);
+}
+
+/* --------------------------- Shell and sidebar ------------------------- */
+body.invoices-page .inv-shell {
+  min-height: 100vh;
+  padding: 4.75rem clamp(0.75rem, 2vw, 1.5rem) 1.5rem;
+}
+body.invoices-page .inv-shell .inv-dash {
+  grid-template-columns: 232px minmax(0, 1fr);
+  min-height: calc(100vh - 6.25rem);
+  background: #100f0d;
+  border: 1px solid var(--inv-line);
+  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.24);
+}
+body.invoices-page .inv-shell .inv-side {
+  min-width: 0;
+  padding: 1.4rem 1rem 1rem;
+  background:
+    radial-gradient(circle at 0% 0%, rgba(214, 179, 106, 0.08), transparent 18rem),
+    #14120f;
+  border-right: 1px solid var(--inv-line);
+}
+body.invoices-page .inv-side .mark {
+  margin: 0 0 1.5rem;
+  padding: 0 0.5rem 1.25rem;
+  border-bottom: 1px solid var(--inv-line);
+  color: var(--cream);
+  font-family: var(--font-display);
+  font-size: 1rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+}
+body.invoices-page .inv-side-label {
+  margin: 0 0 0.75rem;
+  padding: 0 0.55rem;
+  color: var(--inv-gold);
+  font-family: var(--font-mono);
+  font-size: 0.54rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+body.invoices-page .inv-shell .inv-side .inv-nav {
+  display: grid;
+  gap: 0.3rem;
+}
+body.invoices-page .inv-shell .inv-side .inv-nav a,
+body.invoices-page .inv-shell .inv-side .inv-nav button {
+  width: 100%;
+  min-height: 42px;
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.6rem 0.7rem;
+  border: 1px solid transparent;
+  border-left: 2px solid transparent;
+  background: transparent;
+  color: var(--inv-muted);
+  font-family: var(--font-body);
+  font-size: 0.74rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-align: left;
+  text-decoration: none;
+  transition:
+    color 0.2s var(--ease),
+    background 0.2s var(--ease),
+    border-color 0.2s var(--ease);
+}
+body.invoices-page .inv-nav a::before,
+body.invoices-page .inv-nav button::before {
+  content: "";
+  width: 5px;
+  height: 5px;
+  flex: 0 0 5px;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+  opacity: 0.55;
+}
+body.invoices-page .inv-shell .inv-side .inv-nav a:hover,
+body.invoices-page .inv-shell .inv-side .inv-nav button:hover {
+  background: rgba(244, 239, 230, 0.04);
+  color: var(--cream);
+}
+body.invoices-page .inv-shell .inv-side .inv-nav button.active {
+  background: linear-gradient(90deg, rgba(214, 179, 106, 0.12), rgba(214, 179, 106, 0.02));
+  border-color: transparent;
+  border-left-color: var(--inv-gold);
+  color: var(--cream);
+}
+body.invoices-page .inv-nav button.active::before {
+  border-color: var(--inv-gold);
+  background: var(--inv-gold);
+  box-shadow: 0 0 8px rgba(214, 179, 106, 0.35);
+  opacity: 1;
+}
+body.invoices-page .inv-side-foot {
+  margin-top: auto;
+  padding: 0.85rem 0.55rem 0.2rem;
+  border-top: 1px solid var(--inv-line);
+}
+body.invoices-page .inv-side-foot .side-status {
+  color: var(--inv-muted);
+  font-size: 0.56rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+body.invoices-page .inv-side-foot .side-status::before {
+  background: var(--inv-good);
+  box-shadow: 0 0 9px rgba(125, 206, 160, 0.3);
+}
+body.invoices-page .inv-side-foot small {
+  color: rgba(244, 239, 230, 0.38);
+  font-family: var(--font-mono);
+  font-size: 0.54rem;
+}
+
+/* ---------------------------- Main workspace --------------------------- */
+body.invoices-page .inv-shell .inv-main {
+  min-width: 0;
+  padding: clamp(1.25rem, 3vw, 2rem);
+  background:
+    radial-gradient(circle at 92% 0%, rgba(214, 179, 106, 0.07), transparent 28rem),
+    var(--inv-bg);
+}
+body.invoices-page .inv-top {
+  align-items: flex-start;
+  gap: 1.25rem;
+  padding-bottom: 1.5rem;
+  margin-bottom: 1.5rem;
+  border-bottom: 1px solid var(--inv-line);
+}
+body.invoices-page .inv-kicker {
+  margin: 0 0 0.6rem;
+  color: var(--inv-gold);
+  font-family: var(--font-mono);
+  font-size: 0.58rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+body.invoices-page .inv-top h3 {
+  margin: 0;
+  color: var(--cream);
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 3.2vw, 2.8rem);
+  font-weight: 400;
+  letter-spacing: 0.02em;
+  line-height: 1;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+body.invoices-page .inv-subhead {
+  max-width: 40rem;
+  margin: 0.7rem 0 0;
+  color: var(--inv-muted);
+  font-size: 0.84rem;
+  font-weight: 300;
+  line-height: 1.65;
+}
+body.invoices-page .inv-create {
+  flex: 0 0 auto;
+  min-height: 46px;
+  padding: 0.85rem 1.4rem;
+  background: var(--inv-gold);
+  border-color: var(--inv-gold);
+  color: var(--inv-bg);
+  font-size: 0.66rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+}
+body.invoices-page .inv-create:hover {
+  background: var(--inv-gold-bright);
+  border-color: var(--inv-gold-bright);
+  color: var(--inv-bg);
+}
+body.invoices-page .inv-create:focus-visible,
+body.invoices-page .inv-side a:focus-visible,
+body.invoices-page .inv-side button:focus-visible,
+body.invoices-page .inv-toolbar input:focus-visible,
+body.invoices-page .inv-toolbar select:focus-visible,
+body.invoices-page .inv-pager button:focus-visible,
+body.invoices-page .inv-form input:focus-visible,
+body.invoices-page .modal-close:focus-visible {
+  outline: 2px solid var(--inv-gold);
+  outline-offset: 3px;
+}
+
+/* -------------------------------- Guide -------------------------------- */
+body.invoices-page .inv-guide {
+  margin-bottom: 1.5rem;
+  padding: 1.25rem;
+  background: linear-gradient(150deg, rgba(214, 179, 106, 0.06), transparent 62%), var(--inv-panel);
+  border: 1px solid var(--inv-line);
+  border-left: 2px solid var(--inv-gold);
+}
+body.invoices-page .inv-guide .kicker {
+  margin: 0 0 0.5rem;
+  color: var(--inv-gold);
+  font-size: 0.58rem;
+  font-weight: 500;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+}
+body.invoices-page .inv-guide h4 {
+  margin: 0 0 1.25rem;
+  color: var(--cream);
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 400;
+  line-height: 1.15;
+}
+body.invoices-page .inv-guide-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1px;
+  background: var(--inv-line);
+  border: 1px solid var(--inv-line);
+}
+body.invoices-page .inv-guide-item {
+  display: grid;
+  grid-template-columns: 1.7rem minmax(0, 1fr);
+  gap: 0.55rem;
+  min-width: 0;
+  padding: 1.1rem;
+  background: var(--inv-panel-raised);
+}
+body.invoices-page .inv-guide-item > span {
+  color: var(--inv-gold);
+  font-family: var(--font-mono);
+  font-size: 0.58rem;
+  letter-spacing: 0.12em;
+}
+body.invoices-page .inv-guide-item h5 {
+  margin: 0 0 0.45rem;
+  color: var(--cream);
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.05em;
+}
+body.invoices-page .inv-guide-item p {
+  margin: 0;
+  color: var(--inv-muted);
+  font-size: 0.72rem;
+  font-weight: 300;
+  line-height: 1.6;
+}
+
+/* ------------------------------- Ledger -------------------------------- */
+body.invoices-page .inv-ledger-card {
+  padding: 1.25rem;
+  background: rgba(244, 239, 230, 0.016);
+  border: 1px solid var(--inv-line);
+}
+body.invoices-page .inv-ledger-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-bottom: 1.1rem;
+  margin-bottom: 1.1rem;
+  border-bottom: 1px solid var(--inv-line);
+}
+body.invoices-page .inv-ledger-head .kicker {
+  margin: 0 0 0.45rem;
+  color: var(--inv-gold);
+  font-size: 0.58rem;
+  font-weight: 500;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+}
+body.invoices-page .inv-ledger-head h4 {
+  margin: 0;
+  color: var(--cream);
+  font-family: var(--font-display);
+  font-size: 1.45rem;
+  font-weight: 400;
+  line-height: 1.1;
+}
+body.invoices-page .inv-ledger-hint {
+  max-width: 20rem;
+  margin: 0;
+  color: var(--inv-muted);
+  font-size: 0.72rem;
+  font-weight: 300;
+  line-height: 1.6;
+}
+body.invoices-page .inv-toolbar {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.8fr) minmax(0, 0.9fr);
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+body.invoices-page .inv-toolbar label {
+  display: grid;
+  gap: 0.4rem;
+  min-width: 0;
+}
+body.invoices-page .inv-toolbar label > span {
+  color: var(--inv-muted);
+  font-family: var(--font-mono);
+  font-size: 0.54rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+body.invoices-page .inv-toolbar input,
+body.invoices-page .inv-toolbar select {
+  width: 100%;
+  min-height: 40px;
+  padding: 0.55rem 0.7rem;
+  border: 1px solid var(--inv-line-strong);
+  border-radius: 0;
+  outline: none;
+  background: rgba(11, 10, 8, 0.72);
+  color: var(--cream);
+  font-family: var(--font-body);
+  font-size: 0.76rem;
+}
+body.invoices-page .inv-toolbar input::placeholder {
+  color: rgba(244, 239, 230, 0.35);
+}
+body.invoices-page .inv-toolbar input:hover,
+body.invoices-page .inv-toolbar select:hover {
+  border-color: rgba(244, 239, 230, 0.34);
+}
+body.invoices-page .inv-toolbar input:focus,
+body.invoices-page .inv-toolbar select:focus {
+  border-color: var(--inv-gold);
+}
+body.invoices-page .inv-no-results {
+  padding: 0.85rem 1rem;
+  margin-bottom: 1rem;
+  background: rgba(214, 179, 106, 0.07);
+  border: 1px solid var(--inv-gold-line);
+  color: var(--inv-gold-bright);
+  font-size: 0.75rem;
+  line-height: 1.5;
+}
+body.invoices-page .inv-table-wrap {
+  max-width: 100%;
+  overflow-x: auto;
+  border: 1px solid var(--inv-line);
+}
+body.invoices-page .inv-ledger {
+  width: 100%;
+  min-width: 620px;
+  border-collapse: collapse;
+  background: var(--inv-panel);
+}
+body.invoices-page .inv-ledger th {
+  padding: 0.85rem 1rem !important;
+  background: var(--inv-panel-raised);
+  border-bottom: 1px solid var(--inv-line);
+  color: var(--inv-gold);
+  font-family: var(--font-mono);
+  font-size: 0.56rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-align: left !important;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+body.invoices-page .inv-ledger td {
+  padding: 0.85rem 1rem !important;
+  border-top: 1px solid var(--inv-line);
+  color: var(--inv-muted-strong);
+  font-size: 0.76rem;
+  font-weight: 300;
+  text-align: left;
+  white-space: nowrap;
+}
+body.invoices-page .inv-ledger tbody tr:hover {
+  background: rgba(214, 179, 106, 0.035);
+}
+body.invoices-page .inv-ledger td:first-child,
+body.invoices-page .inv-ledger td:nth-child(2) {
+  color: var(--cream);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.04em;
+}
+body.invoices-page .inv-ledger td:nth-child(3) {
+  color: var(--cream);
+  font-weight: 500;
+}
+body.invoices-page .inv-ledger .badge {
+  display: inline-block;
+  padding: 0.3rem 0.5rem;
+  border: 1px solid var(--inv-gold-line);
+  background: rgba(214, 179, 106, 0.06);
+  color: var(--inv-gold-bright);
+  font-family: var(--font-mono);
+  font-size: 0.55rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+body.invoices-page .inv-pager {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 1rem;
+  color: var(--inv-muted);
+  font-family: var(--font-mono);
+  font-size: 0.58rem;
+  letter-spacing: 0.06em;
+}
+body.invoices-page .inv-pager .pager-actions {
+  display: flex;
+  gap: 0.5rem;
+}
+body.invoices-page .inv-pager button {
+  min-height: 36px;
+  padding: 0.5rem 0.8rem;
+  border: 1px solid var(--inv-line-strong);
+  background: transparent;
+  color: var(--inv-muted-strong);
+  font-family: var(--font-body);
+  font-size: 0.66rem;
+  letter-spacing: 0.08em;
+  transition:
+    background 0.2s var(--ease),
+    border-color 0.2s var(--ease),
+    color 0.2s var(--ease);
+}
+body.invoices-page .inv-pager button:hover:not(:disabled) {
+  background: var(--inv-gold);
+  border-color: var(--inv-gold);
+  color: var(--inv-bg);
+}
+body.invoices-page .inv-pager button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+/* ------------------------------ Empty state ---------------------------- */
+body.invoices-page .inv-empty {
+  padding: 3rem 1rem;
+  background: var(--inv-panel);
+  border: 1px dashed var(--inv-line-strong);
+  text-align: center;
+}
+body.invoices-page .inv-empty .empty-state-icon {
+  width: 3.25rem;
+  height: 3.25rem;
+  display: grid;
+  place-items: center;
+  margin: 0 auto 1.25rem;
+  border: 1px solid var(--inv-gold-line);
+  color: var(--inv-gold);
+}
+body.invoices-page .inv-empty .empty-state-icon svg {
+  width: 1.35rem;
+  height: 1.35rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.4;
+}
+body.invoices-page .inv-empty h3 {
+  margin: 0;
+  color: var(--cream);
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+  font-weight: 400;
+}
+body.invoices-page .inv-empty p {
+  max-width: 24rem;
+  margin: 0.75rem auto 0;
+  color: var(--inv-muted);
+  font-size: 0.8rem;
+  font-weight: 300;
+  line-height: 1.65;
+}
+
+/* -------------------------------- Modal -------------------------------- */
+body.invoices-page .inv-modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  background: rgba(6, 6, 5, 0.82);
+  backdrop-filter: blur(6px);
+}
+body.invoices-page .inv-modal {
+  width: min(100%, 36rem);
+  max-height: calc(100vh - 2rem);
+  overflow-y: auto;
+  background: var(--inv-panel);
+  border: 1px solid var(--inv-gold-line);
+  box-shadow: 0 30px 90px rgba(0, 0, 0, 0.55);
+}
+body.invoices-page .inv-modal-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.5rem 1.5rem 1.25rem;
+  border-bottom: 1px solid var(--inv-line);
+}
+body.invoices-page .inv-modal-head .kicker {
+  margin: 0 0 0.45rem;
+  color: var(--inv-gold);
+  font-size: 0.56rem;
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+}
+body.invoices-page .inv-modal-head h3 {
+  margin: 0;
+  color: var(--cream);
+  font-family: var(--font-display);
+  font-size: 1.7rem;
+  font-weight: 400;
+  line-height: 1.1;
+}
+body.invoices-page .modal-close {
+  width: 38px;
+  height: 38px;
+  flex: 0 0 38px;
+  border: 1px solid var(--inv-line-strong);
+  background: transparent;
+  color: var(--inv-muted);
+  font-size: 1.3rem;
+  line-height: 1;
+  transition:
+    background 0.2s var(--ease),
+    color 0.2s var(--ease);
+}
+body.invoices-page .modal-close:hover {
+  background: var(--inv-gold);
+  color: var(--inv-bg);
+}
+body.invoices-page .inv-form {
+  display: grid;
+  gap: 1rem;
+  padding: 1.5rem;
+}
+body.invoices-page .inv-form-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+body.invoices-page .inv-form .field {
+  display: grid;
+  gap: 0.4rem;
+  min-width: 0;
+}
+body.invoices-page .inv-form label {
+  color: var(--inv-muted);
+  font-family: var(--font-mono);
+  font-size: 0.58rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+body.invoices-page .inv-form input {
+  width: 100%;
+  min-height: 44px;
+  padding: 0.7rem 0.8rem;
+  border: 1px solid var(--inv-line-strong);
+  border-radius: 0;
+  outline: none;
+  background: rgba(11, 10, 8, 0.72);
+  color: var(--cream);
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+}
+body.invoices-page .inv-form input:hover {
+  border-color: rgba(244, 239, 230, 0.34);
+}
+body.invoices-page .inv-form input:focus {
+  border-color: var(--inv-gold);
+}
+body.invoices-page .inv-form-submit {
+  min-height: 46px;
+  margin-top: 0.25rem;
+  border: 1px solid var(--inv-gold);
+  background: var(--inv-gold);
+  color: var(--inv-bg);
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  transition:
+    background 0.2s var(--ease),
+    border-color 0.2s var(--ease);
+}
+body.invoices-page .inv-form-submit:hover {
+  background: var(--inv-gold-bright);
+  border-color: var(--inv-gold-bright);
+}
+body.invoices-page .inv-form-submit:disabled {
+  opacity: 0.62;
+}
+
+/* ------------------------------ Breakpoints ---------------------------- */
+@media (max-width: 1080px) {
+  body.invoices-page .inv-shell .inv-dash {
+    grid-template-columns: 1fr;
+    min-height: auto;
+  }
+  body.invoices-page .inv-shell .inv-side {
+    flex-direction: row;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+    padding: 0.75rem 1rem;
+    border-right: 0;
+    border-bottom: 1px solid var(--inv-line);
+  }
+  /* The shared tablet rule pins .dash-main to column 2; this page stacks instead. */
+  body.invoices-page .inv-shell .inv-main {
+    grid-column: auto;
+  }
+  body.invoices-page .inv-side .mark {
+    margin: 0;
+    padding: 0;
+    border-bottom: 0;
+  }
+  body.invoices-page .inv-side-label,
+  body.invoices-page .inv-side-foot {
+    display: none;
+  }
+  body.invoices-page .inv-shell .inv-side .inv-nav {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+    margin-left: auto;
+  }
+  body.invoices-page .inv-shell .inv-side .inv-nav a,
+  body.invoices-page .inv-shell .inv-side .inv-nav button {
+    width: auto;
+    min-height: 38px;
+  }
+}
+
+@media (max-width: 800px) {
+  /* Keep the finance navigation inline instead of the shared off-canvas drawer. */
+  body.invoices-page .inv-shell .inv-side {
+    position: static;
+    width: auto;
+    z-index: auto;
+    transform: none;
+    overflow: visible;
+  }
+  body.invoices-page nav.primary {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: flex-start;
+    gap: 0;
+    padding: 0.75rem clamp(1.25rem, 4vw, 3.5rem) 1.25rem;
+    background: rgba(11, 10, 8, 0.97);
+    border-bottom: 1px solid var(--inv-line);
+    box-shadow: var(--shadow-dropdown);
+  }
+  body.invoices-page nav.primary.open {
+    display: flex;
+    max-height: calc(100vh - 4rem);
+    overflow-y: auto;
+  }
+  body.invoices-page nav.primary a,
+  body.invoices-page nav.primary .nav-sign-in {
+    width: 100%;
+    min-height: 44px;
+    padding: 0.8rem 0;
+    border: 0;
+    border-bottom: 1px solid var(--inv-line);
+    text-align: left;
+  }
+  body.invoices-page nav.primary .nav-sign-in,
+  body.invoices-page #authSlot a {
+    padding-left: 0;
+    background: transparent;
+    color: var(--inv-gold);
+  }
+}
+
+@media (max-width: 700px) {
+  body.invoices-page .inv-top {
+    flex-direction: column;
+  }
+  body.invoices-page .inv-create {
+    width: 100%;
+  }
+  body.invoices-page .inv-guide-grid {
+    grid-template-columns: 1fr;
+  }
+  body.invoices-page .inv-ledger-head {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  body.invoices-page .inv-ledger-hint {
+    max-width: none;
+  }
+  body.invoices-page .inv-toolbar {
+    grid-template-columns: 1fr;
+  }
+  body.invoices-page .inv-form-row {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 560px) {
+  body.invoices-page .inv-shell {
+    padding: 4.25rem 0.6rem 0.75rem;
+  }
+  body.invoices-page .inv-shell .inv-main {
+    padding: 1rem 0.85rem;
+  }
+  body.invoices-page .inv-shell .inv-side {
+    gap: 0.75rem;
+    padding: 0.7rem 0.85rem;
+  }
+  body.invoices-page .inv-shell .inv-side .inv-nav {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    margin-left: 0;
+  }
+  body.invoices-page .inv-shell .inv-side .inv-nav a,
+  body.invoices-page .inv-shell .inv-side .inv-nav button {
+    width: 100%;
+    justify-content: center;
+    padding: 0.5rem 0.25rem;
+    font-size: 0.68rem;
+    text-align: center;
+  }
+  body.invoices-page .inv-pager {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+@media (max-width: 374px) {
+  body.invoices-page header.site {
+    padding: 0.75rem;
+  }
+  body.invoices-page .inv-top h3 {
+    font-size: 1.9rem;
+  }
+  body.invoices-page .inv-shell .inv-side .inv-nav a,
+  body.invoices-page .inv-shell .inv-side .inv-nav button {
+    font-size: 0.62rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body.invoices-page .inv-skip,
+  body.invoices-page .inv-create,
+  body.invoices-page .inv-pager button,
+  body.invoices-page .modal-close,
+  body.invoices-page .inv-form-submit {
+    transition: none;
+  }
+}

@@ -3,7 +3,11 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Invoices — Aries</title>
+    <title>Invoice ledger — Aries</title>
+    <meta
+      name="description"
+      content="Create client invoices and follow amount, due date, currency, and status in the Aries billing ledger."
+    />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -11,8 +15,12 @@
       rel="stylesheet"
     />
     <link rel="stylesheet" href="css/aries.css" />
+    <link rel="stylesheet" href="css/invoices.css" />
   </head>
-  <body class="app" data-protected="true">
+
+  <body class="app invoices-page" data-protected="true">
+    <a href="#main" class="inv-skip">Skip to workspace</a>
+
     <header class="site">
       <a class="logo" href="index.html">Aries</a>
       <button class="mobile-menu-toggle" type="button" aria-label="Toggle menu" aria-expanded="false" aria-controls="primary-nav" onclick="window.Aries.toggleSiteNav(this)"><span></span><span></span><span></span></button>
@@ -22,86 +30,145 @@
         <span id="authSlot"><a href="login.html">Sign in</a></span>
       </nav>
     </header>
-    <div class="app-shell" id="main">
-      <div class="dash">
-        <aside class="dash-side">
-          <div class="mark">ARIES</div>
-          <nav class="dash-nav">
-            <a class="dash-nav-link" href="dashboard.html">Dashboard</a>
-            <button class="active" type="button">Invoices</button>
+
+    <div class="app-shell inv-shell" id="main">
+      <div class="dash inv-dash">
+        <aside class="dash-side inv-side">
+          <div class="mark">Aries</div>
+          <p class="inv-side-label">Finance workspace</p>
+
+          <nav class="dash-nav inv-nav" aria-label="Finance workspace">
+            <a class="dash-nav-link" href="dashboard.html">Overview</a>
+            <button class="active" type="button" aria-current="page">Invoices</button>
             <a class="dash-nav-link" href="payouts.html">Payouts</a>
           </nav>
+
+          <div class="side-footer inv-side-foot">
+            <span class="side-status">Billing records</span>
+            <small>Invoices · payouts · revenue</small>
+          </div>
         </aside>
-        <div class="dash-main">
-          <div class="dash-top">
-            <div>
-              <h3>Invoices</h3>
-              <p class="subhead">Client billing and payment records.</p>
+
+        <div class="dash-main inv-main">
+          <div class="dash-top inv-top">
+            <div class="context inv-context">
+              <p class="kicker inv-kicker">Revenue operations / invoices</p>
+              <h3>Invoice ledger</h3>
+              <p class="subhead inv-subhead">
+                Raise client bills, then follow amount, due date, currency, and status in one place.
+              </p>
             </div>
-            <button class="cta solid primary-action" type="button" id="createBtn">Create Invoice</button>
+            <button class="cta solid primary-action inv-create" type="button" id="createBtn">New invoice</button>
           </div>
 
-          <div class="empty-state" id="invoices-empty">
-            <div class="empty-state-icon">
-              <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+          <section class="inv-guide" aria-labelledby="inv-guide-title">
+            <div class="inv-guide-head">
+              <p class="kicker">Before you create</p>
+              <h4 id="inv-guide-title">What each invoice records.</h4>
             </div>
-            <h3>No invoices yet</h3>
-            <p>Create an invoice when you need to bill a client.</p>
-          </div>
+            <div class="inv-guide-grid">
+              <article class="inv-guide-item">
+                <span>01</span>
+                <div>
+                  <h5>Client</h5>
+                  <p>Enter the client record ID that owns the bill. Short IDs appear in the ledger.</p>
+                </div>
+              </article>
+              <article class="inv-guide-item">
+                <span>02</span>
+                <div>
+                  <h5>Campaign</h5>
+                  <p>Add a campaign ID when the invoice belongs to a specific engagement.</p>
+                </div>
+              </article>
+              <article class="inv-guide-item">
+                <span>03</span>
+                <div>
+                  <h5>Amount and date</h5>
+                  <p>Set the amount, currency, and due date. An unset due date shows as a dash.</p>
+                </div>
+              </article>
+            </div>
+          </section>
 
-          <div class="filled" id="invoices-filled" style="display: none">
-            <div class="list-toolbar" data-list="invoices">
-              <label><span>Search</span><input type="search" data-control="search" placeholder="Invoice ID or currency" aria-label="Search invoices" /></label>
-              <label><span>Status</span><select data-control="status" aria-label="Filter invoices by status"><option value="">All statuses</option><option value="pending">Pending</option><option value="paid">Paid</option><option value="cleared">Cleared</option><option value="cancelled">Cancelled</option></select></label>
-              <label><span>Sort</span><select data-control="sort" aria-label="Sort invoices"><option value="-created_at">Newest</option><option value="created_at">Oldest</option><option value="amount">Amount low to high</option><option value="-amount">Amount high to low</option><option value="due_date">Due soonest</option></select></label>
+          <section class="inv-ledger-card" aria-labelledby="inv-ledger-title">
+            <div class="inv-ledger-head">
+              <div>
+                <p class="kicker">Ledger</p>
+                <h4 id="inv-ledger-title">Client billing records</h4>
+              </div>
+              <p class="inv-ledger-hint">Search, filter, and sort the invoices already on record.</p>
             </div>
-            <div class="no-results" id="invoices-no-results" hidden>No results found. Try a different search or filter.</div>
-            <table class="ledger">
-              <thead>
-                <tr>
-                  <th>Invoice</th>
-                  <th>Client</th>
-                  <th>Amount</th>
-                  <th>Due Date</th>
-                  <th>Status</th>
-                </tr>
-              </thead>
-              <tbody id="invoices-list"></tbody>
-            </table>
-            <div class="list-pager" data-pager="invoices" hidden><span data-role="summary" aria-live="polite"></span><div class="pager-actions"><button type="button" data-role="prev">Previous</button><button type="button" data-role="next">Next</button></div></div>
-          </div>
+
+            <div class="empty-state inv-empty" id="invoices-empty">
+              <div class="empty-state-icon">
+                <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+              </div>
+              <h3>No invoices on record</h3>
+              <p>Create the first invoice to start a client billing trail.</p>
+            </div>
+
+            <div class="filled inv-filled" id="invoices-filled" style="display: none">
+              <div class="list-toolbar inv-toolbar" data-list="invoices">
+                <label><span>Find</span><input type="search" data-control="search" placeholder="Short ID or currency" aria-label="Search invoices" /></label>
+                <label><span>State</span><select data-control="status" aria-label="Filter invoices by status"><option value="">Any status</option><option value="pending">Pending</option><option value="paid">Paid</option><option value="cleared">Cleared</option><option value="cancelled">Cancelled</option></select></label>
+                <label><span>Order</span><select data-control="sort" aria-label="Sort invoices"><option value="-created_at">Newest first</option><option value="created_at">Oldest first</option><option value="amount">Amount low to high</option><option value="-amount">Amount high to low</option><option value="due_date">Due soonest</option></select></label>
+              </div>
+              <div class="no-results inv-no-results" id="invoices-no-results" hidden>No invoices match those filters.</div>
+              <div class="table-wrap inv-table-wrap" tabindex="0" role="region" aria-label="Invoice records">
+                <table class="ledger inv-ledger">
+                  <thead>
+                    <tr>
+                      <th>Invoice</th>
+                      <th>Client</th>
+                      <th>Amount</th>
+                      <th>Due</th>
+                      <th>State</th>
+                    </tr>
+                  </thead>
+                  <tbody id="invoices-list"></tbody>
+                </table>
+              </div>
+              <div class="list-pager inv-pager" data-pager="invoices" hidden><span data-role="summary" aria-live="polite"></span><div class="pager-actions"><button type="button" data-role="prev">Previous</button><button type="button" data-role="next">Next</button></div></div>
+            </div>
+          </section>
         </div>
       </div>
     </div>
 
-    <div class="modal-overlay" id="modal-overlay" aria-labelledby="invoice-modal-title" style="display: none">
-      <div class="modal">
-        <div class="modal-head">
-          <h3 id="invoice-modal-title">Create Invoice</h3>
+    <div class="modal-overlay inv-modal-overlay" id="modal-overlay" aria-labelledby="invoice-modal-title" style="display: none">
+      <div class="modal inv-modal">
+        <div class="modal-head inv-modal-head">
+          <div>
+            <p class="kicker">New record</p>
+            <h3 id="invoice-modal-title">Record an invoice</h3>
+          </div>
           <button class="modal-close" type="button" id="modal-close">&times;</button>
         </div>
-        <form id="invoiceForm">
+        <form id="invoiceForm" class="inv-form">
           <div class="field">
-            <label for="clientId">Client ID</label>
+            <label for="clientId">Client record ID</label>
             <input id="clientId" name="client_id" type="text" required />
           </div>
           <div class="field">
             <label for="campaignId">Campaign ID (optional)</label>
             <input id="campaignId" name="campaign_id" type="text" />
           </div>
-          <div class="field">
-            <label for="amount">Amount</label>
-            <input id="amount" name="amount" type="number" step="0.01" required />
+          <div class="inv-form-row">
+            <div class="field">
+              <label for="amount">Amount</label>
+              <input id="amount" name="amount" type="number" step="0.01" required />
+            </div>
+            <div class="field">
+              <label for="currency">Currency code</label>
+              <input id="currency" name="currency" type="text" value="usd" />
+            </div>
           </div>
           <div class="field">
-            <label for="currency">Currency</label>
-            <input id="currency" name="currency" type="text" value="usd" />
-          </div>
-          <div class="field">
-            <label for="dueDate">Due Date</label>
+            <label for="dueDate">Due date</label>
             <input id="dueDate" name="due_date" type="date" />
           </div>
-          <button class="btn" type="submit">Create</button>
+          <button class="btn inv-form-submit" type="submit">Record invoice</button>
         </form>
       </div>
     </div>
@@ -130,20 +197,20 @@
           const filled = document.getElementById("invoices-filled");
           const list = document.getElementById("invoices-list");
           const noResults = document.getElementById("invoices-no-results");
-          const noResultsText = "No results found. Try a different search or filter.";
+          const noResultsText = "No invoices match those filters.";
           const pager = document.querySelector('[data-pager="invoices"]');
           const filtered = Boolean(listState.search || listState.status);
 
           filled.setAttribute("aria-busy", "true");
           if (filtered) {
             noResults.hidden = false;
-            noResults.textContent = "Searching…";
+            noResults.textContent = "Searching invoices…";
           }
           try {
             const data = await api(`/api/payments/invoices?${params}`);
             if (!data) {
               noResults.hidden = false;
-              noResults.textContent = "Invoice data is not available right now.";
+              noResults.textContent = "Invoice records are unavailable right now.";
               return;
             }
             const items = data.items || [];
@@ -169,7 +236,7 @@
             }
           } catch {
             noResults.hidden = false;
-            noResults.textContent = "Invoice data is not available right now.";
+            noResults.textContent = "Invoice records are unavailable right now.";
           } finally {
             filled.removeAttribute("aria-busy");
           }
@@ -201,7 +268,7 @@
           const form = e.currentTarget;
           const submit = form.querySelector('[type="submit"]');
           const originalText = submit?.textContent || "";
-          if (submit) {submit.disabled = true; submit.setAttribute("aria-busy", "true"); submit.textContent = "Creating…";}
+          if (submit) {submit.disabled = true; submit.setAttribute("aria-busy", "true"); submit.textContent = "Recording…";}
           const body = {
             client_id: document.getElementById("clientId").value.trim(),
             campaign_id: document.getElementById("campaignId").value.trim(),
@@ -213,10 +280,10 @@
             await api("/api/payments/invoices", { method: "POST", body: JSON.stringify(body) });
             closeModal(modal);
             form.reset();
-            showToast("ok", "Invoice created", "The invoice is now in the ledger.");
+            showToast("ok", "Invoice recorded", "The invoice now appears in the ledger.");
             await loadInvoices();
           } catch (err) {
-            showToast("err", "Invoice not created", err.message || "Check the client ID and amount, then try again.");
+            showToast("err", "Invoice not recorded", err.message || "Check the client ID and amount, then try again.");
           } finally {
             if (submit) {submit.disabled = false; submit.removeAttribute("aria-busy"); submit.textContent = originalText;}
           }
@@ -225,6 +292,6 @@
         loadInvoices();
       })();
     </script>
-      <script src="js/cookie-consent.js"></script>
+    <script src="js/cookie-consent.js"></script>
   </body>
 </html>
