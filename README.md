@@ -134,7 +134,7 @@ Aries is a full-stack web application for managing creator agencies. It provides
 
 ### Themes
 
-Aries supports **dark** and **light** themes. Dark remains the canonical/default style; light is opt-in from Settings and persists through `js/theme.js` plus the user's preference record. Full token mapping and implementation rules are in [`THEME_SPEC.md`](THEME_SPEC.md).
+Aries supports **dark** and **light** themes. Dark remains the canonical/default style; light is opt-in from Settings and persists through `js/core/theme.js` plus the user's preference record. Full token mapping and implementation rules are in [`THEME_SPEC.md`](THEME_SPEC.md).
 
 ### Color Palette
 
@@ -658,8 +658,8 @@ same file to the backend container via `env_file`.
 - `APP_ENV=auto` infers production from a non-local `APP_URL` and forces
   `DEBUG=false`. Set `APP_ENV=development` for local runs that need debug
   logging, or `APP_ENV=production` to force production behavior explicitly.
-- Frontend API/WS endpoints live in `frontend/js/config.js`, which loads before
-  `js/core.js`. Empty `API_URL`/`WS_URL` means the frontend calls `/api` and
+- Frontend API/WS endpoints live in `frontend/js/config/config.js`, which loads before
+  `js/core/core.js`. Empty `API_URL`/`WS_URL` means the frontend calls `/api` and
   `/ws` through the same origin. That is the setup used by the deployed Vercel
   frontend. Pages served from `localhost` or `127.0.0.1` fall back to
   `http://localhost:8000` and `ws://localhost:8000/ws`. A deployed HTTPS page
@@ -729,7 +729,7 @@ Deployment checklist:
 4. If a rewritten request returns 502 instead of 404, the Vercel proxy is
    reaching Railway but the backend service is unavailable. Check the Railway
    deployment and its health endpoint before diagnosing frontend config.
-5. Leave `API_URL` and `WS_URL` empty in `frontend/js/config.js`. Setting them
+5. Leave `API_URL` and `WS_URL` empty in `frontend/js/config/config.js`. Setting them
    to the Railway origin would bypass the proxy and require cross-origin CORS,
    cookie, CSP, and WebSocket-origin changes.
 

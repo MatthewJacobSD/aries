@@ -16,7 +16,13 @@ module.exports = [
         Math: "readonly",
         Date: "readonly",
         Object: "readonly",
-        parseInt: "readonly"
+        parseInt: "readonly",
+        fetch: "readonly",
+        URL: "readonly",
+        URLSearchParams: "readonly",
+        FormData: "readonly",
+        CustomEvent: "readonly",
+        Event: "readonly"
       }
     },
     rules: {

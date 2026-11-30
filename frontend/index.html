@@ -2,7 +2,7 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <script src="js/theme.js"></script>
+    <script src="js/core/theme.js"></script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link rel="stylesheet" href="css/global.css" />
     <title>Aries — The operating workspace for creator agencies</title>
@@ -16,7 +16,7 @@
       href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"
       rel="stylesheet"
     />
-    <link rel="preload" as="image" href="assets/scenes/desert.jpg" /><script src="js/logo.js" defer></script>
+    <link rel="preload" as="image" href="assets/scenes/desert.jpg" /><script src="js/components/logo.js" defer></script>
   </head>
   <body class="home-page">
     <a href="#main" class="home-skip">Skip to content</a>
@@ -401,12 +401,16 @@
     <div class="live-panel" id="livePanel" role="dialog" aria-label="Aries Desk automated support" aria-hidden="true"></div>
     <button class="chat-fab" id="openChat" type="button" aria-controls="livePanel" aria-expanded="false" aria-label="Open Aries Desk automated support">Aries desk</button>
     <div id="toast-region" aria-live="polite" aria-atomic="true" style="position:fixed;top:1rem;right:1rem;z-index:9999;"></div>
-    <script src="js/config.js"></script>
-    <script src="js/core.js"></script>
-    <script src="js/session.js"></script>
-    <script src="js/knowledge.js"></script>
-    <script src="js/support.js"></script>
-    <script src="js/main.js"></script>
-    <script src="js/cookie-consent.js"></script>
+    <script src="js/config/config.js"></script>
+    <script src="js/core/services.js"></script>
+    <script src="js/core/utils.js"></script>
+    <script src="js/core/navigation.js"></script>
+    <script src="js/core/modal.js"></script>
+    <script src="js/core/core.js"></script>
+    <script src="js/core/session.js"></script>
+    <script src="js/features/support/knowledge.js"></script>
+    <script src="js/features/support/support.js"></script>
+    <script src="js/ui/main.js"></script>
+    <script src="js/ui/cookie-consent.js"></script>
   </body>
 </html>

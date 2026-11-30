@@ -36,7 +36,7 @@ It must be consistent across every page that uses the site header, including aut
 
 ### 2.1 Shared navigation renderer
 
-The root navigation is built by `renderSiteNav()` in `frontend/js/core.js`.
+The root navigation is built by `renderSiteNav()` in `frontend/js/core/core.js`.
 
 All pages with a site header must use this shared renderer. Static header markup is a no-JavaScript fallback only and must not be treated as a second navigation system.
 
