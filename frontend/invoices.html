@@ -157,7 +157,17 @@
           <div class="inv-form-row">
             <div class="field">
               <label for="amount">Amount</label>
-              <input id="amount" name="amount" type="number" step="0.01" required />
+              <div class="inv-amount-control">
+                <input id="amount" name="amount" type="number" step="0.01" required />
+                <div class="inv-spinner">
+                  <button class="inv-spin" type="button" data-spin="up" aria-label="Increase amount">
+                    <svg viewBox="0 0 12 8" aria-hidden="true"><path d="M1 7l5-5 5 5" /></svg>
+                  </button>
+                  <button class="inv-spin" type="button" data-spin="down" aria-label="Decrease amount">
+                    <svg viewBox="0 0 12 8" aria-hidden="true"><path d="M1 1l5 5 5-5" /></svg>
+                  </button>
+                </div>
+              </div>
             </div>
             <div class="field">
               <label for="currency">Currency code</label>
@@ -262,6 +272,17 @@
         const modal = document.getElementById("modal-overlay");
         document.getElementById("createBtn").addEventListener("click", () => openModal(modal));
         document.getElementById("modal-close").addEventListener("click", () => closeModal(modal));
+
+        const amountInput = document.getElementById("amount");
+        document.querySelectorAll(".inv-amount-control [data-spin]").forEach((button) => {
+          button.addEventListener("click", () => {
+            const step = Number.parseFloat(amountInput.step) || 1;
+            const current = Number.parseFloat(amountInput.value);
+            const next = (Number.isFinite(current) ? current : 0) + (button.dataset.spin === "up" ? step : -step);
+            amountInput.value = next.toFixed(2);
+            amountInput.dispatchEvent(new Event("input", { bubbles: true }));
+          });
+        });
 
         document.getElementById("invoiceForm").addEventListener("submit", async (e) => {
           e.preventDefault();
