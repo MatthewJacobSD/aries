@@ -15,9 +15,12 @@
       rel="stylesheet"
     />
     <link rel="stylesheet" href="css/aries.css" />
+    <link rel="stylesheet" href="css/privacy.css" />
   </head>
-  <body>
-    <a href="#main" class="skip-to-content" style="position:absolute;left:-9999px;top:0;z-index:9999;padding:0.5rem 1rem;background:#d6b36a;color:#0c0b09;font-size:0.78rem;font-weight:600;text-decoration:none;" onfocus="this.style.left='0'" onblur="this.style.left='-9999px'">Skip to content</a>
+
+  <body class="privacy-page">
+    <a href="#main" class="pv-skip">Skip to content</a>
+
     <header class="site">
       <a class="logo" href="index.html">Aries</a>
       <button class="mobile-menu-toggle" type="button" aria-label="Toggle menu" aria-expanded="false" aria-controls="primary-nav" onclick="window.Aries.toggleSiteNav(this)"><span></span><span></span><span></span></button>
@@ -28,145 +31,245 @@
       </nav>
     </header>
 
-    <section class="section" id="main">
-      <p class="kicker">Legal</p>
-      <h1>Privacy Policy</h1>
-      <p class="intro">
-        Last updated: 2026-11-28
-      </p>
+    <main id="main">
+      <section class="pv-hero" aria-labelledby="pv-title">
+        <div class="pv-wrap pv-hero-inner">
+          <p class="eyebrow">Legal / Privacy</p>
+          <h1 id="pv-title">How Aries handles your <em>data.</em></h1>
+          <p class="lede">
+            This Privacy Policy explains what information Aries collects, why it is used, and how it
+            is protected. It reflects the current product and will be updated if anything changes.
+          </p>
+          <p class="pv-updated">Last updated: 2026-11-28</p>
+        </div>
+      </section>
 
-      <div class="card" style="max-width: 800px; margin: 0 auto;">
-        <h2>1. Who we are</h2>
-        <p>
-          Aries is an operational workspace for creator agencies. This Privacy Policy
-          explains what data we collect, why we collect it, and how we protect it.
-        </p>
-        <p>
-          <strong>Operator:</strong> MatthewJacobSD<br />
-          <strong>Contact:</strong> <a href="mailto:contact@aries.example">contact@aries.example</a>
-        </p>
+      <section class="pv-summary" aria-label="Policy at a glance">
+        <div class="pv-wrap pv-summary-grid">
+          <article class="pv-summary-card reveal">
+            <span class="pv-summary-label">Scope</span>
+            <strong>Workspace records</strong>
+            <p>Account, campaign, task, revenue, creator, client, device, integration, and usage data.</p>
+          </article>
 
-        <h2>2. What data we collect</h2>
-        <p>We collect the following categories of personal data:</p>
-        <ul>
-          <li><strong>Account data:</strong> email address, full name, hashed password, role assignment.</li>
-          <li><strong>Campaign data:</strong> campaign names, client references, creator assignments, budgets, dates, status, briefs.</li>
-          <li><strong>Task data:</strong> task titles, descriptions, assignments, due dates, priorities, statuses, blocked reasons.</li>
-          <li><strong>Revenue records:</strong> payout amounts, invoice details, currency, descriptions, statuses.</li>
-          <li><strong>Creator data:</strong> names, platforms, handles, email addresses, revenue share percentages.</li>
-          <li><strong>Client data:</strong> names, contact emails, industries, statuses.</li>
-          <li><strong>Device data:</strong> device names, platforms, serial numbers, statuses, last-seen timestamps.</li>
-          <li><strong>Integration credentials:</strong> API keys, bot tokens, usernames stored for connected services (Fanvue, Telegram).</li>
-          <li><strong>Usage data:</strong> session cookies (aries_session), IP addresses from server logs.</li>
-        </ul>
+          <article class="pv-summary-card reveal" data-delay="60">
+            <span class="pv-summary-label">Sale</span>
+            <strong>None</strong>
+            <p>Aries does not sell personal data or use it for advertising or profiling.</p>
+          </article>
 
-        <h2>3. Why we collect it</h2>
-        <p>We use this data to:</p>
-        <ul>
-          <li>Provide and maintain the Aries operational workspace.</li>
-          <li>Authenticate users and enforce role-based access control.</li>
-          <li>Connect creators, campaigns, tasks, clients, and revenue records.</li>
-          <li>Track payout and invoice status.</li>
-          <li>Maintain an activity history of changes to campaigns and tasks.</li>
-          <li>Send password reset emails when requested.</li>
-        </ul>
-        <p>
-          We do not sell personal data to third parties. We do not use personal data for
-          advertising or profiling beyond the operational purposes described above.
-        </p>
+          <article class="pv-summary-card reveal" data-delay="120">
+            <span class="pv-summary-label">Control</span>
+            <strong>Rights &amp; deletion</strong>
+            <p>Access, correction, deletion, portability, restriction, and objection rights, with self-service account deletion.</p>
+          </article>
+        </div>
+      </section>
 
-        <h2>4. Data retention</h2>
-        <p>
-          Account data is retained as long as your account is active. Campaign, task,
-          revenue, client, creator, device, integration, and file records are retained
-          as long as your workspace is in use. Integration credentials are retained
-          until the integration record is deleted.
-        </p>
-        <p>
-          Activity logs are append-only and retained for the lifetime of the associated
-          campaign or task record.
-        </p>
-        <p>
-          You can delete your account at any time in Settings (see Section 6). This
-          removes your user record, password reset tokens, and linked Google/Facebook
-          sign-in records; clears your task
-          assignments and session cookie, but does not delete workspace records,
-          uploaded files, integration records, or the activity log. Author and actor
-          IDs stored in those records remain, but no longer resolve to an account
-          after deletion. See the
-          <a href="data-deletion.html">Data Deletion Instructions</a> for details.
-        </p>
+      <div class="pv-wrap pv-document">
+        <aside class="pv-index" aria-label="On this page">
+          <p class="pv-index-title">On this page</p>
+          <nav>
+            <a href="#who"><span>01</span> Who we are</a>
+            <a href="#collect"><span>02</span> What we collect</a>
+            <a href="#why"><span>03</span> Why we collect it</a>
+            <a href="#retention"><span>04</span> Data retention</a>
+            <a href="#processors"><span>05</span> Third-party processors</a>
+            <a href="#rights"><span>06</span> Your rights</a>
+            <a href="#security"><span>07</span> Data security</a>
+            <a href="#children"><span>08</span> Children</a>
+            <a href="#changes"><span>09</span> Changes</a>
+            <a href="#contact"><span>10</span> Contact</a>
+          </nav>
+        </aside>
 
-        <h2>5. Third-party processors</h2>
-        <p>
-          Aries uses the following third-party services that may process personal data:
-        </p>
-        <ul>
-          <li><strong>Google Fonts</strong> — font files are loaded from Google's servers. Google may collect IP addresses and browser information. See <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google's Privacy Policy</a>.</li>
-          <li><strong>Google / Facebook</strong> (when you choose social sign-in) — authenticate you and return your email address, name, and provider account ID. Aries stores the provider ID and email link so you can sign in again.</li>
-          <li><strong>SMTP provider</strong> (when configured) — used to send password reset emails. Only your email address is shared for this purpose.</li>
-        </ul>
-        <p>
-          We do not currently use analytics, advertising, or tracking services.
-        </p>
+        <div class="pv-article">
+          <article class="pv-block reveal" id="who" aria-labelledby="who-title">
+            <span class="pv-block-num" aria-hidden="true">01</span>
+            <p class="pv-kicker">Operator</p>
+            <h2 id="who-title">Who we are.</h2>
+            <p>
+              Aries is an operational workspace for creator agencies. This Privacy Policy
+              explains what data we collect, why we collect it, and how we protect it.
+            </p>
+            <div class="pv-note">
+              <p>
+                <strong>Operator:</strong> MatthewJacobSD<br />
+                <strong>Contact:</strong> <a href="mailto:contact@aries.example">contact@aries.example</a>
+              </p>
+            </div>
+          </article>
 
-        <h2>6. Your rights</h2>
-        <p>Depending on your jurisdiction, you may have the right to:</p>
-        <ul>
-          <li><strong>Access</strong> — request a copy of the personal data we hold about you.</li>
-          <li><strong>Correction</strong> — request correction of inaccurate data.</li>
-          <li><strong>Deletion</strong> — request deletion of your account and associated personal data.</li>
-          <li><strong>Portability</strong> — request your data in a structured, machine-readable format.</li>
-          <li><strong>Restriction</strong> — request that we limit processing of your data.</li>
-          <li><strong>Objection</strong> — object to processing based on legitimate interest.</li>
-        </ul>
-        <p>
-          You can exercise the deletion right yourself: sign in, open Settings, and
-          choose "Delete account" under Account actions. See the
-          <a href="data-deletion.html">Data Deletion Instructions</a> for exactly what
-          is removed and what is retained. To exercise any other right, or if you
-          cannot sign in, contact us at
-          <a href="mailto:contact@aries.example">contact@aries.example</a>.
-          We will respond within 30 days.
-        </p>
+          <article class="pv-block reveal" id="collect" aria-labelledby="collect-title">
+            <span class="pv-block-num" aria-hidden="true">02</span>
+            <p class="pv-kicker">Data categories</p>
+            <h2 id="collect-title">What data we collect.</h2>
+            <p>We collect the following categories of personal data:</p>
+            <ul class="pv-list">
+              <li><strong>Account data:</strong> email address, full name, hashed password, role assignment.</li>
+              <li><strong>Campaign data:</strong> campaign names, client references, creator assignments, budgets, dates, status, briefs.</li>
+              <li><strong>Task data:</strong> task titles, descriptions, assignments, due dates, priorities, statuses, blocked reasons.</li>
+              <li><strong>Revenue records:</strong> payout amounts, invoice details, currency, descriptions, statuses.</li>
+              <li><strong>Creator data:</strong> names, platforms, handles, email addresses, revenue share percentages.</li>
+              <li><strong>Client data:</strong> names, contact emails, industries, statuses.</li>
+              <li><strong>Device data:</strong> device names, platforms, serial numbers, statuses, last-seen timestamps.</li>
+              <li><strong>Integration credentials:</strong> API keys, bot tokens, usernames stored for connected services (Fanvue, Telegram).</li>
+              <li><strong>Usage data:</strong> session cookies (aries_session), IP addresses from server logs.</li>
+            </ul>
+          </article>
 
-        <h2>7. Data security</h2>
-        <p>
-          We take reasonable measures to protect your data:
-        </p>
-        <ul>
-          <li>Passwords are hashed using bcrypt before storage.</li>
-          <li>Authentication uses HTTP-only cookies (not accessible via JavaScript).</li>
-          <li>Role-based access control limits who can view and modify data.</li>
-          <li>Sensitive integration credential fields (API keys, bot tokens, passwords, secrets, and tokens) are encrypted before storage using application-level encryption. Full database disk encryption is not configured.</li>
-        </ul>
-        <p>
-          No system is completely secure. If you discover a security vulnerability,
-          please report it to <a href="mailto:contact@aries.example">contact@aries.example</a>.
-        </p>
+          <article class="pv-block reveal" id="why" aria-labelledby="why-title">
+            <span class="pv-block-num" aria-hidden="true">03</span>
+            <p class="pv-kicker">Purpose</p>
+            <h2 id="why-title">Why we collect it.</h2>
+            <p>We use this data to:</p>
+            <ul class="pv-list">
+              <li>Provide and maintain the Aries operational workspace.</li>
+              <li>Authenticate users and enforce role-based access control.</li>
+              <li>Connect creators, campaigns, tasks, clients, and revenue records.</li>
+              <li>Track payout and invoice status.</li>
+              <li>Maintain an activity history of changes to campaigns and tasks.</li>
+              <li>Send password reset emails when requested.</li>
+            </ul>
+            <p>
+              We do not sell personal data to third parties. We do not use personal data for
+              advertising or profiling beyond the operational purposes described above.
+            </p>
+          </article>
 
-        <h2>8. Children</h2>
-        <p>
-          Aries is not intended for use by individuals under the age of 16. We do not
-          knowingly collect personal data from children.
-        </p>
+          <article class="pv-block pv-block--note reveal" id="retention" aria-labelledby="retention-title">
+            <span class="pv-block-num" aria-hidden="true">04</span>
+            <p class="pv-kicker">Retention</p>
+            <h2 id="retention-title">How long records are kept.</h2>
+            <p>
+              Account data is retained as long as your account is active. Campaign, task,
+              revenue, client, creator, device, integration, and file records are retained
+              as long as your workspace is in use. Integration credentials are retained
+              until the integration record is deleted.
+            </p>
+            <p>
+              Activity logs are append-only and retained for the lifetime of the associated
+              campaign or task record.
+            </p>
+            <p>
+              You can delete your account at any time in Settings (see Section 6). This
+              removes your user record, password reset tokens, and linked Google/Facebook
+              sign-in records; clears your task
+              assignments and session cookie, but does not delete workspace records,
+              uploaded files, integration records, or the activity log. Author and actor
+              IDs stored in those records remain, but no longer resolve to an account
+              after deletion. See the
+              <a href="data-deletion.html">Data Deletion Instructions</a> for details.
+            </p>
+          </article>
 
-        <h2>9. Changes to this policy</h2>
-        <p>
-          We may update this Privacy Policy from time to time. Changes will be posted on
-          this page with an updated date. Significant changes will be communicated via
-          the application where possible.
-        </p>
+          <article class="pv-block reveal" id="processors" aria-labelledby="processors-title">
+            <span class="pv-block-num" aria-hidden="true">05</span>
+            <p class="pv-kicker">Processors</p>
+            <h2 id="processors-title">Who processes data with us.</h2>
+            <p>
+              Aries uses the following third-party services that may process personal data:
+            </p>
+            <ul class="pv-list">
+              <li><strong>Google Fonts</strong> — font files are loaded from Google's servers. Google may collect IP addresses and browser information. See <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google's Privacy Policy</a>.</li>
+              <li><strong>Google / Facebook</strong> (when you choose social sign-in) — authenticate you and return your email address, name, and provider account ID. Aries stores the provider ID and email link so you can sign in again.</li>
+              <li><strong>SMTP provider</strong> (when configured) — used to send password reset emails. Only your email address is shared for this purpose.</li>
+            </ul>
+            <p>
+              We do not currently use analytics, advertising, or tracking services.
+            </p>
+          </article>
 
-        <h2>10. Contact</h2>
-        <p>
-          For questions about this Privacy Policy or your data, contact:
-          <a href="mailto:contact@aries.example">contact@aries.example</a>
-        </p>
+          <article class="pv-block reveal" id="rights" aria-labelledby="rights-title">
+            <span class="pv-block-num" aria-hidden="true">06</span>
+            <p class="pv-kicker">Your rights</p>
+            <h2 id="rights-title">Your rights.</h2>
+            <p>Depending on your jurisdiction, you may have the right to:</p>
+            <ul class="pv-list">
+              <li><strong>Access</strong> — request a copy of the personal data we hold about you.</li>
+              <li><strong>Correction</strong> — request correction of inaccurate data.</li>
+              <li><strong>Deletion</strong> — request deletion of your account and associated personal data.</li>
+              <li><strong>Portability</strong> — request your data in a structured, machine-readable format.</li>
+              <li><strong>Restriction</strong> — request that we limit processing of your data.</li>
+              <li><strong>Objection</strong> — object to processing based on legitimate interest.</li>
+            </ul>
+            <p>
+              You can exercise the deletion right yourself: sign in, open Settings, and
+              choose "Delete account" under Account actions. See the
+              <a href="data-deletion.html">Data Deletion Instructions</a> for exactly what
+              is removed and what is retained. To exercise any other right, or if you
+              cannot sign in, contact us at
+              <a href="mailto:contact@aries.example">contact@aries.example</a>.
+              We will respond within 30 days.
+            </p>
+          </article>
+
+          <article class="pv-block reveal" id="security" aria-labelledby="security-title">
+            <span class="pv-block-num" aria-hidden="true">07</span>
+            <p class="pv-kicker">Protection</p>
+            <h2 id="security-title">How data is protected.</h2>
+            <p>
+              We take reasonable measures to protect your data:
+            </p>
+            <ul class="pv-list">
+              <li>Passwords are hashed using bcrypt before storage.</li>
+              <li>Authentication uses HTTP-only cookies (not accessible via JavaScript).</li>
+              <li>Role-based access control limits who can view and modify data.</li>
+              <li>Sensitive integration credential fields (API keys, bot tokens, passwords, secrets, and tokens) are encrypted before storage using application-level encryption. Full database disk encryption is not configured.</li>
+            </ul>
+            <p>
+              No system is completely secure. If you discover a security vulnerability,
+              please report it to <a href="mailto:contact@aries.example">contact@aries.example</a>.
+            </p>
+          </article>
+
+          <article class="pv-block reveal" id="children" aria-labelledby="children-title">
+            <span class="pv-block-num" aria-hidden="true">08</span>
+            <p class="pv-kicker">Age limit</p>
+            <h2 id="children-title">Children.</h2>
+            <p>
+              Aries is not intended for use by individuals under the age of 16. We do not
+              knowingly collect personal data from children.
+            </p>
+          </article>
+
+          <article class="pv-block reveal" id="changes" aria-labelledby="changes-title">
+            <span class="pv-block-num" aria-hidden="true">09</span>
+            <p class="pv-kicker">Updates</p>
+            <h2 id="changes-title">Changes to this policy.</h2>
+            <p>
+              We may update this Privacy Policy from time to time. Changes will be posted on
+              this page with an updated date. Significant changes will be communicated via
+              the application where possible.
+            </p>
+          </article>
+
+          <article class="pv-block reveal" id="contact" aria-labelledby="contact-title">
+            <span class="pv-block-num" aria-hidden="true">10</span>
+            <p class="pv-kicker">Contact</p>
+            <h2 id="contact-title">Contact.</h2>
+            <p>
+              For questions about this Privacy Policy or your data, contact:
+              <a href="mailto:contact@aries.example">contact@aries.example</a>
+            </p>
+          </article>
+        </div>
       </div>
-    </section>
 
-    <footer class="site">
+      <section class="pv-final" aria-labelledby="pv-final-title">
+        <div class="pv-wrap pv-final-inner reveal">
+          <p class="pv-kicker">Related reading</p>
+          <h2 id="pv-final-title">Want the wider picture?</h2>
+          <p>Read how account deletion works, or see which cookies Aries stores.</p>
+          <div class="cta-row">
+            <a class="cta solid" href="data-deletion.html"> Read data deletion instructions </a>
+            <a class="cta" href="cookies.html"> Read cookie policy </a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site pv-footer">
       <span>Aries · Agency Operations</span>
       <span>
         <a href="privacy.html">Privacy</a> ·
@@ -183,6 +286,6 @@
     <script src="js/core.js"></script>
     <script src="js/session.js"></script>
     <script src="js/main.js"></script>
-      <script src="js/cookie-consent.js"></script>
+    <script src="js/cookie-consent.js"></script>
   </body>
 </html>

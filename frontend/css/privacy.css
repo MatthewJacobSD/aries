@@ -1,0 +1,659 @@
+/* Aries privacy policy.
+   Scoped to body.privacy-page so shared marketing styles stay untouched. */
+
+body.privacy-page {
+  --pv-bg: #0b0a08;
+  --pv-bg-raised: #100f0c;
+  --pv-panel: #15130f;
+  --pv-line: rgba(244, 239, 230, 0.12);
+  --pv-line-strong: rgba(244, 239, 230, 0.22);
+  --pv-gold: #d6b36a;
+  --pv-gold-bright: #f0c078;
+  --pv-gold-line: rgba(214, 179, 106, 0.32);
+  --pv-muted: rgba(244, 239, 230, 0.66);
+  --pv-muted-strong: rgba(244, 239, 230, 0.82);
+  --pv-max: 1180px;
+
+  background:
+    radial-gradient(circle at 94% 2%, rgba(214, 179, 106, 0.07), transparent 30rem),
+    var(--pv-bg);
+  color: var(--cream);
+  overflow-x: hidden;
+}
+
+/* ------------------------------ Skip link ------------------------------ */
+body.privacy-page .pv-skip {
+  position: fixed;
+  top: 0;
+  left: 50%;
+  z-index: 100;
+  padding: 0.75rem 1.1rem;
+  background: var(--pv-gold);
+  color: var(--pv-bg);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  transform: translate(-50%, -120%);
+  transition: transform 0.2s var(--ease);
+}
+body.privacy-page .pv-skip:focus {
+  transform: translate(-50%, 0);
+}
+
+/* ------------------------------ Navigation ----------------------------- */
+body.privacy-page header.site {
+  position: fixed;
+  padding: 1.15rem clamp(1.25rem, 4vw, 3.5rem);
+  background: rgba(11, 10, 8, 0.68);
+  border-bottom-color: transparent;
+}
+body.privacy-page header.site.scrolled {
+  background: rgba(11, 10, 8, 0.94);
+  border-bottom-color: var(--pv-line);
+}
+body.privacy-page .logo {
+  font-size: 1.42rem;
+  letter-spacing: 0.42em;
+}
+body.privacy-page nav.primary {
+  gap: clamp(0.85rem, 1.6vw, 1.6rem);
+}
+body.privacy-page nav.primary a,
+body.privacy-page nav.primary .nav-sign-in,
+body.privacy-page #authSlot a {
+  color: var(--cream);
+  font-size: 0.68rem;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  opacity: 0.76;
+}
+body.privacy-page nav.primary a:hover,
+body.privacy-page nav.primary a[aria-current="page"] {
+  opacity: 1;
+}
+body.privacy-page nav.primary .nav-sign-in,
+body.privacy-page #authSlot a {
+  padding: 0.55rem 0.9rem;
+  border: 1px solid var(--pv-gold-line);
+  color: var(--pv-gold);
+  opacity: 1;
+}
+body.privacy-page nav.primary .nav-sign-in:hover,
+body.privacy-page #authSlot a:hover {
+  background: var(--pv-gold);
+  border-color: var(--pv-gold);
+  color: var(--pv-bg);
+}
+body.privacy-page .mobile-menu-toggle {
+  color: var(--cream);
+}
+body.privacy-page .mobile-menu-toggle span {
+  background: currentColor;
+}
+
+/* -------------------------------- Buttons ------------------------------ */
+body.privacy-page .cta-row {
+  gap: 0.75rem;
+  margin-top: 1.75rem;
+}
+body.privacy-page .cta {
+  min-height: 46px;
+  padding: 0.9rem 1.5rem;
+  border-color: var(--pv-line-strong);
+  color: var(--cream);
+  font-size: 0.66rem;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+}
+body.privacy-page .cta.solid {
+  background: var(--pv-gold);
+  border-color: var(--pv-gold);
+  color: var(--pv-bg);
+  font-weight: 600;
+}
+body.privacy-page .cta:hover {
+  background: var(--pv-gold-bright);
+  border-color: var(--pv-gold-bright);
+  color: var(--pv-bg);
+}
+body.privacy-page .cta:focus-visible,
+body.privacy-page .pv-index a:focus-visible,
+body.privacy-page .pv-footer a:focus-visible {
+  outline: 2px solid var(--pv-gold);
+  outline-offset: 4px;
+}
+
+/* --------------------------------- Hero -------------------------------- */
+body.privacy-page .pv-hero {
+  position: relative;
+  overflow: hidden;
+  padding: clamp(8rem, 17vh, 12rem) clamp(1.25rem, 5vw, 4rem) clamp(4.5rem, 8vw, 7rem);
+  background:
+    radial-gradient(circle at 18% 22%, rgba(214, 179, 106, 0.12), transparent 32rem),
+    linear-gradient(135deg, #15130f, var(--pv-bg) 62%);
+  border-bottom: 1px solid var(--pv-line);
+}
+body.privacy-page .pv-hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(214, 179, 106, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(214, 179, 106, 0.05) 1px, transparent 1px);
+  background-size: 72px 72px;
+  mask-image: linear-gradient(90deg, black, transparent 78%);
+  pointer-events: none;
+}
+body.privacy-page .pv-hero::after {
+  content: "";
+  position: absolute;
+  right: -6rem;
+  top: 20%;
+  width: 28rem;
+  height: 28rem;
+  border: 1px solid rgba(214, 179, 106, 0.14);
+  border-radius: 50%;
+  pointer-events: none;
+}
+body.privacy-page .pv-wrap {
+  position: relative;
+  width: 100%;
+  max-width: var(--pv-max);
+  margin: 0 auto;
+}
+body.privacy-page .pv-hero-inner {
+  max-width: 58rem;
+  opacity: 0;
+  transform: translateY(18px);
+  animation: pvHeroIn 0.8s var(--ease) 0.08s forwards;
+}
+body.privacy-page .pv-hero .eyebrow {
+  margin-bottom: 1rem;
+  color: var(--pv-gold-bright);
+  font-size: 0.68rem;
+  letter-spacing: 0.32em;
+}
+body.privacy-page .pv-hero h1 {
+  max-width: 22ch;
+  margin: 0;
+  color: var(--cream);
+  font-family: var(--font-display);
+  font-size: clamp(3.2rem, 6.4vw, 6rem);
+  font-weight: 400;
+  letter-spacing: 0.025em;
+  line-height: 0.98;
+  overflow-wrap: break-word;
+}
+body.privacy-page .pv-hero h1 em {
+  display: block;
+  color: var(--pv-gold-bright);
+  font-style: italic;
+}
+body.privacy-page .pv-hero .lede {
+  max-width: 42rem;
+  margin: 1.5rem 0 0;
+  color: var(--pv-muted-strong);
+  font-size: clamp(0.98rem, 1.15vw, 1.12rem);
+  font-weight: 300;
+  line-height: 1.75;
+}
+body.privacy-page .pv-updated {
+  margin-top: 2rem;
+  color: var(--pv-muted);
+  font-family: var(--font-mono);
+  font-size: 0.58rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+/* ------------------------------- Summary ------------------------------- */
+body.privacy-page .pv-summary {
+  background: var(--pv-bg);
+  border-bottom: 1px solid var(--pv-line);
+}
+body.privacy-page .pv-summary-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1px;
+  background: var(--pv-line);
+  border-right: 1px solid var(--pv-line);
+  border-left: 1px solid var(--pv-line);
+}
+body.privacy-page .pv-summary-card {
+  min-width: 0;
+  padding: 1.75rem;
+  background: #12110e;
+}
+body.privacy-page .pv-summary-label {
+  display: block;
+  margin-bottom: 1.5rem;
+  color: var(--pv-gold);
+  font-family: var(--font-mono);
+  font-size: 0.56rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+body.privacy-page .pv-summary-card strong {
+  display: block;
+  color: var(--cream);
+  font-family: var(--font-display);
+  font-size: 1.65rem;
+  font-weight: 500;
+  line-height: 1.1;
+}
+body.privacy-page .pv-summary-card p {
+  margin: 0.65rem 0 0;
+  color: var(--pv-muted);
+  font-size: 0.78rem;
+  font-weight: 300;
+  line-height: 1.6;
+}
+
+/* ------------------------------- Document ------------------------------ */
+body.privacy-page .pv-document {
+  display: grid;
+  grid-template-columns: minmax(11rem, 14rem) minmax(0, 1fr);
+  gap: clamp(2rem, 6vw, 5rem);
+  padding-top: clamp(4rem, 8vw, 6.5rem);
+  padding-bottom: clamp(4rem, 8vw, 6.5rem);
+}
+body.privacy-page .pv-index {
+  position: sticky;
+  top: 7rem;
+  align-self: start;
+  min-width: 0;
+}
+body.privacy-page .pv-index-title {
+  margin: 0 0 1.25rem;
+  color: var(--pv-muted);
+  font-family: var(--font-mono);
+  font-size: 0.56rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+body.privacy-page .pv-index nav {
+  display: grid;
+  gap: 0.15rem;
+  border-left: 1px solid var(--pv-line);
+}
+body.privacy-page .pv-index a {
+  display: flex;
+  align-items: baseline;
+  gap: 0.6rem;
+  margin-left: -1px;
+  padding: 0.7rem 0 0.7rem 1rem;
+  border-left: 1px solid transparent;
+  color: var(--pv-muted);
+  font-size: 0.74rem;
+  transition:
+    color 0.25s var(--ease),
+    border-color 0.25s var(--ease);
+}
+body.privacy-page .pv-index a:hover {
+  color: var(--pv-gold);
+  border-left-color: var(--pv-gold);
+}
+body.privacy-page .pv-index a span {
+  color: var(--pv-gold);
+  font-family: var(--font-mono);
+  font-size: 0.55rem;
+}
+body.privacy-page .pv-article {
+  min-width: 0;
+}
+body.privacy-page .pv-block {
+  position: relative;
+  padding: 0 0 clamp(2.5rem, 5vw, 4rem);
+  margin-bottom: clamp(2.5rem, 5vw, 4rem);
+  border-top: 1px solid var(--pv-line);
+  scroll-margin-top: 6rem;
+}
+body.privacy-page .pv-block::before {
+  content: "";
+  position: absolute;
+  top: -1px;
+  left: 0;
+  width: 3rem;
+  height: 1px;
+  background: var(--pv-gold);
+}
+body.privacy-page .pv-block-num {
+  position: absolute;
+  top: 1.4rem;
+  right: 0;
+  color: var(--pv-gold);
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.14em;
+  opacity: 0.72;
+}
+body.privacy-page .pv-kicker {
+  margin: 1.25rem 5rem 0.9rem 0;
+  color: var(--pv-gold);
+  font-size: 0.62rem;
+  font-weight: 500;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+}
+body.privacy-page .pv-block h2 {
+  max-width: 32ch;
+  margin: 0 4rem 1.25rem 0;
+  color: var(--cream);
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 3.4vw, 3rem);
+  font-weight: 400;
+  letter-spacing: 0.015em;
+  line-height: 1.05;
+}
+body.privacy-page .pv-block > p {
+  max-width: 46rem;
+  color: var(--pv-muted);
+  font-size: 0.9rem;
+  font-weight: 300;
+  line-height: 1.8;
+}
+body.privacy-page .pv-block > p + p {
+  margin-top: 1rem;
+}
+body.privacy-page .pv-block strong {
+  color: var(--pv-muted-strong);
+  font-weight: 600;
+}
+body.privacy-page .pv-block a {
+  color: var(--pv-gold);
+  text-decoration-color: var(--pv-gold-line);
+  text-underline-offset: 3px;
+}
+body.privacy-page .pv-block a:hover {
+  color: var(--pv-gold-bright);
+}
+body.privacy-page .pv-block code {
+  padding: 0.12rem 0.35rem;
+  background: rgba(214, 179, 106, 0.08);
+  border: 1px solid var(--pv-gold-line);
+  color: var(--pv-gold-bright);
+  font-family: var(--font-mono);
+  font-size: 0.78em;
+  overflow-wrap: anywhere;
+}
+body.privacy-page .pv-block--note {
+  padding-left: 1.5rem;
+  border-left: 1px solid var(--pv-gold-line);
+}
+body.privacy-page .pv-block--note::before {
+  background: var(--pv-gold-bright);
+}
+body.privacy-page .pv-block--note .pv-kicker {
+  color: var(--pv-gold-bright);
+}
+
+/* -------------------------------- Lists -------------------------------- */
+body.privacy-page .pv-list {
+  display: grid;
+  gap: 0.85rem;
+  max-width: 46rem;
+  margin: 1.5rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+body.privacy-page .pv-list li {
+  position: relative;
+  padding-left: 1.8rem;
+  color: var(--pv-muted-strong);
+  font-size: 0.85rem;
+  font-weight: 300;
+  line-height: 1.65;
+}
+body.privacy-page .pv-list li::before {
+  content: "+";
+  position: absolute;
+  left: 0;
+  top: 0;
+  color: var(--pv-gold);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 500;
+}
+
+/* --------------------------------- Note -------------------------------- */
+body.privacy-page .pv-note {
+  max-width: 46rem;
+  margin-top: 1.5rem;
+  padding: 1.1rem 1.35rem;
+  background: #12110e;
+  border: 1px solid var(--pv-line);
+  border-left: 1px solid var(--pv-gold);
+}
+body.privacy-page .pv-note p {
+  margin: 0;
+  color: var(--pv-muted-strong);
+  font-size: 0.82rem;
+  font-weight: 300;
+  line-height: 1.75;
+}
+
+/* ------------------------------- Final CTA ----------------------------- */
+body.privacy-page .pv-final {
+  position: relative;
+  overflow: hidden;
+  padding: clamp(4.5rem, 8vw, 7rem) clamp(1.25rem, 5vw, 4rem);
+  background:
+    radial-gradient(circle at 50% 0%, rgba(214, 179, 106, 0.14), transparent 36rem),
+    linear-gradient(140deg, #17140e, var(--pv-bg) 64%);
+  border-top: 1px solid var(--pv-line);
+}
+body.privacy-page .pv-final::before {
+  content: "";
+  position: absolute;
+  inset: 1.25rem;
+  border: 1px solid rgba(214, 179, 106, 0.12);
+  pointer-events: none;
+}
+body.privacy-page .pv-final-inner {
+  max-width: 54rem;
+  margin: 0 auto;
+  text-align: center;
+}
+body.privacy-page .pv-final .pv-kicker {
+  margin: 0 0 1rem;
+}
+body.privacy-page .pv-final h2 {
+  margin: 0;
+  color: var(--cream);
+  font-family: var(--font-display);
+  font-size: clamp(2.4rem, 4.8vw, 4.4rem);
+  font-weight: 400;
+  line-height: 1;
+}
+body.privacy-page .pv-final p:not(.pv-kicker) {
+  max-width: 38rem;
+  margin: 1.25rem auto 0;
+  color: var(--pv-muted);
+  font-size: 0.95rem;
+  font-weight: 300;
+  line-height: 1.7;
+}
+body.privacy-page .pv-final .cta-row {
+  justify-content: center;
+}
+
+/* -------------------------------- Footer ------------------------------- */
+body.privacy-page .pv-footer {
+  align-items: center;
+  padding: 2rem clamp(1.25rem, 5vw, 4rem) 3.5rem;
+  background: var(--pv-bg);
+  font-size: 0.62rem;
+}
+body.privacy-page .pv-footer a {
+  color: var(--pv-muted);
+  transition: color 0.25s var(--ease);
+}
+body.privacy-page .pv-footer a:hover {
+  color: var(--pv-gold);
+}
+
+/* -------------------------------- Reveals ------------------------------ */
+body.privacy-page .reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition:
+    opacity 0.65s var(--ease),
+    transform 0.75s var(--ease);
+}
+body.privacy-page .reveal.visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* ------------------------------ Animations ----------------------------- */
+@keyframes pvHeroIn {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* ------------------------------ Breakpoints ---------------------------- */
+@media (max-width: 980px) {
+  body.privacy-page .pv-document {
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+  }
+  body.privacy-page .pv-index {
+    position: static;
+  }
+  body.privacy-page .pv-index nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem 1rem;
+    border-left: 0;
+  }
+  body.privacy-page .pv-index a {
+    margin-left: 0;
+    padding: 0.35rem 0;
+    border-left: 0;
+    border-bottom: 1px solid var(--pv-line);
+  }
+  body.privacy-page .pv-index a:hover {
+    border-bottom-color: var(--pv-gold);
+    border-left-color: transparent;
+  }
+}
+
+@media (max-width: 800px) {
+  body.privacy-page nav.primary {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: flex-start;
+    gap: 0;
+    padding: 0.75rem clamp(1.25rem, 4vw, 3.5rem) 1.25rem;
+    background: rgba(11, 10, 8, 0.97);
+    border-bottom: 1px solid var(--pv-line);
+    box-shadow: var(--shadow-dropdown);
+  }
+  body.privacy-page nav.primary.open {
+    display: flex;
+    max-height: calc(100vh - 4rem);
+    overflow-y: auto;
+  }
+  body.privacy-page nav.primary a,
+  body.privacy-page nav.primary .nav-sign-in {
+    width: 100%;
+    min-height: 44px;
+    padding: 0.8rem 0;
+    border: 0;
+    border-bottom: 1px solid var(--pv-line);
+    text-align: left;
+  }
+  body.privacy-page nav.primary .nav-sign-in,
+  body.privacy-page #authSlot a {
+    padding-left: 0;
+    background: transparent;
+    color: var(--pv-gold);
+  }
+}
+
+@media (max-width: 700px) {
+  body.privacy-page .pv-summary-grid {
+    grid-template-columns: 1fr;
+  }
+  body.privacy-page .pv-summary-card {
+    padding: 1.5rem;
+  }
+  body.privacy-page .pv-hero h1 {
+    font-size: clamp(2.9rem, 12vw, 4.6rem);
+  }
+  body.privacy-page .pv-block h2 {
+    margin-right: 0;
+  }
+}
+
+@media (max-width: 640px) {
+  body.privacy-page .pv-block {
+    padding-left: 1rem;
+  }
+  body.privacy-page .pv-block-num {
+    position: static;
+    display: block;
+    margin-bottom: 0.9rem;
+  }
+  body.privacy-page .pv-block h2 {
+    margin-right: 0;
+    font-size: clamp(1.9rem, 8vw, 2.6rem);
+  }
+  body.privacy-page .pv-block--note {
+    padding-left: 1rem;
+  }
+  body.privacy-page .pv-kicker {
+    margin-right: 0;
+  }
+  body.privacy-page .pv-note {
+    padding: 1rem;
+  }
+  body.privacy-page .pv-final::before {
+    inset: 0.65rem;
+  }
+  body.privacy-page .pv-footer {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.75rem;
+    line-height: 1.8;
+  }
+}
+
+@media (max-width: 560px) {
+  body.privacy-page .cta-row {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  body.privacy-page .cta {
+    width: 100%;
+  }
+}
+
+@media (max-width: 374px) {
+  body.privacy-page header.site {
+    padding: 0.75rem 0.75rem;
+  }
+  body.privacy-page .pv-hero h1 {
+    font-size: clamp(2.7rem, 15vw, 4rem);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body.privacy-page .pv-hero-inner {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
+}
