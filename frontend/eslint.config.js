@@ -78,7 +78,7 @@ module.exports = [
 
       "no-multi-spaces": "error",
       "no-trailing-spaces": "error",
-      "spaced-comment": ["error", "always"]
+      "spaced-comment": ["error", "always", { "markers": ["/", "#"] }]
     }
   }
 ];

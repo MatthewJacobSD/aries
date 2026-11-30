@@ -1,8 +1,6 @@
+"use strict";
 (function () {
   "use strict";
-
-  // API_URL/WS_URL come from js/config.js. Empty values mean same-origin
-  // proxy; a page served from localhost falls back to the local backend.
   const config = window.AriesConfig || {};
   const isLocalPage =
     window.location.hostname === "localhost" || window.location.hostname === "127.0.0.1";
@@ -17,13 +15,9 @@
       : `${window.location.protocol === "https:" ? "wss" : "ws"}://${window.location.host}/ws`);
   const ONBOARD_KEY = "aries_onboarding";
   const DRAFT_KEY = "aries_onboarding_draft";
-
   let sessionPromise = null;
-
-  /* ------------------------[API]------------------------ */
   async function api(endpoint, opts = {}) {
     try {
-      // Let the browser set the multipart boundary for FormData uploads.
       const isFormData = typeof FormData !== "undefined" && opts.body instanceof FormData;
       const response = await fetch(`${API_URL}${endpoint}`, {
         credentials: "include",
@@ -33,16 +27,12 @@
           ...opts.headers
         }
       });
-
       if (response.status === 401) {
-        // Only protected pages should bounce on an expired/invalid session.
-        // Login failures stay on the form so the user sees the error.
         if (document.body?.dataset.protected === "true") {
           redirectToLogin(currentLocation());
         }
         return null;
       }
-
       if (!response.ok) {
         let message = "Request failed";
         let code = "";
@@ -56,19 +46,17 @@
         error.code = code;
         throw error;
       }
-
       if (response.status === 204) {
         return true;
       }
       return response.json();
     } catch (err) {
-      if (err.status) {
+      if (err && err.status) {
         throw err;
-      } // rethrow API errors
-      return null; // network failure
+      }
+      return null;
     }
   }
-
   async function checkSession() {
     try {
       const res = await fetch(`${API_URL}/api/auth/me`, {
@@ -80,24 +68,16 @@
     } catch {}
     return null;
   }
-
-  /** Cache one backend session lookup per page load. */
   function getSession(options = {}) {
     if (options.refresh || !sessionPromise) {
       sessionPromise = checkSession();
     }
     return sessionPromise;
   }
-
   function currentLocation() {
     const value = `${window.location.pathname}${window.location.search}${window.location.hash}`;
     return value.startsWith("/") && !value.startsWith("//") ? value : "dashboard.html";
   }
-
-  /**
-   * Accept only same-origin page paths as a post-login destination. Auth pages
-   * are rejected to avoid login -> login loops.
-   */
   function safeNext(value) {
     if (!value || typeof value !== "string") {
       return null;
@@ -113,7 +93,7 @@
       const file = url.pathname.split("/").pop();
       if (
         ["login.html", "register.html", "forgot-password.html", "reset-password.html"].includes(
-          file
+          file || ""
         )
       ) {
         return null;
@@ -123,23 +103,16 @@
       return null;
     }
   }
-
   function loginHref(next) {
     const target = safeNext(next);
     return target ? `login.html?next=${encodeURIComponent(target)}` : "login.html";
   }
-
   function redirectToLogin(next) {
     if (window.location.pathname.endsWith("/login.html")) {
       return;
     }
     window.location.replace(loginHref(next || currentLocation()));
   }
-
-  /**
-   * Gate protected static pages on the real backend session. The page shell is
-   * hidden while the lookup runs; the backend remains the source of truth.
-   */
   async function protectPage() {
     if (document.body?.dataset.protected !== "true") {
       return getSession();
@@ -158,7 +131,6 @@
       return null;
     }
   }
-
   async function signOut() {
     try {
       await fetch(`${API_URL}/api/auth/logout`, {
@@ -171,7 +143,6 @@
     sessionPromise = Promise.resolve(null);
     window.location.href = "login.html";
   }
-
   window.AriesServices = {
     API_URL,
     WS_URL,
@@ -188,3 +159,4 @@
     signOut
   };
 })();
+//# sourceMappingURL=services.js.map

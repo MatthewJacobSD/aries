@@ -1,8 +1,7 @@
+"use strict";
 (function () {
   "use strict";
-
   const {escapeHtml, setScrollLock, isCompactViewport} = window.AriesUtils || {};
-
   /* ------------------------[Shared root navigation]------------------------ */
   const FEATURE_NAV = [
     {label: "Integration", file: "integration.html", description: "Connect external tools."},
@@ -11,18 +10,15 @@
     {label: "Revenue", file: "revenue.html", description: "Review invoices and payouts."},
     {label: "Campaigns", file: "campaigns.html", description: "Organise campaign work."}
   ];
-
   const PRODUCT_NAV = [
     {label: "Platform", anchor: "platform"},
     {label: "How it works", anchor: "how"},
     {label: "Trust", anchor: "trust"},
     {label: "Partners", anchor: "partners"}
   ];
-
   function currentPageFile() {
     return window.location.pathname.split("/").pop() || "index.html";
   }
-
   function navItem(item, href, file, withDescription = false) {
     const active = file === item.file ? ' aria-current="page"' : "";
     const description = withDescription
@@ -30,7 +26,6 @@
       : "";
     return `<a href="${href}"${active}><span class="nav-item-label">${escapeHtml(item.label)}</span>${description}</a>`;
   }
-
   /**
    * Return setup items an account has not completed. Read-only on purpose:
    * the user decides what to change when they open the setup page.
@@ -38,7 +33,6 @@
   function setupSuggestions(user) {
     const reviewHref = (focus) =>
       `onboarding.html?review=1${focus ? `&focus=${encodeURIComponent(focus)}` : ""}`;
-
     if (!user.onboarding_completed) {
       return [
         {
@@ -48,7 +42,6 @@
         }
       ];
     }
-
     const suggestions = [];
     if (!user.onboarding_role) {
       suggestions.push({
@@ -80,7 +73,6 @@
     }
     return suggestions;
   }
-
   function renderNotificationBell(user) {
     const suggestions = setupSuggestions(user);
     const count = suggestions.length;
@@ -95,7 +87,6 @@
           )
           .join("")
       : `<p class="nav-notification-empty">Nothing is missing right now. Your setup choices are saved.</p>`;
-
     return `
       <div class="nav-dropdown nav-dropdown--notifications" data-nav-dropdown>
         <button
@@ -123,7 +114,6 @@
         </div>
       </div>`;
   }
-
   /**
    * Build the root navigation from one shared definition. The caller supplies
    * the already-verified session user so authentication is never inferred here.
@@ -133,20 +123,15 @@
     if (!nav) {
       return;
     }
-
     const file = currentPageFile();
     const homeFile = file === "" || file === "index.html";
     const home = (href) => (homeFile ? href : `index.html${href}`);
     const current = (name) => (file === name ? ' aria-current="page"' : "");
-
     const productItems = PRODUCT_NAV.map((item) =>
       navItem(item, home(`#${item.anchor}`), file)
     ).join("");
-
     const featureItems = FEATURE_NAV.map((item) => navItem(item, item.file, file, true)).join("");
-
     const notifications = user ? renderNotificationBell(user) : "";
-
     const account = user
       ? `
         <div class="nav-dropdown nav-dropdown--account" data-nav-dropdown>
@@ -171,9 +156,7 @@
               <span class="nav-account-name">${escapeHtml(user.full_name || user.email || "Account")}</span>
               ${
                 user.role
-                  ? `<span class="role-badge">${escapeHtml(
-                      user.role.charAt(0).toUpperCase() + user.role.slice(1)
-                    )}</span>`
+                  ? `<span class="role-badge">${escapeHtml(user.role.charAt(0).toUpperCase() + user.role.slice(1))}</span>`
                   : ""
               }
             </div>
@@ -183,7 +166,6 @@
           </div>
         </div>`
       : `<a href="login.html" class="nav-sign-in">Sign in</a>`;
-
     nav.innerHTML = `
       <a href="index.html"${current("index.html") || (homeFile ? ' aria-current="page"' : "")}>Home</a>
       <a href="about.html"${current("about.html")}>About</a>
@@ -223,24 +205,20 @@
       ${account}
     `;
   }
-
   document.addEventListener("click", (event) => {
     const button = event.target.closest?.("[data-sign-out]");
     if (!button) {
       return;
     }
     event.preventDefault();
-    signOut();
+    window.Aries?.signOut?.();
   });
-
   /* Root dropdowns use delegation so the shared nav renderer can replace them. */
   const canHover = window.matchMedia("(hover: hover) and (pointer: fine)");
-
   const setDropdownOpen = (dropdown, open) => {
     dropdown.classList.toggle("open", open);
     dropdown.querySelector(".nav-dropdown-trigger")?.setAttribute("aria-expanded", String(open));
   };
-
   const closeDropdowns = (except = null) => {
     document.querySelectorAll("[data-nav-dropdown]").forEach((dropdown) => {
       if (dropdown !== except) {
@@ -248,7 +226,6 @@
       }
     });
   };
-
   document.addEventListener("click", (event) => {
     const trigger = event.target.closest?.(".nav-dropdown-trigger");
     if (trigger && trigger.tagName === "BUTTON") {
@@ -262,22 +239,18 @@
       setDropdownOpen(dropdown, !wasOpen);
       return;
     }
-
     if (event.target.closest?.(".nav-account-trigger")) {
       closeDropdowns();
       return;
     }
-
     if (event.target.closest?.(".nav-dropdown-menu a")) {
       closeDropdowns();
       return;
     }
-
     if (!event.target.closest?.("[data-nav-dropdown]")) {
       closeDropdowns();
     }
   });
-
   document.addEventListener("keydown", (event) => {
     if (event.key !== "Escape") {
       return;
@@ -292,7 +265,6 @@
       openDropdown.querySelector(".nav-dropdown-trigger")?.focus();
     }
   });
-
   document.addEventListener("focusin", (event) => {
     if (!event.target.matches?.(":focus-visible")) {
       return;
@@ -305,7 +277,6 @@
     closeDropdowns(dropdown);
     setDropdownOpen(dropdown, true);
   });
-
   document.addEventListener("focusout", () => {
     requestAnimationFrame(() => {
       if (!document.activeElement?.closest?.("[data-nav-dropdown]")) {
@@ -313,7 +284,6 @@
       }
     });
   });
-
   if (canHover.matches) {
     document.addEventListener("pointerover", (event) => {
       const dropdown = event.target.closest?.("[data-nav-dropdown]");
@@ -323,7 +293,6 @@
       closeDropdowns(dropdown);
       setDropdownOpen(dropdown, true);
     });
-
     document.addEventListener("pointerout", (event) => {
       const dropdown = event.target.closest?.("[data-nav-dropdown]");
       if (!dropdown) {
@@ -335,7 +304,6 @@
       setDropdownOpen(dropdown, false);
     });
   }
-
   /* ------------------------[Shared account sidebar]------------------------ */
   const ACCOUNT_NAV = [
     {label: "Overview", file: "dashboard.html"},
@@ -343,10 +311,8 @@
     {label: "Desk Room", file: "desk.html"},
     {label: "Settings", file: "settings.html"}
   ];
-
   let accountOverlay = null;
   let accountDrawerReturnFocus = null;
-
   /**
    * Account pages share one navigation model. The renderer only needs the
    * current file, so it adds no authentication check of its own; session.js
@@ -357,12 +323,10 @@
     if (!side) {
       return;
     }
-
     const links = ACCOUNT_NAV.map((item) => {
       const active = item.file === activeFile;
       return `<a class="dash-nav-link${active ? " active" : ""}" href="${item.file}"${active ? ' aria-current="page"' : ""}>${escapeHtml(item.label)}</a>`;
     }).join("");
-
     side.innerHTML = `
       <div class="mark">ARIES</div>
       <nav class="dash-nav account-nav" aria-label="Account navigation">
@@ -371,11 +335,9 @@
       <button class="dash-side-close" type="button" aria-label="Close account navigation">×</button>
     `;
   }
-
   function isAccountDrawerOpen() {
     return Boolean(document.querySelector(".account-drawer-toggle.open"));
   }
-
   function closeAccountDrawer(restoreFocus = false) {
     const toggle = document.querySelector(".account-drawer-toggle");
     const side = document.getElementById("account-side");
@@ -384,20 +346,17 @@
     side?.classList.remove("open");
     accountOverlay?.classList.remove("open");
     setScrollLock("account-nav", false);
-
     if (restoreFocus && isCompactViewport() && accountDrawerReturnFocus?.isConnected) {
       accountDrawerReturnFocus.focus();
     }
     accountDrawerReturnFocus = null;
   }
-
   function openAccountDrawer() {
     const toggle = document.querySelector(".account-drawer-toggle");
     const side = document.getElementById("account-side");
     if (!toggle || !side) {
       return;
     }
-
     accountDrawerReturnFocus = document.activeElement;
     if (!accountOverlay) {
       accountOverlay = document.createElement("div");
@@ -405,7 +364,6 @@
       accountOverlay.addEventListener("click", () => closeAccountDrawer(true));
       document.body.appendChild(accountOverlay);
     }
-
     toggle.classList.add("open");
     toggle.setAttribute("aria-expanded", "true");
     side.classList.add("open");
@@ -413,7 +371,6 @@
     setScrollLock("account-nav", true);
     requestAnimationFrame(() => side.querySelector("a, button")?.focus());
   }
-
   /* Delegated so re-rendering the sidebar never duplicates handlers. */
   document.addEventListener("click", (event) => {
     if (event.target.closest?.(".account-drawer-toggle")) {
@@ -428,19 +385,16 @@
       closeAccountDrawer();
     }
   });
-
   document.addEventListener("keydown", (event) => {
     const side = document.getElementById("account-side");
     if (!isAccountDrawerOpen() || !side) {
       return;
     }
-
     if (event.key === "Escape") {
       event.preventDefault();
       closeAccountDrawer(true);
       return;
     }
-
     if (event.key !== "Tab") {
       return;
     }
@@ -453,7 +407,6 @@
     const first = focusables[0];
     const last = focusables[focusables.length - 1];
     const focusOutside = !side.contains(document.activeElement);
-
     if (event.shiftKey && (document.activeElement === first || focusOutside)) {
       event.preventDefault();
       last.focus();
@@ -462,15 +415,14 @@
       first.focus();
     }
   });
-
   window.addEventListener("resize", () => {
     if (!isCompactViewport() && isAccountDrawerOpen()) {
       closeAccountDrawer();
     }
   });
-
   window.AriesNavigation = {
     renderSiteNav,
     renderAccountSidebar
   };
 })();
+//# sourceMappingURL=navigation.js.map
