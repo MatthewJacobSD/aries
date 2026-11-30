@@ -563,18 +563,10 @@ h2.display {
 .section {
   padding: 6.5rem 7vw;
   border-top: 1px solid var(--line);
-  text-align: center;
 }
 .section .kicker,
 .section h2,
 .section .intro {
-  margin-inline: auto;
-  text-align: center;
-}
-/* Keep grid contents readable; cards handle their own alignment */
-.section .grid-2,
-.section .grid-3,
-.section .grid-4 {
   text-align: left;
 }
 .section.alt {
@@ -618,7 +610,7 @@ h2.display {
   background: linear-gradient(145deg, var(--panel), #12110f);
   border: 1px solid var(--line);
   padding: 1.4rem 1.35rem 1.5rem;
-  text-align: center;
+  text-align: left;
   transition:
     transform 0.5s var(--spring),
     border-color 0.25s var(--ease),
@@ -627,7 +619,7 @@ h2.display {
 .card h3,
 .card p,
 .card .tag {
-  text-align: center;
+  text-align: left;
 }
 .card:hover {
   transform: translateY(-5px);
@@ -1149,7 +1141,7 @@ h2.display {
   padding: 0.9rem;
   background: linear-gradient(145deg, #171614, #13120f);
   min-width: 0;
-  text-align: center;
+  text-align: left;
 }
 .metric span {
   display: block;
