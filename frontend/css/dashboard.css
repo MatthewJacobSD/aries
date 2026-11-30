@@ -2064,6 +2064,246 @@ body.app[data-desk="demo"] .empty-state {
   }
 }
 
+/**------------------------[Automation]--------------------**/
+
+.automation-pane [hidden] {
+  display: none !important;
+}
+
+.automation-intro {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1.25rem;
+  padding-bottom: var(--space-md);
+  border-bottom: 1px solid var(--line);
+}
+
+.automation-intro > div:first-child {
+  min-width: 0;
+}
+
+.automation-intro h2 {
+  margin: 0.15rem 0 0.5rem;
+  font-family: "Cormorant Garamond", serif;
+  font-size: clamp(1.5rem, 2.6vw, 2.2rem);
+  font-weight: 500;
+  line-height: 1.1;
+  overflow-wrap: anywhere;
+}
+
+.automation-intro .subhead {
+  margin-bottom: 0;
+}
+
+.automation-updated {
+  flex-shrink: 0;
+  color: var(--muted);
+  font-size: 0.66rem;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+}
+
+.automation-empty {
+  margin-top: 1rem;
+}
+
+.automation-empty-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.automation-empty-actions .cta {
+  margin-top: 0;
+}
+
+.automation-filled {
+  display: grid;
+  gap: 1.4rem;
+  min-width: 0;
+  margin-top: 1.15rem;
+}
+
+.automation-section,
+.automation-card {
+  min-width: 0;
+}
+
+.automation-section-head,
+.automation-card-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 0.75rem;
+}
+
+.automation-section-head > div,
+.automation-card-head > div {
+  min-width: 0;
+}
+
+.automation-section-head .kicker,
+.automation-card-head .kicker {
+  margin-bottom: 0.15rem;
+}
+
+.automation-section-head h3,
+.automation-card-head h3 {
+  margin: 0;
+  font-family: "Cormorant Garamond", serif;
+  font-size: 1.2rem;
+  font-weight: 500;
+}
+
+.automation-scope,
+.automation-count {
+  flex-shrink: 0;
+  color: var(--muted);
+  font-size: 0.66rem;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+}
+
+.automation-metrics {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin-bottom: 0;
+}
+
+.automation-metrics .metric > strong {
+  font-size: clamp(1.3rem, 2vw, 1.85rem);
+}
+
+.automation-note {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  padding: 0.9rem 1rem;
+  border: 1px solid var(--line);
+  border-left: 2px solid var(--gold-line);
+  background: var(--panel-soft);
+}
+
+.automation-note-icon {
+  display: inline-flex;
+  flex: 0 0 1.5rem;
+  align-items: center;
+  justify-content: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  border: 1px solid var(--gold-line);
+  border-radius: 50%;
+  color: var(--gold);
+  font-family: "Cormorant Garamond", serif;
+  font-size: 0.95rem;
+  line-height: 1;
+}
+
+.automation-note h3 {
+  margin: 0 0 0.25rem;
+  font-family: "Cormorant Garamond", serif;
+  font-size: 1rem;
+  font-weight: 500;
+}
+
+.automation-note p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.8rem;
+  line-height: 1.55;
+}
+
+.automation-card {
+  display: grid;
+  gap: 0.75rem;
+  padding: 1rem;
+  border: 1px solid var(--line);
+  background: var(--panel);
+}
+
+.automation-toolbar {
+  margin-bottom: 0;
+}
+
+.automation-card .no-results,
+.automation-card .list-pager {
+  margin-top: 0;
+}
+
+.app-shell .table-wrap table.ledger.automation-ledger {
+  min-width: 52rem;
+}
+
+.automation-ledger th,
+.automation-ledger td {
+  vertical-align: top;
+}
+
+.automation-ledger td a {
+  color: var(--cream);
+  text-decoration: none;
+}
+
+.automation-ledger td a:hover,
+.automation-ledger td a:focus-visible {
+  color: var(--gold);
+}
+
+.automation-row-note {
+  display: block;
+  margin-top: 0.15rem;
+  color: var(--muted);
+  font-size: 0.68rem;
+  overflow-wrap: anywhere;
+}
+
+.automation-type {
+  font-size: 0.74rem;
+  overflow-wrap: anywhere;
+}
+
+.automation-schedule {
+  color: var(--muted);
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.7rem;
+  overflow-wrap: anywhere;
+}
+
+.automation-ref {
+  color: var(--muted);
+  font-size: 0.7rem;
+  overflow-wrap: anywhere;
+}
+
+.automation-ledger .badge {
+  white-space: nowrap;
+}
+
+@media (max-width: 800px) {
+  .automation-intro {
+    flex-direction: column;
+  }
+}
+
+@media (max-width: 560px) {
+  .automation-metrics {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .automation-section-head,
+  .automation-card-head {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 0.4rem;
+  }
+}
+
+@media (max-width: 380px) {
+  .automation-metrics {
+    grid-template-columns: 1fr;
+  }
+}
+
 /**------------------------[Dashboard chat]--------------------**/
 
 .app-shell .dash-chat {

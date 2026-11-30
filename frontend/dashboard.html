@@ -687,11 +687,80 @@
             </div>
           </div>
 
-          <div class="pane" id="pane-automation">
-            <p class="subhead">Scheduled and device-run work</p>
-            <div class="empty-state">
-              <h3>Automation list coming soon</h3>
-              <p>Individual job records are available from their detail pages. A workspace list is not available yet.</p>
+          <div class="pane automation-pane" id="pane-automation">
+            <div class="automation-intro">
+              <div>
+                <p class="kicker">Automation</p>
+                <h2 id="automation-heading">Automation jobs</h2>
+                <p class="subhead">Scheduled and device-run work recorded for this workspace.</p>
+              </div>
+              <span class="automation-updated" id="automation-updated"></span>
+            </div>
+
+            <div class="empty-state automation-empty" id="automation-empty">
+              <div class="empty-state-icon">
+                <svg viewBox="0 0 24 24">
+                  <path d="M13 2 4 14h7l-1 8 9-12h-7l1-8z" />
+                </svg>
+              </div>
+              <h3>No automation jobs yet</h3>
+              <p>Jobs will appear here once they are scheduled from a creator or device.</p>
+              <div class="automation-empty-actions">
+                <a class="cta" href="#overview" data-overview-link="overview">Back to overview</a>
+              </div>
+            </div>
+
+            <div class="automation-filled" id="automation-filled" style="display: none">
+              <section class="automation-section" aria-labelledby="automation-snapshot-title">
+                <div class="automation-section-head">
+                  <div>
+                    <p class="kicker">At a glance</p>
+                    <h3 id="automation-snapshot-title">Job snapshot</h3>
+                  </div>
+                  <span class="automation-scope" id="automation-scope"></span>
+                </div>
+                <div class="metrics automation-metrics" id="automation-metrics"></div>
+              </section>
+
+              <section class="automation-note" aria-labelledby="automation-note-title">
+                <span class="automation-note-icon" aria-hidden="true">i</span>
+                <div>
+                  <h3 id="automation-note-title">How this queue view is built</h3>
+                  <p id="automation-note-text"></p>
+                </div>
+              </section>
+
+              <section class="automation-card" aria-labelledby="automation-list-title">
+                <div class="automation-card-head">
+                  <div>
+                    <p class="kicker">Queue</p>
+                    <h3 id="automation-list-title">All jobs</h3>
+                  </div>
+                  <span class="automation-count" id="automation-count"></span>
+                </div>
+                <div class="list-toolbar automation-toolbar" data-list="automation">
+                  <label><span>Search</span><input type="search" data-control="search" placeholder="Name, type, schedule" aria-label="Search automation jobs" /></label>
+                  <label><span>Status</span><select data-control="status" aria-label="Filter automation jobs by status"><option value="">All statuses</option><option value="pending">Pending</option><option value="running">Running</option><option value="paused">Paused</option></select></label>
+                  <label><span>Sort</span><select data-control="sort" aria-label="Sort automation jobs"><option value="-created_at">Newest</option><option value="created_at">Oldest</option><option value="name">Name A–Z</option><option value="-name">Name Z–A</option><option value="type">Type A–Z</option><option value="status">Status</option></select></label>
+                </div>
+                <div class="no-results" id="automation-no-results" hidden>No results found. Try a different search or filter.</div>
+                <div class="table-wrap" tabindex="0" role="region" aria-label="Automation jobs">
+                  <table class="ledger automation-ledger">
+                    <thead>
+                      <tr>
+                        <th>Job</th>
+                        <th>Type</th>
+                        <th>Schedule</th>
+                        <th>Status</th>
+                        <th>Creator</th>
+                        <th>Device</th>
+                      </tr>
+                    </thead>
+                    <tbody id="automation-list"></tbody>
+                  </table>
+                </div>
+                <div class="list-pager" data-pager="automation" hidden><span data-role="summary" aria-live="polite"></span><div class="pager-actions"><button type="button" data-role="prev">Previous</button><button type="button" data-role="next">Next</button></div></div>
+              </section>
             </div>
           </div>
 

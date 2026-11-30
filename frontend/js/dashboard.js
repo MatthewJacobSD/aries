@@ -1201,6 +1201,129 @@
       },
     });
 
+    let automationSnapshotSeq = 0;
+    const loadAutomationSnapshot = async (data, items, state) => {
+      const metrics = document.getElementById("automation-metrics");
+      if (!metrics) {return;}
+      const seq = ++automationSnapshotSeq;
+
+      const total = Number(data?.total ?? items.length) || 0;
+      const statusFiltered = Boolean(state.filters.status);
+      const isFilter = ([key, value]) =>
+        value && key !== "status" && key !== "sort";
+      const hasFilters = statusFiltered ||
+        Object.entries(state.preset).some(isFilter) ||
+        Object.entries(state.filters).some(isFilter);
+
+      const countQuery = () => {
+        const params = new URLSearchParams();
+        params.set("page", "1");
+        params.set("limit", "1");
+        Object.entries({ ...state.preset, ...state.filters }).forEach(([key, value]) => {
+          if (isFilter([key, value])) {params.set(key, value);}
+        });
+        return params.toString();
+      };
+
+      const countNote = (value, fromPage) => {
+        if (value === null) {return "Loading…";}
+        if (fromPage) {return "Current page";}
+        if (statusFiltered) {return "Across all jobs";}
+        return total ? `${Math.round((value / total) * 100)}% of total` : "No jobs";
+      };
+
+      const render = (runningValue, pausedValue, fromPage) => {
+        const updated = document.getElementById("automation-updated");
+        if (updated) {
+          updated.textContent = `Updated ${new Date().toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit" })}`;
+        }
+        metrics.innerHTML = `
+          <div class="metric">
+            <span>${hasFilters ? "Matching jobs" : "Total jobs"}</span>
+            <strong>${formatNum(total)}</strong>
+            <small>${hasFilters ? "Current filters" : "Current scope"}</small>
+          </div>
+          <div class="metric">
+            <span>Running</span>
+            <strong>${runningValue === null ? "—" : formatNum(runningValue)}</strong>
+            <small>${countNote(runningValue, fromPage)}</small>
+          </div>
+          <div class="metric">
+            <span>Paused</span>
+            <strong>${pausedValue === null ? "—" : formatNum(pausedValue)}</strong>
+            <small>${countNote(pausedValue, fromPage)}</small>
+          </div>`;
+
+        const scope = document.getElementById("automation-scope");
+        if (scope) {scope.textContent = hasFilters ? "Filtered view" : "Current scope";}
+        const count = document.getElementById("automation-count");
+        if (count) {
+          count.textContent = total
+            ? `${formatNum(items.length)} shown${total > items.length ? ` of ${formatNum(total)}` : ""}`
+            : "0 shown";
+        }
+        const note = document.getElementById("automation-note-text");
+        if (note) {
+          note.textContent = fromPage === null
+            ? `Counts come from the automation job records${hasFilters ? " and reflect the current filters" : ""}. Loading full status totals… Type, schedule, creator, and device come from each job record; IDs are shortened.`
+            : fromPage
+              ? "Counts come from the automation job records currently loaded. Full status totals were unavailable, so running and paused numbers reflect this page only. Type, schedule, creator, and device come from each job record; IDs are shortened."
+              : `Counts come from the automation job records${hasFilters ? " and reflect the current filters" : ""}. ${statusFiltered ? "Running and paused totals ignore the status filter so they stay comparable; other statuses remain in the total." : "Other statuses remain in the total."} Type, schedule, creator, and device come from each job record; IDs are shortened.`;
+        }
+      };
+
+      render(null, null, null);
+
+      let runningTotal = null;
+      let pausedTotal = null;
+      try {
+        const [runningData, pausedData] = await Promise.all([
+          api(`/api/automation/jobs?${countQuery()}&status=running`),
+          api(`/api/automation/jobs?${countQuery()}&status=paused`),
+        ]);
+        if (seq !== automationSnapshotSeq) {return;}
+        if (runningData && typeof runningData.total === "number") {runningTotal = runningData.total;}
+        if (pausedData && typeof pausedData.total === "number") {pausedTotal = pausedData.total;}
+      } catch (_) {
+        if (seq !== automationSnapshotSeq) {return;}
+        // Fall back to the loaded page below if count lookups are unavailable.
+      }
+
+      const fromPage = runningTotal === null || pausedTotal === null;
+      const runningCount = fromPage ? items.filter((j) => j.status === "running").length : runningTotal;
+      const pausedCount = fromPage ? items.filter((j) => j.status === "paused").length : pausedTotal;
+      render(runningCount, pausedCount, fromPage);
+    };
+
+    const automationList = createListController({
+      name: "automation",
+      endpoint: "/api/automation/jobs",
+      listId: "automation-list",
+      onLoad: (data, items, state) => {
+        loadAutomationSnapshot(data, items, state).catch(() => {});
+      },
+      render: (items) => {
+        const list = document.getElementById("automation-list");
+        if (!list) {return;}
+        list.innerHTML = items
+          .map((j) => {
+            const schedule = j.schedule ? String(j.schedule) : "";
+            return `<tr>
+              <td>
+                <a href="job-detail.html?id=${encodeURIComponent(j.id || "")}">${escapeHtml(j.name || "—")}</a>
+                <span class="automation-row-note mono">${escapeHtml(shortId(j.id))}</span>
+              </td>
+              <td><span class="automation-type">${humanLabel(j.type)}</span></td>
+              <td><span class="automation-schedule">${schedule ? escapeHtml(schedule) : "—"}</span></td>
+              <td>${statusBadge(j.status)}</td>
+              <td><span class="automation-ref mono">${escapeHtml(shortId(j.creator_id))}</span></td>
+              <td><span class="automation-ref mono">${escapeHtml(shortId(j.device_id))}</span></td>
+            </tr>`;
+          })
+          .join("");
+      },
+    });
+
     const integrationsList = createListController({
       name: "integrations",
       endpoint: "/api/integrations",
@@ -1235,8 +1358,7 @@
         tasks: tasksList.refresh,
         clients: clientsList.refresh,
         devices: devicesList.refresh,
-        // Automation has no list endpoint exposed in this view yet.
-        automation: async () => {},
+        automation: automationList.refresh,
         integrations: integrationsList.refresh,
         settings: loadSettings,
       };
