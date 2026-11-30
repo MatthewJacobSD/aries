@@ -6,7 +6,7 @@
     <title>About — Aries</title>
     <meta
       name="description"
-      content="Learn about Aries — the operating workspace for creator agencies. Built to connect creators, campaigns, tasks, clients, and revenue."
+      content="Learn why Aries exists, how the workspace is organised, and which technologies power the platform for creator agencies."
     />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -14,11 +14,14 @@
       href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"
       rel="stylesheet"
     />
+    <link rel="preload" as="image" href="images/office.jpg" />
     <link rel="stylesheet" href="css/aries.css" />
+    <link rel="stylesheet" href="css/about.css" />
   </head>
 
-  <body>
-    <a href="#main" class="skip-to-content" style="position:absolute;left:-9999px;top:0;z-index:9999;padding:0.5rem 1rem;background:#d6b36a;color:#0c0b09;font-size:0.78rem;font-weight:600;text-decoration:none;" onfocus="this.style.left='0'" onblur="this.style.left='-9999px'">Skip to content</a>
+  <body class="about-page">
+    <a href="#main" class="about-skip">Skip to content</a>
+
     <header class="site">
       <a class="logo" href="index.html">Aries</a>
 
@@ -30,267 +33,277 @@
       </nav>
     </header>
 
-    <section class="hero" id="main">
-      <img src="images/office.jpg" alt="Modern agency office workspace" />
+    <main id="main">
+      <section class="hero about-hero" aria-labelledby="about-title">
+        <img src="images/office.jpg" alt="A calm, modern agency workspace" fetchpriority="high" />
 
-      <div class="hero-copy">
-        <p class="eyebrow">About the project</p>
-
-        <h1>ARIES</h1>
-
-        <p class="lede">
-          The operating workspace for modern creator agencies. Built to connect creators,
-          campaigns, tasks, clients, and revenue so your team can see what is happening and act
-          on what comes next.
-        </p>
-      </div>
-    </section>
-
-    <div class="hero-bridge" id="heroBridge">
-      <div class="glow"></div>
-      <div class="line"></div>
-      <span class="label"> Purpose · Vision · Stack </span>
-    </div>
-
-    <section class="section" id="purpose">
-      <p class="kicker">Why Aries exists</p>
-
-      <h2>Creator agencies deserve better tools.</h2>
-
-      <p class="intro">
-        Most creator agencies run on a patchwork of spreadsheets, chat messages, and memory.
-        Important context lives in private inboxes. Financial records need reconstruction. New
-        team members spend weeks learning what one person already knows. Aries gives the agency a
-        single operational layer where the work, the people, and the money stay connected.
-      </p>
-
-      <div class="grid-2">
-        <article class="card reveal">
-          <span class="tag">Problem</span>
-
-          <h3>Fragmented operations</h3>
-
-          <p>
-            Campaigns live in one tool. Tasks live in another. Revenue lives in a spreadsheet. The
-            relationships between them exist only in someone's head.
+        <div class="hero-copy about-hero-copy">
+          <p class="eyebrow">About Aries</p>
+          <h1 id="about-title">Built for the work behind <em>the work.</em></h1>
+          <p class="lede">
+            Aries is an operating workspace for creator agencies. It brings the people,
+            campaigns, tasks, client relationships, and money into one place so the whole picture
+            stays understandable as the agency grows.
           </p>
-        </article>
 
-        <article class="card reveal" data-delay="80">
-          <span class="tag">Solution</span>
+          <div class="cta-row">
+            <a class="cta solid primary-action" href="index.html#platform"> Explore the platform </a>
+            <a class="cta" href="#stack"> See the stack </a>
+          </div>
 
-          <h3>Connected workspace</h3>
+          <p class="about-hero-note">Purpose · Approach · Stack · Direction</p>
+        </div>
 
-          <p>
-            Aries keeps creators, campaigns, tasks, clients, and revenue in one place. When
-            something changes in one area, the related records stay aware.
-          </p>
-        </article>
-      </div>
-    </section>
+        <div class="about-hero-index" aria-hidden="true">
+          <span>01 / Purpose</span>
+          <span>02 / Approach</span>
+          <span>03 / Stack</span>
+          <span>04 / Direction</span>
+        </div>
+      </section>
 
-    <section class="section alt" id="vision">
-      <p class="kicker">The vision</p>
-
-      <h2>From onboarding to payout, the work stays connected.</h2>
-
-      <p class="intro">
-        Aries is not another tool your team has to remember to update. The platform is built
-        around the relationships between the work your agency already does. Every record knows
-        what it belongs to, who owns it, and what still needs attention.
-      </p>
-
-      <div class="grid-3">
-        <article class="card reveal">
-          <span class="tag">Creators</span>
-
-          <h3>Know who you work with</h3>
-
-          <p>
-            Keep creator profiles, active work, campaign history, tasks, and relevant financial
-            records connected to the relationship they belong to.
-          </p>
-        </article>
-
-        <article class="card reveal" data-delay="80">
-          <span class="tag">Campaigns</span>
-
-          <h3>Know what is being delivered</h3>
-
-          <p>
-            Turn briefs into structured work with deliverables, owners, deadlines, approvals, and
-            campaign activity kept together.
-          </p>
-        </article>
-
-        <article class="card reveal" data-delay="160">
-          <span class="tag">Revenue</span>
-
-          <h3>Follow the money</h3>
-
-          <p>
-            Connect revenue, fees, adjustments, shares, and payouts to the creator or campaign
-            they came from so financial activity can be reviewed instead of reconstructed.
-          </p>
-        </article>
-      </div>
-    </section>
-
-    <section class="section" id="stack">
-      <p class="kicker">Technology</p>
-
-      <h2>Built with modern, proven tools.</h2>
-
-      <p class="intro">
-        Aries uses a carefully chosen stack that balances developer experience, performance, and
-        reliability. Every technology serves a purpose.
-      </p>
-
-      <div class="grid-3">
-        <article class="card reveal">
-          <span class="tag">Frontend</span>
-
-          <h3>HTML, CSS, JavaScript</h3>
-
-          <p>
-            A clean, accessible interface built with semantic HTML, a custom CSS design system,
-            and vanilla JavaScript. No framework overhead — just fast, maintainable code.
-          </p>
-        </article>
-
-        <article class="card reveal" data-delay="80">
-          <span class="tag">Backend</span>
-
-          <h3>Python, FastAPI</h3>
-
-          <p>
-            An async Python backend using FastAPI for high-performance API endpoints, WebSocket
-            connections, and background task processing.
-          </p>
-        </article>
-
-        <article class="card reveal" data-delay="160">
-          <span class="tag">Data</span>
-
-          <h3>PostgreSQL, Redis</h3>
-
-          <p>
-            PostgreSQL for reliable, relational data storage. Redis for real-time state, caching,
-            and job queues. Battle-tested, scalable, and well-understood.
-          </p>
-        </article>
+      <div class="hero-bridge about-bridge" id="heroBridge">
+        <div class="glow"></div>
+        <div class="line"></div>
+        <span class="label">One agency · One operational layer</span>
       </div>
 
-      <div class="grid-3" style="margin-top: 1rem">
-        <article class="card reveal">
-          <span class="tag">Auth</span>
+      <section class="section about-section" id="purpose" aria-labelledby="purpose-title">
+        <div class="about-wrap">
+          <header class="about-section-head reveal">
+            <p class="kicker">Why Aries exists</p>
+            <h2 id="purpose-title">The problem is not a lack of tools. It is too many disconnected ones.</h2>
+            <p class="intro">
+              Creator agencies move quickly. Context gets split across spreadsheets, chat threads,
+              inboxes, and individual memory. Aries gives that context a shared home so work can be
+              reviewed instead of reconstructed.
+            </p>
+          </header>
 
-          <h3>JWT Authentication</h3>
+          <div class="about-story">
+            <figure class="about-story-visual reveal" data-delay="60">
+              <img src="images/ledger.jpg" alt="Ledger and financial records on a desk" loading="lazy" />
+              <figcaption>Signal over scattered records</figcaption>
+            </figure>
 
-          <p>
-            Stateless token-based authentication that works across the dashboard, API, and mobile
-            agents. Role-based access control for different workspace members.
-          </p>
-        </article>
+            <div class="about-contrast">
+              <article class="about-contrast-card reveal">
+                <span class="about-card-label">Without a shared layer</span>
+                <h3>Context lives in pieces</h3>
+                <ul>
+                  <li>Campaign status is spread across conversations.</li>
+                  <li>Ownership is implied rather than assigned.</li>
+                  <li>Financial activity has to be pieced together later.</li>
+                  <li>Client visibility depends on who forwards what.</li>
+                </ul>
+              </article>
 
-        <article class="card reveal" data-delay="80">
-          <span class="tag">Payments</span>
+              <article class="about-contrast-card about-contrast-card--gold reveal" data-delay="80">
+                <span class="about-card-label">With Aries</span>
+                <h3>Records stay connected</h3>
+                <ul>
+                  <li>Work, people, and money share the same operational view.</li>
+                  <li>Every task and campaign has a clear owner.</li>
+                  <li>Activity stays with the record it affected.</li>
+                  <li>Access follows responsibility, not convenience.</li>
+                </ul>
+              </article>
+            </div>
+          </div>
+        </div>
+      </section>
 
-          <h3>Stripe Integration</h3>
+      <section class="section about-section about-vision" id="vision" aria-labelledby="vision-title">
+        <div class="about-wrap">
+          <header class="about-section-head reveal">
+            <p class="kicker">The approach</p>
+            <h2 id="vision-title">Organised around relationships, not folders.</h2>
+            <p class="intro">
+              Aries starts with the records an agency already understands — creators, campaigns,
+              tasks, clients, and revenue — and keeps the relationships between them visible.
+            </p>
+          </header>
 
-          <p>
-            Creator payouts, invoice generation, and financial reconciliation through Stripe's
-            proven payment infrastructure.
-          </p>
-        </article>
+          <div class="about-principle-grid">
+            <article class="about-principle reveal">
+              <span class="about-principle-num" aria-hidden="true">01</span>
+              <span class="about-card-tag">Creators</span>
+              <h3>Start with the relationship</h3>
+              <p>Profiles, platform connections, active work, campaign history, and relevant financial records stay tied to the creator they belong to.</p>
+            </article>
 
-        <article class="card reveal" data-delay="160">
-          <span class="tag">Infrastructure</span>
+            <article class="about-principle reveal" data-delay="60">
+              <span class="about-principle-num" aria-hidden="true">02</span>
+              <span class="about-card-tag">Campaigns</span>
+              <h3>Give the work a shape</h3>
+              <p>Turn a brief into deliverables, owners, deadlines, approvals, and a history of activity that can be followed from start to finish.</p>
+            </article>
 
-          <h3>Docker, Containerization</h3>
+            <article class="about-principle reveal" data-delay="120">
+              <span class="about-principle-num" aria-hidden="true">03</span>
+              <span class="about-card-tag">Revenue</span>
+              <h3>Keep the money traceable</h3>
+              <p>Connect intake, fees, adjustments, shares, and payouts to the creator or campaign they came from, so the ledger has context.</p>
+            </article>
 
-          <p>
-            Consistent development environments with Docker Compose. One command to start the
-            full stack — database, cache, and API server.
-          </p>
-        </article>
-      </div>
-    </section>
+            <article class="about-principle reveal" data-delay="180">
+              <span class="about-principle-num" aria-hidden="true">04</span>
+              <span class="about-card-tag">Clients</span>
+              <h3>Share the right view</h3>
+              <p>Keep briefs, files, approvals, requests, and campaign communication together without exposing the wider internal operation.</p>
+            </article>
+          </div>
+        </div>
+      </section>
 
-    <section class="section alt" id="future">
-      <p class="kicker">What is next</p>
+      <section class="section about-section" id="stack" aria-labelledby="stack-title">
+        <div class="about-wrap">
+          <header class="about-section-head reveal">
+            <p class="kicker">Technology</p>
+            <h2 id="stack-title">A deliberate stack for an operational product.</h2>
+            <p class="intro">
+              Aries uses straightforward, proven tools. Each part has a job: serve a fast interface,
+              keep relational records reliable, support live state, and make local development
+              repeatable.
+            </p>
+          </header>
 
-      <h2>The roadmap ahead.</h2>
+          <div class="about-stack-grid">
+            <article class="about-stack-card reveal">
+              <span class="about-card-label">Frontend</span>
+              <h3>HTML, CSS, JavaScript</h3>
+              <p>A semantic interface with a custom CSS design system and vanilla JavaScript — maintainable without framework overhead.</p>
+            </article>
 
-      <p class="intro">
-        Aries is actively evolving. Here is what is planned for the platform.
-      </p>
+            <article class="about-stack-card reveal" data-delay="50">
+              <span class="about-card-label">Backend</span>
+              <h3>Python, FastAPI</h3>
+              <p>An async Python API for application endpoints, WebSocket events, and background work.</p>
+            </article>
 
-      <div class="grid-2">
-        <article class="card reveal">
-          <span class="tag">Phone Farm</span>
+            <article class="about-stack-card reveal" data-delay="100">
+              <span class="about-card-label">Data</span>
+              <h3>PostgreSQL, Redis</h3>
+              <p>PostgreSQL holds relational records. Redis supports caching, queues, and real-time state.</p>
+            </article>
 
-          <h3>Device management</h3>
+            <article class="about-stack-card reveal">
+              <span class="about-card-label">Access</span>
+              <h3>JWT, role awareness</h3>
+              <p>Token-based sessions with admin, creator, and buyer views that reflect each person's responsibility.</p>
+            </article>
 
-          <p>
-            Remotely control and monitor multiple devices from a central dashboard. Manage
-            content distribution across platforms at scale.
-          </p>
-        </article>
+            <article class="about-stack-card reveal" data-delay="50">
+              <span class="about-card-label">Payments</span>
+              <h3>Revenue records, Stripe placeholder</h3>
+              <p>Income, fees, adjustments, and payouts are modelled in-product. Stripe is represented as an integration placeholder.</p>
+            </article>
 
-        <article class="card reveal" data-delay="80">
-          <span class="tag">Automation</span>
+            <article class="about-stack-card reveal" data-delay="100">
+              <span class="about-card-label">Workflow</span>
+              <h3>Docker Compose</h3>
+              <p>A consistent local setup for the API, database, and cache so the stack can be started as one environment.</p>
+            </article>
+          </div>
+        </div>
+      </section>
 
-          <h3>Content automation</h3>
+      <section class="section about-section about-direction" id="future" aria-labelledby="future-title">
+        <div class="about-wrap">
+          <header class="about-section-head reveal">
+            <p class="kicker">Where it is heading</p>
+            <h2 id="future-title">Closer to the work, with less to reconstruct.</h2>
+            <p class="intro">
+              Aries is evolving around the same idea: keep operational context connected to the
+              records it belongs to. These are the directions the platform is built to support.
+            </p>
+          </header>
 
-          <p>
-            AI-powered content scheduling and distribution. Automate repetitive tasks while
-            keeping human oversight on creative decisions.
-          </p>
-        </article>
+          <div class="about-direction-grid">
+            <article class="about-direction-card reveal">
+              <span class="about-card-label">Device operations</span>
+              <h3>Monitor the fleet</h3>
+              <p>Registration, status, logs, and remote-control context for devices that support content work.</p>
+              <span class="about-direction-status">In the workspace</span>
+            </article>
 
-        <article class="card reveal">
-          <span class="tag">Integrations</span>
+            <article class="about-direction-card reveal" data-delay="60">
+              <span class="about-card-label">Automation</span>
+              <h3>Run the routine</h3>
+              <p>Scheduled jobs, execution logs, and operational state without losing the history of what ran.</p>
+              <span class="about-direction-status">In the workspace</span>
+            </article>
 
-          <h3>Platform connectors</h3>
+            <article class="about-direction-card reveal" data-delay="120">
+              <span class="about-card-label">Integrations</span>
+              <h3>Connect the edges</h3>
+              <p>Connection records for services like Fanvue, Telegram, and Stripe, with credential values kept out of view.</p>
+              <span class="about-direction-status">Placeholder integration model</span>
+            </article>
 
-          <p>
-            Direct integration with Fanvue, Telegram, and other creator platforms. Real-time
-            revenue sync and campaign management.
-          </p>
-        </article>
+            <article class="about-direction-card reveal" data-delay="180">
+              <span class="about-card-label">Live updates</span>
+              <h3>See changes as they happen</h3>
+              <p>WebSocket-driven updates across the dashboard so teams are not working from a stale view.</p>
+              <span class="about-direction-status">In the workspace</span>
+            </article>
+          </div>
+        </div>
+      </section>
 
-        <article class="card reveal" data-delay="80">
-          <span class="tag">Real-time</span>
+      <section class="section about-section about-people" id="team" aria-labelledby="people-title">
+        <div class="about-wrap">
+          <header class="about-section-head reveal">
+            <p class="kicker">Built around people</p>
+            <h2 id="people-title">A workspace for every part of the operation.</h2>
+            <p class="intro">
+              The platform is shaped around the roles that keep an agency moving — from the people
+              running it to the creators delivering work and the clients reviewing it.
+            </p>
+          </header>
 
-          <h3>Live collaboration</h3>
+          <div class="about-people-grid">
+            <article class="about-people-card reveal">
+              <span class="about-role-label">Admin</span>
+              <h3>Oversee the operation</h3>
+              <p>Full control of records, roles, integrations, devices, automation, and settings.</p>
+            </article>
 
-          <p>
-            WebSocket-powered live updates across the dashboard. See changes as they happen
-            without refreshing the page.
-          </p>
-        </article>
-      </div>
-    </section>
+            <article class="about-people-card reveal" data-delay="60">
+              <span class="about-role-label">Creator</span>
+              <h3>Deliver the work</h3>
+              <p>Access assigned campaigns, tasks, devices, and the financial context relevant to the work.</p>
+            </article>
 
-    <section class="section" id="team">
-      <p class="kicker">Built by</p>
+            <article class="about-people-card reveal" data-delay="120">
+              <span class="about-role-label">Buyer</span>
+              <h3>Review the picture</h3>
+              <p>Read-only visibility into the work and financial records that matter to the engagement.</p>
+            </article>
 
-      <h2>A small team with big ambitions.</h2>
+            <article class="about-people-card reveal" data-delay="180">
+              <span class="about-role-label">Client workspace</span>
+              <h3>Stay in the loop</h3>
+              <p>A dedicated place for briefs, deliverables, files, approvals, and communication.</p>
+            </article>
+          </div>
+        </div>
+      </section>
 
-      <p class="intro">
-        Aries is built by a team that understands the creator economy from the inside. We have
-        seen how agencies struggle with disconnected tools, and we are building the solution we
-        wish existed.
-      </p>
+      <section class="about-final" aria-labelledby="about-final-title">
+        <div class="about-wrap about-final-inner reveal">
+          <p class="kicker">See the whole picture</p>
+          <h2 id="about-final-title">The workspace is ready when you are.</h2>
+          <p>Open the dashboard to explore the records, handoffs, and activity that keep the agency moving.</p>
+          <div class="cta-row">
+            <a class="cta solid primary-action" href="dashboard.html"> Open the dashboard </a>
+            <a class="cta" href="index.html"> Back to home </a>
+          </div>
+        </div>
+      </section>
+    </main>
 
-      <div class="cta-row">
-        <a class="cta solid" href="dashboard.html"> Open the dashboard </a>
-        <a class="cta" href="index.html"> Back to home </a>
-      </div>
-    </section>
-
-    <footer class="site">
+    <footer class="site about-footer">
       <span>Aries · Agency Operations</span>
       <span>
         <a href="privacy.html">Privacy</a> ·
@@ -307,6 +320,6 @@
     <script src="js/core.js"></script>
     <script src="js/session.js"></script>
     <script src="js/main.js"></script>
-      <script src="js/cookie-consent.js"></script>
+    <script src="js/cookie-consent.js"></script>
   </body>
 </html>

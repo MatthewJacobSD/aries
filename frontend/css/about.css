@@ -1,0 +1,784 @@
+/* Aries about page.
+   Scoped to body.about-page so the shared marketing stylesheet remains intact. */
+
+body.about-page {
+  --about-bg: #0b0a08;
+  --about-bg-raised: #100f0c;
+  --about-panel: #15130f;
+  --about-line: rgba(244, 239, 230, 0.12);
+  --about-line-strong: rgba(244, 239, 230, 0.22);
+  --about-gold: #d6b36a;
+  --about-gold-bright: #f0c078;
+  --about-gold-line: rgba(214, 179, 106, 0.32);
+  --about-muted: rgba(244, 239, 230, 0.66);
+  --about-muted-strong: rgba(244, 239, 230, 0.82);
+  --about-max: 1240px;
+
+  background:
+    radial-gradient(circle at 88% 4%, rgba(214, 179, 106, 0.06), transparent 30rem),
+    var(--about-bg);
+  color: var(--cream);
+  overflow-x: hidden;
+}
+
+/* ------------------------------ Skip link ------------------------------ */
+body.about-page .about-skip {
+  position: fixed;
+  top: 0;
+  left: 50%;
+  z-index: 100;
+  padding: 0.75rem 1.1rem;
+  background: var(--about-gold);
+  color: var(--about-bg);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  transform: translate(-50%, -120%);
+  transition: transform 0.2s var(--ease);
+}
+body.about-page .about-skip:focus {
+  transform: translate(-50%, 0);
+}
+
+/* ------------------------------ Navigation ----------------------------- */
+body.about-page header.site {
+  position: fixed;
+  padding: 1.15rem clamp(1.25rem, 4vw, 3.5rem);
+  background: rgba(11, 10, 8, 0.58);
+  border-bottom-color: transparent;
+}
+body.about-page header.site.scrolled {
+  background: rgba(11, 10, 8, 0.92);
+  border-bottom-color: var(--about-line);
+}
+body.about-page .logo {
+  font-size: 1.42rem;
+  letter-spacing: 0.42em;
+}
+body.about-page nav.primary {
+  gap: clamp(0.85rem, 1.6vw, 1.6rem);
+}
+body.about-page nav.primary a,
+body.about-page nav.primary .nav-sign-in,
+body.about-page #authSlot a {
+  color: var(--cream);
+  font-size: 0.68rem;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  opacity: 0.76;
+}
+body.about-page nav.primary a:hover,
+body.about-page nav.primary a[aria-current="page"] {
+  opacity: 1;
+}
+body.about-page nav.primary .nav-sign-in,
+body.about-page #authSlot a {
+  padding: 0.55rem 0.9rem;
+  border: 1px solid var(--about-gold-line);
+  color: var(--about-gold);
+  opacity: 1;
+}
+body.about-page nav.primary .nav-sign-in:hover,
+body.about-page #authSlot a:hover {
+  background: var(--about-gold);
+  border-color: var(--about-gold);
+  color: var(--about-bg);
+}
+body.about-page .mobile-menu-toggle {
+  color: var(--cream);
+}
+body.about-page .mobile-menu-toggle span {
+  background: currentColor;
+}
+
+/* -------------------------------- Buttons ------------------------------ */
+body.about-page .cta-row {
+  gap: 0.75rem;
+  margin-top: 1.75rem;
+}
+body.about-page .cta {
+  min-height: 46px;
+  padding: 0.9rem 1.5rem;
+  border-color: var(--about-line-strong);
+  color: var(--cream);
+  font-size: 0.66rem;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+}
+body.about-page .cta.solid {
+  background: var(--about-gold);
+  border-color: var(--about-gold);
+  color: var(--about-bg);
+  font-weight: 600;
+}
+body.about-page .cta:hover {
+  background: var(--about-gold-bright);
+  border-color: var(--about-gold-bright);
+  color: var(--about-bg);
+}
+body.about-page .primary-action {
+  min-height: 50px;
+  padding: 0.95rem 1.7rem;
+}
+body.about-page .cta:focus-visible,
+body.about-page .about-footer a:focus-visible {
+  outline: 2px solid var(--about-gold);
+  outline-offset: 4px;
+}
+
+/* --------------------------------- Hero -------------------------------- */
+body.about-page .about-hero {
+  min-height: 100vh;
+  min-height: 100dvh;
+  align-items: flex-end;
+  isolation: isolate;
+  background: var(--about-bg);
+}
+body.about-page .about-hero img {
+  inset: -4% 0;
+  height: 112%;
+  object-position: center 50%;
+  filter: saturate(0.74) contrast(1.05);
+}
+body.about-page .about-hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background:
+    radial-gradient(circle at 72% 24%, rgba(214, 179, 106, 0.14), transparent 34%),
+    linear-gradient(90deg, rgba(11, 10, 8, 0.66), rgba(11, 10, 8, 0.08) 76%);
+  pointer-events: none;
+}
+body.about-page .about-hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(
+    180deg,
+    rgba(11, 10, 8, 0.3) 0%,
+    rgba(11, 10, 8, 0.14) 32%,
+    rgba(11, 10, 8, 0.94) 100%
+  );
+  pointer-events: none;
+}
+body.about-page .about-hero-copy {
+  width: 100%;
+  max-width: 62rem;
+  padding: clamp(7rem, 15vh, 11rem) clamp(1.25rem, 7vw, 7rem) clamp(4.5rem, 11vh, 8rem);
+  opacity: 0;
+  transform: translateY(22px);
+  animation: aboutHeroIn 0.9s var(--ease) 0.1s forwards;
+}
+body.about-page .about-hero-copy .eyebrow {
+  margin-bottom: 1.1rem;
+  color: var(--about-gold-bright);
+  font-size: 0.68rem;
+  letter-spacing: 0.34em;
+}
+body.about-page .about-hero h1 {
+  max-width: 20ch;
+  font-size: clamp(3.7rem, 7.8vw, 7.6rem);
+  letter-spacing: 0.035em;
+  line-height: 0.94;
+}
+body.about-page .about-hero h1 em {
+  display: block;
+  color: var(--about-gold-bright);
+  font-style: italic;
+  font-weight: 400;
+}
+body.about-page .about-hero .lede {
+  max-width: 43rem;
+  margin-top: 1.5rem;
+  color: var(--about-muted-strong);
+  font-size: clamp(0.98rem, 1.15vw, 1.12rem);
+  line-height: 1.7;
+}
+body.about-page .about-hero-note {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem 1.25rem;
+  margin-top: 2.25rem;
+  color: var(--about-muted);
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+body.about-page .about-hero-note::before {
+  content: "";
+  width: 2.2rem;
+  height: 1px;
+  align-self: center;
+  background: var(--about-gold);
+}
+body.about-page .about-hero-index {
+  position: absolute;
+  right: clamp(1rem, 3vw, 3rem);
+  bottom: clamp(3rem, 8vh, 6rem);
+  z-index: 2;
+  display: grid;
+  gap: 0.7rem;
+  padding-left: 1rem;
+  border-left: 1px solid var(--about-gold-line);
+  color: var(--about-muted);
+  font-family: var(--font-mono);
+  font-size: 0.55rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+body.about-page .about-hero-index span:nth-child(1) {
+  color: var(--about-gold-bright);
+}
+
+/* ------------------------------ Hero bridge ---------------------------- */
+body.about-page .about-bridge {
+  height: clamp(8rem, 13vh, 12rem);
+  background: linear-gradient(180deg, rgba(11, 10, 8, 0.4), var(--about-bg));
+}
+body.about-page .about-bridge .glow {
+  width: 88px;
+  height: 0;
+  background: radial-gradient(
+    ellipse 20px 46% at 50% 50%,
+    rgba(240, 192, 120, 0.45),
+    rgba(214, 179, 106, 0.1) 45%,
+    transparent 72%
+  );
+}
+body.about-page .about-bridge .line {
+  width: 1px;
+  height: 0;
+  background: linear-gradient(180deg, transparent, var(--about-gold-bright) 16%, var(--about-gold) 50%, var(--about-gold-bright) 84%, transparent);
+}
+body.about-page .about-bridge.visible .glow,
+body.about-page .about-bridge.visible .line {
+  height: 100%;
+}
+body.about-page .about-bridge .label {
+  padding: 0.9rem 1.4rem;
+  background: var(--about-bg);
+  border: 1px solid var(--about-gold-line);
+  box-shadow: 0 0 34px 20px var(--about-bg);
+  color: var(--about-gold);
+  font-size: 0.62rem;
+  letter-spacing: 0.24em;
+}
+
+/* ------------------------------ Sections ------------------------------- */
+body.about-page .about-section {
+  padding: clamp(5rem, 9vw, 8.5rem) clamp(1.25rem, 5vw, 4rem);
+  background: var(--about-bg);
+  border-top: 1px solid var(--about-line);
+  scroll-margin-top: 5rem;
+}
+body.about-page .about-wrap {
+  width: 100%;
+  max-width: var(--about-max);
+  margin: 0 auto;
+}
+body.about-page .about-section-head {
+  max-width: 54rem;
+  margin-bottom: clamp(2.5rem, 5vw, 4.25rem);
+}
+body.about-page .about-section .kicker,
+body.about-page .about-final .kicker {
+  margin-bottom: 1rem;
+  color: var(--about-gold);
+  font-size: 0.64rem;
+  font-weight: 500;
+  letter-spacing: 0.3em;
+}
+body.about-page .about-section h2 {
+  max-width: 24ch;
+  margin: 0;
+  color: var(--cream);
+  font-size: clamp(2.3rem, 4.4vw, 4.1rem);
+  letter-spacing: 0.015em;
+  line-height: 1.02;
+}
+body.about-page .about-section .intro {
+  max-width: 46rem;
+  margin: 1.25rem 0 0;
+  color: var(--about-muted);
+  font-size: 1rem;
+  font-weight: 300;
+  line-height: 1.75;
+}
+body.about-page .about-card-label,
+body.about-page .about-card-tag {
+  display: block;
+  color: var(--about-gold);
+  font-size: 0.6rem;
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+}
+body.about-page .about-card-label {
+  font-family: var(--font-mono);
+  letter-spacing: 0.16em;
+}
+
+/* ------------------------------- Purpose ------------------------------- */
+body.about-page .about-story {
+  display: grid;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+  align-items: stretch;
+  gap: clamp(1.5rem, 4vw, 3.5rem);
+}
+body.about-page .about-story-visual {
+  position: relative;
+  min-width: 0;
+  margin: 0;
+  padding: 0.65rem;
+  background: linear-gradient(150deg, rgba(214, 179, 106, 0.12), transparent 55%), #11100d;
+  border: 1px solid var(--about-line);
+}
+body.about-page .about-story-visual img {
+  width: 100%;
+  height: 100%;
+  min-height: 28rem;
+  object-fit: cover;
+  filter: saturate(0.72) contrast(1.06);
+}
+body.about-page .about-story-visual figcaption {
+  position: absolute;
+  left: 1.4rem;
+  bottom: 1.4rem;
+  right: 1.4rem;
+  padding: 0.7rem 0.9rem;
+  background: rgba(11, 10, 8, 0.88);
+  border: 1px solid var(--about-gold-line);
+  color: var(--about-gold);
+  font-family: var(--font-mono);
+  font-size: 0.55rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+body.about-page .about-contrast {
+  display: grid;
+  gap: 1px;
+  min-width: 0;
+  background: var(--about-line);
+  border: 1px solid var(--about-line);
+}
+body.about-page .about-contrast-card {
+  min-width: 0;
+  padding: clamp(1.5rem, 3vw, 2.25rem);
+  background: #12110e;
+  border-left: 1px solid transparent;
+}
+body.about-page .about-contrast-card--gold {
+  background: linear-gradient(150deg, rgba(214, 179, 106, 0.08), transparent 62%), #15130f;
+  border-left-color: var(--about-gold);
+}
+body.about-page .about-contrast-card h3 {
+  margin: 1rem 0 1.25rem;
+  color: var(--cream);
+  font-family: var(--font-display);
+  font-size: 1.7rem;
+  font-weight: 500;
+  line-height: 1.1;
+}
+body.about-page .about-contrast-card ul {
+  display: grid;
+  gap: 0.75rem;
+  list-style: none;
+}
+body.about-page .about-contrast-card li {
+  position: relative;
+  padding-left: 1.35rem;
+  color: var(--about-muted);
+  font-size: 0.82rem;
+  font-weight: 300;
+  line-height: 1.6;
+}
+body.about-page .about-contrast-card li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.62em;
+  width: 0.65rem;
+  height: 1px;
+  background: var(--about-gold);
+}
+body.about-page .about-contrast-card--gold li {
+  color: var(--about-muted-strong);
+}
+
+/* -------------------------------- Vision ------------------------------- */
+body.about-page .about-vision {
+  background: linear-gradient(180deg, var(--about-bg-raised), var(--about-bg) 78%);
+}
+body.about-page .about-principle-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1px;
+  background: var(--about-line);
+  border: 1px solid var(--about-line);
+}
+body.about-page .about-principle {
+  position: relative;
+  min-width: 0;
+  padding: 2rem 1.6rem;
+  background: #12110e;
+  transition: background 0.35s var(--ease);
+}
+body.about-page .about-principle:hover {
+  background: #1a1712;
+}
+body.about-page .about-principle::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 1px;
+  background: linear-gradient(90deg, var(--about-gold), transparent);
+  opacity: 0.75;
+}
+body.about-page .about-principle-num {
+  display: block;
+  margin-bottom: 2.5rem;
+  color: var(--about-gold);
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.14em;
+}
+body.about-page .about-principle h3 {
+  margin: 0.8rem 0 0.9rem;
+  color: var(--cream);
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 500;
+  line-height: 1.12;
+}
+body.about-page .about-principle p,
+body.about-page .about-stack-card p,
+body.about-page .about-direction-card p,
+body.about-page .about-people-card p {
+  color: var(--about-muted);
+  font-size: 0.82rem;
+  font-weight: 300;
+  line-height: 1.7;
+}
+
+/* --------------------------------- Stack ------------------------------- */
+body.about-page .about-stack-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+}
+body.about-page .about-stack-card {
+  min-width: 0;
+  padding: 1.9rem;
+  background: rgba(244, 239, 230, 0.018);
+  border: 1px solid var(--about-line);
+  transition:
+    border-color 0.3s var(--ease),
+    transform 0.4s var(--ease);
+}
+body.about-page .about-stack-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--about-gold-line);
+}
+body.about-page .about-stack-card h3,
+body.about-page .about-direction-card h3,
+body.about-page .about-people-card h3 {
+  margin: 1rem 0 0.85rem;
+  color: var(--cream);
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 500;
+  line-height: 1.14;
+}
+
+/* ------------------------------- Direction ----------------------------- */
+body.about-page .about-direction {
+  background: linear-gradient(180deg, var(--about-bg), var(--about-bg-raised) 88%);
+}
+body.about-page .about-direction-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1rem;
+}
+body.about-page .about-direction-card {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  padding: 1.75rem;
+  background: linear-gradient(160deg, rgba(214, 179, 106, 0.06), transparent 58%), #11100d;
+  border: 1px solid var(--about-line);
+}
+
+body.about-page .about-direction-status {
+  display: inline-block;
+  width: fit-content;
+  margin-top: auto;
+  padding: 0.4rem 0.55rem;
+  border: 1px solid var(--about-gold-line);
+  color: var(--about-gold);
+  font-family: var(--font-mono);
+  font-size: 0.52rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+/* -------------------------------- People ------------------------------- */
+body.about-page .about-people {
+  background: var(--about-bg);
+}
+body.about-page .about-people-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1px;
+  background: var(--about-line);
+  border: 1px solid var(--about-line);
+}
+body.about-page .about-people-card {
+  min-width: 0;
+  padding: 1.75rem;
+  background: #12110e;
+  border-top: 1px solid var(--about-gold-line);
+}
+body.about-page .about-role-label {
+  display: block;
+  margin-bottom: 2rem;
+  color: var(--about-gold);
+  font-family: var(--font-mono);
+  font-size: 0.58rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+/* ------------------------------- Final CTA ----------------------------- */
+body.about-page .about-final {
+  position: relative;
+  overflow: hidden;
+  padding: clamp(5rem, 9vw, 8rem) clamp(1.25rem, 5vw, 4rem);
+  background:
+    radial-gradient(circle at 50% 0%, rgba(214, 179, 106, 0.14), transparent 38rem),
+    linear-gradient(140deg, #17140e, var(--about-bg) 62%);
+  border-top: 1px solid var(--about-line);
+  scroll-margin-top: 5rem;
+}
+body.about-page .about-final::before {
+  content: "";
+  position: absolute;
+  inset: 1.25rem;
+  border: 1px solid rgba(214, 179, 106, 0.12);
+  pointer-events: none;
+}
+body.about-page .about-final-inner {
+  position: relative;
+  max-width: 54rem;
+  margin: 0 auto;
+  text-align: center;
+}
+body.about-page .about-final h2 {
+  margin: 0;
+  color: var(--cream);
+  font-family: var(--font-display);
+  font-size: clamp(2.8rem, 5.5vw, 5rem);
+  font-weight: 400;
+  letter-spacing: 0.02em;
+  line-height: 0.98;
+}
+body.about-page .about-final p:not(.kicker) {
+  max-width: 38rem;
+  margin: 1.35rem auto 0;
+  color: var(--about-muted);
+  font-size: 1rem;
+  font-weight: 300;
+  line-height: 1.75;
+}
+body.about-page .about-final .cta-row {
+  justify-content: center;
+}
+
+/* -------------------------------- Footer ------------------------------- */
+body.about-page .about-footer {
+  align-items: center;
+  padding: 2rem clamp(1.25rem, 5vw, 4rem) 3.5rem;
+  background: var(--about-bg);
+  font-size: 0.62rem;
+}
+body.about-page .about-footer a {
+  color: var(--about-muted);
+  transition: color 0.25s var(--ease);
+}
+body.about-page .about-footer a:hover {
+  color: var(--about-gold);
+}
+
+/* -------------------------------- Reveals ------------------------------ */
+body.about-page .reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition:
+    opacity 0.65s var(--ease),
+    transform 0.75s var(--ease);
+}
+body.about-page .reveal.visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* ------------------------------ Animations ----------------------------- */
+@keyframes aboutHeroIn {
+  from {
+    opacity: 0;
+    transform: translateY(22px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* ------------------------------ Breakpoints ---------------------------- */
+@media (max-width: 1180px) {
+  body.about-page .about-principle-grid,
+  body.about-page .about-stack-grid,
+  body.about-page .about-direction-grid,
+  body.about-page .about-people-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 980px) {
+  body.about-page .about-story {
+    grid-template-columns: 1fr;
+  }
+  body.about-page .about-story-visual img {
+    min-height: 22rem;
+    max-height: 28rem;
+  }
+  body.about-page .about-hero-index {
+    display: none;
+  }
+}
+
+@media (max-width: 800px) {
+  body.about-page nav.primary {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: flex-start;
+    gap: 0;
+    padding: 0.75rem clamp(1.25rem, 4vw, 3.5rem) 1.25rem;
+    background: rgba(11, 10, 8, 0.97);
+    border-bottom: 1px solid var(--about-line);
+    box-shadow: var(--shadow-dropdown);
+  }
+  body.about-page nav.primary.open {
+    display: flex;
+    max-height: calc(100vh - 4rem);
+    overflow-y: auto;
+  }
+  body.about-page nav.primary a,
+  body.about-page nav.primary .nav-sign-in {
+    width: 100%;
+    min-height: 44px;
+    padding: 0.8rem 0;
+    border: 0;
+    border-bottom: 1px solid var(--about-line);
+    text-align: left;
+  }
+  body.about-page nav.primary .nav-sign-in,
+  body.about-page #authSlot a {
+    padding-left: 0;
+    background: transparent;
+    color: var(--about-gold);
+  }
+  body.about-page .about-hero-copy {
+    padding-top: clamp(7rem, 18vh, 10rem);
+  }
+}
+
+@media (max-width: 640px) {
+  body.about-page .about-hero {
+    min-height: 92vh;
+    min-height: 92dvh;
+  }
+  body.about-page .about-hero h1 {
+    font-size: clamp(3.3rem, 15vw, 5.2rem);
+    letter-spacing: 0.025em;
+  }
+  body.about-page .about-hero .lede {
+    font-size: 0.95rem;
+  }
+  body.about-page .about-hero-note {
+    font-size: 0.55rem;
+  }
+  body.about-page .about-principle-grid,
+  body.about-page .about-stack-grid,
+  body.about-page .about-direction-grid,
+  body.about-page .about-people-grid {
+    grid-template-columns: 1fr;
+  }
+  body.about-page .about-story-visual img {
+    min-height: 18rem;
+  }
+  body.about-page .about-principle,
+  body.about-page .about-stack-card,
+  body.about-page .about-direction-card,
+  body.about-page .about-people-card {
+    padding: 1.6rem;
+  }
+  body.about-page .about-principle-num,
+  body.about-page .about-role-label {
+    margin-bottom: 1rem;
+  }
+  body.about-page .about-footer {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.75rem;
+    line-height: 1.8;
+  }
+}
+
+@media (max-width: 560px) {
+  body.about-page .cta-row {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  body.about-page .cta {
+    width: 100%;
+  }
+  body.about-page .about-bridge .label {
+    max-width: calc(100vw - 2rem);
+    padding: 0.8rem 1rem;
+    font-size: 0.55rem;
+    letter-spacing: 0.16em;
+  }
+  body.about-page .about-final::before {
+    inset: 0.65rem;
+  }
+}
+
+@media (max-width: 374px) {
+  body.about-page header.site {
+    padding: 0.75rem 0.75rem;
+  }
+  body.about-page .about-hero h1 {
+    font-size: clamp(3rem, 16vw, 4.4rem);
+  }
+  body.about-page .about-hero-copy {
+    padding-right: 0.85rem;
+    padding-left: 0.85rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body.about-page .about-hero-copy {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
+}
