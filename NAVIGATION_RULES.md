@@ -162,12 +162,12 @@ Do not assume that the root navigation header alone satisfies this requirement. 
 
 Dashboard navigation is separate from the public root navigation.
 
-It consists of two navigation groups:
+It consists of distinct groups:
 
-1. Dashboard pane navigation.
-2. Workspace navigation links.
+1. Grouped dashboard pane navigation (Manage, Work, Systems).
+2. Related workspace links shown in the mobile drawer.
 
-These groups must remain logically distinct.
+These groups must remain logically distinct. Account navigation (Overview, Profile, Desk Room, Settings) belongs to the shared account sidebar on `settings.html`, `profile.html` and `desk.html`, not to the dashboard workspace sidebar.
 
 ### 3.1 Dashboard pane buttons
 
@@ -186,7 +186,8 @@ They must be implemented as buttons.
 | Devices | `devices` | Creator |
 | Automation | `automation` | Admin |
 | Integrations | `integrations` | Admin |
-| Settings | `settings` | Creator |
+
+`pane-settings`, `loadSettings`, `data-pane="settings"` and `#settings` are retained as a hidden legacy launcher/summary. Account Settings is not a visible operational dashboard section; editable account controls live on `settings.html`.
 
 Requirements:
 
@@ -197,26 +198,41 @@ Requirements:
 - Preserve the existing dashboard state-management architecture.
 - Do not duplicate pane identifiers or introduce inconsistent naming.
 
-### 3.2 Workspace links
+### 3.2 Related workspace links
 
-Workspace links navigate to separate HTML pages.
+Related links navigate to separate HTML pages and are exposed only in the dashboard's mobile drawer. Home, Profile and Settings are reached through the shared root navigation instead of being duplicated here.
 
 | Label | Destination | Minimum role |
 |---|---|---|
-| Home | `index.html` | All roles |
-| Profile | `profile.html` | Creator |
 | Desk Room | `desk.html` | All roles |
-| Settings | `settings.html` | Creator |
 | Invoices | `invoices.html` | Admin |
 | Payouts | `payouts.html` | Admin |
 
 Requirements:
 
-- Workspace links must navigate to their specified destinations.
+- Related links must navigate to their specified destinations.
 - Role restrictions must be applied before displaying restricted links.
-- The active workspace destination should be visually identifiable where appropriate.
-- Do not confuse workspace links with dashboard pane buttons.
-- Workspace links that open a full page (Desk Room, Profile, Settings, Invoices, Payouts) must **not** be styled or behave like pane-switcher buttons.
+- Related links must **not** be styled or behave like pane-switcher buttons.
+
+### 3.3 Shared account sidebar
+
+`settings.html`, `profile.html` and `desk.html` share one account sidebar rendered by `renderAccountSidebar()` in `core.js`.
+
+| Label | Destination |
+|---|---|
+| Overview | `dashboard.html` |
+| Profile | `profile.html` |
+| Desk Room | `desk.html` |
+| Settings | `settings.html` |
+
+Requirements:
+
+- The renderer determines the active item from the current page file and applies `aria-current="page"`.
+- All three pages use the same sidebar width, markup and mobile drawer behaviour.
+- The header hamburger navigates the site nav; a separate Account menu button opens the account drawer at 800px and below.
+- The drawer has a backdrop, close button, Escape support, focus restoration and `aria-expanded` state.
+- Account pages are protected by the existing backend-session guard; Desk Room also uses `data-protected="true"`.
+- The account sidebar is separate from the Aries Desk conversation interface.
 
 ---
 
@@ -334,6 +350,7 @@ Requirements:
 - `Escape` closes open dropdowns and returns focus to the trigger when focus was inside a menu.
 - The Dashboard link remains directly clickable from its account trigger; its adjacent chevron button is the touch/focus menu control.
 - On the dashboard, the header hamburger controls the shared site nav and a separate Workspace menu button controls the dashboard drawer.
+- On account pages, the header hamburger controls the shared site nav and a separate Account menu button controls the shared account drawer.
 - Mobile navigation must have an accessible open/close control.
 - Account identity must remain visible in the mobile account dropdown.
 - Dropdown menus render in the normal flow on mobile so they cannot cause horizontal overflow.
@@ -359,7 +376,8 @@ Before modifying navigation:
 When implementing navigation changes:
 
 - Follow this specification.
-- Reuse `renderSiteNav()` instead of adding page-specific navigation markup.
+- Reuse `renderSiteNav()` instead of adding page-specific root navigation markup.
+- Reuse `renderAccountSidebar()` for Settings, Profile and Desk Room instead of adding page-specific account navigation logic.
 - Reuse existing components and styles.
 - Avoid duplicate authentication checks.
 - Do not invent additional roles or destinations.

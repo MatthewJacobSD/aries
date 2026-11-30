@@ -58,6 +58,41 @@ body.auth-checking > .workspace-assistant {
   gap: 0.2rem;
 }
 
+.app-shell .dash-nav.workspace-nav {
+  grid-template-columns: 1fr;
+}
+
+.dash-nav-group {
+  display: grid;
+  gap: 0.2rem;
+}
+
+.dash-nav-group[hidden],
+.dash-nav-group-label[hidden],
+.app-shell .dash-nav button[hidden],
+.dash-nav-secondary a[hidden] {
+  display: none;
+}
+
+.dash-nav-group-label {
+  margin: var(--space-sm) 0 0.15rem;
+  padding: 0 0.7rem;
+  color: var(--gold);
+  font-family: var(--font-body);
+  font-size: 0.62rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.dash-nav-group-label:first-child {
+  margin-top: 0;
+}
+
+.dash-nav .legacy-pane-button {
+  display: none;
+}
+
 /* Only exposed inside the mobile drawer to avoid duplicate desktop links. */
 .dash-nav-secondary {
   display: none;
@@ -797,7 +832,10 @@ body.app[data-desk="demo"] .empty-state {
   .pager-actions button,
   .support-close,
   .support-quick button,
-  .workspace-assistant-launcher {
+  .workspace-assistant-launcher,
+  .app-shell .dash-side,
+  .mobile-nav-overlay,
+  .mobile-menu-toggle span {
     transition: none;
   }
   .queue-item {

@@ -13,7 +13,7 @@
     <link rel="stylesheet" href="css/aries.css" />
   </head>
 
-  <body class="app">
+  <body class="app" data-protected="true">
     <header class="site">
       <a class="logo" href="index.html">Aries</a>
       <button class="mobile-menu-toggle" type="button" aria-label="Toggle menu" aria-expanded="false" aria-controls="primary-nav" onclick="window.Aries.toggleSiteNav(this)"><span></span><span></span><span></span></button>
@@ -26,22 +26,26 @@
 
     <div class="app-shell" id="main">
       <div class="dash settings-shell">
-        <aside class="dash-side">
+        <aside class="dash-side" id="account-side">
           <div class="mark">ARIES</div>
-          <nav class="dash-nav" aria-label="Desk navigation">
+          <nav class="dash-nav account-nav" aria-label="Account navigation">
             <a class="dash-nav-link" href="dashboard.html">Overview</a>
             <a class="dash-nav-link" href="profile.html">Profile</a>
-            <button class="active" type="button">Desk Room</button>
+            <a class="dash-nav-link active" href="desk.html" aria-current="page">Desk Room</a>
+            <a class="dash-nav-link" href="settings.html">Settings</a>
           </nav>
-          <nav class="dash-nav-secondary" aria-label="Workspace links">
-            <a href="index.html">Home</a>
-            <a href="dashboard.html">Dashboard</a>
-            <a href="settings.html">Settings</a>
-          </nav>
+          <button class="dash-side-close" type="button" aria-label="Close account navigation">×</button>
         </aside>
 
         <main class="dash-main">
           <div class="dash-top">
+            <button
+              class="dash-drawer-toggle account-drawer-toggle"
+              type="button"
+              aria-label="Toggle account navigation"
+              aria-expanded="false"
+              aria-controls="account-side"
+            >Account menu</button>
             <div>
               <h3>Desk Room</h3>
               <p class="subhead">Automated assistance and a clear route to human support.</p>

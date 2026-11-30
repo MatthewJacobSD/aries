@@ -26,23 +26,26 @@
 
     <div class="app-shell" id="main">
       <div class="dash settings-shell">
-        <aside class="dash-side">
+        <aside class="dash-side" id="account-side">
           <div class="mark">ARIES</div>
-          <nav class="dash-nav" aria-label="Profile navigation">
+          <nav class="dash-nav account-nav" aria-label="Account navigation">
             <a class="dash-nav-link" href="dashboard.html">Overview</a>
-            <button class="active" type="button">Profile</button>
-            <a class="dash-nav-link" href="settings.html">Settings</a>
+            <a class="dash-nav-link active" href="profile.html" aria-current="page">Profile</a>
             <a class="dash-nav-link" href="desk.html">Desk Room</a>
+            <a class="dash-nav-link" href="settings.html">Settings</a>
           </nav>
-          <nav class="dash-nav-secondary" aria-label="Workspace links">
-            <a href="index.html">Home</a>
-            <a href="dashboard.html">Dashboard</a>
-            <a href="settings.html">Settings</a>
-          </nav>
+          <button class="dash-side-close" type="button" aria-label="Close account navigation">×</button>
         </aside>
 
         <main class="dash-main">
           <div class="dash-top">
+            <button
+              class="dash-drawer-toggle account-drawer-toggle"
+              type="button"
+              aria-label="Toggle account navigation"
+              aria-expanded="false"
+              aria-controls="account-side"
+            >Account menu</button>
             <div>
               <h3>Profile</h3>
               <p class="subhead">Your account and the guides that help you use Aries.</p>

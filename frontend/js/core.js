@@ -642,6 +642,126 @@
     });
   }
 
+  /* ------------------------[Shared account sidebar]------------------------ */
+  const ACCOUNT_NAV = [
+    { label: "Overview", file: "dashboard.html" },
+    { label: "Profile", file: "profile.html" },
+    { label: "Desk Room", file: "desk.html" },
+    { label: "Settings", file: "settings.html" },
+  ];
+
+  let accountOverlay = null;
+  let accountDrawerReturnFocus = null;
+
+  /**
+   * Account pages share one navigation model. The renderer only needs the
+   * current file, so it adds no authentication check of its own; session.js
+   * passes the already-verified session to the root nav separately.
+   */
+  function renderAccountSidebar(activeFile = currentPageFile()) {
+    const side = document.getElementById("account-side");
+    if (!side) {return;}
+
+    const links = ACCOUNT_NAV.map((item) => {
+      const active = item.file === activeFile;
+      return `<a class="dash-nav-link${active ? " active" : ""}" href="${item.file}"${active ? ' aria-current="page"' : ""}>${escapeHtml(item.label)}</a>`;
+    }).join("");
+
+    side.innerHTML = `
+      <div class="mark">ARIES</div>
+      <nav class="dash-nav account-nav" aria-label="Account navigation">
+        ${links}
+      </nav>
+      <button class="dash-side-close" type="button" aria-label="Close account navigation">×</button>
+    `;
+  }
+
+  function isAccountDrawerOpen() {
+    return Boolean(document.querySelector(".account-drawer-toggle.open"));
+  }
+
+  function closeAccountDrawer(restoreFocus = false) {
+    const toggle = document.querySelector(".account-drawer-toggle");
+    const side = document.getElementById("account-side");
+    toggle?.classList.remove("open");
+    toggle?.setAttribute("aria-expanded", "false");
+    side?.classList.remove("open");
+    accountOverlay?.classList.remove("open");
+    setScrollLock("account-nav", false);
+
+    if (restoreFocus && isCompactViewport() && accountDrawerReturnFocus?.isConnected) {
+      accountDrawerReturnFocus.focus();
+    }
+    accountDrawerReturnFocus = null;
+  }
+
+  function openAccountDrawer() {
+    const toggle = document.querySelector(".account-drawer-toggle");
+    const side = document.getElementById("account-side");
+    if (!toggle || !side) {return;}
+
+    accountDrawerReturnFocus = document.activeElement;
+    if (!accountOverlay) {
+      accountOverlay = document.createElement("div");
+      accountOverlay.className = "mobile-nav-overlay account-nav-overlay";
+      accountOverlay.addEventListener("click", () => closeAccountDrawer(true));
+      document.body.appendChild(accountOverlay);
+    }
+
+    toggle.classList.add("open");
+    toggle.setAttribute("aria-expanded", "true");
+    side.classList.add("open");
+    accountOverlay.classList.add("open");
+    setScrollLock("account-nav", true);
+    requestAnimationFrame(() => side.querySelector("a, button")?.focus());
+  }
+
+  /* Delegated so re-rendering the sidebar never duplicates handlers. */
+  document.addEventListener("click", (event) => {
+    if (event.target.closest?.(".account-drawer-toggle")) {
+      isAccountDrawerOpen() ? closeAccountDrawer() : openAccountDrawer();
+      return;
+    }
+    if (event.target.closest?.(".dash-side-close")) {
+      closeAccountDrawer(true);
+      return;
+    }
+    if (isAccountDrawerOpen() && event.target.closest?.("#account-side a") && isCompactViewport()) {
+      closeAccountDrawer();
+    }
+  });
+
+  document.addEventListener("keydown", (event) => {
+    const side = document.getElementById("account-side");
+    if (!isAccountDrawerOpen() || !side) {return;}
+
+    if (event.key === "Escape") {
+      event.preventDefault();
+      closeAccountDrawer(true);
+      return;
+    }
+
+    if (event.key !== "Tab") {return;}
+    const focusables = Array.from(side.querySelectorAll("a[href], button:not([disabled])"))
+      .filter((node) => node.getClientRects().length);
+    if (!focusables.length) {return;}
+    const first = focusables[0];
+    const last = focusables[focusables.length - 1];
+    const focusOutside = !side.contains(document.activeElement);
+
+    if (event.shiftKey && (document.activeElement === first || focusOutside)) {
+      event.preventDefault();
+      last.focus();
+    } else if (!event.shiftKey && (document.activeElement === last || focusOutside)) {
+      event.preventDefault();
+      first.focus();
+    }
+  });
+
+  window.addEventListener("resize", () => {
+    if (!isCompactViewport() && isAccountDrawerOpen()) {closeAccountDrawer();}
+  });
+
   /* ------------------------[Public API]------------------------ */
   window.Aries = {
     API_URL,
@@ -668,6 +788,7 @@
     getParam,
     toggleSiteNav,
     renderSiteNav,
+    renderAccountSidebar,
   };
 
   // Protected pages opt in with data-protected="true" on <body>.

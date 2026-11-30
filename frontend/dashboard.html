@@ -37,25 +37,39 @@
       <div class="dash dashboard-shell" aria-label="Aries workspace">
         <aside class="dash-side" id="dash-side">
           <div class="mark">ARIES</div>
-          <nav class="dash-nav">
-            <button class="active" type="button" data-pane="overview">Overview</button>
-            <button type="button" data-pane="revenue" data-min-role="creator">Revenue</button>
-            <button type="button" data-pane="creators" data-min-role="admin">Creators</button>
-            <button type="button" data-pane="campaigns" data-min-role="creator">Campaigns</button>
-            <button type="button" data-pane="tasks" data-min-role="creator">Tasks</button>
-            <button type="button" data-pane="clients" data-min-role="admin">Clients</button>
-            <button type="button" data-pane="devices" data-min-role="creator">Devices</button>
-            <button type="button" data-pane="automation" data-min-role="admin">Automation</button>
-            <button type="button" data-pane="integrations" data-min-role="admin">
-              Integrations
-            </button>
-            <button type="button" data-pane="settings" data-min-role="creator">Settings</button>
+          <nav class="dash-nav workspace-nav" aria-label="Workspace sections">
+            <p class="dash-nav-group-label" id="workspace-group-manage">Manage</p>
+            <div class="dash-nav-group" role="group" aria-labelledby="workspace-group-manage">
+              <button class="active" type="button" data-pane="overview">Overview</button>
+              <button type="button" data-pane="revenue" data-min-role="creator">Revenue</button>
+              <button type="button" data-pane="creators" data-min-role="admin">Creators</button>
+            </div>
+            <p class="dash-nav-group-label" id="workspace-group-work">Work</p>
+            <div class="dash-nav-group" role="group" aria-labelledby="workspace-group-work">
+              <button type="button" data-pane="campaigns" data-min-role="creator">Campaigns</button>
+              <button type="button" data-pane="tasks" data-min-role="creator">Tasks</button>
+              <button type="button" data-pane="clients" data-min-role="admin">Clients</button>
+            </div>
+            <p class="dash-nav-group-label" id="workspace-group-systems">Systems</p>
+            <div class="dash-nav-group" role="group" aria-labelledby="workspace-group-systems">
+              <button type="button" data-pane="devices" data-min-role="creator">Devices</button>
+              <button type="button" data-pane="automation" data-min-role="admin">Automation</button>
+              <button type="button" data-pane="integrations" data-min-role="admin">
+                Integrations
+              </button>
+            </div>
+            <!-- Legacy hash compatibility only; account Settings is not a dashboard section. -->
+            <button
+              class="legacy-pane-button"
+              type="button"
+              data-pane="settings"
+              data-min-role="creator"
+              aria-hidden="true"
+              tabindex="-1"
+            >Settings</button>
           </nav>
-          <nav class="dash-nav-secondary" aria-label="Workspace links">
-            <a href="index.html">Home</a>
-            <a href="profile.html" data-min-role="creator">Profile</a>
+          <nav class="dash-nav-secondary" aria-label="Related pages">
             <a href="desk.html">Desk Room</a>
-            <a href="settings.html" data-min-role="creator">Settings</a>
             <a href="invoices.html" data-min-role="admin">Invoices</a>
             <a href="payouts.html" data-min-role="admin">Payouts</a>
           </nav>

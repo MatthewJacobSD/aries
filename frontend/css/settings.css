@@ -1,4 +1,8 @@
 /* ------------------------[Settings Shell]------------------------ */
+.app-shell .dash.settings-shell {
+  grid-template-columns: 210px minmax(0, 1fr);
+}
+
 .settings-shell .dash-main {
   padding: 1.5rem 2rem 3rem;
 }
@@ -19,6 +23,16 @@
 .dash-nav-link:hover {
   color: var(--cream);
   background: rgba(255, 255, 255, 0.025);
+}
+.dash-nav-link.active,
+.dash-nav-link[aria-current="page"] {
+  color: var(--cream);
+  background: rgba(214, 179, 106, 0.08);
+  border-color: rgba(214, 179, 106, 0.18);
+}
+
+.dash-side-close {
+  display: none;
 }
 
 /* ------------------------[Notice Banner]------------------------ */
@@ -350,8 +364,27 @@
 
 /* ------------------------[Responsive]------------------------ */
 @media (max-width: 800px) {
+  .app-shell .dash.settings-shell {
+    grid-template-columns: minmax(0, 1fr);
+  }
   .settings-shell .dash-main {
     padding: 1.25rem 1rem 2rem;
+  }
+  .dash-side-close {
+    display: inline-flex;
+    position: absolute;
+    top: 0.85rem;
+    right: 0.85rem;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-sm);
+    background: var(--panel);
+    color: var(--cream);
+    font-size: 1.2rem;
+    cursor: pointer;
   }
   .settings-section-head {
     flex-direction: column;
@@ -377,12 +410,21 @@
 
 /* ------------------------[Responsive: TV / Large (>1920px)]------------------------ */
 @media (min-width: 1921px) {
+  .app-shell .dash.settings-shell {
+    grid-template-columns: 260px minmax(0, 1fr);
+  }
   .settings-shell {
     max-width: 900px;
     margin: 0 auto;
   }
   .settings-section {
     padding: 2rem;
+  }
+}
+
+@media (min-width: 2560px) {
+  .app-shell .dash.settings-shell {
+    grid-template-columns: 300px minmax(0, 1fr);
   }
 }
 
@@ -415,9 +457,20 @@
   .cta, button {
     min-height: 44px;
   }
+  .dash-side .dash-nav-link {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+  }
   input, textarea, select {
     min-height: 44px;
     font-size: 16px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dash-nav-link {
+    transition: none;
   }
 }
 
