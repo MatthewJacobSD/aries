@@ -6,7 +6,7 @@
     <title>Creators — Aries</title>
     <meta
       name="description"
-      content="Manage creator profiles, campaigns, tasks, payouts, and relationships from one operational workspace."
+      content="See how Aries keeps creator profiles, campaigns, tasks, payouts, and relationship history connected in one operational record."
     />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -14,11 +14,14 @@
       href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"
       rel="stylesheet"
     />
+    <link rel="preload" as="image" href="images/auth-desk.jpg" />
     <link rel="stylesheet" href="css/aries.css" />
+    <link rel="stylesheet" href="css/creators.css" />
   </head>
 
-  <body>
-    <a href="#main" class="skip-to-content" style="position:absolute;left:-9999px;top:0;z-index:9999;padding:0.5rem 1rem;background:#d6b36a;color:#0c0b09;font-size:0.78rem;font-weight:600;text-decoration:none;" onfocus="this.style.left='0'" onblur="this.style.left='-9999px'">Skip to content</a>
+  <body class="creators-page">
+    <a href="#main" class="creators-skip">Skip to content</a>
+
     <header class="site">
       <a class="logo" href="index.html">Aries</a>
 
@@ -30,266 +33,284 @@
       </nav>
     </header>
 
-    <section class="hero" id="main">
-      <img src="images/auth-desk.jpg" alt="Private desk at dusk" />
+    <main id="main">
+      <section class="hero creators-hero" aria-labelledby="creators-title">
+        <img src="images/auth-desk.jpg" alt="Private desk at dusk" fetchpriority="high" />
 
-      <div class="hero-copy">
-        <p class="eyebrow">Creator management · profiles · relationships</p>
+        <div class="creators-wrap creators-hero-inner">
+          <p class="eyebrow">Creator operations</p>
+          <h1 id="creators-title">Keep every creator <em>in context.</em></h1>
+          <p class="lede">
+            Aries gives each creator an operational profile that connects their work, campaigns,
+            tasks, payouts, and relationship history. The profile stays focused on what the desk
+            needs to act.
+          </p>
 
-        <h1>Creators</h1>
+          <div class="cta-row">
+            <a class="cta solid" href="dashboard.html#creators"> Open the working view </a>
+            <a class="cta" href="#profile"> Explore the profile </a>
+          </div>
 
-        <p class="lede">
-          Give every creator a clear operational record. Keep their work, campaigns, tasks, payouts,
-          and relationship history connected without turning the profile into a private-life
-          archive.
-        </p>
-
-        <div class="cta-row">
-          <a class="cta solid" href="dashboard.html#creators"> Open the working view </a>
-
-          <a class="cta" href="#profile"> Explore the profile </a>
+          <p class="creators-hero-note">Identity · Work · Money · History</p>
         </div>
+
+        <div class="creators-hero-index" aria-hidden="true">
+          <span>01 / Identity</span>
+          <span>02 / Work</span>
+          <span>03 / Money</span>
+          <span>04 / History</span>
+        </div>
+      </section>
+
+      <div class="hero-bridge creators-bridge" id="heroBridge">
+        <div class="glow"></div>
+        <div class="line"></div>
+        <span class="label">One creator · one operational record</span>
       </div>
-    </section>
 
-    <div class="hero-bridge" id="heroBridge">
-      <div class="glow"></div>
-      <div class="line"></div>
-      <span class="label">One creator · one operational record</span>
-    </div>
+      <section class="creators-section creators-profile" id="profile" aria-labelledby="profile-title">
+        <div class="creators-wrap creators-profile-grid">
+          <figure class="creators-profile-visual reveal">
+            <img src="images/ledger.jpg" alt="Ledger and financial records on a desk" loading="lazy" />
+            <figcaption>Financial context beside the record</figcaption>
+          </figure>
 
-    <section class="section" id="profile">
-      <p class="kicker">The creator profile</p>
+          <div class="creators-profile-copy">
+            <header class="creators-section-head reveal">
+              <p class="kicker">The creator profile</p>
+              <h2 id="profile-title">Everything the desk needs. Nothing it does not.</h2>
+              <p class="intro">
+                A creator profile brings the operational pieces together: identity, active work,
+                financial status, assigned people, and relevant history. Access follows the user's
+                role.
+              </p>
+            </header>
 
-      <h2>Everything the desk needs. Nothing it does not.</h2>
+            <div class="creators-state-list">
+              <article class="creators-state-item reveal">
+                <span class="creators-state-num" aria-hidden="true">01</span>
+                <div>
+                  <h3>Identity</h3>
+                  <p>Keep essential profile information, connected platforms, relationship owner, and account status together.</p>
+                </div>
+              </article>
 
-      <p class="intro">
-        A creator profile brings the operational pieces together: identity, active work, financial
-        status, assigned people, and relevant history. Access should follow the user's role, not
-        curiosity.
-      </p>
+              <article class="creators-state-item reveal" data-delay="60">
+                <span class="creators-state-num" aria-hidden="true">02</span>
+                <div>
+                  <h3>Work</h3>
+                  <p>Active campaigns, assignments, approvals, and open tasks stay attached to the creator.</p>
+                </div>
+              </article>
 
-      <div class="grid-3">
-        <article class="card reveal">
-          <span class="tag">Identity</span>
+              <article class="creators-state-item reveal" data-delay="120">
+                <span class="creators-state-num" aria-hidden="true">03</span>
+                <div>
+                  <h3>Money</h3>
+                  <p>See revenue, expected share, payout status, and outstanding amounts from the same record.</p>
+                </div>
+              </article>
+            </div>
+          </div>
+        </div>
+      </section>
 
-          <h3>Know who you are working with</h3>
+      <section class="creators-section creators-relationship" id="relationship" aria-labelledby="relationship-title">
+        <div class="creators-wrap">
+          <header class="creators-section-head reveal">
+            <p class="kicker">Relationship management</p>
+            <h2 id="relationship-title">A relationship should have a history.</h2>
+            <p class="intro">
+              The person managing a creator should not have to reconstruct the relationship from
+              private messages and scattered notes.
+            </p>
+          </header>
 
+          <div class="creators-card-grid creators-card-grid--two">
+            <article class="creators-card reveal">
+              <span class="creators-card-label">Ownership</span>
+              <h3>Always know who is responsible</h3>
+              <p>
+                Assign a relationship owner and keep responsibility visible when work moves between
+                operators.
+              </p>
+            </article>
+
+            <article class="creators-card reveal" data-delay="60">
+              <span class="creators-card-label">History</span>
+              <h3>Keep the important context</h3>
+              <p>
+                Campaign activity, approvals, tasks, and relevant changes form a shared operational
+                history.
+              </p>
+            </article>
+
+            <article class="creators-card reveal">
+              <span class="creators-card-label">Access</span>
+              <h3>Show only what the role needs</h3>
+              <p>
+                Creator information follows workspace permissions, keeping restricted financial or
+                administrative fields away from unauthorised users.
+              </p>
+            </article>
+
+            <article class="creators-card reveal" data-delay="60">
+              <span class="creators-card-label">Status</span>
+              <h3>Know where the relationship stands</h3>
+              <p>
+                Active, onboarding, paused, or archived gives the desk an immediate view of the
+                current relationship.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="creators-section creators-onboarding" id="onboarding" aria-labelledby="onboarding-title">
+        <div class="creators-wrap">
+          <header class="creators-section-head reveal">
+            <p class="kicker">Creator onboarding</p>
+            <h2 id="onboarding-title">Turn the first week into a visible workflow.</h2>
+            <p class="intro">
+              New creators move through defined steps instead of relying on one person to remember
+              what still needs to happen.
+            </p>
+          </header>
+
+          <div class="creators-step-grid">
+            <article class="creators-step reveal">
+              <span class="creators-step-num" aria-hidden="true">01</span>
+              <h3>Create the profile</h3>
+              <p>
+                Establish the record, assign the responsible operator, and identify what is still
+                required.
+              </p>
+            </article>
+
+            <article class="creators-step reveal" data-delay="60">
+              <span class="creators-step-num" aria-hidden="true">02</span>
+              <h3>Complete required details</h3>
+              <p>
+                Track operational and financial information required by the workspace, with
+                restricted fields protected by role.
+              </p>
+            </article>
+
+            <article class="creators-step reveal" data-delay="120">
+              <span class="creators-step-num" aria-hidden="true">03</span>
+              <h3>Start the first campaign</h3>
+              <p>
+                Connect the creator to their first campaign, brief, or assignment so the work has
+                context from the start.
+              </p>
+            </article>
+
+            <article class="creators-step reveal" data-delay="180">
+              <span class="creators-step-num" aria-hidden="true">04</span>
+              <h3>Keep the relationship active</h3>
+              <p>
+                Continue recording work, tasks, approvals, and payout activity against the same
+                profile.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="creators-section creators-workspace" id="workspace" aria-labelledby="workspace-title">
+        <div class="creators-wrap">
+          <header class="creators-section-head reveal">
+            <p class="kicker">The working record</p>
+            <h2 id="workspace-title">Open a creator and understand the situation quickly.</h2>
+            <p class="intro">
+              The profile answers the questions an operator has before taking action.
+            </p>
+          </header>
+
+          <div class="creators-card-grid creators-card-grid--three">
+            <article class="creators-card reveal">
+              <span class="creators-card-label">Today</span>
+              <h3>What needs attention?</h3>
+              <p>
+                Surface overdue tasks, pending approvals, missing onboarding steps, and other items
+                that require an operator.
+              </p>
+            </article>
+
+            <article class="creators-card reveal" data-delay="60">
+              <span class="creators-card-label">In flight</span>
+              <h3>What are they working on?</h3>
+              <p>
+                Connect active campaigns and assignments directly to the creator so current work is
+                clear without another search.
+              </p>
+            </article>
+
+            <article class="creators-card reveal" data-delay="120">
+              <span class="creators-card-label">Financial</span>
+              <h3>What has been paid?</h3>
+              <p>
+                Keep revenue and payout information aligned with the ledger instead of a separate
+                creator spreadsheet.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="creators-section creators-privacy" id="privacy" aria-labelledby="privacy-title">
+        <div class="creators-wrap">
+          <header class="creators-section-head reveal">
+            <p class="kicker">Data boundaries</p>
+            <h2 id="privacy-title">A creator profile is an operational record, not a dossier.</h2>
+            <p class="intro">
+              Store the information required to operate the relationship and protect everything
+              else. Sensitive fields should have a clear purpose, appropriate access controls, and a
+              defined retention policy.
+            </p>
+          </header>
+
+          <div class="creators-privacy-grid">
+            <article class="creators-privacy-card reveal">
+              <span class="creators-privacy-label">Purpose</span>
+              <h3>Collect with a purpose</h3>
+              <p>
+                Information exists because the workspace needs it for a defined operational,
+                contractual, financial, or administrative purpose.
+              </p>
+              <span class="creators-privacy-scope">Defined use</span>
+            </article>
+
+            <article class="creators-privacy-card creators-privacy-card--muted reveal" data-delay="80">
+              <span class="creators-privacy-label">Permission</span>
+              <h3>Restrict by role</h3>
+              <p>
+                Not every team member needs access to every creator field. Permissions determine
+                what each role can view or change.
+              </p>
+              <span class="creators-privacy-scope">Role-based access</span>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="creators-final" aria-labelledby="creators-final-title">
+        <div class="creators-wrap creators-final-inner reveal">
+          <p class="kicker">See the workspace</p>
+          <h2 id="creators-final-title">Open the creator record.</h2>
           <p>
-            Keep the creator's essential profile information, connected platforms, relationship
-            owner, and account status in one place.
+            Explore the working view that keeps profiles, campaigns, approvals, and payouts
+            connected in one place.
           </p>
-        </article>
+          <div class="cta-row">
+            <a class="cta solid" href="dashboard.html#creators"> Open the working view </a>
+            <a class="cta" href="index.html"> Back to home </a>
+          </div>
+        </div>
+      </section>
+    </main>
 
-        <article class="card reveal" data-delay="80">
-          <span class="tag">Work</span>
-
-          <h3>See what is moving</h3>
-
-          <p>
-            Active campaigns, assignments, approvals, and open tasks stay attached to the creator
-            instead of being scattered across separate workflows.
-          </p>
-        </article>
-
-        <article class="card reveal" data-delay="160">
-          <span class="tag">Money</span>
-
-          <h3>Understand the financial position</h3>
-
-          <p>
-            See relevant revenue, expected share, payout status, and outstanding amounts without
-            leaving the creator record.
-          </p>
-        </article>
-      </div>
-    </section>
-
-    <section class="section alt" id="relationship">
-      <p class="kicker">Relationship management</p>
-
-      <h2>A relationship should have a history.</h2>
-
-      <p class="intro">
-        The person managing a creator should not have to reconstruct the relationship from private
-        messages and scattered notes. Keep meaningful operational activity connected to the record.
-      </p>
-
-      <div class="grid-2">
-        <article class="card reveal">
-          <span class="tag">Ownership</span>
-
-          <h3>Always know who is responsible</h3>
-
-          <p>
-            Assign a relationship owner and keep responsibility visible when work moves between
-            operators.
-          </p>
-        </article>
-
-        <article class="card reveal" data-delay="80">
-          <span class="tag">History</span>
-
-          <h3>Keep the important context</h3>
-
-          <p>
-            Campaign activity, approvals, tasks, and relevant changes provide a shared operational
-            history without requiring someone to remember every conversation.
-          </p>
-        </article>
-
-        <article class="card reveal">
-          <span class="tag">Access</span>
-
-          <h3>Show only what the role needs</h3>
-
-          <p>
-            Creator information should be visible according to workspace permissions, keeping
-            restricted financial or administrative information away from unauthorised users.
-          </p>
-        </article>
-
-        <article class="card reveal" data-delay="80">
-          <span class="tag">Status</span>
-
-          <h3>Know where the relationship stands</h3>
-
-          <p>
-            Active, onboarding, paused, or archived gives the desk an immediate understanding of the
-            creator's current relationship with the workspace.
-          </p>
-        </article>
-      </div>
-    </section>
-
-    <section class="section" id="onboarding">
-      <p class="kicker">Creator onboarding</p>
-
-      <h2>Turn the first week into a visible workflow.</h2>
-
-      <p class="intro">
-        New creators should move through defined steps rather than relying on one person to remember
-        what still needs to happen.
-      </p>
-
-      <div class="grid-2 steps">
-        <article class="card reveal">
-          <h3>Create the profile</h3>
-
-          <p>
-            Establish the creator record, assign the responsible operator, and identify the
-            information still required before work begins.
-          </p>
-        </article>
-
-        <article class="card reveal" data-delay="80">
-          <h3>Complete required details</h3>
-
-          <p>
-            Track the operational and financial information required by the workspace while keeping
-            restricted information protected by role.
-          </p>
-        </article>
-
-        <article class="card reveal">
-          <h3>Start the first campaign</h3>
-
-          <p>
-            Connect the creator to their first campaign, brief, or assignment so their work has
-            context from the beginning.
-          </p>
-        </article>
-
-        <article class="card reveal" data-delay="80">
-          <h3>Keep the relationship active</h3>
-
-          <p>
-            Continue recording relevant work, tasks, approvals, and payout activity against the same
-            profile as the relationship develops.
-          </p>
-        </article>
-      </div>
-    </section>
-
-    <section class="section alt" id="workspace">
-      <p class="kicker">The working record</p>
-
-      <h2>Open a creator and understand the situation quickly.</h2>
-
-      <p class="intro">
-        The profile should answer the questions an operator has before taking action: who is this,
-        what are they working on, what needs attention, and what is the current financial state?
-      </p>
-
-      <div class="grid-3">
-        <article class="card reveal">
-          <span class="tag">Today</span>
-
-          <h3>What needs attention?</h3>
-
-          <p>
-            Surface overdue tasks, pending approvals, missing onboarding steps, and other items that
-            require an operator.
-          </p>
-        </article>
-
-        <article class="card reveal" data-delay="80">
-          <span class="tag">In flight</span>
-
-          <h3>What are they working on?</h3>
-
-          <p>
-            Connect active campaigns and assignments directly to the creator so current work can be
-            understood without another search.
-          </p>
-        </article>
-
-        <article class="card reveal" data-delay="160">
-          <span class="tag">Financial</span>
-
-          <h3>What has been paid?</h3>
-
-          <p>
-            Keep relevant revenue and payout information aligned with the financial ledger rather
-            than maintaining a separate creator spreadsheet.
-          </p>
-        </article>
-      </div>
-    </section>
-
-    <section class="section" id="privacy">
-      <p class="kicker">Data boundaries</p>
-
-      <h2>A creator profile is an operational record, not a dossier.</h2>
-
-      <p class="intro">
-        Store the information required to operate the relationship and protect everything else.
-        Sensitive fields should have a clear purpose, appropriate access controls, and a defined
-        retention policy.
-      </p>
-
-      <div class="grid-2">
-        <article class="card reveal">
-          <h3>Collect with a purpose</h3>
-
-          <p>
-            Information should exist because the workspace needs it for a defined operational,
-            contractual, financial, or administrative purpose.
-          </p>
-        </article>
-
-        <article class="card reveal" data-delay="80">
-          <h3>Restrict by role</h3>
-
-          <p>
-            Not every team member needs access to every creator field. Permissions should determine
-            what each role can view or change.
-          </p>
-        </article>
-      </div>
-    </section>
-
-    <footer class="site">
+    <footer class="site creators-footer">
       <span>Aries · Agency Operations</span>
       <span>
         <a href="privacy.html">Privacy</a> ·
@@ -306,6 +327,6 @@
     <script src="js/core.js"></script>
     <script src="js/session.js"></script>
     <script src="js/main.js"></script>
-      <script src="js/cookie-consent.js"></script>
+    <script src="js/cookie-consent.js"></script>
   </body>
 </html>
