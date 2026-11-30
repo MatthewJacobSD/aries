@@ -4,16 +4,23 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Confirm email — Aries</title>
+    <meta
+      name="description"
+      content="Confirm the email change for your Aries account using the token sent to your new address."
+    />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600&family=Inter:wght@300;400;500&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"
       rel="stylesheet"
     />
+    <link rel="preload" as="image" href="images/auth-desk.jpg" />
     <link rel="stylesheet" href="css/aries.css" />
+    <link rel="stylesheet" href="css/confirm-email.css" />
   </head>
-  <body class="auth-page">
-    <a href="#main" class="skip-to-content" style="position:absolute;left:-9999px;top:0;z-index:9999;padding:0.5rem 1rem;background:#d6b36a;color:#0c0b09;font-size:0.78rem;font-weight:600;text-decoration:none;" onfocus="this.style.left='0'" onblur="this.style.left='-9999px'">Skip to content</a>
+  <body class="confirm-email-page">
+    <a href="#main" class="confirm-skip">Skip to content</a>
+
     <header class="site">
       <a class="logo" href="index.html">Aries</a>
       <button class="mobile-menu-toggle" type="button" aria-label="Toggle menu" aria-expanded="false" aria-controls="primary-nav" onclick="window.Aries.toggleSiteNav(this)"><span></span><span></span><span></span></button>
@@ -24,33 +31,65 @@
       </nav>
     </header>
 
-    <div class="auth-shell">
-      <aside class="auth-visual">
+    <div class="confirm-shell">
+      <aside class="confirm-visual">
         <img src="images/auth-desk.jpg" alt="" />
-        <div class="auth-visual-copy">
-          <a class="logo" href="index.html">Aries</a>
-          <h1>Confirm your email.</h1>
-          <p>One last step to update your account email.</p>
+
+        <div class="confirm-visual-content">
+          <a class="confirm-visual-logo" href="index.html">Aries</a>
+
+          <div class="confirm-visual-message">
+            <p class="confirm-eyebrow">Account security</p>
+            <h1>One step to keep your account current.</h1>
+            <p>
+              Confirm the change with the token sent to your new email address, then continue to
+              sign in.
+            </p>
+          </div>
+
+          <div class="confirm-visual-index" aria-hidden="true">
+            <span>01 / Verify</span>
+            <span>02 / Confirm</span>
+            <span>03 / Continue</span>
+          </div>
         </div>
       </aside>
-      <main id="main" class="auth-panel">
-        <p class="note"><a href="index.html">Return to Home</a></p>
-        <header>
-          <p class="kicker">Account</p>
-          <h2>Confirm email change</h2>
-          <p class="lede">We'll confirm the change using the token from your email.</p>
-        </header>
-        <div id="authAlert" class="alert" role="status"></div>
-        <form id="confirmForm">
-          <div class="field" id="tokenField">
-            <label for="token">Confirmation token</label>
-            <input id="token" name="token" type="text" required />
+
+      <main id="main" class="confirm-panel">
+        <div class="confirm-panel-inner">
+          <p class="confirm-back"><a href="index.html">← Return home</a></p>
+
+          <header class="confirm-header">
+            <p class="confirm-kicker">Email change</p>
+            <h2>Confirm your new address.</h2>
+            <p class="confirm-lede">
+              Enter the token from the confirmation email. If you followed the link, the token is
+              already filled in.
+            </p>
+          </header>
+
+          <div id="authAlert" class="alert" role="status"></div>
+
+          <form id="confirmForm" class="confirm-form">
+            <div class="field confirm-field" id="tokenField">
+              <label for="token">Confirmation token</label>
+              <input id="token" name="token" type="text" required autocomplete="one-time-code" spellcheck="false" />
+              <p class="confirm-hint">Paste the full token from your email.</p>
+            </div>
+            <button class="btn confirm-submit" type="submit">Confirm email change</button>
+          </form>
+
+          <div class="confirm-progress" aria-hidden="true">
+            <span>Verify token</span>
+            <span>Update account</span>
+            <span>Return to sign in</span>
           </div>
-          <button class="btn" type="submit">Confirm email change</button>
-        </form>
-        <p class="note">Back to <a href="settings.html">Settings</a></p>
+
+          <p class="confirm-note">Need to go back? <a href="settings.html">Return to settings</a></p>
+        </div>
       </main>
     </div>
+
     <div id="toast-region" aria-live="polite" aria-atomic="true" style="position:fixed;top:1rem;right:1rem;z-index:9999;"></div>
     <script src="js/config.js"></script>
     <script src="js/core.js"></script>
