@@ -436,6 +436,254 @@ body.app[data-desk="demo"] .empty-state {
   min-width: 32rem;
 }
 
+/**------------------------[Overview]--------------------**/
+
+.overview-pane [hidden] {
+  display: none !important;
+}
+
+.overview-intro {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1.25rem;
+  padding-bottom: var(--space-md);
+  border-bottom: 1px solid var(--line);
+}
+
+.overview-intro > div:first-child {
+  min-width: 0;
+}
+
+.overview-intro h2 {
+  margin: 0.15rem 0 0.5rem;
+  font-family: "Cormorant Garamond", serif;
+  font-size: clamp(1.5rem, 2.6vw, 2.2rem);
+  font-weight: 500;
+  line-height: 1.1;
+  overflow-wrap: anywhere;
+}
+
+.overview-intro .subhead {
+  margin-bottom: 0;
+}
+
+.overview-actions,
+.overview-empty-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.overview-actions .cta,
+.overview-empty-actions .cta {
+  margin-top: 0;
+}
+
+.overview-empty {
+  margin-top: 1rem;
+}
+
+.overview-filled {
+  display: grid;
+  gap: 1.4rem;
+  min-width: 0;
+  margin-top: 1.15rem;
+}
+
+.overview-section,
+.overview-card {
+  min-width: 0;
+}
+
+.overview-section-head,
+.overview-card-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 0.75rem;
+}
+
+.overview-section-head > div,
+.overview-card-head > div {
+  min-width: 0;
+}
+
+.overview-section-head .kicker,
+.overview-card-head .kicker {
+  margin-bottom: 0.15rem;
+}
+
+.overview-section-head h3,
+.overview-card-head h3 {
+  margin: 0;
+  font-family: "Cormorant Garamond", serif;
+  font-size: 1.2rem;
+  font-weight: 500;
+}
+
+.overview-section-head a {
+  flex-shrink: 0;
+  color: var(--gold);
+  font-size: 0.72rem;
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+}
+
+.overview-section-head a:hover,
+.overview-section-head a:focus-visible {
+  border-bottom-color: var(--gold-line);
+}
+
+.overview-updated {
+  flex-shrink: 0;
+  color: var(--muted);
+  font-size: 0.66rem;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+}
+
+.overview-metrics {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin-bottom: 0;
+}
+
+.overview-metrics .metric > strong {
+  font-size: clamp(1.3rem, 2vw, 1.85rem);
+}
+
+.overview-metrics .metric small.warning {
+  color: var(--warning);
+}
+
+.overview-columns {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.overview-card {
+  padding: 1rem;
+  border: 1px solid var(--line);
+  background: var(--panel);
+}
+
+.overview-list {
+  display: grid;
+  gap: 0.15rem;
+}
+
+.overview-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.6rem 0;
+  border-top: 1px solid var(--line);
+}
+
+.overview-item:first-child {
+  padding-top: 0;
+  border-top: 0;
+}
+
+.overview-item-main {
+  display: grid;
+  gap: 0.25rem;
+  min-width: 0;
+}
+
+.overview-item-main strong {
+  font-size: 0.86rem;
+  font-weight: 500;
+  overflow-wrap: anywhere;
+}
+
+.overview-item-main a {
+  color: var(--cream);
+  text-decoration: none;
+}
+
+.overview-item-main a:hover,
+.overview-item-main a:focus-visible {
+  color: var(--gold);
+}
+
+.overview-item-main > span {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.overview-item time {
+  flex-shrink: 0;
+  color: var(--muted);
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.68rem;
+}
+
+.overview-note {
+  color: var(--muted);
+  font-size: 0.7rem;
+  overflow-wrap: anywhere;
+}
+
+.overview-empty-note {
+  margin: 0;
+  padding: 0.4rem 0;
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+
+.overview-activity-table .badge {
+  white-space: nowrap;
+}
+
+@media (max-width: 1080px) {
+  .overview-columns {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 800px) {
+  .overview-intro {
+    flex-direction: column;
+  }
+  .overview-actions {
+    width: 100%;
+  }
+  .overview-actions .cta {
+    flex: 1 1 auto;
+    justify-content: center;
+  }
+}
+
+@media (max-width: 560px) {
+  .overview-metrics {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .overview-section-head,
+  .overview-card-head {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 0.4rem;
+  }
+  .overview-item {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+}
+
+@media (max-width: 400px) {
+  .overview-metrics {
+    grid-template-columns: 1fr;
+  }
+}
+
 /**------------------------[Dashboard chat]--------------------**/
 
 .app-shell .dash-chat {
@@ -860,7 +1108,11 @@ body.app[data-desk="demo"] .empty-state {
   .workspace-assistant-launcher,
   .app-shell .dash-side,
   .mobile-nav-overlay,
-  .mobile-menu-toggle span {
+  .mobile-menu-toggle span,
+  .overview-actions .cta,
+  .overview-empty-actions .cta,
+  .overview-section-head a,
+  .overview-item-main a {
     transition: none;
   }
   .queue-item {

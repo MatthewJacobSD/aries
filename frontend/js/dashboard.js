@@ -240,32 +240,187 @@
       return false;
     };
 
+    // Overview shortcuts only point at panes the current role can actually open.
+    document.querySelectorAll("[data-overview-link]").forEach((link) => {
+      const required = link.getAttribute("data-min-role");
+      if (required && !hasMinRole(required)) {link.hidden = true;}
+    });
+    document.getElementById("pane-overview")?.addEventListener("click", (event) => {
+      const link = event.target.closest("[data-overview-link]");
+      if (!link || link.hidden) {return;}
+      event.preventDefault();
+      openPane(link.getAttribute("data-overview-link"));
+    });
+
     /* Pane loaders */
+    const listFrom = (data) => (Array.isArray(data) ? data : data?.items || []);
+
+    const statusBadge = (status) => `<span class="badge">${escapeHtml(status || "—")}</span>`;
+
+    const displayDate = (value) => {
+      if (!value) {return "—";}
+      const raw = String(value);
+      const date = new Date(raw.length === 10 ? `${raw}T00:00:00` : raw);
+      if (Number.isNaN(date.getTime())) {return escapeHtml(raw);}
+      return date.toLocaleDateString("en-US", { month: "short", day: "numeric" });
+    };
+
     const loadOverview = async () => {
-      const [revenue, tasks, creators] = await Promise.all([
+      const [revenue, tasksData, creatorsData, campaignsData] = await Promise.all([
         api("/api/payments/revenue?period=monthly"),
         api("/api/tasks?page=1&limit=20"),
         api("/api/creators?page=1&limit=20"),
+        api("/api/campaigns?page=1&limit=20"),
       ]);
-      const hasData =
+      const tasks = listFrom(tasksData);
+      const creators = listFrom(creatorsData);
+      const campaigns = listFrom(campaignsData);
+      const firstName = (workspaceName || "").trim().split(/\s+/)[0] || "there";
+      const hour = new Date().getHours();
+      const salutation = hour < 12 ? "Good morning" : hour < 18 ? "Good afternoon" : "Good evening";
+      const greeting = document.getElementById("overview-greeting");
+      if (greeting) {greeting.textContent = `${salutation}, ${firstName}`;}
+
+      const hasData = Boolean(
         (revenue && (revenue.gross > 0 || revenue.outstanding > 0)) ||
-        tasks?.items?.length > 0 ||
-        creators?.items?.length > 0;
+          tasks.length ||
+          creators.length ||
+          campaigns.length,
+      );
       if (!hasData) {return showEmpty("overview");}
       showFilled("overview");
-      const metrics = document.getElementById("overview-metrics");
-      if (metrics && revenue) {
-        metrics.innerHTML = `
-          <div class="metric"><span>Net this period</span><strong>$${formatNum(revenue.net)}</strong></div>
-          <div class="metric"><span>Outstanding</span><strong>$${formatNum(revenue.outstanding)}</strong></div>`;
+
+      const updated = document.getElementById("overview-updated");
+      if (updated) {
+        updated.textContent = `Updated ${new Date().toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit" })}`;
       }
+
+      const money = (value) => `$${formatNum(value || 0)}`;
+      const activeCampaigns = campaigns.filter((c) => c.status === "active" || c.status === "review").length;
+      const openTasks = tasks.filter((t) => t.status !== "completed" && t.status !== "cancelled");
+      const blockedTasks = openTasks.filter((t) => t.status === "blocked").length;
+      const activeCreators = creators.filter((c) => c.status === "active").length;
+      const netValue = revenue && revenue.net !== null && revenue.net !== undefined ? money(revenue.net) : "Not calculated";
+      const metrics = document.getElementById("overview-metrics");
+      if (metrics) {
+        metrics.innerHTML = `
+          <div class="metric">
+            <span>Gross this period</span>
+            <strong>${money(revenue?.gross)}</strong>
+            <small>${formatNum(revenue?.invoice_count || 0)} invoices</small>
+          </div>
+          <div class="metric">
+            <span>Net this period</span>
+            <strong class="${netValue === "Not calculated" ? "is-text" : ""}">${netValue}</strong>
+            <small>${revenue?.source ? escapeHtml(revenue.source) : "From connected billing"}</small>
+          </div>
+          <div class="metric">
+            <span>Outstanding</span>
+            <strong>${money(revenue?.outstanding)}</strong>
+            <small>${formatNum(revenue?.payout_count || 0)} payouts</small>
+          </div>
+          <div class="metric">
+            <span>Campaigns in flight</span>
+            <strong>${formatNum(activeCampaigns)}</strong>
+            <small>${formatNum(campaigns.length)} total</small>
+          </div>
+          <div class="metric">
+            <span>Tasks to do</span>
+            <strong>${formatNum(openTasks.length)}</strong>
+            <small class="${blockedTasks ? "warning" : ""}">${blockedTasks ? `${formatNum(blockedTasks)} blocked` : "None blocked"}</small>
+          </div>
+          <div class="metric">
+            <span>Active creators</span>
+            <strong>${formatNum(activeCreators)}</strong>
+            <small>${formatNum(creators.length)} total</small>
+          </div>`;
+      }
+
+      const focus = document.getElementById("overview-focus");
+      if (focus) {
+        const priorityRank = { high: 0, urgent: 0, medium: 1, low: 2 };
+        const rankStatus = (task) => (task.status === "blocked" ? 0 : 1);
+        const queue = [...openTasks]
+          .sort(
+            (a, b) =>
+              rankStatus(a) - rankStatus(b) ||
+              (priorityRank[a.priority] ?? 3) - (priorityRank[b.priority] ?? 3),
+          )
+          .slice(0, 4);
+        focus.innerHTML = queue.length
+          ? queue
+              .map(
+                (task) => `
+              <div class="overview-item">
+                <div class="overview-item-main">
+                  <strong>${escapeHtml(task.title)}</strong>
+                  <span>${statusBadge(task.status)}${task.blocked_reason ? `<span class="overview-note">${escapeHtml(task.blocked_reason)}</span>` : ""}</span>
+                </div>
+                <time>${displayDate(task.due_date)}</time>
+              </div>`,
+              )
+              .join("")
+          : `<p class="overview-empty-note">No open tasks. The queue is clear.</p>`;
+      }
+
+      const pulse = document.getElementById("overview-campaigns");
+      if (pulse) {
+        const rankCampaign = (campaign) => (campaign.status === "active" ? 0 : campaign.status === "review" ? 1 : 2);
+        const ranked = [...campaigns].sort((a, b) => rankCampaign(a) - rankCampaign(b)).slice(0, 4);
+        pulse.innerHTML = ranked.length
+          ? ranked
+              .map((campaign) => {
+                const name = hasMinRole("creator")
+                  ? `<a href="campaign-detail.html?id=${encodeURIComponent(campaign.id)}">${escapeHtml(campaign.name)}</a>`
+                  : escapeHtml(campaign.name);
+                return `
+              <div class="overview-item">
+                <div class="overview-item-main">
+                  <strong>${name}</strong>
+                  <span>${statusBadge(campaign.status)}${campaign.budget > 0 ? `<span class="overview-note">${money(campaign.budget)}</span>` : ""}</span>
+                </div>
+                <time>${displayDate(campaign.end_date || campaign.start_date)}</time>
+              </div>`;
+              })
+              .join("")
+          : `<p class="overview-empty-note">No campaigns yet.</p>`;
+      }
+
       const activity = document.getElementById("overview-activity");
       if (activity) {
-        let rows = "";
-        (tasks?.items || []).slice(0, 5).forEach((t) => {
-          rows += `<tr><td>${escapeHtml(t.title)}${t.blocked_reason ? ' <span style="color:#d8b878;font-size:0.62rem;">(' + escapeHtml(t.blocked_reason) + ')</span>' : ''}</td><td class="mono">${escapeHtml(t.priority)}</td><td>${escapeHtml(t.status)}</td><td>${escapeHtml(t.due_date || "—")}</td></tr>`;
-        });
-        activity.innerHTML = rows || `<tr><td colspan="4">No recent activity</td></tr>`;
+        const byWhen = (a, b) => new Date(b.sortDate || 0).getTime() - new Date(a.sortDate || 0).getTime();
+        const rows = [
+          ...tasks.map((task) => ({
+            area: "Tasks",
+            label: task.title,
+            detail: task.blocked_reason,
+            status: task.status,
+            when: displayDate(task.due_date),
+            sortDate: task.due_date,
+          })),
+          ...campaigns.map((campaign) => ({
+            area: "Campaigns",
+            label: campaign.name,
+            detail: "",
+            status: campaign.status,
+            when: displayDate(campaign.end_date || campaign.start_date),
+            sortDate: campaign.end_date || campaign.start_date,
+          })),
+        ]
+          .sort(byWhen)
+          .slice(0, 6);
+        activity.innerHTML = rows.length
+          ? rows
+              .map(
+                (row) => `<tr>
+              <td>${escapeHtml(row.area)}</td>
+              <td>${escapeHtml(row.label)}${row.detail ? ` <span class="overview-note">(${escapeHtml(row.detail)})</span>` : ""}</td>
+              <td>${statusBadge(row.status)}</td>
+              <td>${row.when}</td>
+            </tr>`,
+              )
+              .join("")
+          : `<tr><td colspan="4">No recent activity</td></tr>`;
       }
     };
 

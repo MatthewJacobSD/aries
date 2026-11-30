@@ -87,33 +87,93 @@
             <span class="live-dot connecting" id="wsStatus" role="status" aria-live="polite">Connecting live updates…</span>
           </div>
 
-          <div class="pane on" id="pane-overview">
-            <p class="subhead">Cash, work in flight, and recent activity.</p>
-            <div class="empty-state" id="overview-empty">
+          <div class="pane on overview-pane" id="pane-overview">
+            <div class="overview-intro">
+              <div>
+                <p class="kicker">Workspace pulse</p>
+                <h2 id="overview-greeting">Your Aries desk</h2>
+                <p class="subhead">Cash, work in flight, and what needs attention today.</p>
+              </div>
+              <div class="overview-actions" role="group" aria-label="Overview shortcuts">
+                <a class="cta solid" href="#tasks" data-overview-link="tasks" data-min-role="creator">Review tasks</a>
+                <a class="cta" href="#campaigns" data-overview-link="campaigns" data-min-role="creator">Campaigns</a>
+                <a class="cta" href="desk.html">Desk Room</a>
+              </div>
+            </div>
+
+            <div class="empty-state overview-empty" id="overview-empty">
               <div class="empty-state-icon">
                 <svg viewBox="0 0 24 24">
                   <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
                   <polyline points="9 22 9 12 15 12 15 22" />
                 </svg>
               </div>
-              <h3>This desk is empty</h3>
-              <p>No creators or payouts yet. Add creators and campaigns to get started.</p>
-            </div>
-            <div class="filled" id="overview-filled" style="display: none">
-              <div class="metrics" id="overview-metrics"></div>
-              <div class="table-wrap" tabindex="0" role="region" aria-label="Recent activity">
-                <table class="ledger">
-                  <thead>
-                    <tr>
-                      <th>Area</th>
-                      <th>Activity</th>
-                      <th>Status</th>
-                      <th>Due</th>
-                    </tr>
-                  </thead>
-                  <tbody id="overview-activity"></tbody>
-                </table>
+              <h3>Your desk is ready</h3>
+              <p>Once creators and campaigns are added, this page will show cash, work in flight, and recent activity.</p>
+              <div class="overview-empty-actions">
+                <a class="cta solid" href="#creators" data-overview-link="creators" data-min-role="admin">Open creators</a>
+                <a class="cta" href="#campaigns" data-overview-link="campaigns" data-min-role="creator">Open campaigns</a>
+                <a class="cta" href="desk.html">Visit Desk Room</a>
               </div>
+            </div>
+
+            <div class="overview-filled" id="overview-filled" style="display: none">
+              <section class="overview-section" aria-labelledby="overview-snapshot-title">
+                <div class="overview-section-head">
+                  <div>
+                    <p class="kicker">At a glance</p>
+                    <h3 id="overview-snapshot-title">Workspace snapshot</h3>
+                  </div>
+                  <span class="overview-updated" id="overview-updated"></span>
+                </div>
+                <div class="metrics overview-metrics" id="overview-metrics"></div>
+              </section>
+
+              <div class="overview-columns">
+                <section class="overview-card" aria-labelledby="overview-focus-title">
+                  <div class="overview-card-head">
+                    <div>
+                      <p class="kicker">Needs attention</p>
+                      <h3 id="overview-focus-title">Focus queue</h3>
+                    </div>
+                    <a href="#tasks" data-overview-link="tasks" data-min-role="creator">All tasks</a>
+                  </div>
+                  <div class="overview-list" id="overview-focus"></div>
+                </section>
+
+                <section class="overview-card" aria-labelledby="overview-campaigns-title">
+                  <div class="overview-card-head">
+                    <div>
+                      <p class="kicker">In flight</p>
+                      <h3 id="overview-campaigns-title">Campaign pulse</h3>
+                    </div>
+                    <a href="#campaigns" data-overview-link="campaigns" data-min-role="creator">All campaigns</a>
+                  </div>
+                  <div class="overview-list" id="overview-campaigns"></div>
+                </section>
+              </div>
+
+              <section class="overview-section" aria-labelledby="overview-activity-title">
+                <div class="overview-section-head">
+                  <div>
+                    <p class="kicker">Latest</p>
+                    <h3 id="overview-activity-title">Recent activity</h3>
+                  </div>
+                </div>
+                <div class="table-wrap" tabindex="0" role="region" aria-label="Recent activity">
+                  <table class="ledger overview-activity-table">
+                    <thead>
+                      <tr>
+                        <th>Area</th>
+                        <th>Activity</th>
+                        <th>Status</th>
+                        <th>When</th>
+                      </tr>
+                    </thead>
+                    <tbody id="overview-activity"></tbody>
+                  </table>
+                </div>
+              </section>
             </div>
           </div>
 
