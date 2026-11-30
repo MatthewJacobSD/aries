@@ -4,6 +4,7 @@
     <meta charset="UTF-8" />
     <script src="js/theme.js"></script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="css/global.css" />
     <title>Recover account — Aries</title>
     <meta
       name="description"
@@ -15,18 +16,12 @@
       href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"
       rel="stylesheet"
     />
-    <link rel="preload" as="image" href="images/auth-desk.jpg" />
-    <link rel="stylesheet" href="css/aries.css" />
-    <link rel="stylesheet" href="css/recover-account.css" />
-    <link rel="stylesheet" href="css/logo.css" />
-    <script src="js/logo.js" defer></script>
+    <link rel="preload" as="image" href="assets/auth/auth-desk.jpg" /><script src="js/logo.js" defer></script>
   </head>
-
   <body class="recover-account-page">
     <a href="#main" class="rc-skip">Skip to content</a>
-
     <header class="site">
-      <a class="logo aries-logo-link" href="index.html" aria-label="Aries home"><aries-logo class="aries-logo--site" src="images/aries-logo.png"><img src="images/aries-logo.png" alt="" aria-hidden="true" /></aries-logo></a>
+      <a class="logo aries-logo-link" href="index.html" aria-label="Aries home"><aries-logo class="aries-logo--site" src="assets/brand/aries-logo.png"><img src="assets/brand/aries-logo.png" alt="" aria-hidden="true" /></aries-logo></a>
       <button class="mobile-menu-toggle" type="button" aria-label="Toggle menu" aria-expanded="false" aria-controls="primary-nav" onclick="window.Aries.toggleSiteNav(this)"><span></span><span></span><span></span></button>
       <nav class="primary" aria-label="Primary" id="primary-nav">
         <a href="index.html">Home</a>
@@ -34,14 +29,11 @@
         <span id="authSlot"><a href="login.html">Sign in</a></span>
       </nav>
     </header>
-
     <div class="rc-shell">
       <aside class="rc-visual">
-        <img src="images/auth-desk.jpg" alt="" />
-
+        <img src="assets/auth/auth-desk.jpg" alt="" />
         <div class="rc-visual-content">
-          <a class="rc-visual-logo aries-logo-link" href="index.html" aria-label="Aries home"><aries-logo class="aries-logo--visual" src="images/aries-logo.png"><img src="images/aries-logo.png" alt="" aria-hidden="true" /></aries-logo></a>
-
+          <a class="rc-visual-logo aries-logo-link" href="index.html" aria-label="Aries home"><aries-logo class="aries-logo--visual" src="assets/brand/aries-logo.png"><img src="assets/brand/aries-logo.png" alt="" aria-hidden="true" /></aries-logo></a>
           <div class="rc-visual-message">
             <p class="rc-eyebrow">Account recovery</p>
             <h1>Bring your workspace back.</h1>
@@ -50,7 +42,6 @@
               left off.
             </p>
           </div>
-
           <div class="rc-visual-index" aria-hidden="true">
             <span>01 / Request</span>
             <span>02 / Open link</span>
@@ -58,19 +49,15 @@
           </div>
         </div>
       </aside>
-
       <main id="main" class="rc-panel">
         <div class="rc-panel-inner">
           <p class="rc-back"><a href="index.html">← Return home</a></p>
-
           <header class="rc-header">
             <p class="rc-kicker">Account recovery</p>
             <h2 id="heading">Recover account</h2>
             <p class="rc-lede" id="lede">Enter the email of the deleted account.</p>
           </header>
-
           <div id="authAlert" class="alert" role="status"></div>
-
           <form id="requestForm" class="rc-form">
             <p class="rc-form-label">Step 01 · Request a link</p>
             <div class="field rc-field">
@@ -80,7 +67,6 @@
             </div>
             <button class="btn rc-submit" type="submit">Send recovery link</button>
           </form>
-
           <form id="confirmForm" class="rc-form" style="display:none;">
             <p class="rc-form-label">Step 02 · Restore the account</p>
             <div class="field rc-field">
@@ -90,22 +76,18 @@
             </div>
             <button class="btn rc-submit" type="submit">Restore account</button>
           </form>
-
           <p class="rc-window">
             Recovery is available for 30 days after deletion.
           </p>
-
           <div class="rc-progress" aria-hidden="true">
             <span>Request a link</span>
             <span>Open the recovery email</span>
             <span>Restore your account</span>
           </div>
-
           <p class="rc-note">Remember your password? <a href="login.html">Sign in</a></p>
         </div>
       </main>
     </div>
-
     <div id="toast-region" aria-live="polite" aria-atomic="true" style="position:fixed;top:1rem;right:1rem;z-index:9999;"></div>
     <script src="js/config.js"></script>
     <script src="js/core.js"></script>

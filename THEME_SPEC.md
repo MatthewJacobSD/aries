@@ -92,6 +92,7 @@ The light surface scale mirrors the dark scale with warm paper tones. Shadows us
 4. Inline styles in HTML and JS must use `var(...)` tokens.
 5. New frontend pages must include `js/theme.js` in `<head>` before stylesheet links.
 6. Keep text contrast at least 4.5:1 for body copy and 3:1 for large text and UI borders.
+7. Stylesheets are grouped under `css/base`, `css/layout`, `css/auth`, `css/marketing`, `css/workspace`, `css/detail`, and `css/features`; pages link only `css/global.css`, which imports every group. Assets are grouped under `assets/brand`, `assets/auth`, `assets/workspace`, and `assets/scenes`.
 
 ---
 

@@ -4,6 +4,7 @@
     <meta charset="UTF-8" />
     <script src="js/theme.js"></script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="css/global.css" />
     <title>Create an account — Aries</title>
     <meta
       name="description"
@@ -15,18 +16,12 @@
       href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"
       rel="stylesheet"
     />
-    <link rel="preload" as="image" href="images/auth-observatory.jpg" />
-    <link rel="stylesheet" href="css/aries.css" />
-    <link rel="stylesheet" href="css/register.css" />
-    <link rel="stylesheet" href="css/logo.css" />
-    <script src="js/logo.js" defer></script>
+    <link rel="preload" as="image" href="assets/auth/auth-observatory.jpg" /><script src="js/logo.js" defer></script>
   </head>
-
   <body class="auth-page register-page">
     <a href="#main" class="rg-skip">Skip to account creation</a>
-
     <header class="site">
-      <a class="logo aries-logo-link" href="index.html" aria-label="Aries home"><aries-logo class="aries-logo--site" src="images/aries-logo.png"><img src="images/aries-logo.png" alt="" aria-hidden="true" /></aries-logo></a>
+      <a class="logo aries-logo-link" href="index.html" aria-label="Aries home"><aries-logo class="aries-logo--site" src="assets/brand/aries-logo.png"><img src="assets/brand/aries-logo.png" alt="" aria-hidden="true" /></aries-logo></a>
       <button class="mobile-menu-toggle" type="button" aria-label="Toggle menu" aria-expanded="false" aria-controls="primary-nav" onclick="window.Aries.toggleSiteNav(this)"><span></span><span></span><span></span></button>
       <nav class="primary" aria-label="Primary" id="primary-nav">
         <a href="index.html">Home</a>
@@ -34,14 +29,11 @@
         <span id="authSlot"><a href="login.html">Sign in</a></span>
       </nav>
     </header>
-
     <div class="rg-shell">
       <aside class="rg-visual">
-        <img src="images/auth-observatory.jpg" alt="" />
-
+        <img src="assets/auth/auth-observatory.jpg" alt="" />
         <div class="rg-visual-content">
-          <a class="rg-visual-logo aries-logo-link" href="index.html" aria-label="Aries home"><aries-logo class="aries-logo--visual" src="images/aries-logo.png"><img src="images/aries-logo.png" alt="" aria-hidden="true" /></aries-logo></a>
-
+          <a class="rg-visual-logo aries-logo-link" href="index.html" aria-label="Aries home"><aries-logo class="aries-logo--visual" src="assets/brand/aries-logo.png"><img src="assets/brand/aries-logo.png" alt="" aria-hidden="true" /></aries-logo></a>
           <div class="rg-visual-message">
             <p class="rg-eyebrow">New workspace</p>
             <h1>Set up a desk that fits the work.</h1>
@@ -50,7 +42,6 @@
               handoffs.
             </p>
           </div>
-
           <div class="rg-visual-index" aria-hidden="true">
             <span>01 / Create account</span>
             <span>02 / Shape workspace</span>
@@ -58,11 +49,9 @@
           </div>
         </div>
       </aside>
-
       <main id="main" class="rg-panel">
         <div class="rg-panel-inner">
           <p class="rg-back"><a href="index.html">← Return home</a></p>
-
           <header class="rg-header">
             <p class="rg-kicker">New account</p>
             <h2>Create your Aries account</h2>
@@ -71,9 +60,7 @@
               setup takes one more step.
             </p>
           </header>
-
           <div id="authAlert" class="alert" role="status" aria-live="polite" aria-atomic="true"></div>
-
           <div class="rg-socials">
             <button class="rg-social" type="button" data-provider="google">
               <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -97,9 +84,7 @@
           <p class="rg-availability">
             Facebook sign-up is not available. Use Google or your email instead.
           </p>
-
           <div class="rg-divider">or use your email</div>
-
           <form id="registerForm" class="rg-form">
             <div class="rg-field">
               <label for="name">Full name</label>
@@ -114,7 +99,6 @@
               />
               <p class="rg-hint" id="nameHint">This is how your name appears inside Aries.</p>
             </div>
-
             <div class="rg-field">
               <label for="email">Work email</label>
               <input
@@ -128,7 +112,6 @@
               />
               <p class="rg-hint" id="emailHint">Use the address your team will sign in with.</p>
             </div>
-
             <div class="rg-row">
               <div class="rg-field">
                 <label for="password">Password</label>
@@ -146,7 +129,6 @@
                   At least 8 characters, with uppercase, lowercase, and a number.
                 </p>
               </div>
-
               <div class="rg-field">
                 <label for="confirm">Confirm password</label>
                 <input
@@ -162,10 +144,8 @@
                 <p class="rg-hint" id="confirmHint">Repeat the same password.</p>
               </div>
             </div>
-
             <button class="rg-submit" type="submit">Create account</button>
           </form>
-
           <div class="rg-notes">
             <p class="rg-note">Already have an account? <a href="login.html">Sign in</a></p>
             <p class="rg-note"><a href="index.html">Back to home</a></p>
@@ -173,7 +153,6 @@
         </div>
       </main>
     </div>
-
     <div id="toast-region" aria-live="polite" aria-atomic="true" style="position:fixed;top:1rem;right:1rem;z-index:9999;"></div>
     <script src="js/config.js"></script>
     <script src="js/core.js"></script>

@@ -4,6 +4,7 @@
     <meta charset="UTF-8" />
     <script src="js/theme.js"></script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="css/global.css" />
     <title>Cookies — Aries</title>
     <meta
       name="description"
@@ -14,19 +15,12 @@
     <link
       href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"
       rel="stylesheet"
-    />
-    <link rel="stylesheet" href="css/aries.css" />
-    <link rel="stylesheet" href="css/cookies.css" />
-    <link rel="stylesheet" href="css/logo.css" />
-    <script src="js/logo.js" defer></script>
+    /><script src="js/logo.js" defer></script>
   </head>
-
   <body class="cookies-page">
     <a href="#main" class="cookies-skip">Skip to content</a>
-
     <header class="site">
-      <a class="logo aries-logo-link" href="index.html" aria-label="Aries home"><aries-logo class="aries-logo--site" src="images/aries-logo.png"><img src="images/aries-logo.png" alt="" aria-hidden="true" /></aries-logo></a>
-
+      <a class="logo aries-logo-link" href="index.html" aria-label="Aries home"><aries-logo class="aries-logo--site" src="assets/brand/aries-logo.png"><img src="assets/brand/aries-logo.png" alt="" aria-hidden="true" /></aries-logo></a>
       <button class="mobile-menu-toggle" type="button" aria-label="Toggle menu" aria-expanded="false" aria-controls="primary-nav" onclick="window.Aries.toggleSiteNav(this)"><span></span><span></span><span></span></button>
       <nav class="primary" aria-label="Primary" id="primary-nav">
         <a href="index.html">Home</a>
@@ -34,7 +28,6 @@
         <span id="authSlot"><a href="login.html">Sign in</a></span>
       </nav>
     </header>
-
     <main id="main">
       <section class="cookies-hero" aria-labelledby="cookies-title">
         <div class="cookies-wrap cookies-hero-inner">
@@ -47,7 +40,6 @@
           <p class="cookies-updated">Last updated: 2026-09-11</p>
         </div>
       </section>
-
       <section class="cookies-summary" aria-label="Policy at a glance">
         <div class="cookies-wrap cookies-summary-grid">
           <article class="cookies-summary-card reveal">
@@ -55,13 +47,11 @@
             <strong>Necessary only</strong>
             <p>Two essential cookies support sign-in and account linking.</p>
           </article>
-
           <article class="cookies-summary-card reveal" data-delay="60">
             <span class="cookies-summary-label">Tracking</span>
             <strong>None currently</strong>
             <p>No analytics, advertising, or marketing cookies are in use.</p>
           </article>
-
           <article class="cookies-summary-card reveal" data-delay="120">
             <span class="cookies-summary-label">Control</span>
             <strong>Browser settings</strong>
@@ -69,7 +59,6 @@
           </article>
         </div>
       </section>
-
       <div class="cookies-wrap cookies-document">
         <aside class="cookies-index" aria-label="On this page">
           <p class="cookies-index-title">On this page</p>
@@ -82,7 +71,6 @@
             <a href="#contact"><span>06</span> Contact</a>
           </nav>
         </aside>
-
         <div class="cookies-article">
           <article class="cookies-block reveal" id="what" aria-labelledby="what-title">
             <span class="cookies-block-num" aria-hidden="true">01</span>
@@ -97,13 +85,11 @@
               working as expected.
             </p>
           </article>
-
           <article class="cookies-block reveal" id="uses" aria-labelledby="uses-title">
             <span class="cookies-block-num" aria-hidden="true">02</span>
             <p class="cookies-kicker">Current cookies</p>
             <h2 id="uses-title">What Aries uses today.</h2>
             <p>These are the cookies set by Aries at present:</p>
-
             <div class="cookies-table-wrap">
               <table class="cookies-table">
                 <thead>
@@ -131,7 +117,6 @@
               </table>
             </div>
           </article>
-
           <article class="cookies-block reveal" id="necessary" aria-labelledby="necessary-title">
             <span class="cookies-block-num" aria-hidden="true">03</span>
             <p class="cookies-kicker">Essential use</p>
@@ -146,7 +131,6 @@
               cleared by the callback.
             </p>
           </article>
-
           <article class="cookies-block cookies-block--note reveal" id="analytics" aria-labelledby="analytics-title">
             <span class="cookies-block-num" aria-hidden="true">04</span>
             <p class="cookies-kicker">Analytics &amp; marketing</p>
@@ -162,7 +146,6 @@
               <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google's Privacy Policy</a>.
             </p>
           </article>
-
           <article class="cookies-block reveal" id="managing" aria-labelledby="managing-title">
             <span class="cookies-block-num" aria-hidden="true">05</span>
             <p class="cookies-kicker">Your controls</p>
@@ -178,7 +161,6 @@
               <li>Clear cookies when you close the browser.</li>
             </ul>
           </article>
-
           <article class="cookies-block reveal" id="contact" aria-labelledby="contact-title">
             <span class="cookies-block-num" aria-hidden="true">06</span>
             <p class="cookies-kicker">Contact</p>
@@ -190,7 +172,6 @@
           </article>
         </div>
       </div>
-
       <section class="cookies-final" aria-labelledby="cookies-final-title">
         <div class="cookies-wrap cookies-final-inner reveal">
           <p class="cookies-kicker">Related reading</p>
@@ -203,7 +184,6 @@
         </div>
       </section>
     </main>
-
     <footer class="site cookies-footer">
       <span>Aries · Agency Operations</span>
       <span>
@@ -215,7 +195,6 @@
         <a href="mailto:contact@aries.example">Contact</a>
       </span>
     </footer>
-
     <div id="toast-region" aria-live="polite" aria-atomic="true" style="position:fixed;top:1rem;right:1rem;z-index:9999;"></div>
     <script src="js/config.js"></script>
     <script src="js/core.js"></script>

@@ -4,6 +4,7 @@
     <meta charset="UTF-8" />
     <script src="js/theme.js"></script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="css/global.css" />
     <title>Job record — Aries</title>
     <meta
       name="description"
@@ -14,18 +15,12 @@
     <link
       href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"
       rel="stylesheet"
-    />
-    <link rel="stylesheet" href="css/aries.css" />
-    <link rel="stylesheet" href="css/job-detail.css" />
-    <link rel="stylesheet" href="css/logo.css" />
-    <script src="js/logo.js" defer></script>
+    /><script src="js/logo.js" defer></script>
   </head>
-
   <body class="app job-detail-page" data-protected="true">
     <a href="#main" class="jb-skip">Skip to job workspace</a>
-
     <header class="site">
-      <a class="logo aries-logo-link" href="index.html" aria-label="Aries home"><aries-logo class="aries-logo--site" src="images/aries-logo.png"><img src="images/aries-logo.png" alt="" aria-hidden="true" /></aries-logo></a>
+      <a class="logo aries-logo-link" href="index.html" aria-label="Aries home"><aries-logo class="aries-logo--site" src="assets/brand/aries-logo.png"><img src="assets/brand/aries-logo.png" alt="" aria-hidden="true" /></aries-logo></a>
       <button class="mobile-menu-toggle" type="button" aria-label="Toggle menu" aria-expanded="false" aria-controls="primary-nav" onclick="window.Aries.toggleSiteNav(this)"><span></span><span></span><span></span></button>
       <nav class="primary" aria-label="Primary" id="primary-nav">
         <a href="index.html">Home</a>
@@ -33,25 +28,21 @@
         <span id="authSlot"><a href="login.html">Sign in</a></span>
       </nav>
     </header>
-
     <div class="app-shell jb-shell" id="main">
       <div class="dash jb-dash">
         <aside class="dash-side jb-side">
           <div class="mark">Aries</div>
           <p class="jb-side-label">Automation workspace</p>
-
           <nav class="dash-nav jb-nav" aria-label="Automation workspace">
             <a class="dash-nav-link" href="dashboard.html">Desk overview</a>
             <a class="dash-nav-link" href="dashboard.html#automation">Job queue</a>
             <button class="active" type="button" aria-current="page">This job</button>
           </nav>
-
           <div class="side-footer jb-side-foot">
             <span class="jb-side-status" id="jb-access-label">Checking access</span>
             <small id="jb-role-note">Reading your role</small>
           </div>
         </aside>
-
         <div class="dash-main jb-main detail-shell">
           <div id="loading" class="empty-state jb-loading">
             <div class="empty-state-icon">
@@ -60,13 +51,11 @@
             <h3>Opening job record</h3>
             <p>Reading the schedule, stored setup, and recent run notes.</p>
           </div>
-
           <div id="content" style="display: none">
             <div class="jb-record-line">
               <span>Automation job</span>
               <span id="jb-record-id">—</span>
             </div>
-
             <section class="jb-hero" aria-labelledby="job-name">
               <div class="jb-hero-main">
                 <p class="kicker">Scheduled work</p>
@@ -74,7 +63,6 @@
                 <p id="job-desc" class="subhead">—</p>
                 <div class="jb-meta-row" id="jb-meta"></div>
               </div>
-
               <div class="jb-hero-side">
                 <div class="jb-status-block">
                   <span class="jb-status-label">Current state</span>
@@ -88,7 +76,6 @@
                 <p class="jb-permission-note" id="jb-permission-note" hidden></p>
               </div>
             </section>
-
             <section class="jb-section jb-overview" aria-labelledby="jb-overview-title">
               <header class="jb-section-head">
                 <div>
@@ -99,7 +86,6 @@
               </header>
               <div class="metrics jb-metrics" id="job-metrics"></div>
             </section>
-
             <div class="jb-columns">
               <section class="jb-section jb-details" aria-labelledby="jb-details-title">
                 <header class="jb-section-head">
@@ -117,7 +103,6 @@
                   </table>
                 </div>
               </section>
-
               <section class="jb-section jb-logs" aria-labelledby="jb-logs-title">
                 <header class="jb-section-head">
                   <div>
@@ -133,9 +118,7 @@
         </div>
       </div>
     </div>
-
     <div id="toast-region" aria-live="polite" aria-atomic="true" style="position:fixed;top:1rem;right:1rem;z-index:9999;"></div>
-
     <script src="js/config.js"></script>
     <script src="js/core.js"></script>
     <script src="js/session.js"></script>
@@ -152,7 +135,6 @@
           window.location.href = "dashboard.html#automation";
           return;
         }
-
         // Mirrors backend/app/auth/policies.py: automation read, update, and
         // delete are all manager actions. MANAGER_ROLES is admin plus creator.
         // Buyers have no automation permission, so they make no job requests.
@@ -171,7 +153,6 @@
         };
         let sessionUser = null;
         let jobData = null;
-
         const asText = (value) => (value === undefined || value === null ? "" : String(value));
         const esc = (value) => escapeHtml(asText(value));
         const dash = (value) => asText(value) || "—";
@@ -185,7 +166,6 @@
         const statusClass = (value) => STATUS_CLASSES[normalize(value)] || "neutral";
         const currentRole = () => asText(sessionUser && sessionUser.role).toLowerCase();
         const canManage = () => MANAGER_ROLES.includes(currentRole());
-
         function applyPermissions() {
           const role = currentRole();
           const roleLabel = role ? role.charAt(0).toUpperCase() + role.slice(1) : "Viewer";
@@ -196,13 +176,11 @@
           document.getElementById("jb-role-note").textContent = allowed
             ? `${roleLabel} · automation management`
             : `${roleLabel} · automation access restricted`;
-
           ["pauseBtn", "resumeBtn", "cancelBtn"].forEach((buttonId) => {
             const button = document.getElementById(buttonId);
             if (button) {button.hidden = !allowed;}
           });
           document.getElementById("jb-permission-note").hidden = allowed;
-
           if (!allowed) {
             document.getElementById("loading").innerHTML = `
               <div class="empty-state-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="10" rx="2" /><path d="M8 10V7a4 4 0 0 1 8 0v3" /><path d="M12 14v2" /></svg></div>
@@ -213,7 +191,6 @@
           }
           return allowed;
         }
-
         function renderIdentity() {
           const name = dash(jobData.name);
           const type = dash(jobData.type);
@@ -230,7 +207,6 @@
           status.textContent = dash(jobData.status);
           status.className = `live-dot jb-status jb-status--${statusClass(jobData.status)}`;
         }
-
         function renderMetrics() {
           document.getElementById("job-metrics").innerHTML = `
             <article class="metric"><span>Current state</span><strong class="is-text">${esc(dash(jobData.status))}</strong><small>Status on the job record</small></article>
@@ -239,7 +215,6 @@
             <article class="metric"><span>Linked creator</span><strong class="is-text">${esc(shortId(jobData.creator_id))}</strong><small>Creator reference on file</small></article>
           `;
         }
-
         function renderDetails() {
           document.getElementById("job-details").innerHTML = `
             <tr><th scope="row">Creator</th><td class="mono">${esc(shortId(jobData.creator_id))}</td></tr>
@@ -248,7 +223,6 @@
             <tr><th scope="row">Payload</th><td class="mono">${esc(dash(jobData.payload)).slice(0, 120)}</td></tr>
           `;
         }
-
         function renderControls() {
           const pause = document.getElementById("pauseBtn");
           const resume = document.getElementById("resumeBtn");
@@ -264,7 +238,6 @@
           resume.hidden = state !== "paused";
           remove.hidden = false;
         }
-
         function renderLogs(logs) {
           const entries = Array.isArray(logs && logs.logs) ? logs.logs : [];
           const target = document.getElementById("job-logs");
@@ -278,7 +251,6 @@
             <div class="queue-item"><b>${esc(entry.message || JSON.stringify(entry))}</b><span>${esc(dash(entry.timestamp))}</span></div>
           `).join("");
         }
-
         async function loadLogs() {
           try {
             const logs = await api(`/api/automation/jobs/${id}/logs?limit=20`);
@@ -289,7 +261,6 @@
             `;
           }
         }
-
         async function loadJob() {
           jobData = await api(`/api/automation/jobs/${id}`);
           if (!jobData) {throw new Error("No job record was returned for this reference.");}
@@ -302,13 +273,11 @@
           await loadLogs();
           document.title = `${jobData.name} · Job record — Aries`;
         }
-
         function guardManagement() {
           if (canManage()) {return true;}
           showToast("err", "Access restricted", "Your role cannot change automation jobs.");
           return false;
         }
-
         async function changeJobState(action, button) {
           if (!guardManagement()) {return;}
           const originalText = button.textContent;
@@ -327,7 +296,6 @@
             button.textContent = originalText;
           }
         }
-
         function wireEvents() {
           document.getElementById("pauseBtn").addEventListener("click", (event) => {
             changeJobState("pause", event.currentTarget);
@@ -368,7 +336,6 @@
             }
           });
         }
-
         (async () => {
           wireEvents();
           sessionUser = await window.Aries.getSession();

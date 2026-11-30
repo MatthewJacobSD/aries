@@ -4,6 +4,7 @@
     <meta charset="UTF-8" />
     <script src="js/theme.js"></script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="css/global.css" />
     <title>Campaign record — Aries</title>
     <meta
       name="description"
@@ -14,18 +15,12 @@
     <link
       href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"
       rel="stylesheet"
-    />
-    <link rel="stylesheet" href="css/aries.css" />
-    <link rel="stylesheet" href="css/campaign-detail.css" />
-    <link rel="stylesheet" href="css/logo.css" />
-    <script src="js/logo.js" defer></script>
+    /><script src="js/logo.js" defer></script>
   </head>
-
   <body class="app campaign-detail-page" data-protected="true">
     <a href="#main" class="cd-skip">Skip to workspace</a>
-
     <header class="site">
-      <a class="logo aries-logo-link" href="index.html" aria-label="Aries home"><aries-logo class="aries-logo--site" src="images/aries-logo.png"><img src="images/aries-logo.png" alt="" aria-hidden="true" /></aries-logo></a>
+      <a class="logo aries-logo-link" href="index.html" aria-label="Aries home"><aries-logo class="aries-logo--site" src="assets/brand/aries-logo.png"><img src="assets/brand/aries-logo.png" alt="" aria-hidden="true" /></aries-logo></a>
       <button class="mobile-menu-toggle" type="button" aria-label="Toggle menu" aria-expanded="false" aria-controls="primary-nav" onclick="window.Aries.toggleSiteNav(this)"><span></span><span></span><span></span></button>
       <nav class="primary" aria-label="Primary" id="primary-nav">
         <a href="index.html">Home</a>
@@ -33,26 +28,22 @@
         <span id="authSlot"><a href="login.html">Sign in</a></span>
       </nav>
     </header>
-
     <div class="app-shell cd-shell" id="main">
       <div class="dash cd-dash">
         <aside class="dash-side cd-side">
           <div class="mark">Aries</div>
           <p class="cd-side-label">Campaign workspace</p>
-
           <nav class="dash-nav cd-nav" aria-label="Campaign workspace">
             <a class="dash-nav-link" href="dashboard.html">Overview</a>
             <a class="dash-nav-link" href="dashboard.html#campaigns">Campaigns</a>
             <button class="active" type="button" aria-current="page">This record</button>
             <button class="cd-nav-create" id="cd-new-campaign" type="button" hidden>New campaign</button>
           </nav>
-
           <div class="side-footer cd-side-foot">
             <span class="cd-side-status" id="cd-access-label">Campaign access</span>
             <small id="cd-role-note">Checking role</small>
           </div>
         </aside>
-
         <div class="dash-main cd-main detail-shell">
           <div id="loading" class="empty-state cd-loading">
             <div class="empty-state-icon">
@@ -61,20 +52,17 @@
             <h3>Opening campaign</h3>
             <p>Preparing the record and the work attached to it.</p>
           </div>
-
           <div id="content" style="display: none">
             <div class="cd-record-line">
               <span>Campaign dossier</span>
               <span id="cd-record-id"></span>
             </div>
-
             <section class="cd-hero" aria-labelledby="campaign-name">
               <div class="cd-hero-main">
                 <p class="kicker">Record overview</p>
                 <h1 id="campaign-name"></h1>
                 <p id="campaign-desc" class="subhead"></p>
               </div>
-
               <div class="cd-hero-side">
                 <div class="cd-status-block">
                   <span class="cd-status-label">Current state</span>
@@ -89,7 +77,6 @@
                 </p>
               </div>
             </section>
-
             <section class="cd-section cd-overview" aria-labelledby="cd-overview-title">
               <header class="cd-section-head">
                 <div>
@@ -100,7 +87,6 @@
               </header>
               <div class="metrics cd-metrics" id="campaign-metrics"></div>
             </section>
-
             <div class="cd-columns">
               <section class="cd-section cd-details" aria-labelledby="cd-details-title">
                 <header class="cd-section-head">
@@ -118,7 +104,6 @@
                   </table>
                 </div>
               </section>
-
               <section class="cd-section cd-tasks" aria-labelledby="cd-tasks-title">
                 <header class="cd-section-head">
                   <div>
@@ -131,7 +116,6 @@
                 <div class="cd-items queue" id="campaign-tasks" aria-live="polite"></div>
               </section>
             </div>
-
             <section class="cd-section cd-files" aria-labelledby="cd-files-title">
               <header class="cd-section-head">
                 <div>
@@ -151,7 +135,6 @@
               </div>
               <div class="cd-items queue" id="campaign-files" aria-live="polite"></div>
             </section>
-
             <section class="cd-section cd-activity" aria-labelledby="cd-activity-title">
               <header class="cd-section-head">
                 <div>
@@ -166,9 +149,7 @@
         </div>
       </div>
     </div>
-
     <div id="toast-region" aria-live="polite" aria-atomic="true" style="position:fixed;top:1rem;right:1rem;z-index:9999;"></div>
-
     <div class="modal-overlay cd-modal-overlay" id="cd-campaign-modal" style="display: none" aria-labelledby="cd-campaign-modal-title">
       <div class="modal cd-modal" role="document">
         <div class="modal-head">
@@ -178,7 +159,6 @@
           </div>
           <button class="modal-close cd-modal-close" type="button" data-close-modal="cd-campaign-modal" aria-label="Close campaign form">×</button>
         </div>
-
         <form id="cd-campaign-form">
           <div class="cd-form-grid">
             <label class="cd-field cd-field--wide">
@@ -228,7 +208,6 @@
         </form>
       </div>
     </div>
-
     <div class="modal-overlay cd-modal-overlay" id="cd-task-modal" style="display: none" aria-labelledby="cd-task-modal-title">
       <div class="modal cd-modal" role="document">
         <div class="modal-head">
@@ -238,7 +217,6 @@
           </div>
           <button class="modal-close cd-modal-close" type="button" data-close-modal="cd-task-modal" aria-label="Close task form">×</button>
         </div>
-
         <form id="cd-task-form">
           <div class="cd-form-grid">
             <label class="cd-field cd-field--wide">
@@ -288,7 +266,6 @@
         </form>
       </div>
     </div>
-
     <script src="js/config.js"></script>
     <script src="js/core.js"></script>
     <script src="js/session.js"></script>
@@ -305,7 +282,6 @@
           window.location.href = "dashboard.html#campaigns";
           return;
         }
-
         const MANAGER_ROLES = ["admin", "creator"];
         const ADMIN_ROLES = ["admin"];
         let sessionUser = null;
@@ -313,7 +289,6 @@
         let taskCache = [];
         let activeTaskId = null;
         let campaignMode = "create";
-
         const asText = (value) => (value === undefined || value === null ? "" : String(value));
         const esc = (value) => escapeHtml(asText(value));
         const dash = (value) => asText(value) || "\u2014";
@@ -321,7 +296,6 @@
           const text = asText(value);
           return text.length > 8 ? `${text.slice(0, 8)}\u2026` : text || "\u2014";
         };
-
         const cleanList = (value) => {
           if (Array.isArray(value)) {
             return value.map(asText).map((item) => item.trim()).filter(Boolean);
@@ -334,14 +308,12 @@
           }
           return value.split(",").map((item) => item.trim()).filter(Boolean);
         };
-
         const badgeClass = (status) => {
           const value = asText(status).toLowerCase();
           return /^[a-z_]+$/.test(value) ? value : "neutral";
         };
         const statusBadge = (status) =>
           `<span class="cd-badge cd-badge--${badgeClass(status)}">${esc(asText(status) || "pending")}</span>`;
-
         const formatDate = (value) => {
           if (!value) {return "Not set";}
           const parsed = new Date(value);
@@ -367,16 +339,13 @@
           if (size < 1024 * 1024) {return `${(size / 1024).toFixed(1)} KB`;}
           return `${(size / (1024 * 1024)).toFixed(1)} MB`;
         };
-
         const currentRole = () => asText(sessionUser && sessionUser.role).toLowerCase();
         const canManage = () => MANAGER_ROLES.includes(currentRole());
         const canDeleteTasks = () => ADMIN_ROLES.includes(currentRole());
-
         const emptyItem = (title, message) =>
           `<div class="cd-empty-item"><b>${esc(title)}</b><span>${esc(message)}</span></div>`;
         const errorItem = (title, message) =>
           `<div class="cd-empty-item cd-empty-item--error"><b>${esc(title)}</b><span>${esc(message)}</span></div>`;
-
         function applyPermissions() {
           const manage = canManage();
           const admin = canDeleteTasks();
@@ -393,7 +362,6 @@
               ? "Creator · campaign management"
               : "Buyer · read only";
         }
-
         function renderCampaign() {
           const name = asText(campaign.name) || "Untitled campaign";
           const brief = asText(campaign.brief);
@@ -402,21 +370,18 @@
           const timeline = campaign.start_date || campaign.end_date
             ? `${dash(campaign.start_date)} \u2192 ${dash(campaign.end_date)}`
             : "No dates set";
-
           document.getElementById("campaign-name").textContent = name;
           document.getElementById("campaign-desc").textContent = brief || "No brief has been recorded for this campaign yet.";
           document.getElementById("cd-record-id").textContent = `ID ${shortId(campaign.id || id)}`;
           const statusEl = document.getElementById("campaign-status");
           statusEl.textContent = status;
           statusEl.className = `cd-badge cd-badge--${badgeClass(status)}`;
-
           document.getElementById("campaign-metrics").innerHTML = `
             <article class="metric cd-metric"><span>Budget</span><strong>${esc(formatMoney(campaign.budget))}</strong><small>Recorded allocation</small></article>
             <article class="metric cd-metric"><span>State</span><strong class="is-text">${esc(status)}</strong><small>Current campaign status</small></article>
             <article class="metric cd-metric"><span>Timeline</span><strong class="is-text cd-metric-text">${esc(timeline)}</strong><small>Start and end dates</small></article>
             <article class="metric cd-metric"><span>Creators</span><strong>${creators.length}</strong><small>IDs on this record</small></article>
           `;
-
           const details = [
             ["Campaign ID", esc(dash(campaign.id || id))],
             ["Client ID", esc(dash(campaign.client_id))],
@@ -430,16 +395,13 @@
           document.getElementById("campaign-details").innerHTML = details
             .map(([label, value]) => `<tr><th scope="row">${label}</th><td>${value}</td></tr>`)
             .join("");
-
           document.title = `${name} — Aries`;
         }
-
         async function loadCampaign() {
           campaign = await api(`/api/campaigns/${encodeURIComponent(id)}`);
           if (!campaign) {throw new Error("The campaign record could not be loaded.");}
           renderCampaign();
         }
-
         async function loadTasks() {
           const container = document.getElementById("campaign-tasks");
           try {
@@ -458,7 +420,6 @@
                 canManage() ? `<button class="cd-btn cd-btn--small" type="button" data-task-edit="${taskId}">Edit</button>` : "",
                 canDeleteTasks() ? `<button class="cd-btn cd-btn--small cd-btn--danger" type="button" data-task-delete="${taskId}">Delete</button>` : "",
               ].filter(Boolean).join("");
-
               return `
                 <article class="cd-item cd-task-item">
                   <div class="cd-item-main">
@@ -479,7 +440,6 @@
             container.innerHTML = errorItem("Tasks unavailable", error.message);
           }
         }
-
         async function loadFiles() {
           const container = document.getElementById("campaign-files");
           document.getElementById("file-upload-controls").hidden = !canManage();
@@ -514,7 +474,6 @@
             container.innerHTML = errorItem("Files unavailable", error.message);
           }
         }
-
         async function loadActivity() {
           const container = document.getElementById("campaign-activity");
           try {
@@ -549,7 +508,6 @@
             container.innerHTML = errorItem("History unavailable", error.message);
           }
         }
-
         function openCampaignModal(mode) {
           if (!canManage()) {return;}
           campaignMode = mode;
@@ -559,7 +517,6 @@
           document.getElementById("cd-campaign-modal-title").textContent = editing ? "Edit campaign" : "New campaign";
           document.getElementById("cd-campaign-modal-kicker").textContent = editing ? shortId(campaign.id) : "Campaign setup";
           document.getElementById("cd-campaign-save").textContent = editing ? "Save changes" : "Create campaign";
-
           if (editing) {
             document.getElementById("cd-campaign-name").value = asText(campaign.name);
             document.getElementById("cd-campaign-client").value = asText(campaign.client_id);
@@ -570,13 +527,11 @@
             document.getElementById("cd-campaign-start").value = asText(campaign.start_date);
             document.getElementById("cd-campaign-end").value = asText(campaign.end_date);
           }
-
           openModal(document.getElementById("cd-campaign-modal"), {
             labelledBy: "cd-campaign-modal-title",
             initialFocus: document.getElementById("cd-campaign-name"),
           });
         }
-
         function openTaskModal(task) {
           if (!canManage()) {return;}
           activeTaskId = task ? asText(task.id) : null;
@@ -585,7 +540,6 @@
           document.getElementById("cd-task-modal-title").textContent = task ? "Edit task" : "Add task";
           document.getElementById("cd-task-modal-kicker").textContent = task ? shortId(task.id) : "Campaign work";
           document.getElementById("cd-task-save").textContent = task ? "Save changes" : "Add task";
-
           if (task) {
             document.getElementById("cd-task-title").value = asText(task.title);
             document.getElementById("cd-task-status").value = asText(task.status) || "pending";
@@ -596,13 +550,11 @@
             document.getElementById("cd-task-blocked").value = asText(task.blocked_reason);
           }
           document.getElementById("cd-task-blocked-field").hidden = asText(task && task.status) !== "blocked";
-
           openModal(document.getElementById("cd-task-modal"), {
             labelledBy: "cd-task-modal-title",
             initialFocus: document.getElementById("cd-task-title"),
           });
         }
-
         async function submitCampaignForm(event) {
           event.preventDefault();
           if (!canManage()) {return;}
@@ -646,7 +598,6 @@
             showToast("err", editing ? "Update failed" : "Creation failed", error.message);
           }
         }
-
         async function submitTaskForm(event) {
           event.preventDefault();
           if (!canManage()) {return;}
@@ -678,14 +629,12 @@
             showToast("err", activeTaskId ? "Task update failed" : "Task creation failed", error.message);
           }
         }
-
         function wireEvents() {
           document.querySelectorAll("[data-close-modal]").forEach((button) => {
             button.addEventListener("click", () => {
               closeModal(document.getElementById(button.dataset.closeModal));
             });
           });
-
           document.getElementById("cd-new-campaign").addEventListener("click", () => openCampaignModal("create"));
           document.getElementById("cd-edit-campaign").addEventListener("click", () => openCampaignModal("edit"));
           document.getElementById("cd-add-task").addEventListener("click", () => openTaskModal(null));
@@ -694,7 +643,6 @@
           document.getElementById("cd-task-status").addEventListener("change", (event) => {
             document.getElementById("cd-task-blocked-field").hidden = event.target.value !== "blocked";
           });
-
           document.getElementById("cd-delete-campaign").addEventListener("click", async () => {
             if (!canManage()) {return;}
             const confirmed = await confirmDialog(
@@ -711,7 +659,6 @@
               showToast("err", "Delete failed", error.message);
             }
           });
-
           document.getElementById("campaign-tasks").addEventListener("click", async (event) => {
             const editButton = event.target.closest("[data-task-edit]");
             const deleteButton = event.target.closest("[data-task-delete]");
@@ -738,7 +685,6 @@
               }
             }
           });
-
           document.getElementById("campaign-files").addEventListener("click", async (event) => {
             const button = event.target.closest("[data-file-delete]");
             if (!button || !canManage()) {return;}
@@ -756,7 +702,6 @@
               showToast("err", "Remove failed", error.message);
             }
           });
-
           document.getElementById("campaign-file-upload").addEventListener("click", async () => {
             if (!canManage()) {return;}
             const input = document.getElementById("campaign-file-input");
@@ -782,7 +727,6 @@
             }
           });
         }
-
         (async () => {
           wireEvents();
           sessionUser = await window.Aries.getSession();

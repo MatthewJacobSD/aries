@@ -4,6 +4,7 @@
     <meta charset="UTF-8" />
     <script src="js/theme.js"></script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="css/global.css" />
     <title>Integrations — Aries</title>
     <meta
       name="description"
@@ -15,19 +16,12 @@
       href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"
       rel="stylesheet"
     />
-    <link rel="preload" as="image" href="images/dashboard-desk.jpg" />
-    <link rel="stylesheet" href="css/aries.css" />
-    <link rel="stylesheet" href="css/integration.css" />
-    <link rel="stylesheet" href="css/logo.css" />
-    <script src="js/logo.js" defer></script>
+    <link rel="preload" as="image" href="assets/workspace/dashboard-desk.jpg" /><script src="js/logo.js" defer></script>
   </head>
-
   <body class="integration-page">
     <a href="#main" class="int-skip">Skip to content</a>
-
     <header class="site">
-      <a class="logo aries-logo-link" href="index.html" aria-label="Aries home"><aries-logo class="aries-logo--site" src="images/aries-logo.png"><img src="images/aries-logo.png" alt="" aria-hidden="true" /></aries-logo></a>
-
+      <a class="logo aries-logo-link" href="index.html" aria-label="Aries home"><aries-logo class="aries-logo--site" src="assets/brand/aries-logo.png"><img src="assets/brand/aries-logo.png" alt="" aria-hidden="true" /></aries-logo></a>
       <button class="mobile-menu-toggle" type="button" aria-label="Toggle menu" aria-expanded="false" aria-controls="primary-nav" onclick="window.Aries.toggleSiteNav(this)"><span></span><span></span><span></span></button>
       <nav class="primary" aria-label="Primary" id="primary-nav">
         <a href="index.html">Home</a>
@@ -35,11 +29,9 @@
         <span id="authSlot"><a href="login.html">Sign in</a></span>
       </nav>
     </header>
-
     <main id="main">
       <section class="hero int-hero" aria-labelledby="int-title">
-        <img src="images/dashboard-desk.jpg" alt="Operations desk with monitor and ledger" fetchpriority="high" />
-
+        <img src="assets/workspace/dashboard-desk.jpg" alt="Operations desk with monitor and ledger" fetchpriority="high" />
         <div class="int-wrap int-hero-inner">
           <p class="eyebrow">Connections · events · delivery</p>
           <h1 id="int-title">Keep every system <em>in the loop.</em></h1>
@@ -47,15 +39,12 @@
             Aries sits between the workspace and the services already running your operation. Record
             an event once, choose where it goes, and keep delivery visible from one place.
           </p>
-
           <div class="cta-row">
             <a class="cta solid" href="dashboard.html#integrations"> Open the working view </a>
             <a class="cta" href="#delivery"> Inspect delivery state </a>
           </div>
-
           <p class="int-hero-note">Connect · Emit · Deliver · Review</p>
         </div>
-
         <div class="int-hero-index" aria-hidden="true">
           <span>01 / Connect</span>
           <span>02 / Emit</span>
@@ -63,13 +52,11 @@
           <span>04 / Review</span>
         </div>
       </section>
-
       <div class="hero-bridge int-bridge" id="heroBridge">
         <div class="glow"></div>
         <div class="line"></div>
         <span class="label">One event · many destinations · visible delivery</span>
       </div>
-
       <section class="int-section int-stack" id="stack" aria-labelledby="stack-title">
         <div class="int-wrap">
           <header class="int-section-head reveal">
@@ -80,7 +67,6 @@
               decide what each destination receives, and leave the rest of the stack alone.
             </p>
           </header>
-
           <div class="int-route-grid">
             <article class="int-route-card reveal">
               <span class="int-route-label">Finance</span>
@@ -91,7 +77,6 @@
                 record and the financial workflow stay aligned.
               </p>
             </article>
-
             <article class="int-route-card reveal" data-delay="80">
               <span class="int-route-label">Campaigns</span>
               <span class="int-route-num" aria-hidden="true">02</span>
@@ -101,7 +86,6 @@
                 maintaining the same status in multiple places.
               </p>
             </article>
-
             <article class="int-route-card reveal" data-delay="160">
               <span class="int-route-label">Operations</span>
               <span class="int-route-num" aria-hidden="true">03</span>
@@ -112,7 +96,6 @@
               </p>
             </article>
           </div>
-
           <div class="int-partners reveal" aria-label="Integration categories">
             <span>Payment platforms</span>
             <span>Accounting tools</span>
@@ -123,7 +106,6 @@
           </div>
         </div>
       </section>
-
       <section class="int-section int-delivery" id="delivery" aria-labelledby="delivery-title">
         <div class="int-wrap int-delivery-grid">
           <div class="int-delivery-copy">
@@ -136,19 +118,16 @@
                 process.
               </p>
             </header>
-
             <div class="int-status-note reveal" data-delay="80">
               <strong>Partial.</strong> Event delivery tracking is now available via the API. Campaign
               status changes create events and attempt delivery to configured webhook URLs. View
               deliveries at <a href="dashboard.html#integrations">the dashboard</a>.
             </div>
-
             <p class="int-delivery-foot reveal" data-delay="120">
               The public view reflects what the delivery endpoint returns. Connection details and
               credential values stay out of the page.
             </p>
           </div>
-
           <div class="int-console reveal" data-delay="80">
             <div class="int-console-head">
               <span>Delivery monitor</span>
@@ -167,7 +146,6 @@
           </div>
         </div>
       </section>
-
       <section class="int-section int-flow" id="flow" aria-labelledby="flow-title">
         <div class="int-wrap">
           <header class="int-section-head reveal">
@@ -178,7 +156,6 @@
               destination to delivery easy to follow.
             </p>
           </header>
-
           <div class="int-step-grid">
             <article class="int-step reveal">
               <span class="int-step-num" aria-hidden="true">01</span>
@@ -188,7 +165,6 @@
                 details kept separate from event history.
               </p>
             </article>
-
             <article class="int-step reveal" data-delay="60">
               <span class="int-step-num" aria-hidden="true">02</span>
               <h3>Choose what it receives</h3>
@@ -197,7 +173,6 @@
                 workspace to every connected system.
               </p>
             </article>
-
             <article class="int-step reveal" data-delay="120">
               <span class="int-step-num" aria-hidden="true">03</span>
               <h3>Deliver the event</h3>
@@ -206,7 +181,6 @@
                 delivery status.
               </p>
             </article>
-
             <article class="int-step reveal" data-delay="180">
               <span class="int-step-num" aria-hidden="true">04</span>
               <h3>Resolve exceptions</h3>
@@ -218,7 +192,6 @@
           </div>
         </div>
       </section>
-
       <section class="int-section int-trust" id="trust" aria-labelledby="trust-title">
         <div class="int-wrap">
           <header class="int-section-head reveal">
@@ -229,7 +202,6 @@
               configuration stays separate from the event record.
             </p>
           </header>
-
           <div class="int-trust-grid">
             <article class="int-trust-card reveal">
               <span class="int-trust-label">Verification</span>
@@ -239,7 +211,6 @@
                 an incoming event came from the expected source and has not been altered in transit.
               </p>
             </article>
-
             <article class="int-trust-card reveal" data-delay="60">
               <span class="int-trust-label">History</span>
               <h3>See what was delivered</h3>
@@ -248,7 +219,6 @@
                 understand an integration without searching through another system.
               </p>
             </article>
-
             <article class="int-trust-card reveal">
               <span class="int-trust-label">Secrets</span>
               <h3>Keep credentials out of view</h3>
@@ -257,7 +227,6 @@
                 configuration, not in public pages, event logs, or client-side code.
               </p>
             </article>
-
             <article class="int-trust-card reveal" data-delay="60">
               <span class="int-trust-label">Resilience</span>
               <h3>Fail without losing the event</h3>
@@ -269,7 +238,6 @@
           </div>
         </div>
       </section>
-
       <section class="int-section int-connect" id="api" aria-labelledby="api-title">
         <div class="int-wrap">
           <header class="int-section-head reveal">
@@ -281,7 +249,6 @@
               without rebuilding the underlying workflow.
             </p>
           </header>
-
           <div class="int-connect-grid">
             <article class="int-connect-card reveal">
               <span class="int-connect-tag">Connectors</span>
@@ -292,7 +259,6 @@
               </p>
               <span class="int-connect-path">Dedicated connection</span>
             </article>
-
             <article class="int-connect-card reveal" data-delay="80">
               <span class="int-connect-tag">Webhooks</span>
               <h3>External endpoints</h3>
@@ -302,7 +268,6 @@
               </p>
               <span class="int-connect-path">HTTPS endpoint</span>
             </article>
-
             <article class="int-connect-card reveal" data-delay="160">
               <span class="int-connect-tag">API</span>
               <h3>Custom workflows</h3>
@@ -315,7 +280,6 @@
           </div>
         </div>
       </section>
-
       <section class="int-final" aria-labelledby="int-final-title">
         <div class="int-wrap int-final-inner reveal">
           <p class="kicker">See the workspace</p>
@@ -331,7 +295,6 @@
         </div>
       </section>
     </main>
-
     <footer class="site int-footer">
       <span>Aries · Agency Operations</span>
       <span>
@@ -343,7 +306,6 @@
         <a href="mailto:contact@aries.example">Contact</a>
       </span>
     </footer>
-
     <div id="toast-region" aria-live="polite" aria-atomic="true" style="position:fixed;top:1rem;right:1rem;z-index:9999;"></div>
     <script src="js/config.js"></script>
     <script src="js/core.js"></script>
@@ -375,6 +337,7 @@
         })();
       })();
     </script>
+    <script src="js/demo-viewport.js"></script>
     <script src="js/cookie-consent.js"></script>
   </body>
 </html>

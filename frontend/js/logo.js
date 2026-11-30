@@ -1,12 +1,12 @@
 /* Reusable Aries wordmark for the static frontend.
  *
- * The visual logo is the PNG asset at images/aries-logo.png. The inline <img>
+ * The visual logo is the PNG asset at assets/brand/aries-logo.png. The inline <img>
  * inside <aries-logo> is the no-JavaScript fallback and is replaced by the
  * same image (or a monochrome mask) when the component upgrades.
  *
  * Usage as a vanilla component:
- *   <aries-logo class="aries-logo--site" src="images/aries-logo.png">
- *     <img src="images/aries-logo.png" alt="Aries" />
+ *   <aries-logo class="aries-logo--site" src="assets/brand/aries-logo.png">
+ *     <img src="assets/brand/aries-logo.png" alt="Aries" />
  *   </aries-logo>
  *
  * Usage from JavaScript (returns markup):
@@ -16,7 +16,7 @@
 (function () {
   "use strict";
 
-  var DEFAULT_SRC = "images/aries-logo.png";
+  var DEFAULT_SRC = "assets/brand/aries-logo.png";
 
   function escapeAttr(value) {
     return String(value)

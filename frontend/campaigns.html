@@ -4,6 +4,7 @@
     <meta charset="UTF-8" />
     <script src="js/theme.js"></script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="css/global.css" />
     <title>Campaigns — Aries</title>
     <meta
       name="description"
@@ -15,19 +16,12 @@
       href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"
       rel="stylesheet"
     />
-    <link rel="preload" as="image" href="images/campaigns.jpg" />
-    <link rel="stylesheet" href="css/aries.css" />
-    <link rel="stylesheet" href="css/campaigns.css" />
-    <link rel="stylesheet" href="css/logo.css" />
-    <script src="js/logo.js" defer></script>
+    <link rel="preload" as="image" href="assets/workspace/campaigns.jpg" /><script src="js/logo.js" defer></script>
   </head>
-
   <body class="campaigns-page">
     <a href="#main" class="campaigns-skip">Skip to content</a>
-
     <header class="site">
-      <a class="logo aries-logo-link" href="index.html" aria-label="Aries home"><aries-logo class="aries-logo--site" src="images/aries-logo.png"><img src="images/aries-logo.png" alt="" aria-hidden="true" /></aries-logo></a>
-
+      <a class="logo aries-logo-link" href="index.html" aria-label="Aries home"><aries-logo class="aries-logo--site" src="assets/brand/aries-logo.png"><img src="assets/brand/aries-logo.png" alt="" aria-hidden="true" /></aries-logo></a>
       <button class="mobile-menu-toggle" type="button" aria-label="Toggle menu" aria-expanded="false" aria-controls="primary-nav" onclick="window.Aries.toggleSiteNav(this)"><span></span><span></span><span></span></button>
       <nav class="primary" aria-label="Primary" id="primary-nav">
         <a href="index.html">Home</a>
@@ -35,11 +29,9 @@
         <span id="authSlot"><a href="login.html">Sign in</a></span>
       </nav>
     </header>
-
     <main id="main">
       <section class="hero campaigns-hero" aria-labelledby="campaigns-title">
-        <img src="images/campaigns.jpg" alt="Campaign planning workspace" fetchpriority="high" />
-
+        <img src="assets/workspace/campaigns.jpg" alt="Campaign planning workspace" fetchpriority="high" />
         <div class="campaigns-wrap campaigns-hero-inner">
           <p class="eyebrow">Campaign operations</p>
           <h1 id="campaigns-title">Every campaign has a <em>clear record.</em></h1>
@@ -48,15 +40,12 @@
             to the work they belong to. The whole team can see what is happening, who owns it, and
             what still needs attention.
           </p>
-
           <div class="cta-row">
             <a class="cta solid" href="dashboard.html#campaigns"> Open the working view </a>
             <a class="cta" href="#flow"> Follow the flow </a>
           </div>
-
           <p class="campaigns-hero-note">Brief · Assign · Review · Close</p>
         </div>
-
         <div class="campaigns-hero-index" aria-hidden="true">
           <span>01 / Brief</span>
           <span>02 / Assign</span>
@@ -64,13 +53,11 @@
           <span>04 / Close</span>
         </div>
       </section>
-
       <div class="hero-bridge campaigns-bridge" id="heroBridge">
         <div class="glow"></div>
         <div class="line"></div>
         <span class="label">One campaign · one operational state</span>
       </div>
-
       <section class="campaigns-section campaigns-flow" id="flow" aria-labelledby="flow-title">
         <div class="campaigns-wrap">
           <header class="campaigns-section-head reveal">
@@ -81,7 +68,6 @@
               reviews, and records that stays readable as the work changes.
             </p>
           </header>
-
           <div class="campaigns-flow-grid">
             <article class="campaigns-step reveal">
               <span class="campaigns-step-num" aria-hidden="true">01</span>
@@ -90,7 +76,6 @@
                 Set the objective, deliverables, and definition of done before work starts.
               </p>
             </article>
-
             <article class="campaigns-step reveal" data-delay="60">
               <span class="campaigns-step-num" aria-hidden="true">02</span>
               <h3>Assign the work</h3>
@@ -98,7 +83,6 @@
                 Turn deliverables into tasks with owners, deadlines, and the context needed to act.
               </p>
             </article>
-
             <article class="campaigns-step reveal" data-delay="120">
               <span class="campaigns-step-num" aria-hidden="true">03</span>
               <h3>Review the work</h3>
@@ -106,7 +90,6 @@
                 Keep submissions, revisions, and approvals beside the campaign they affect.
               </p>
             </article>
-
             <article class="campaigns-step reveal" data-delay="180">
               <span class="campaigns-step-num" aria-hidden="true">04</span>
               <h3>Close the record</h3>
@@ -117,14 +100,12 @@
           </div>
         </div>
       </section>
-
       <section class="campaigns-section campaigns-desk" id="desk" aria-labelledby="desk-title">
         <div class="campaigns-wrap campaigns-desk-grid">
           <figure class="campaigns-desk-visual reveal">
-            <img src="images/dashboard-desk.jpg" alt="Dashboard view of campaign records" loading="lazy" />
+            <img src="assets/workspace/dashboard-desk.jpg" alt="Dashboard view of campaign records" loading="lazy" />
             <figcaption>A working view, not a static brief</figcaption>
           </figure>
-
           <div class="campaigns-desk-copy">
             <header class="campaigns-section-head reveal">
               <p class="kicker">The working view</p>
@@ -134,7 +115,6 @@
                 ownership. Creators need assignments. Clients need the work they are involved in.
               </p>
             </header>
-
             <div class="campaigns-state-list">
               <article class="campaigns-state-item reveal">
                 <span class="campaigns-state-num" aria-hidden="true">01</span>
@@ -143,7 +123,6 @@
                   <p>Move from planned to active, waiting, blocked, approved, or complete.</p>
                 </div>
               </article>
-
               <article class="campaigns-state-item reveal" data-delay="60">
                 <span class="campaigns-state-num" aria-hidden="true">02</span>
                 <div>
@@ -151,7 +130,6 @@
                   <p>Give each piece of work a clear owner and keep its history when responsibility changes.</p>
                 </div>
               </article>
-
               <article class="campaigns-state-item reveal" data-delay="120">
                 <span class="campaigns-state-num" aria-hidden="true">03</span>
                 <div>
@@ -163,7 +141,6 @@
           </div>
         </div>
       </section>
-
       <section class="campaigns-section campaigns-anatomy" id="anatomy" aria-labelledby="anatomy-title">
         <div class="campaigns-wrap">
           <header class="campaigns-section-head reveal">
@@ -174,7 +151,6 @@
               decisions and more time acting on them.
             </p>
           </header>
-
           <div class="campaigns-card-grid">
             <article class="campaigns-card reveal">
               <span class="campaigns-card-label">01 · Brief</span>
@@ -184,7 +160,6 @@
                 work begins.
               </p>
             </article>
-
             <article class="campaigns-card reveal" data-delay="60">
               <span class="campaigns-card-label">02 · People</span>
               <h3>Who is involved?</h3>
@@ -193,7 +168,6 @@
                 duplicating their records.
               </p>
             </article>
-
             <article class="campaigns-card reveal" data-delay="120">
               <span class="campaigns-card-label">03 · Activity</span>
               <h3>What changed?</h3>
@@ -205,7 +179,6 @@
           </div>
         </div>
       </section>
-
       <section class="campaigns-section campaigns-roles" id="roles" aria-labelledby="roles-title">
         <div class="campaigns-wrap">
           <header class="campaigns-section-head reveal">
@@ -216,7 +189,6 @@
               follow responsibility.
             </p>
           </header>
-
           <div class="campaigns-role-grid">
             <article class="campaigns-role-card reveal">
               <span class="campaigns-role-label">Agency</span>
@@ -227,7 +199,6 @@
               </p>
               <span class="campaigns-role-scope">Internal operations</span>
             </article>
-
             <article class="campaigns-role-card reveal" data-delay="60">
               <span class="campaigns-role-label">Creator</span>
               <h3>Do the work</h3>
@@ -237,7 +208,6 @@
               </p>
               <span class="campaigns-role-scope">Assigned work</span>
             </article>
-
             <article class="campaigns-role-card reveal" data-delay="120">
               <span class="campaigns-role-label">Client</span>
               <h3>Review the work</h3>
@@ -250,7 +220,6 @@
           </div>
         </div>
       </section>
-
       <section class="campaigns-section campaigns-connection" id="connection" aria-labelledby="connection-title">
         <div class="campaigns-wrap">
           <header class="campaigns-section-head reveal">
@@ -262,7 +231,6 @@
               there.
             </p>
           </header>
-
           <div class="campaigns-connection-grid">
             <article class="campaigns-connection-card reveal">
               <span class="campaigns-card-label">Work</span>
@@ -272,7 +240,6 @@
                 what happened and what needs to happen next.
               </p>
             </article>
-
             <article class="campaigns-connection-card reveal" data-delay="80">
               <span class="campaigns-card-label">Records</span>
               <h3>Campaign → revenue</h3>
@@ -284,7 +251,6 @@
           </div>
         </div>
       </section>
-
       <section class="campaigns-final" aria-labelledby="campaigns-final-title">
         <div class="campaigns-wrap campaigns-final-inner reveal">
           <p class="kicker">See it in the workspace</p>
@@ -300,7 +266,6 @@
         </div>
       </section>
     </main>
-
     <footer class="site campaigns-footer">
       <span>Aries · Agency Operations</span>
       <span>
@@ -312,12 +277,12 @@
         <a href="mailto:contact@aries.example">Contact</a>
       </span>
     </footer>
-
     <div id="toast-region" aria-live="polite" aria-atomic="true" style="position:fixed;top:1rem;right:1rem;z-index:9999;"></div>
     <script src="js/config.js"></script>
     <script src="js/core.js"></script>
     <script src="js/session.js"></script>
     <script src="js/main.js"></script>
+    <script src="js/demo-viewport.js"></script>
     <script src="js/cookie-consent.js"></script>
   </body>
 </html>

@@ -4,6 +4,7 @@
     <meta charset="UTF-8" />
     <script src="js/theme.js"></script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="css/global.css" />
     <title>Settings — Aries</title>
     <meta
       name="description"
@@ -14,18 +15,12 @@
     <link
       href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"
       rel="stylesheet"
-    />
-    <link rel="stylesheet" href="css/aries.css" />
-    <link rel="stylesheet" href="css/settings-page.css" />
-    <link rel="stylesheet" href="css/logo.css" />
-    <script src="js/logo.js" defer></script>
+    /><script src="js/logo.js" defer></script>
   </head>
-
   <body class="app settings-page" data-protected="true">
     <a href="#main" class="stg-skip">Skip to settings</a>
-
     <header class="site">
-      <a class="logo aries-logo-link" href="index.html" aria-label="Aries home"><aries-logo class="aries-logo--site" src="images/aries-logo.png"><img src="images/aries-logo.png" alt="" aria-hidden="true" /></aries-logo></a>
+      <a class="logo aries-logo-link" href="index.html" aria-label="Aries home"><aries-logo class="aries-logo--site" src="assets/brand/aries-logo.png"><img src="assets/brand/aries-logo.png" alt="" aria-hidden="true" /></aries-logo></a>
       <button class="mobile-menu-toggle" type="button" aria-label="Toggle menu" aria-expanded="false" aria-controls="primary-nav" onclick="window.Aries.toggleSiteNav(this)"><span></span><span></span><span></span></button>
       <nav class="primary" aria-label="Primary" id="primary-nav">
         <a href="index.html">Home</a>
@@ -33,7 +28,6 @@
         <span id="authSlot"><a href="login.html">Sign in</a></span>
       </nav>
     </header>
-
     <div class="app-shell stg-shell">
       <div class="dash settings-shell stg-dash">
         <aside class="dash-side stg-side" id="account-side">
@@ -50,7 +44,6 @@
             <span>Settings</span>
           </div>
         </aside>
-
         <main id="main" class="dash-main stg-main">
           <div class="dash-top stg-top">
             <button
@@ -67,7 +60,6 @@
             </div>
             <span class="live-dot stg-role" id="roleBadge"></span>
           </div>
-
           <section class="stg-hero" aria-labelledby="settings-heading">
             <div class="stg-hero-copy">
               <p class="kicker">Account control center</p>
@@ -82,7 +74,6 @@
               <a class="stg-text-link" href="desk.html">Open Desk Room <span aria-hidden="true">→</span></a>
             </div>
           </section>
-
           <div class="stg-layout">
             <div class="stg-sections">
               <!-- 1. Profile -->
@@ -108,7 +99,6 @@
                   <button class="cta stg-cta" type="submit" id="saveProfileBtn" disabled>Save changes</button>
                 </form>
               </section>
-
               <!-- 2. Security: Email -->
               <section class="stg-card" aria-labelledby="email-change-heading">
                 <div class="stg-card-head">
@@ -130,7 +120,6 @@
                 </form>
                 <div id="emailChangeAlert" class="alert" role="status"></div>
               </section>
-
               <!-- 2. Security: Password -->
               <section class="stg-card" aria-labelledby="password-heading">
                 <div class="stg-card-head">
@@ -158,7 +147,6 @@
                 <p class="stg-hint">Other sessions will be signed out after a successful change.</p>
                 <div id="passwordAlert" class="alert" role="status"></div>
               </section>
-
               <!-- 2. Security: Active sessions -->
               <section class="stg-card" aria-labelledby="sessions-heading">
                 <div class="stg-card-head">
@@ -176,7 +164,6 @@
                   </label>
                 </div>
               </section>
-
               <!-- 3. Connected Accounts -->
               <section class="stg-card" aria-labelledby="oauth-heading">
                 <div class="stg-card-head">
@@ -208,7 +195,6 @@
                   unavailable while we finish troubleshooting. You'll see a notice if you try to link it.
                 </p>
               </section>
-
               <!-- 4. Preferences -->
               <section class="stg-card" aria-labelledby="prefs-heading">
                 <div class="stg-card-head">
@@ -250,7 +236,6 @@
                 </div>
                 <div id="prefsAlert" class="alert" role="status"></div>
               </section>
-
               <!-- 5. Data & Privacy -->
               <section class="stg-card" aria-labelledby="data-heading">
                 <div class="stg-card-head">
@@ -268,7 +253,6 @@
                   <a href="privacy.html">Read privacy policy <span aria-hidden="true">→</span></a>
                 </div>
               </section>
-
               <!-- 6. Danger Zone -->
               <section class="stg-card stg-card--danger" aria-labelledby="danger-heading">
                 <div class="stg-card-head">
@@ -300,7 +284,6 @@
                 </p>
               </section>
             </div>
-
             <aside class="stg-rail" aria-label="Security and account help">
               <section class="stg-card stg-rail-card" aria-labelledby="security-map-heading">
                 <p class="kicker">Security map</p>
@@ -315,7 +298,6 @@
                   <a class="stg-link" href="#sessions-heading"><span><strong>Active sessions</strong><small>Review and revoke devices</small></span></a>
                 </nav>
               </section>
-
               <section class="stg-card stg-rail-card stg-note-card" aria-labelledby="data-help-heading">
                 <p class="kicker">Data & privacy</p>
                 <h2 id="data-help-heading">Read before you decide</h2>
@@ -340,13 +322,11 @@
       (function () {
         "use strict";
         const { api, showToast, openModal, closeModal } = window.Aries;
-
         const showAlert = (el, type, text) => {
           if (!el) return;
           el.className = `alert show ${type}`;
           el.textContent = text;
         };
-
         const escapeHtml = (value) => String(value ?? "").replace(/[&<>"']/g, (char) => ({
           "&": "&amp;",
           "<": "&lt;",
@@ -354,7 +334,6 @@
           '"': "&quot;",
           "'": "&#039;",
         })[char]);
-
         const loadProfile = async () => {
           const user = await api("/api/auth/me");
           if (!user) return;
@@ -366,7 +345,6 @@
           const badge = document.getElementById("emailVerifiedBadge");
           if (user.email_verified) { badge.style.display = ""; } else { badge.style.display = "none"; }
         };
-
         // Dirty-state tracking for Save changes button
         const profileForm = document.getElementById("profileForm");
         const saveBtn = document.getElementById("saveProfileBtn");
@@ -377,7 +355,6 @@
           saveBtn.disabled = !dirty;
         };
         document.getElementById("fullName").addEventListener("input", updateDirty);
-
         profileForm.addEventListener("submit", async (e) => {
           e.preventDefault();
           const body = { full_name: document.getElementById("fullName").value.trim() };
@@ -402,12 +379,10 @@
             updateDirty();
           }
         });
-
         // Set baseline after load
         const origLoad = loadProfile;
         const wrappedLoad = async () => { await origLoad(); baselineName = document.getElementById("fullName").value; updateDirty(); };
         wrappedLoad();
-
         document.getElementById("emailChangeForm").addEventListener("submit", async (e) => {
           e.preventDefault();
           const alertBox = document.getElementById("emailChangeAlert");
@@ -435,7 +410,6 @@
             if (submit) {submit.disabled = false; submit.removeAttribute("aria-busy"); submit.textContent = originalText;}
           }
         });
-
         // Password strength
         const strengthEl = document.getElementById("passwordStrength");
         document.getElementById("newPassword").addEventListener("input", (e) => {
@@ -451,7 +425,6 @@
           strengthEl.textContent = v ? (labels[score - 1] || "Too weak") : "";
           strengthEl.style.color = v ? (colors[score - 1] || "var(--danger-bright)") : "rgba(var(--cream-rgb),0.5)";
         });
-
         document.getElementById("passwordForm").addEventListener("submit", async (e) => {
           e.preventDefault();
           const alertBox = document.getElementById("passwordAlert");
@@ -490,7 +463,6 @@
             if (submit) {submit.disabled = false; submit.removeAttribute("aria-busy"); submit.textContent = originalText;}
           }
         });
-
         const loadPrefs = async () => {
           const data = await api("/api/auth/preferences");
           if (!data) return;
@@ -503,11 +475,9 @@
           document.getElementById("showIpToggle").checked = data.show_session_ip !== false;
           document.getElementById("prefsStatus").textContent = "Loaded";
         };
-
         document.getElementById("themePref").addEventListener("change", (event) => {
           window.AriesTheme.apply(event.target.value);
         });
-
         document.getElementById("savePrefsBtn").addEventListener("click", async () => {
           const alertBox = document.getElementById("prefsAlert");
           const body = {
@@ -536,7 +506,6 @@
             if (submit) {submit.disabled = false; submit.removeAttribute("aria-busy"); submit.textContent = originalText;}
           }
         });
-
         const loadLinkedProviders = async () => {
           const data = await api("/api/auth/oauth/links");
           if (!data || !Array.isArray(data.linked)) {return;}
@@ -558,7 +527,6 @@
             if (unlinkBtn) { unlinkBtn.style.display = linked ? "" : "none"; }
           });
         };
-
         document.querySelectorAll("[data-oauth-link]").forEach((btn) => {
           btn.addEventListener("click", () => {
             const provider = btn.getAttribute("data-oauth-link");
@@ -574,7 +542,6 @@
             window.location.assign(`${window.Aries.API_URL}/api/auth/oauth/${provider}?link=1`);
           });
         });
-
         document.querySelectorAll("[data-oauth-unlink]").forEach((btn) => {
           btn.addEventListener("click", async () => {
             const provider = btn.getAttribute("data-oauth-unlink");
@@ -605,7 +572,6 @@
             }
           });
         });
-
         const oauthLinked = new URLSearchParams(window.location.search).get("oauth_linked");
         if (oauthLinked) {
           showAlert(
@@ -614,7 +580,6 @@
             `${oauthLinked === "google" ? "Google" : "Facebook"} account linked.`
           );
         }
-
         const loadSessions = async () => {
           const data = await api("/api/auth/sessions");
           const list = document.getElementById("sessionsList");
@@ -654,7 +619,6 @@
             });
           });
         };
-
         document.getElementById("showIpToggle").addEventListener("change", loadSessions);
         document.getElementById("revokeOthersBtn").addEventListener("click", async () => {
           const confirmed = await confirmDialog("Sign out all other sessions?", "All other devices will be signed out.", { confirmLabel: "Sign out all", danger: true });
@@ -666,13 +630,10 @@
             else { showToast("err", "Failed", data.detail || "Please try again."); }
           } catch { showToast("err", "Failed", "Network error."); }
         });
-
         loadPrefs().then(loadSessions);
-
         document.getElementById("signOutBtn").addEventListener("click", () => {
           window.AriesSession.signOut();
         });
-
         document.getElementById("deleteAccountBtn").addEventListener("click", async () => {
           const password = prompt("Enter your current password to confirm deletion:");
           if (password === null) {return;}
@@ -699,7 +660,6 @@
             showToast("err", "Account not deleted", "Network error. Please try again.");
           }
         });
-
         loadLinkedProviders();
       })();
     </script>

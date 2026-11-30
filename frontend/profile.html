@@ -4,6 +4,7 @@
     <meta charset="UTF-8" />
     <script src="js/theme.js"></script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="css/global.css" />
     <title>Profile — Aries</title>
     <meta
       name="description"
@@ -14,18 +15,12 @@
     <link
       href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"
       rel="stylesheet"
-    />
-    <link rel="stylesheet" href="css/aries.css" />
-    <link rel="stylesheet" href="css/profile.css" />
-    <link rel="stylesheet" href="css/logo.css" />
-    <script src="js/logo.js" defer></script>
+    /><script src="js/logo.js" defer></script>
   </head>
-
   <body class="app profile-page" data-protected="true">
     <a href="#main" class="pf-skip">Skip to profile</a>
-
     <header class="site">
-      <a class="logo aries-logo-link" href="index.html" aria-label="Aries home"><aries-logo class="aries-logo--site" src="images/aries-logo.png"><img src="images/aries-logo.png" alt="" aria-hidden="true" /></aries-logo></a>
+      <a class="logo aries-logo-link" href="index.html" aria-label="Aries home"><aries-logo class="aries-logo--site" src="assets/brand/aries-logo.png"><img src="assets/brand/aries-logo.png" alt="" aria-hidden="true" /></aries-logo></a>
       <button class="mobile-menu-toggle" type="button" aria-label="Toggle menu" aria-expanded="false" aria-controls="primary-nav" onclick="window.Aries.toggleSiteNav(this)"><span></span><span></span><span></span></button>
       <nav class="primary" aria-label="Primary" id="primary-nav">
         <a href="index.html">Home</a>
@@ -33,7 +28,6 @@
         <span id="authSlot"><a href="login.html">Sign in</a></span>
       </nav>
     </header>
-
     <div class="app-shell pf-shell" id="main">
       <div class="dash settings-shell pf-dash">
         <aside class="dash-side pf-side" id="account-side">
@@ -46,7 +40,6 @@
           </nav>
           <button class="dash-side-close" type="button" aria-label="Close account navigation">×</button>
         </aside>
-
         <main class="dash-main profile-main pf-main">
           <div class="dash-top pf-top">
             <button
@@ -63,7 +56,6 @@
             </div>
             <span class="pf-session">Profile overview</span>
           </div>
-
           <section class="pf-account" aria-labelledby="account-heading">
             <div class="pf-account-main">
               <p class="kicker">Your account</p>
@@ -79,7 +71,6 @@
               <a class="pf-link" href="data-deletion.html">Data deletion instructions</a>
             </div>
           </section>
-
           <section aria-labelledby="assistants-heading">
             <div class="pf-section-head">
               <p class="kicker">Aries guides</p>
@@ -89,7 +80,6 @@
                 members, no live agent is connected, and they cannot change account data for you.
               </p>
             </div>
-
             <div class="pf-guide-grid">
               <article class="pf-guide-card">
                 <div class="pf-guide-identity">
@@ -108,7 +98,6 @@
                 <span class="pf-badge">Interactive assistant</span>
                 <a class="cta" href="desk.html">Open Desk Room</a>
               </article>
-
               <article class="pf-guide-card">
                 <div class="pf-guide-identity">
                   <div class="pf-avatar" aria-hidden="true">AG</div>
@@ -126,7 +115,6 @@
                 <span class="pf-badge">Settings navigation</span>
                 <a class="cta" href="settings.html">Go to Settings</a>
               </article>
-
               <article class="pf-guide-card">
                 <div class="pf-guide-identity">
                   <div class="pf-avatar" aria-hidden="true">IG</div>
@@ -146,7 +134,6 @@
               </article>
             </div>
           </section>
-
           <section class="pf-support" aria-labelledby="human-heading">
             <div class="pf-support-mark" aria-hidden="true">✉</div>
             <div>
@@ -163,9 +150,7 @@
         </main>
       </div>
     </div>
-
     <div id="toast-region" aria-live="polite" aria-atomic="true" style="position:fixed;top:1rem;right:1rem;z-index:9999;"></div>
-
     <script src="js/config.js"></script>
     <script src="js/core.js"></script>
     <script src="js/session.js"></script>

@@ -4,6 +4,7 @@
     <meta charset="UTF-8" />
     <script src="js/theme.js"></script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="css/global.css" />
     <title>Device record — Aries</title>
     <meta
       name="description"
@@ -14,18 +15,12 @@
     <link
       href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"
       rel="stylesheet"
-    />
-    <link rel="stylesheet" href="css/aries.css" />
-    <link rel="stylesheet" href="css/device-detail.css" />
-    <link rel="stylesheet" href="css/logo.css" />
-    <script src="js/logo.js" defer></script>
+    /><script src="js/logo.js" defer></script>
   </head>
-
   <body class="app device-detail-page" data-protected="true">
     <a href="#main" class="dv-skip">Skip to device workspace</a>
-
     <header class="site">
-      <a class="logo aries-logo-link" href="index.html" aria-label="Aries home"><aries-logo class="aries-logo--site" src="images/aries-logo.png"><img src="images/aries-logo.png" alt="" aria-hidden="true" /></aries-logo></a>
+      <a class="logo aries-logo-link" href="index.html" aria-label="Aries home"><aries-logo class="aries-logo--site" src="assets/brand/aries-logo.png"><img src="assets/brand/aries-logo.png" alt="" aria-hidden="true" /></aries-logo></a>
       <button class="mobile-menu-toggle" type="button" aria-label="Toggle menu" aria-expanded="false" aria-controls="primary-nav" onclick="window.Aries.toggleSiteNav(this)"><span></span><span></span><span></span></button>
       <nav class="primary" aria-label="Primary" id="primary-nav">
         <a href="index.html">Home</a>
@@ -33,26 +28,22 @@
         <span id="authSlot"><a href="login.html">Sign in</a></span>
       </nav>
     </header>
-
     <div class="app-shell dv-shell" id="main">
       <div class="dash dv-dash">
         <aside class="dash-side dv-side">
           <div class="mark">Aries</div>
           <p class="dv-side-label">Device workspace</p>
-
           <nav class="dash-nav dv-nav" aria-label="Device workspace">
             <a class="dash-nav-link" href="dashboard.html">Overview</a>
             <a class="dash-nav-link" href="dashboard.html#devices">Devices</a>
             <button class="active" type="button" aria-current="page">This record</button>
             <button class="dv-nav-create" id="dv-new-device" type="button" hidden>Register device</button>
           </nav>
-
           <div class="side-footer dv-side-foot">
             <span class="dv-side-status" id="dv-access-label">Device access</span>
             <small id="dv-role-note">Checking role</small>
           </div>
         </aside>
-
         <div class="dash-main dv-main detail-shell">
           <div id="loading" class="empty-state dv-loading">
             <div class="empty-state-icon">
@@ -61,13 +52,11 @@
             <h3>Opening device</h3>
             <p>Reading the record and its activity.</p>
           </div>
-
           <div id="content" style="display: none">
             <div class="dv-record-line">
               <span>Device record</span>
               <span id="dv-record-id"></span>
             </div>
-
             <section class="dv-hero" aria-labelledby="device-name">
               <div class="dv-hero-main">
                 <p class="kicker">Registered hardware</p>
@@ -75,7 +64,6 @@
                 <p id="device-desc" class="subhead"></p>
                 <div class="dv-meta-row" id="device-meta"></div>
               </div>
-
               <div class="dv-hero-side">
                 <div class="dv-status-block">
                   <span class="dv-status-label">Current state</span>
@@ -88,7 +76,6 @@
                 <p class="dv-permission-note" id="dv-permission-note" hidden></p>
               </div>
             </section>
-
             <section class="dv-section dv-overview" aria-labelledby="dv-overview-title">
               <header class="dv-section-head">
                 <div>
@@ -99,7 +86,6 @@
               </header>
               <div class="metrics dv-metrics" id="device-metrics"></div>
             </section>
-
             <div class="dv-columns">
               <section class="dv-section dv-details" aria-labelledby="dv-details-title">
                 <header class="dv-section-head">
@@ -117,7 +103,6 @@
                   </table>
                 </div>
               </section>
-
               <section class="dv-section dv-logs" aria-labelledby="dv-logs-title">
                 <header class="dv-section-head">
                   <div>
@@ -129,7 +114,6 @@
                 <div class="queue dv-items dv-log-list" id="device-logs" aria-live="polite"></div>
               </section>
             </div>
-
             <section class="dv-section dv-controls" aria-labelledby="dv-controls-title">
               <header class="dv-section-head">
                 <div>
@@ -143,9 +127,7 @@
         </div>
       </div>
     </div>
-
     <div id="toast-region" aria-live="polite" aria-atomic="true" style="position:fixed;top:1rem;right:1rem;z-index:9999;"></div>
-
     <div class="modal-overlay dv-modal-overlay" id="dv-device-modal" style="display: none" aria-labelledby="dv-device-modal-title">
       <div class="modal dv-modal" role="document">
         <div class="modal-head">
@@ -155,7 +137,6 @@
           </div>
           <button class="modal-close dv-modal-close" type="button" data-close-modal="dv-device-modal" aria-label="Close device form">×</button>
         </div>
-
         <form id="dv-device-form">
           <div class="dv-form-grid">
             <label class="dv-field dv-field--wide">
@@ -183,7 +164,6 @@
         </form>
       </div>
     </div>
-
     <div class="modal-overlay dv-modal-overlay" id="dv-status-modal" style="display: none" aria-labelledby="dv-status-modal-title">
       <div class="modal dv-modal" role="document">
         <div class="modal-head">
@@ -193,7 +173,6 @@
           </div>
           <button class="modal-close dv-modal-close" type="button" data-close-modal="dv-status-modal" aria-label="Close status form">×</button>
         </div>
-
         <form id="dv-status-form">
           <div class="dv-form-grid">
             <label class="dv-field dv-field--wide">
@@ -209,7 +188,6 @@
         </form>
       </div>
     </div>
-
     <div class="modal-overlay dv-modal-overlay" id="dv-token-modal" style="display: none" aria-labelledby="dv-token-modal-title">
       <div class="modal dv-modal" role="document">
         <div class="modal-head">
@@ -219,7 +197,6 @@
           </div>
           <button class="modal-close dv-modal-close" type="button" data-close-modal="dv-token-modal" aria-label="Close registration token">×</button>
         </div>
-
         <div class="dv-token-panel">
           <p class="dv-token-summary">Device <b id="dv-token-name"></b> is registered. Its token is shown below for this session only.</p>
           <span class="dv-token-label">Device ID</span>
@@ -234,7 +211,6 @@
         </div>
       </div>
     </div>
-
     <script src="js/config.js"></script>
     <script src="js/core.js"></script>
     <script src="js/session.js"></script>
@@ -251,7 +227,6 @@
           window.location.href = "dashboard.html#devices";
           return;
         }
-
         // Mirrors backend/app/auth/policies.py: every device command is a
         // manager action, and MANAGER_ROLES is admin plus creator. Buyers have
         // no device read permission, so they make no device requests here.
@@ -272,7 +247,6 @@
         let lastToken = "";
         let pendingTokenResult = null;
         let pendingTokenName = "";
-
         const asText = (value) => (value === undefined || value === null ? "" : String(value));
         const esc = (value) => escapeHtml(asText(value));
         const dash = (value) => asText(value) || "\u2014";
@@ -289,7 +263,6 @@
         };
         const statusBadge = (value) =>
           `<span class="dv-badge dv-badge--${badgeClass(value)}">${esc(asText(value) || "not set")}</span>`;
-
         const formatDateTime = (value) => {
           const text = asText(value);
           if (!text) {return "Not recorded";}
@@ -303,14 +276,12 @@
             minute: "2-digit",
           });
         };
-
         const currentRole = () => asText(sessionUser && sessionUser.role).toLowerCase();
         const canManage = () => MANAGER_ROLES.includes(currentRole());
         const emptyItem = (title, message) =>
           `<div class="dv-empty-item"><b>${esc(title)}</b><span>${esc(message)}</span></div>`;
         const errorItem = (title, message) =>
           `<div class="dv-empty-item dv-empty-item--error"><b>${esc(title)}</b><span>${esc(message)}</span></div>`;
-
         function applyPermissions() {
           const role = currentRole();
           const roleLabel = role ? role.charAt(0).toUpperCase() + role.slice(1) : "Viewer";
@@ -321,7 +292,6 @@
           document.getElementById("dv-role-note").textContent = allowed
             ? `${roleLabel} · device management`
             : `${roleLabel} · device access restricted`;
-
           const visibility = {
             "dv-new-device": allowed,
             "dv-update-status": allowed,
@@ -332,7 +302,6 @@
             if (button) {button.hidden = !visible;}
           });
           document.getElementById("dv-permission-note").hidden = allowed;
-
           if (!allowed) {
             document.getElementById("loading").innerHTML = `
               <div class="empty-state-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="10" rx="2" /><path d="M8 10V7a4 4 0 0 1 8 0v3" /><path d="M12 14v2" /></svg></div>
@@ -343,7 +312,6 @@
           }
           return allowed;
         }
-
         function renderMetrics() {
           const entries = logsData && Array.isArray(logsData.logs) ? logsData.logs.length : null;
           document.getElementById("device-metrics").innerHTML = `
@@ -353,14 +321,12 @@
             <article class="metric dv-metric"><span>Log entries</span><strong>${entries === null ? "\u2014" : esc(entries)}</strong><small>Available service logs</small></article>
           `;
         }
-
         function renderDevice() {
           const name = asText(device.name) || "Untitled device";
           const platform = asText(device.platform);
           const serial = asText(device.serial);
           const status = asText(device.status) || "not set";
           const statusElement = document.getElementById("device-status");
-
           document.getElementById("device-name").textContent = name;
           document.getElementById("device-desc").textContent =
             platform && serial
@@ -374,7 +340,6 @@
             serial ? `<span>${esc(serial)}</span>` : "",
             `<span class="mono">${esc(shortId(device.id || id))}</span>`,
           ].filter(Boolean).join("");
-
           const creatorCell = device.creator_id
             ? `<a href="creator-detail.html?id=${esc(encodeURIComponent(device.creator_id))}" title="${esc(device.creator_id)}">${esc(shortId(device.creator_id))}</a>`
             : "\u2014";
@@ -390,11 +355,9 @@
           document.getElementById("device-details").innerHTML = details
             .map(([label, value]) => `<tr><th scope="row">${label}</th><td>${value}</td></tr>`)
             .join("");
-
           renderMetrics();
           document.title = `${name} — Aries`;
         }
-
         function logMessage(entry) {
           const message = asText(entry.message);
           if (message) {return message;}
@@ -405,7 +368,6 @@
           try {return JSON.stringify(entry);}
           catch (error) {return "Log entry";}
         }
-
         function logTimestamp(entry) {
           const stamp = asText(entry.timestamp || entry.time || entry.created_at);
           if (!stamp) {return "No time recorded";}
@@ -419,14 +381,12 @@
             minute: "2-digit",
           });
         }
-
         async function loadDevice() {
           const result = await api(`/api/devices/${encodeURIComponent(id)}`);
           if (!result) {throw new Error("The device record could not be loaded.");}
           device = result;
           renderDevice();
         }
-
         async function loadLogs() {
           const container = document.getElementById("device-logs");
           try {
@@ -461,7 +421,6 @@
           }
           renderMetrics();
         }
-
         function openCreateModal() {
           if (!canManage()) {return;}
           pendingTokenResult = null;
@@ -485,7 +444,6 @@
             },
           });
         }
-
         function openStatusModal() {
           if (!canManage() || !device) {return;}
           document.getElementById("dv-status-input").value = asText(device.status);
@@ -495,7 +453,6 @@
             initialFocus: document.getElementById("dv-status-input"),
           });
         }
-
         function showTokenModal(result, name) {
           lastToken = asText(result.device_token);
           document.getElementById("dv-token-name").textContent = name;
@@ -509,11 +466,9 @@
             initialFocus: document.getElementById("dv-copy-token"),
           });
         }
-
         async function submitDeviceForm(event) {
           event.preventDefault();
           if (!canManage()) {return;}
-
           const name = document.getElementById("dv-device-name").value.trim();
           const platform = document.getElementById("dv-device-platform").value.trim();
           const serial = document.getElementById("dv-device-serial").value.trim();
@@ -522,7 +477,6 @@
             showToast("err", "Missing device details", "Name, platform, and serial are required.");
             return;
           }
-
           const body = { name, platform, serial };
           if (creatorId) {body.creator_id = creatorId;}
           try {
@@ -545,11 +499,9 @@
             );
           }
         }
-
         async function submitStatusForm(event) {
           event.preventDefault();
           if (!canManage() || !device) {return;}
-
           const status = document.getElementById("dv-status-input").value.trim();
           if (!status) {
             showToast("err", "Status required", "Enter a status before saving.");
@@ -573,7 +525,6 @@
             );
           }
         }
-
         async function copyToken() {
           if (!lastToken) {return;}
           try {
@@ -590,14 +541,12 @@
             );
           }
         }
-
         function wireEvents() {
           document.querySelectorAll("[data-close-modal]").forEach((button) => {
             button.addEventListener("click", () => {
               closeModal(document.getElementById(button.dataset.closeModal));
             });
           });
-
           document.getElementById("dv-new-device").addEventListener("click", openCreateModal);
           document.getElementById("dv-update-status").addEventListener("click", openStatusModal);
           document.getElementById("dv-device-form").addEventListener("submit", submitDeviceForm);
@@ -608,7 +557,6 @@
             if (!newId) {return;}
             window.location.href = `device-detail.html?id=${encodeURIComponent(newId)}`;
           });
-
           document.getElementById("dv-delete-device").addEventListener("click", async () => {
             if (!canManage()) {return;}
             const confirmed = await confirmDialog(
@@ -627,7 +575,6 @@
             }
           });
         }
-
         (async () => {
           wireEvents();
           sessionUser = await window.Aries.getSession();

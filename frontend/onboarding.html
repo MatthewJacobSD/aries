@@ -4,6 +4,7 @@
     <meta charset="UTF-8" />
     <script src="js/theme.js"></script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="css/global.css" />
     <title>Set up your workspace — Aries</title>
     <meta
       name="description"
@@ -15,18 +16,12 @@
       href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"
       rel="stylesheet"
     />
-    <link rel="preload" as="image" href="images/auth-desk.jpg" />
-    <link rel="stylesheet" href="css/aries.css" />
-    <link rel="stylesheet" href="css/onboarding.css" />
-    <link rel="stylesheet" href="css/logo.css" />
-    <script src="js/logo.js" defer></script>
+    <link rel="preload" as="image" href="assets/auth/auth-desk.jpg" /><script src="js/logo.js" defer></script>
   </head>
-
   <body class="auth-page onboarding-page" data-protected="true">
     <a href="#main" class="ob-skip">Skip to setup</a>
-
     <header class="site">
-      <a class="logo aries-logo-link" href="index.html" aria-label="Aries home"><aries-logo class="aries-logo--site" src="images/aries-logo.png"><img src="images/aries-logo.png" alt="" aria-hidden="true" /></aries-logo></a>
+      <a class="logo aries-logo-link" href="index.html" aria-label="Aries home"><aries-logo class="aries-logo--site" src="assets/brand/aries-logo.png"><img src="assets/brand/aries-logo.png" alt="" aria-hidden="true" /></aries-logo></a>
       <button class="mobile-menu-toggle" type="button" aria-label="Toggle menu" aria-expanded="false" aria-controls="primary-nav" onclick="window.Aries.toggleSiteNav(this)"><span></span><span></span><span></span></button>
       <nav class="primary" aria-label="Primary" id="primary-nav">
         <a href="index.html">Home</a>
@@ -34,11 +29,10 @@
         <span id="authSlot"><a href="login.html">Sign in</a></span>
       </nav>
     </header>
-
     <main id="main" class="ob-wrap">
       <aside class="ob-aside">
         <div class="ob-aside-content">
-          <span class="ob-aside-logo aries-logo-link" role="img" aria-label="Aries"><aries-logo class="aries-logo--visual" src="images/aries-logo.png"><img src="images/aries-logo.png" alt="" aria-hidden="true" /></aries-logo></span>
+          <span class="ob-aside-logo aries-logo-link" role="img" aria-label="Aries"><aries-logo class="aries-logo--visual" src="assets/brand/aries-logo.png"><img src="assets/brand/aries-logo.png" alt="" aria-hidden="true" /></aries-logo></span>
           <p class="ob-aside-eyebrow" id="modeLabel">First-time setup</p>
           <h2 class="ob-aside-title">Make the desk yours.</h2>
           <p class="ob-aside-copy">
@@ -56,10 +50,8 @@
           </p>
         </div>
       </aside>
-
       <div class="ob-card">
         <p class="ob-back"><a href="index.html">← Back to home</a></p>
-
         <header class="ob-header">
           <p class="ob-kicker">Workspace setup</p>
           <h1 class="ob-title">Welcome, <span id="helloName">there</span>.</h1>
@@ -68,14 +60,11 @@
             matches how you work.
           </p>
         </header>
-
         <div class="ob-notice" id="reviewNotice" hidden>
           <strong>Review mode</strong>
           <span>Update anything you missed, then save your choices.</span>
         </div>
-
         <div class="alert" id="authAlert" role="status" aria-live="polite" hidden></div>
-
         <div class="progress" id="onboardingProgress" role="list" aria-label="Onboarding progress">
           <div class="progress-item" data-progress="0" role="listitem" aria-current="step">
             <i></i><span>Role</span>
@@ -90,7 +79,6 @@
             <i></i><span>Team</span>
           </div>
         </div>
-
         <section class="ob-step" data-step="0" aria-labelledby="ob-step-0-title" tabindex="-1">
           <p class="ob-step-kicker">01 / Role</p>
           <h2 class="ob-step-title" id="ob-step-0-title" tabindex="-1">
@@ -100,25 +88,21 @@
             Pick the description that sounds most like your day. This only sets
             your preferences.
           </p>
-
           <div class="choices" role="group" aria-label="Your role">
             <button class="choice" type="button" data-role="admin" aria-pressed="false">
               <span class="choice-label">Owner / Admin</span>
               <small>You run the workspace and manage access.</small>
             </button>
-
             <button class="choice" type="button" data-role="creator" aria-pressed="false">
               <span class="choice-label">Creator</span>
               <small>You plan campaigns, publish, and track results.</small>
             </button>
-
             <button class="choice" type="button" data-role="buyer" aria-pressed="false">
               <span class="choice-label">Client / Buyer</span>
               <small>You review work and keep purchases organized.</small>
             </button>
           </div>
         </section>
-
         <section class="ob-step" data-step="1" aria-labelledby="ob-step-1-title" tabindex="-1" hidden>
           <p class="ob-step-kicker">02 / Workspace</p>
           <h2 class="ob-step-title" id="ob-step-1-title" tabindex="-1">
@@ -127,7 +111,6 @@
           <p class="ob-step-copy">
             Use a name your team will recognize. You can change it later.
           </p>
-
           <div class="field">
             <label for="workspace">Workspace name</label>
             <input
@@ -144,7 +127,6 @@
             </small>
           </div>
         </section>
-
         <section class="ob-step" data-step="2" aria-labelledby="ob-step-2-title" tabindex="-1" hidden>
           <p class="ob-step-kicker">03 / Channels</p>
           <h2 class="ob-step-title" id="ob-step-2-title" tabindex="-1">
@@ -153,26 +135,21 @@
           <p class="ob-step-copy">
             Select every channel you use today. Choose one or more to continue.
           </p>
-
           <div class="choices choices--compact" role="group" aria-label="Channels in use" aria-multiselectable="true">
             <button class="choice" type="button" data-platform="fanvue" aria-pressed="false">
               <span class="choice-label">Fanvue</span>
             </button>
-
             <button class="choice" type="button" data-platform="telegram" aria-pressed="false">
               <span class="choice-label">Telegram</span>
             </button>
-
             <button class="choice" type="button" data-platform="whatsapp" aria-pressed="false">
               <span class="choice-label">WhatsApp</span>
             </button>
-
             <button class="choice" type="button" data-platform="payments" aria-pressed="false">
               <span class="choice-label">Payment platform</span>
             </button>
           </div>
         </section>
-
         <section class="ob-step" data-step="3" aria-labelledby="ob-step-3-title" tabindex="-1" hidden>
           <p class="ob-step-kicker">04 / Team</p>
           <h2 class="ob-step-title" id="ob-step-3-title" tabindex="-1">
@@ -181,38 +158,31 @@
           <p class="ob-step-copy">
             A rough size is enough. It helps us keep your workspace simple to start.
           </p>
-
           <div class="choices choices--compact" role="group" aria-label="Team size">
             <button class="choice" type="button" data-team="solo" aria-pressed="false">
               <span class="choice-label">Just me</span>
             </button>
-
             <button class="choice" type="button" data-team="small" aria-pressed="false">
               <span class="choice-label">2–10 people</span>
             </button>
-
             <button class="choice" type="button" data-team="mid" aria-pressed="false">
               <span class="choice-label">11–40 people</span>
             </button>
-
             <button class="choice" type="button" data-team="large" aria-pressed="false">
               <span class="choice-label">40+ people</span>
             </button>
           </div>
         </section>
-
         <div class="actions">
           <button class="btn ghost" type="button" id="backBtn" disabled>Back</button>
           <button class="btn" type="button" id="nextBtn">Continue</button>
           <button class="btn" type="button" id="finishBtn" hidden>Save setup</button>
         </div>
-
         <p class="ob-footnote">
           These choices save as preferences. Account roles stay under admin control.
         </p>
       </div>
     </main>
-
     <div id="toast-region" aria-live="polite" aria-atomic="true"></div>
     <script src="js/config.js"></script>
     <script src="js/core.js"></script>

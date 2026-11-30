@@ -1,0 +1,68 @@
+/* Aries — Global stylesheet
+   Imports every grouped stylesheet in dependency order. */
+
+/* Base styles */
+@import url("base/index.css");
+@import url("base/empty-state.css");
+@import url("base/components.css");
+@import url("base/logo.css");
+
+/* Features styles */
+@import url("features/campaign.css");
+@import url("features/creator.css");
+@import url("features/demo.css");
+
+/* Layout styles */
+@import url("layout/dashboard.css");
+@import url("layout/dashboard-page.css");
+@import url("layout/desk.css");
+@import url("layout/settings-page.css");
+
+/* Auth styles */
+@import url("auth/auth.css");
+@import url("auth/login.css");
+@import url("auth/register.css");
+@import url("auth/onboarding.css");
+@import url("auth/forgot-password.css");
+@import url("auth/reset-password.css");
+@import url("auth/confirm-email.css");
+@import url("auth/recover-account.css");
+
+/* Marketing styles */
+@import url("marketing/home.css");
+@import url("marketing/about.css");
+@import url("marketing/accessibility.css");
+@import url("marketing/cookies.css");
+@import url("marketing/privacy.css");
+@import url("marketing/terms.css");
+@import url("marketing/data-deletion.css");
+
+/* Workspace styles */
+@import url("workspace/campaigns.css");
+@import url("workspace/clients.css");
+@import url("workspace/creators.css");
+@import url("workspace/tasks.css");
+@import url("workspace/revenue.css");
+@import url("workspace/invoices.css");
+@import url("workspace/payouts.css");
+@import url("workspace/integration.css");
+@import url("workspace/profile.css");
+@import url("workspace/settings.css");
+
+/* Detail styles */
+@import url("detail/campaign-detail.css");
+@import url("detail/client-detail.css");
+@import url("detail/creator-detail.css");
+@import url("detail/device-detail.css");
+@import url("detail/job-detail.css");
+
+/* Shared table spacing. */
+table th,
+table td {
+  padding: 0.75rem 0.9rem !important;
+  vertical-align: middle;
+}
+
+table th {
+  text-align: center !important;
+}

@@ -4,6 +4,7 @@
     <meta charset="UTF-8" />
     <script src="js/theme.js"></script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="css/global.css" />
     <title>Aries — The operating workspace for creator agencies</title>
     <meta
       name="description"
@@ -15,19 +16,12 @@
       href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"
       rel="stylesheet"
     />
-    <link rel="preload" as="image" href="images/desert.jpg" />
-    <link rel="stylesheet" href="css/aries.css" />
-    <link rel="stylesheet" href="css/home.css" />
-    <link rel="stylesheet" href="css/logo.css" />
-    <script src="js/logo.js" defer></script>
+    <link rel="preload" as="image" href="assets/scenes/desert.jpg" /><script src="js/logo.js" defer></script>
   </head>
-
   <body class="home-page">
     <a href="#main" class="home-skip">Skip to content</a>
-
     <header class="site">
-      <a class="logo aries-logo-link" href="index.html" aria-label="Aries home"><aries-logo class="aries-logo--site" src="images/aries-logo.png"><img src="images/aries-logo.png" alt="" aria-hidden="true" /></aries-logo></a>
-
+      <a class="logo aries-logo-link" href="index.html" aria-label="Aries home"><aries-logo class="aries-logo--site" src="assets/brand/aries-logo.png"><img src="assets/brand/aries-logo.png" alt="" aria-hidden="true" /></aries-logo></a>
       <button class="mobile-menu-toggle" type="button" aria-label="Toggle menu" aria-expanded="false" aria-controls="primary-nav" onclick="window.Aries.toggleSiteNav(this)"><span></span><span></span><span></span></button>
       <nav class="primary" aria-label="Primary" id="primary-nav">
         <a href="index.html" aria-current="page">Home</a>
@@ -35,11 +29,9 @@
         <span id="authSlot"><a href="login.html">Sign in</a></span>
       </nav>
     </header>
-
     <main id="main">
       <section class="hero home-hero" aria-labelledby="home-title">
-        <img src="images/desert.jpg" alt="Golden desert dunes at dusk" fetchpriority="high" />
-
+        <img src="assets/scenes/desert.jpg" alt="Golden desert dunes at dusk" fetchpriority="high" />
         <div class="hero-copy home-hero-copy">
           <p class="eyebrow">Creator agency operations · connected</p>
           <h1 id="home-title">One workspace.<br /><em>Every moving part.</em></h1>
@@ -47,28 +39,23 @@
             Aries connects the people, work, and money behind creator campaigns — so your team can
             see the current state, understand what changed, and decide what happens next.
           </p>
-
           <div class="cta-row">
             <a class="cta solid primary-action" href="dashboard.html"> Open the dashboard </a>
             <a class="cta" href="#platform"> Explore the platform </a>
           </div>
-
           <p class="home-hero-note">Role-aware access · Recorded activity · Connected workflows</p>
         </div>
-
         <div class="home-hero-rail" aria-hidden="true">
           <span>People</span>
           <span>Work</span>
           <span>Money</span>
         </div>
       </section>
-
       <div class="hero-bridge home-bridge" id="heroBridge">
         <div class="glow"></div>
         <div class="line"></div>
         <span class="label">People · Work · Money · Connected</span>
       </div>
-
       <section class="section home-section" id="platform" aria-labelledby="platform-title">
         <div class="home-wrap">
           <header class="home-section-head reveal">
@@ -80,7 +67,6 @@
               workspace useful.
             </p>
           </header>
-
           <div class="home-feature-grid">
             <article class="home-card reveal">
               <span class="home-card-index" aria-hidden="true">01</span>
@@ -89,7 +75,6 @@
               <p>Profiles, platform connections, revenue shares, and active work stay connected to the relationship they belong to.</p>
               <a class="home-card-link" href="creators.html">Open creators <span aria-hidden="true">↗</span></a>
             </article>
-
             <article class="home-card reveal" data-delay="60">
               <span class="home-card-index" aria-hidden="true">02</span>
               <span class="home-card-tag">Campaigns</span>
@@ -97,7 +82,6 @@
               <p>Turn a brief into deliverables, owners, deadlines, approvals, and campaign activity that stay together.</p>
               <a class="home-card-link" href="campaigns.html">Open campaigns <span aria-hidden="true">↗</span></a>
             </article>
-
             <article class="home-card reveal" data-delay="120">
               <span class="home-card-index" aria-hidden="true">03</span>
               <span class="home-card-tag">Tasks</span>
@@ -105,7 +89,6 @@
               <p>Assign responsibility, set a due date, and keep blockers, pending work, and completions visible.</p>
               <a class="home-card-link" href="tasks.html">Open tasks <span aria-hidden="true">↗</span></a>
             </article>
-
             <article class="home-card reveal">
               <span class="home-card-index" aria-hidden="true">04</span>
               <span class="home-card-tag">Clients</span>
@@ -113,7 +96,6 @@
               <p>Keep briefs, files, approvals, requests, and campaign communication together without exposing internal operations.</p>
               <a class="home-card-link" href="clients.html">Open clients <span aria-hidden="true">↗</span></a>
             </article>
-
             <article class="home-card reveal" data-delay="60">
               <span class="home-card-index" aria-hidden="true">05</span>
               <span class="home-card-tag">Revenue</span>
@@ -121,7 +103,6 @@
               <p>Connect intake, fees, adjustments, shares, payouts, and invoices to the creator or campaign they came from.</p>
               <a class="home-card-link" href="revenue.html">Open revenue <span aria-hidden="true">↗</span></a>
             </article>
-
             <article class="home-card reveal" data-delay="120">
               <span class="home-card-index" aria-hidden="true">06</span>
               <span class="home-card-tag">Devices</span>
@@ -129,7 +110,6 @@
               <p>Register devices, review status and logs, and keep operational context close to the work they support.</p>
               <a class="home-card-link" href="dashboard.html#devices">Open devices <span aria-hidden="true">↗</span></a>
             </article>
-
             <article class="home-card reveal">
               <span class="home-card-index" aria-hidden="true">07</span>
               <span class="home-card-tag">Automation</span>
@@ -137,7 +117,6 @@
               <p>Manage scheduled jobs, execution logs, and operational state without losing the history of what ran.</p>
               <a class="home-card-link" href="dashboard.html#automation">Open automation <span aria-hidden="true">↗</span></a>
             </article>
-
             <article class="home-card reveal" data-delay="60">
               <span class="home-card-index" aria-hidden="true">08</span>
               <span class="home-card-tag">Integrations</span>
@@ -148,7 +127,6 @@
           </div>
         </div>
       </section>
-
       <section class="section home-section home-preview-section" id="dashboard-preview" aria-labelledby="preview-title">
         <div class="home-wrap">
           <header class="home-section-head reveal">
@@ -159,14 +137,12 @@
               records and handoffs the workspace brings together.
             </p>
           </header>
-
           <div class="home-showcase reveal" data-delay="80" aria-label="Illustrative Aries workspace interface">
             <div class="home-showcase-bar">
               <span class="home-window-dots" aria-hidden="true"><i></i><i></i><i></i></span>
               <span>Workspace overview</span>
               <span class="home-showcase-badge">Illustrative interface</span>
             </div>
-
             <div class="home-showcase-grid">
               <article class="home-showcase-panel">
                 <span class="kicker">Today</span>
@@ -189,7 +165,6 @@
                   </li>
                 </ul>
               </article>
-
               <article class="home-showcase-panel">
                 <span class="kicker">Campaign flow</span>
                 <h3>Work in sequence</h3>
@@ -200,7 +175,6 @@
                   <li><strong>Complete</strong><small>Ready to assess</small></li>
                 </ol>
               </article>
-
               <article class="home-showcase-panel">
                 <span class="kicker">Ledger</span>
                 <h3>Records with context</h3>
@@ -213,15 +187,12 @@
               </article>
             </div>
           </div>
-
           <p class="home-showcase-note reveal">Interface preview only. No account data is shown.</p>
-
           <div class="cta-row home-section-cta reveal">
             <a class="cta solid" href="dashboard.html"> Open the dashboard </a>
           </div>
         </div>
       </section>
-
       <section class="section home-section" id="how" aria-labelledby="how-title">
         <div class="home-wrap">
           <header class="home-section-head reveal">
@@ -232,26 +203,22 @@
               relationships behind the work your agency already does.
             </p>
           </header>
-
           <div class="home-step-grid">
             <article class="home-step reveal">
               <span class="home-step-num" aria-hidden="true">01</span>
               <h3>Set the relationship</h3>
               <p>Create the creator or client record and give the relationship a clear operational home.</p>
             </article>
-
             <article class="home-step reveal" data-delay="60">
               <span class="home-step-num" aria-hidden="true">02</span>
               <h3>Shape the work</h3>
               <p>Turn a brief into a campaign with deliverables, owners, tasks, deadlines, and context.</p>
             </article>
-
             <article class="home-step reveal" data-delay="120">
               <span class="home-step-num" aria-hidden="true">03</span>
               <h3>Move it forward</h3>
               <p>Track assignments, submissions, feedback, approvals, blockers, and changes together.</p>
             </article>
-
             <article class="home-step reveal" data-delay="180">
               <span class="home-step-num" aria-hidden="true">04</span>
               <h3>Understand the result</h3>
@@ -260,7 +227,6 @@
           </div>
         </div>
       </section>
-
       <section class="section home-section" id="trust" aria-labelledby="trust-title">
         <div class="home-wrap">
           <header class="home-section-head reveal">
@@ -271,26 +237,22 @@
               history of what changed.
             </p>
           </header>
-
           <div class="home-principle-grid">
             <article class="home-principle reveal">
               <span class="home-principle-symbol" aria-hidden="true">◎</span>
               <h3>See the current state</h3>
               <p>Know which campaigns are moving, what needs attention, and which records require review.</p>
             </article>
-
             <article class="home-principle reveal" data-delay="60">
               <span class="home-principle-symbol" aria-hidden="true">↳</span>
               <h3>Know who owns it</h3>
               <p>Assign responsibility directly to the work and keep the history with the record.</p>
             </article>
-
             <article class="home-principle reveal" data-delay="120">
               <span class="home-principle-symbol" aria-hidden="true">◇</span>
               <h3>Share without overexposing</h3>
               <p>Keep visibility aligned with each person's role and responsibility.</p>
             </article>
-
             <article class="home-principle reveal" data-delay="180">
               <span class="home-principle-symbol" aria-hidden="true">≡</span>
               <h3>Trace what changed</h3>
@@ -299,7 +261,6 @@
           </div>
         </div>
       </section>
-
       <section class="section home-section" id="partners" aria-labelledby="access-title">
         <div class="home-wrap">
           <header class="home-section-head reveal">
@@ -310,26 +271,22 @@
               protected while people do their part.
             </p>
           </header>
-
           <div class="home-role-grid">
             <article class="home-role reveal">
               <span class="home-role-label">Admin</span>
               <h3>Run the operation</h3>
               <p>Full control of records, roles, integrations, devices, automation, and settings.</p>
             </article>
-
             <article class="home-role reveal" data-delay="60">
               <span class="home-role-label">Creator</span>
               <h3>Do the work</h3>
               <p>Access assigned campaigns, tasks, devices, and relevant financial context.</p>
             </article>
-
             <article class="home-role reveal" data-delay="120">
               <span class="home-role-label">Buyer</span>
               <h3>Review the picture</h3>
               <p>Read-only visibility into the work and financial records that matter to the engagement.</p>
             </article>
-
             <article class="home-role reveal" data-delay="180">
               <span class="home-role-label">Client workspace</span>
               <h3>Stay in the loop</h3>
@@ -338,7 +295,6 @@
           </div>
         </div>
       </section>
-
       <section class="section home-section" id="integrations" aria-labelledby="connected-title">
         <div class="home-wrap home-integrations-layout">
           <div class="home-network reveal" aria-hidden="true">
@@ -357,7 +313,6 @@
               <circle class="home-network-node" cx="336" cy="264" r="7" />
             </svg>
           </div>
-
           <div class="home-integrations-copy">
             <header class="home-section-head reveal">
               <p class="kicker">Connected systems</p>
@@ -368,7 +323,6 @@
                 the default workflow.
               </p>
             </header>
-
             <div class="home-integration-list">
               <article class="home-integration reveal">
                 <h3>Revenue events</h3>
@@ -383,14 +337,12 @@
                 <p>Review connection records and delivery activity without exposing stored credential values.</p>
               </article>
             </div>
-
             <div class="cta-row home-section-cta reveal">
               <a class="cta" href="integration.html"> Explore integrations </a>
             </div>
           </div>
         </div>
       </section>
-
       <section class="section home-section" id="chat" aria-labelledby="chat-title">
         <div class="home-wrap">
           <header class="home-section-head reveal">
@@ -401,7 +353,6 @@
               live agent connected, and unresolved questions have a clear email handoff.
             </p>
           </header>
-
           <div class="home-support-grid">
             <article class="home-support reveal">
               <span class="home-support-dot" aria-hidden="true"></span>
@@ -421,7 +372,6 @@
           </div>
         </div>
       </section>
-
       <section class="home-final" aria-labelledby="final-title">
         <div class="home-wrap home-final-inner reveal">
           <p class="kicker">Move from scattered to connected</p>
@@ -437,7 +387,6 @@
         </div>
       </section>
     </main>
-
     <footer class="site home-footer">
       <span>Aries · Agency Operations</span>
       <span>
@@ -449,11 +398,8 @@
         <a href="mailto:contact@aries.example">Contact</a>
       </span>
     </footer>
-
     <div class="live-panel" id="livePanel" role="dialog" aria-label="Aries Desk automated support" aria-hidden="true"></div>
-
     <button class="chat-fab" id="openChat" type="button" aria-controls="livePanel" aria-expanded="false" aria-label="Open Aries Desk automated support">Aries desk</button>
-
     <div id="toast-region" aria-live="polite" aria-atomic="true" style="position:fixed;top:1rem;right:1rem;z-index:9999;"></div>
     <script src="js/config.js"></script>
     <script src="js/core.js"></script>

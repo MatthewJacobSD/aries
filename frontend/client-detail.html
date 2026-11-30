@@ -4,6 +4,7 @@
     <meta charset="UTF-8" />
     <script src="js/theme.js"></script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="css/global.css" />
     <title>Client record — Aries</title>
     <meta
       name="description"
@@ -14,18 +15,12 @@
     <link
       href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"
       rel="stylesheet"
-    />
-    <link rel="stylesheet" href="css/aries.css" />
-    <link rel="stylesheet" href="css/client-detail.css" />
-    <link rel="stylesheet" href="css/logo.css" />
-    <script src="js/logo.js" defer></script>
+    /><script src="js/logo.js" defer></script>
   </head>
-
   <body class="app client-detail-page" data-protected="true">
     <a href="#main" class="cl-skip">Skip to client workspace</a>
-
     <header class="site">
-      <a class="logo aries-logo-link" href="index.html" aria-label="Aries home"><aries-logo class="aries-logo--site" src="images/aries-logo.png"><img src="images/aries-logo.png" alt="" aria-hidden="true" /></aries-logo></a>
+      <a class="logo aries-logo-link" href="index.html" aria-label="Aries home"><aries-logo class="aries-logo--site" src="assets/brand/aries-logo.png"><img src="assets/brand/aries-logo.png" alt="" aria-hidden="true" /></aries-logo></a>
       <button class="mobile-menu-toggle" type="button" aria-label="Toggle menu" aria-expanded="false" aria-controls="primary-nav" onclick="window.Aries.toggleSiteNav(this)"><span></span><span></span><span></span></button>
       <nav class="primary" aria-label="Primary" id="primary-nav">
         <a href="index.html">Home</a>
@@ -33,26 +28,22 @@
         <span id="authSlot"><a href="login.html">Sign in</a></span>
       </nav>
     </header>
-
     <div class="app-shell cl-shell" id="main">
       <div class="dash cl-dash">
         <aside class="dash-side cl-side">
           <div class="mark">Aries</div>
           <p class="cl-side-label">Client workspace</p>
-
           <nav class="dash-nav cl-nav" aria-label="Client workspace">
             <a class="dash-nav-link" href="dashboard.html">Overview</a>
             <a class="dash-nav-link" href="dashboard.html#clients">Clients</a>
             <button class="active" type="button" aria-current="page">This record</button>
             <button class="cl-nav-create" id="cl-new-client" type="button" hidden>New client</button>
           </nav>
-
           <div class="side-footer cl-side-foot">
             <span class="cl-side-status" id="cl-access-label">Client access</span>
             <small id="cl-role-note">Checking role</small>
           </div>
         </aside>
-
         <div class="dash-main cl-main detail-shell">
           <div id="loading" class="empty-state cl-loading">
             <div class="empty-state-icon">
@@ -61,20 +52,17 @@
             <h3>Opening client</h3>
             <p>Preparing the record and the work linked to it.</p>
           </div>
-
           <div id="content" style="display: none">
             <div class="cl-record-line">
               <span>Client dossier</span>
               <span id="cl-record-id"></span>
             </div>
-
             <section class="cl-hero" aria-labelledby="client-name">
               <div class="cl-hero-main">
                 <p class="kicker">Client record</p>
                 <h1 id="client-name"></h1>
                 <p id="client-desc" class="subhead"></p>
               </div>
-
               <div class="cl-hero-side">
                 <div class="cl-status-block">
                   <span class="cl-status-label">Current state</span>
@@ -89,7 +77,6 @@
                 </p>
               </div>
             </section>
-
             <section class="cl-section cl-overview" aria-labelledby="cl-overview-title">
               <header class="cl-section-head">
                 <div>
@@ -100,7 +87,6 @@
               </header>
               <div class="metrics cl-metrics" id="client-metrics"></div>
             </section>
-
             <div class="cl-columns">
               <section class="cl-section cl-details" aria-labelledby="cl-details-title">
                 <header class="cl-section-head">
@@ -118,7 +104,6 @@
                   </table>
                 </div>
               </section>
-
               <section class="cl-section cl-campaigns" aria-labelledby="cl-campaigns-title">
                 <header class="cl-section-head">
                   <div>
@@ -130,7 +115,6 @@
                 <div class="cl-items queue" id="client-campaigns" aria-live="polite"></div>
               </section>
             </div>
-
             <section class="cl-section cl-invoices" aria-labelledby="cl-invoices-title">
               <header class="cl-section-head">
                 <div>
@@ -145,9 +129,7 @@
         </div>
       </div>
     </div>
-
     <div id="toast-region" aria-live="polite" aria-atomic="true" style="position:fixed;top:1rem;right:1rem;z-index:9999;"></div>
-
     <div class="modal-overlay cl-modal-overlay" id="cl-client-modal" style="display: none" aria-labelledby="cl-client-modal-title">
       <div class="modal cl-modal" role="document">
         <div class="modal-head">
@@ -157,7 +139,6 @@
           </div>
           <button class="modal-close cl-modal-close" type="button" data-close-modal="cl-client-modal" aria-label="Close client form">×</button>
         </div>
-
         <form id="cl-client-form">
           <div class="cl-form-grid">
             <label class="cl-field cl-field--wide">
@@ -185,7 +166,6 @@
         </form>
       </div>
     </div>
-
     <script src="js/config.js"></script>
     <script src="js/core.js"></script>
     <script src="js/session.js"></script>
@@ -202,7 +182,6 @@
           window.location.href = "dashboard.html#clients";
           return;
         }
-
         // Mirrors backend/app/auth/policies.py: client writes belong to admins only.
         const CLIENT_WRITE_ROLES = ["admin"];
         let sessionUser = null;
@@ -210,7 +189,6 @@
         let campaignData = null;
         let invoiceData = null;
         let clientMode = "create";
-
         const asText = (value) => (value === undefined || value === null ? "" : String(value));
         const esc = (value) => escapeHtml(asText(value));
         const dash = (value) => asText(value) || "\u2014";
@@ -223,7 +201,6 @@
           asText(value).toLowerCase().trim().replace(/[^a-z0-9_-]+/g, "-").replace(/^-+|-+$/g, "") || "neutral";
         const statusBadge = (value) =>
           `<span class="cl-badge cl-badge--${badgeClass(value)}">${esc(asText(value) || "not set")}</span>`;
-
         const formatDate = (value) => {
           if (!value) {return "Not set";}
           const parsed = new Date(value);
@@ -236,19 +213,16 @@
           if (!Number.isFinite(number)) {return "\u2014";}
           return `${code} ${number.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
         };
-
         const currentRole = () => asText(sessionUser && sessionUser.role).toLowerCase();
         const canManageClients = () => CLIENT_WRITE_ROLES.includes(currentRole());
         const emptyItem = (title, message) =>
           `<div class="cl-empty-item"><b>${esc(title)}</b><span>${esc(message)}</span></div>`;
         const errorItem = (title, message) =>
           `<div class="cl-empty-item cl-empty-item--error"><b>${esc(title)}</b><span>${esc(message)}</span></div>`;
-
         function applyPermissions() {
           const admin = canManageClients();
           const role = currentRole();
           const roleLabel = role ? role.charAt(0).toUpperCase() + role.slice(1) : "Viewer";
-
           ["cl-new-client", "cl-edit-client", "cl-delete-client"].forEach((buttonId) => {
             const button = document.getElementById(buttonId);
             if (button) {button.hidden = !admin;}
@@ -259,7 +233,6 @@
             ? "Administrator · client control"
             : `${roleLabel} · read only`;
         }
-
         function renderMetrics() {
           const campaignCount = campaignData
             ? Number.isFinite(Number(campaignData.total))
@@ -271,7 +244,6 @@
               ? Number(invoiceData.total)
               : (invoiceData.items || []).length
             : null;
-
           document.getElementById("client-metrics").innerHTML = `
             <article class="metric cl-metric"><span>Current state</span><strong class="is-text">${esc(dash(client.status))}</strong><small>Value on the client record</small></article>
             <article class="metric cl-metric"><span>Industry</span><strong class="is-text">${esc(dash(client.industry))}</strong><small>Category on file</small></article>
@@ -279,20 +251,17 @@
             <article class="metric cl-metric"><span>Invoices</span><strong>${invoiceCount === null ? "\u2014" : esc(invoiceCount)}</strong><small>Billing records for this client</small></article>
           `;
         }
-
         function renderClient() {
           const name = asText(client.name) || "Untitled client";
           const email = asText(client.contact_email);
           const status = asText(client.status) || "not set";
           const statusElement = document.getElementById("client-status");
-
           document.getElementById("client-name").textContent = name;
           document.getElementById("client-desc").textContent =
             email || "No contact email is recorded for this client.";
           document.getElementById("cl-record-id").textContent = `ID ${shortId(client.id || id)}`;
           statusElement.textContent = status;
           statusElement.className = `cl-badge cl-badge--${badgeClass(status)}`;
-
           const details = [
             ["Client ID", esc(dash(client.id || id))],
             ["Contact email", esc(dash(email))],
@@ -302,18 +271,15 @@
           document.getElementById("client-details").innerHTML = details
             .map(([label, value]) => `<tr><th scope="row">${label}</th><td>${value}</td></tr>`)
             .join("");
-
           renderMetrics();
           document.title = `${name} — Aries`;
         }
-
         async function loadClient() {
           const result = await api(`/api/clients/${encodeURIComponent(id)}`);
           if (!result) {throw new Error("The client record could not be loaded.");}
           client = result;
           renderClient();
         }
-
         async function loadCampaigns() {
           const container = document.getElementById("client-campaigns");
           try {
@@ -347,7 +313,6 @@
           }
           renderMetrics();
         }
-
         async function loadInvoices() {
           const container = document.getElementById("client-invoices");
           try {
@@ -384,14 +349,12 @@
           }
           renderMetrics();
         }
-
         function openClientModal(mode) {
           if (!canManageClients()) {return;}
           clientMode = mode;
           const editing = mode === "edit" && client;
           const form = document.getElementById("cl-client-form");
           form.reset();
-
           document.getElementById("cl-client-modal-title").textContent = editing ? "Edit client" : "New client";
           document.getElementById("cl-client-modal-kicker").textContent = editing ? shortId(client.id) : "Client setup";
           document.getElementById("cl-client-save").textContent = editing ? "Save changes" : "Create client";
@@ -399,17 +362,14 @@
           document.getElementById("cl-client-email").value = editing ? asText(client.contact_email) : "";
           document.getElementById("cl-client-industry").value = editing ? asText(client.industry) : "";
           document.getElementById("cl-client-status").value = editing ? asText(client.status) : "";
-
           openModal(document.getElementById("cl-client-modal"), {
             labelledBy: "cl-client-modal-title",
             initialFocus: document.getElementById("cl-client-name"),
           });
         }
-
         async function submitClientForm(event) {
           event.preventDefault();
           if (!canManageClients()) {return;}
-
           const name = document.getElementById("cl-client-name").value.trim();
           const email = document.getElementById("cl-client-email").value.trim();
           const industry = document.getElementById("cl-client-industry").value.trim();
@@ -418,14 +378,12 @@
             showToast("err", "Missing client details", "Client name and contact email are required.");
             return;
           }
-
           const body = { name, contact_email: email, industry };
           // Status is free-form in the API. An empty field omits it so the
           // backend default (create) or the current value (update) is preserved.
           if (status) {body.status = status;}
           const editing = clientMode === "edit";
           const endpoint = editing ? `/api/clients/${encodeURIComponent(id)}` : "/api/clients";
-
           try {
             const result = await api(endpoint, {
               method: editing ? "PUT" : "POST",
@@ -451,18 +409,15 @@
             );
           }
         }
-
         function wireEvents() {
           document.querySelectorAll("[data-close-modal]").forEach((button) => {
             button.addEventListener("click", () => {
               closeModal(document.getElementById(button.dataset.closeModal));
             });
           });
-
           document.getElementById("cl-new-client").addEventListener("click", () => openClientModal("create"));
           document.getElementById("cl-edit-client").addEventListener("click", () => openClientModal("edit"));
           document.getElementById("cl-client-form").addEventListener("submit", submitClientForm);
-
           document.getElementById("cl-delete-client").addEventListener("click", async () => {
             if (!canManageClients()) {return;}
             const confirmed = await confirmDialog(
@@ -481,7 +436,6 @@
             }
           });
         }
-
         (async () => {
           wireEvents();
           sessionUser = await window.Aries.getSession();

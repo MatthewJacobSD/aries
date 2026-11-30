@@ -4,6 +4,7 @@
     <meta charset="UTF-8" />
     <script src="js/theme.js"></script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="css/global.css" />
     <title>Clients — Aries</title>
     <meta
       name="description"
@@ -15,19 +16,12 @@
       href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"
       rel="stylesheet"
     />
-    <link rel="preload" as="image" href="images/chat.jpg" />
-    <link rel="stylesheet" href="css/aries.css" />
-    <link rel="stylesheet" href="css/clients.css" />
-    <link rel="stylesheet" href="css/logo.css" />
-    <script src="js/logo.js" defer></script>
+    <link rel="preload" as="image" href="assets/workspace/chat.jpg" /><script src="js/logo.js" defer></script>
   </head>
-
   <body class="clients-page">
     <a href="#main" class="clients-skip">Skip to content</a>
-
     <header class="site">
-      <a class="logo aries-logo-link" href="index.html" aria-label="Aries home"><aries-logo class="aries-logo--site" src="images/aries-logo.png"><img src="images/aries-logo.png" alt="" aria-hidden="true" /></aries-logo></a>
-
+      <a class="logo aries-logo-link" href="index.html" aria-label="Aries home"><aries-logo class="aries-logo--site" src="assets/brand/aries-logo.png"><img src="assets/brand/aries-logo.png" alt="" aria-hidden="true" /></aries-logo></a>
       <button class="mobile-menu-toggle" type="button" aria-label="Toggle menu" aria-expanded="false" aria-controls="primary-nav" onclick="window.Aries.toggleSiteNav(this)"><span></span><span></span><span></span></button>
       <nav class="primary" aria-label="Primary" id="primary-nav">
         <a href="index.html">Home</a>
@@ -35,11 +29,9 @@
         <span id="authSlot"><a href="login.html">Sign in</a></span>
       </nav>
     </header>
-
     <main id="main">
       <section class="hero clients-hero" aria-labelledby="clients-title">
-        <img src="images/chat.jpg" alt="Two chairs and coffee" fetchpriority="high" />
-
+        <img src="assets/workspace/chat.jpg" alt="Two chairs and coffee" fetchpriority="high" />
         <div class="clients-wrap clients-hero-inner">
           <p class="eyebrow">Client workspaces</p>
           <h1 id="clients-title">Keep the client close to <em>the work.</em></h1>
@@ -48,15 +40,12 @@
             The client sees what belongs to their relationship; the agency keeps its internal
             operation private.
           </p>
-
           <div class="cta-row">
             <a class="cta solid" href="dashboard.html#clients"> Open the working view </a>
             <a class="cta" href="#room"> Explore the workspace </a>
           </div>
-
           <p class="clients-hero-note">Brief · Files · Approval · Access</p>
         </div>
-
         <div class="clients-hero-index" aria-hidden="true">
           <span>01 / Brief</span>
           <span>02 / Files</span>
@@ -64,20 +53,17 @@
           <span>04 / Access</span>
         </div>
       </section>
-
       <div class="hero-bridge clients-bridge" id="heroBridge">
         <div class="glow"></div>
         <div class="line"></div>
         <span class="label">One client · one shared workspace</span>
       </div>
-
       <section class="clients-section clients-room" id="room" aria-labelledby="room-title">
         <div class="clients-wrap clients-workspace-grid">
           <figure class="clients-workspace-visual reveal">
-            <img src="images/partners-hall.jpg" alt="A meeting room prepared for client collaboration" loading="lazy" />
+            <img src="assets/workspace/partners-hall.jpg" alt="A meeting room prepared for client collaboration" loading="lazy" />
             <figcaption>A shared view, with clear boundaries</figcaption>
           </figure>
-
           <div class="clients-workspace-copy">
             <header class="clients-section-head reveal">
               <p class="kicker">The client workspace</p>
@@ -88,7 +74,6 @@
                 client they belong to.
               </p>
             </header>
-
             <div class="clients-state-list">
               <article class="clients-state-item reveal">
                 <span class="clients-state-num" aria-hidden="true">01</span>
@@ -97,7 +82,6 @@
                   <p>Keep the active request, requirements, and supporting files together.</p>
                 </div>
               </article>
-
               <article class="clients-state-item reveal" data-delay="60">
                 <span class="clients-state-num" aria-hidden="true">02</span>
                 <div>
@@ -105,7 +89,6 @@
                   <p>Keep questions, feedback, submissions, and decisions beside the campaign they affect.</p>
                 </div>
               </article>
-
               <article class="clients-state-item reveal" data-delay="120">
                 <span class="clients-state-num" aria-hidden="true">03</span>
                 <div>
@@ -117,7 +100,6 @@
           </div>
         </div>
       </section>
-
       <section class="clients-section clients-collaboration" id="collaboration" aria-labelledby="collaboration-title">
         <div class="clients-wrap">
           <header class="clients-section-head reveal">
@@ -128,7 +110,6 @@
               a durable home so account context does not depend on old threads.
             </p>
           </header>
-
           <div class="clients-collab-grid">
             <article class="clients-card reveal">
               <span class="clients-card-label">Brief</span>
@@ -138,7 +119,6 @@
                 another lost attachment.
               </p>
             </article>
-
             <article class="clients-card reveal" data-delay="60">
               <span class="clients-card-label">Feedback</span>
               <h3>Keep decisions attached</h3>
@@ -147,7 +127,6 @@
                 refer to.
               </p>
             </article>
-
             <article class="clients-card reveal">
               <span class="clients-card-label">Handoffs</span>
               <h3>Make context transferable</h3>
@@ -156,7 +135,6 @@
                 the previous owner.
               </p>
             </article>
-
             <article class="clients-card reveal" data-delay="60">
               <span class="clients-card-label">Records</span>
               <h3>Keep activity visible</h3>
@@ -168,7 +146,6 @@
           </div>
         </div>
       </section>
-
       <section class="clients-section clients-access" id="access" aria-labelledby="access-title">
         <div class="clients-wrap">
           <header class="clients-section-head reveal">
@@ -179,7 +156,6 @@
               from internal workspace access, with roles that reflect responsibility.
             </p>
           </header>
-
           <div class="clients-access-grid">
             <article class="clients-step reveal">
               <span class="clients-step-num" aria-hidden="true">01</span>
@@ -189,7 +165,6 @@
                 responsible for the relationship.
               </p>
             </article>
-
             <article class="clients-step reveal" data-delay="60">
               <span class="clients-step-num" aria-hidden="true">02</span>
               <h3>Invite the client</h3>
@@ -198,7 +173,6 @@
                 wider agency environment.
               </p>
             </article>
-
             <article class="clients-step reveal" data-delay="120">
               <span class="clients-step-num" aria-hidden="true">03</span>
               <h3>Choose what is shared</h3>
@@ -207,7 +181,6 @@
                 agency-only decisions.
               </p>
             </article>
-
             <article class="clients-step reveal" data-delay="180">
               <span class="clients-step-num" aria-hidden="true">04</span>
               <h3>Change access</h3>
@@ -219,7 +192,6 @@
           </div>
         </div>
       </section>
-
       <section class="clients-section clients-connected" id="connected" aria-labelledby="connected-title">
         <div class="clients-wrap">
           <header class="clients-section-head reveal">
@@ -230,7 +202,6 @@
               approval, or complete. Campaigns link the relationship to the delivery workflow.
             </p>
           </header>
-
           <div class="clients-connected-grid">
             <article class="clients-card reveal">
               <span class="clients-card-label">Planning</span>
@@ -239,7 +210,6 @@
                 Connect campaigns, briefs, timelines, and assigned work to the client record.
               </p>
             </article>
-
             <article class="clients-card reveal" data-delay="60">
               <span class="clients-card-label">Approval</span>
               <h3>What is waiting?</h3>
@@ -247,7 +217,6 @@
                 Surface work that needs client feedback so the next action is clear to both sides.
               </p>
             </article>
-
             <article class="clients-card reveal" data-delay="120">
               <span class="clients-card-label">Complete</span>
               <h3>What has been delivered?</h3>
@@ -258,7 +227,6 @@
           </div>
         </div>
       </section>
-
       <section class="clients-section clients-boundaries" id="boundaries" aria-labelledby="boundaries-title">
         <div class="clients-wrap">
           <header class="clients-section-head reveal">
@@ -269,7 +237,6 @@
               operations. Visibility follows the user's role and the purpose of the information.
             </p>
           </header>
-
           <div class="clients-boundary-grid">
             <article class="clients-boundary-card clients-boundary-card--shared reveal">
               <span class="clients-boundary-label">Shared view</span>
@@ -280,7 +247,6 @@
               </p>
               <span class="clients-boundary-scope">For the client relationship</span>
             </article>
-
             <article class="clients-boundary-card clients-boundary-card--internal reveal" data-delay="80">
               <span class="clients-boundary-label">Agency only</span>
               <h3>Internal-only</h3>
@@ -293,7 +259,6 @@
           </div>
         </div>
       </section>
-
       <section class="clients-final" aria-labelledby="clients-final-title">
         <div class="clients-wrap clients-final-inner reveal">
           <p class="kicker">See the workspace</p>
@@ -309,7 +274,6 @@
         </div>
       </section>
     </main>
-
     <footer class="site clients-footer">
       <span>Aries · Agency Operations</span>
       <span>
@@ -321,12 +285,12 @@
         <a href="mailto:contact@aries.example">Contact</a>
       </span>
     </footer>
-
     <div id="toast-region" aria-live="polite" aria-atomic="true" style="position:fixed;top:1rem;right:1rem;z-index:9999;"></div>
     <script src="js/config.js"></script>
     <script src="js/core.js"></script>
     <script src="js/session.js"></script>
     <script src="js/main.js"></script>
+    <script src="js/demo-viewport.js"></script>
     <script src="js/cookie-consent.js"></script>
   </body>
 </html>

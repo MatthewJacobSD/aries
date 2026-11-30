@@ -4,6 +4,7 @@
     <meta charset="UTF-8" />
     <script src="js/theme.js"></script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="css/global.css" />
     <title>Creator record — Aries</title>
     <meta
       name="description"
@@ -14,18 +15,12 @@
     <link
       href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"
       rel="stylesheet"
-    />
-    <link rel="stylesheet" href="css/aries.css" />
-    <link rel="stylesheet" href="css/creator-detail.css" />
-    <link rel="stylesheet" href="css/logo.css" />
-    <script src="js/logo.js" defer></script>
+    /><script src="js/logo.js" defer></script>
   </head>
-
   <body class="app creator-detail-page" data-protected="true">
     <a href="#main" class="cr-skip">Skip to creator workspace</a>
-
     <header class="site">
-      <a class="logo aries-logo-link" href="index.html" aria-label="Aries home"><aries-logo class="aries-logo--site" src="images/aries-logo.png"><img src="images/aries-logo.png" alt="" aria-hidden="true" /></aries-logo></a>
+      <a class="logo aries-logo-link" href="index.html" aria-label="Aries home"><aries-logo class="aries-logo--site" src="assets/brand/aries-logo.png"><img src="assets/brand/aries-logo.png" alt="" aria-hidden="true" /></aries-logo></a>
       <button class="mobile-menu-toggle" type="button" aria-label="Toggle menu" aria-expanded="false" aria-controls="primary-nav" onclick="window.Aries.toggleSiteNav(this)"><span></span><span></span><span></span></button>
       <nav class="primary" aria-label="Primary" id="primary-nav">
         <a href="index.html">Home</a>
@@ -33,26 +28,22 @@
         <span id="authSlot"><a href="login.html">Sign in</a></span>
       </nav>
     </header>
-
     <div class="app-shell cr-shell" id="main">
       <div class="dash cr-dash">
         <aside class="dash-side cr-side">
           <div class="mark">Aries</div>
           <p class="cr-side-label">Creator workspace</p>
-
           <nav class="dash-nav cr-nav" aria-label="Creator workspace">
             <a class="dash-nav-link" href="dashboard.html">Overview</a>
             <a class="dash-nav-link" href="dashboard.html#creators">Creators</a>
             <button class="active" type="button" aria-current="page">This record</button>
             <button class="cr-nav-create" id="cr-new-creator" type="button" hidden>New creator</button>
           </nav>
-
           <div class="side-footer cr-side-foot">
             <span class="cr-side-status" id="cr-access-label">Creator access</span>
             <small id="cr-role-note">Checking role</small>
           </div>
         </aside>
-
         <div class="dash-main cr-main detail-shell">
           <div id="loading" class="empty-state cr-loading">
             <div class="empty-state-icon">
@@ -61,13 +52,11 @@
             <h3>Opening creator</h3>
             <p>Preparing the profile and the work linked to it.</p>
           </div>
-
           <div id="content" style="display: none">
             <div class="cr-record-line">
               <span>Creator dossier</span>
               <span id="cr-record-id"></span>
             </div>
-
             <section class="cr-hero" aria-labelledby="creator-name">
               <div class="cr-hero-main">
                 <p class="kicker">Creator record</p>
@@ -75,7 +64,6 @@
                 <p id="creator-desc" class="subhead"></p>
                 <div class="cr-meta-row" id="creator-meta"></div>
               </div>
-
               <div class="cr-hero-side">
                 <div class="cr-status-block">
                   <span class="cr-status-label">Current state</span>
@@ -88,7 +76,6 @@
                 <p class="cr-permission-note" id="cr-permission-note" hidden></p>
               </div>
             </section>
-
             <section class="cr-section cr-overview" aria-labelledby="cr-overview-title">
               <header class="cr-section-head">
                 <div>
@@ -99,7 +86,6 @@
               </header>
               <div class="metrics cr-metrics" id="creator-metrics"></div>
             </section>
-
             <div class="cr-columns">
               <section class="cr-section cr-details" aria-labelledby="cr-details-title">
                 <header class="cr-section-head">
@@ -117,7 +103,6 @@
                   </table>
                 </div>
               </section>
-
               <section class="cr-section cr-campaigns" aria-labelledby="cr-campaigns-title">
                 <header class="cr-section-head">
                   <div>
@@ -129,7 +114,6 @@
                 <div class="cr-items queue" id="creator-campaigns" aria-live="polite"></div>
               </section>
             </div>
-
             <section class="cr-section cr-activity" aria-labelledby="cr-activity-title">
               <header class="cr-section-head">
                 <div>
@@ -145,9 +129,7 @@
         </div>
       </div>
     </div>
-
     <div id="toast-region" aria-live="polite" aria-atomic="true" style="position:fixed;top:1rem;right:1rem;z-index:9999;"></div>
-
     <div class="modal-overlay cr-modal-overlay" id="cr-creator-modal" style="display: none" aria-labelledby="cr-creator-modal-title">
       <div class="modal cr-modal" role="document">
         <div class="modal-head">
@@ -157,7 +139,6 @@
           </div>
           <button class="modal-close cr-modal-close" type="button" data-close-modal="cr-creator-modal" aria-label="Close creator form">×</button>
         </div>
-
         <form id="cr-creator-form">
           <div class="cr-form-grid">
             <label class="cr-field cr-field--wide">
@@ -193,7 +174,6 @@
         </form>
       </div>
     </div>
-
     <script src="js/config.js"></script>
     <script src="js/core.js"></script>
     <script src="js/session.js"></script>
@@ -210,7 +190,6 @@
           window.location.href = "dashboard.html#creators";
           return;
         }
-
         // Mirrors backend/app/auth/policies.py: create/delete are admin-only,
         // update is admin or creator, and read is available to every role.
         const CREATE_ROLES = ["admin"];
@@ -221,7 +200,6 @@
         let campaignData = null;
         let payoutData = null;
         let creatorMode = "create";
-
         const asText = (value) => (value === undefined || value === null ? "" : String(value));
         const esc = (value) => escapeHtml(asText(value));
         const dash = (value) => asText(value) || "\u2014";
@@ -234,7 +212,6 @@
           asText(value).toLowerCase().trim().replace(/[^a-z0-9_-]+/g, "-").replace(/^-+|-+$/g, "") || "neutral";
         const statusBadge = (value) =>
           `<span class="cr-badge cr-badge--${badgeClass(value)}">${esc(asText(value) || "not set")}</span>`;
-
         const sharePercent = (value) => {
           const share = Number(value);
           return Number.isFinite(share) ? `${Math.round(share * 100)}%` : "\u2014";
@@ -257,7 +234,6 @@
           if (Number.isNaN(parsed.getTime())) {return asText(value);}
           return parsed.toLocaleDateString(undefined, { year: "numeric", month: "short", day: "numeric" });
         };
-
         const currentRole = () => asText(sessionUser && sessionUser.role).toLowerCase();
         const canCreate = () => CREATE_ROLES.includes(currentRole());
         const canEdit = () => UPDATE_ROLES.includes(currentRole());
@@ -266,12 +242,10 @@
           `<div class="cr-empty-item"><b>${esc(title)}</b><span>${esc(message)}</span></div>`;
         const errorItem = (title, message) =>
           `<div class="cr-empty-item cr-empty-item--error"><b>${esc(title)}</b><span>${esc(message)}</span></div>`;
-
         function applyPermissions() {
           const role = currentRole();
           const roleLabel = role ? role.charAt(0).toUpperCase() + role.slice(1) : "Viewer";
           const fullControl = canCreate() && canEdit() && canDelete();
-
           const visibility = {
             "cr-new-creator": canCreate(),
             "cr-edit-creator": canEdit(),
@@ -281,13 +255,11 @@
             const button = document.getElementById(buttonId);
             if (button) {button.hidden = !visible;}
           });
-
           const note = document.getElementById("cr-permission-note");
           note.textContent = canEdit()
             ? "You can edit this record. Creating and deleting creators are administrator actions."
             : "View-only access. Creator changes belong to managers and administrators.";
           note.hidden = fullControl;
-
           document.getElementById("cr-access-label").textContent = canDelete()
             ? "Full control"
             : canEdit()
@@ -299,13 +271,11 @@
               ? "Creator · edit access"
               : `${roleLabel} · read only`;
         }
-
         function recordCount(data) {
           if (!data) {return null;}
           if (Number.isFinite(Number(data.total))) {return Number(data.total);}
           return Array.isArray(data.items) ? data.items.length : null;
         }
-
         function renderMetrics() {
           const campaigns = recordCount(campaignData);
           const payouts = recordCount(payoutData);
@@ -316,27 +286,23 @@
             <article class="metric cr-metric"><span>Payouts</span><strong>${payouts === null ? "\u2014" : esc(payouts)}</strong><small>Billing records for this creator</small></article>
           `;
         }
-
         function renderActivity() {
           const items = campaignData && Array.isArray(campaignData.items) ? campaignData.items : null;
           const active = items ? items.filter((item) => asText(item.status).toLowerCase() === "active").length : null;
           const completed = items ? items.filter((item) => asText(item.status).toLowerCase() === "completed").length : null;
           const payouts = recordCount(payoutData);
-
           document.getElementById("creator-earnings").innerHTML = `
             <article class="metric cr-metric"><span>Active campaigns</span><strong>${active === null ? "\u2014" : esc(active)}</strong><small>Among listed campaigns</small></article>
             <article class="metric cr-metric"><span>Completed campaigns</span><strong>${completed === null ? "\u2014" : esc(completed)}</strong><small>Among listed campaigns</small></article>
             <article class="metric cr-metric"><span>Payout records</span><strong>${payouts === null ? "\u2014" : esc(payouts)}</strong><small>Linked in billing</small></article>
           `;
         }
-
         function renderCreator() {
           const name = asText(creator.name) || "Untitled creator";
           const platform = asText(creator.platform);
           const handle = asText(creator.handle);
           const status = asText(creator.status) || "not set";
           const statusElement = document.getElementById("creator-status");
-
           document.getElementById("creator-name").textContent = name;
           document.getElementById("creator-desc").textContent =
             handle && platform ? `@${handle} on ${platform}` : handle || platform || "No channel details are recorded for this creator.";
@@ -348,7 +314,6 @@
             handle ? `<span>@${esc(handle)}</span>` : "",
             `<span class="mono">${esc(shortId(creator.id || id))}</span>`,
           ].filter(Boolean).join("");
-
           const details = [
             ["Creator ID", esc(dash(creator.id || id))],
             ["Email", esc(dash(creator.email))],
@@ -360,19 +325,16 @@
           document.getElementById("creator-details").innerHTML = details
             .map(([label, value]) => `<tr><th scope="row">${label}</th><td>${value}</td></tr>`)
             .join("");
-
           renderMetrics();
           renderActivity();
           document.title = `${name} — Aries`;
         }
-
         async function loadCreator() {
           const result = await api(`/api/creators/${encodeURIComponent(id)}`);
           if (!result) {throw new Error("The creator record could not be loaded.");}
           creator = result;
           renderCreator();
         }
-
         async function loadCampaigns() {
           const container = document.getElementById("creator-campaigns");
           try {
@@ -407,7 +369,6 @@
           renderMetrics();
           renderActivity();
         }
-
         async function loadPayouts() {
           const container = document.getElementById("creator-payouts");
           try {
@@ -442,7 +403,6 @@
           renderMetrics();
           renderActivity();
         }
-
         function openCreatorModal(mode) {
           if (mode === "create" && !canCreate()) {return;}
           if (mode === "edit" && !canEdit()) {return;}
@@ -450,7 +410,6 @@
           const editing = mode === "edit" && creator;
           const form = document.getElementById("cr-creator-form");
           form.reset();
-
           document.getElementById("cr-creator-modal-title").textContent = editing ? "Edit creator" : "New creator";
           document.getElementById("cr-creator-modal-kicker").textContent = editing ? shortId(creator.id) : "Creator setup";
           document.getElementById("cr-creator-save").textContent = editing ? "Save changes" : "Create creator";
@@ -460,18 +419,15 @@
           document.getElementById("cr-creator-email").value = editing ? asText(creator.email) : "";
           document.getElementById("cr-creator-share").value = editing ? asText(creator.revenue_share) : "";
           document.getElementById("cr-creator-status-input").value = editing ? asText(creator.status) : "";
-
           openModal(document.getElementById("cr-creator-modal"), {
             labelledBy: "cr-creator-modal-title",
             initialFocus: document.getElementById("cr-creator-name"),
           });
         }
-
         async function submitCreatorForm(event) {
           event.preventDefault();
           const editing = creatorMode === "edit";
           if (editing ? !canEdit() : !canCreate()) {return;}
-
           const name = document.getElementById("cr-creator-name").value.trim();
           const platform = document.getElementById("cr-creator-platform").value.trim();
           const handle = document.getElementById("cr-creator-handle").value.trim();
@@ -482,7 +438,6 @@
             showToast("err", "Missing creator details", "Name, platform, handle, and email are required.");
             return;
           }
-
           const body = { name, platform, handle, email };
           // Both fields are free-form/partial in the API. An empty value omits
           // the field so the backend default or current value is preserved.
@@ -495,7 +450,6 @@
             body.revenue_share = share;
           }
           if (status) {body.status = status;}
-
           const endpoint = editing ? `/api/creators/${encodeURIComponent(id)}` : "/api/creators";
           try {
             const result = await api(endpoint, {
@@ -522,18 +476,15 @@
             );
           }
         }
-
         function wireEvents() {
           document.querySelectorAll("[data-close-modal]").forEach((button) => {
             button.addEventListener("click", () => {
               closeModal(document.getElementById(button.dataset.closeModal));
             });
           });
-
           document.getElementById("cr-new-creator").addEventListener("click", () => openCreatorModal("create"));
           document.getElementById("cr-edit-creator").addEventListener("click", () => openCreatorModal("edit"));
           document.getElementById("cr-creator-form").addEventListener("submit", submitCreatorForm);
-
           document.getElementById("cr-delete-creator").addEventListener("click", async () => {
             if (!canDelete()) {return;}
             const confirmed = await confirmDialog(
@@ -552,7 +503,6 @@
             }
           });
         }
-
         (async () => {
           wireEvents();
           sessionUser = await window.Aries.getSession();

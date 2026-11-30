@@ -4,6 +4,7 @@
     <meta charset="UTF-8" />
     <script src="js/theme.js"></script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="css/global.css" />
     <title>Confirm email — Aries</title>
     <meta
       name="description"
@@ -15,17 +16,12 @@
       href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"
       rel="stylesheet"
     />
-    <link rel="preload" as="image" href="images/auth-desk.jpg" />
-    <link rel="stylesheet" href="css/aries.css" />
-    <link rel="stylesheet" href="css/confirm-email.css" />
-    <link rel="stylesheet" href="css/logo.css" />
-    <script src="js/logo.js" defer></script>
+    <link rel="preload" as="image" href="assets/auth/auth-desk.jpg" /><script src="js/logo.js" defer></script>
   </head>
   <body class="confirm-email-page">
     <a href="#main" class="confirm-skip">Skip to content</a>
-
     <header class="site">
-      <a class="logo aries-logo-link" href="index.html" aria-label="Aries home"><aries-logo class="aries-logo--site" src="images/aries-logo.png"><img src="images/aries-logo.png" alt="" aria-hidden="true" /></aries-logo></a>
+      <a class="logo aries-logo-link" href="index.html" aria-label="Aries home"><aries-logo class="aries-logo--site" src="assets/brand/aries-logo.png"><img src="assets/brand/aries-logo.png" alt="" aria-hidden="true" /></aries-logo></a>
       <button class="mobile-menu-toggle" type="button" aria-label="Toggle menu" aria-expanded="false" aria-controls="primary-nav" onclick="window.Aries.toggleSiteNav(this)"><span></span><span></span><span></span></button>
       <nav class="primary" aria-label="Primary" id="primary-nav">
         <a href="index.html">Home</a>
@@ -33,14 +29,11 @@
         <span id="authSlot"><a href="login.html">Sign in</a></span>
       </nav>
     </header>
-
     <div class="confirm-shell">
       <aside class="confirm-visual">
-        <img src="images/auth-desk.jpg" alt="" />
-
+        <img src="assets/auth/auth-desk.jpg" alt="" />
         <div class="confirm-visual-content">
-          <a class="confirm-visual-logo aries-logo-link" href="index.html" aria-label="Aries home"><aries-logo class="aries-logo--visual" src="images/aries-logo.png"><img src="images/aries-logo.png" alt="" aria-hidden="true" /></aries-logo></a>
-
+          <a class="confirm-visual-logo aries-logo-link" href="index.html" aria-label="Aries home"><aries-logo class="aries-logo--visual" src="assets/brand/aries-logo.png"><img src="assets/brand/aries-logo.png" alt="" aria-hidden="true" /></aries-logo></a>
           <div class="confirm-visual-message">
             <p class="confirm-eyebrow">Account security</p>
             <h1>One step to keep your account current.</h1>
@@ -49,7 +42,6 @@
               sign in.
             </p>
           </div>
-
           <div class="confirm-visual-index" aria-hidden="true">
             <span>01 / Verify</span>
             <span>02 / Confirm</span>
@@ -57,11 +49,9 @@
           </div>
         </div>
       </aside>
-
       <main id="main" class="confirm-panel">
         <div class="confirm-panel-inner">
           <p class="confirm-back"><a href="index.html">← Return home</a></p>
-
           <header class="confirm-header">
             <p class="confirm-kicker">Email change</p>
             <h2>Confirm your new address.</h2>
@@ -70,9 +60,7 @@
               already filled in.
             </p>
           </header>
-
           <div id="authAlert" class="alert" role="status"></div>
-
           <form id="confirmForm" class="confirm-form">
             <div class="field confirm-field" id="tokenField">
               <label for="token">Confirmation token</label>
@@ -81,18 +69,15 @@
             </div>
             <button class="btn confirm-submit" type="submit">Confirm email change</button>
           </form>
-
           <div class="confirm-progress" aria-hidden="true">
             <span>Verify token</span>
             <span>Update account</span>
             <span>Return to sign in</span>
           </div>
-
           <p class="confirm-note">Need to go back? <a href="settings.html">Return to settings</a></p>
         </div>
       </main>
     </div>
-
     <div id="toast-region" aria-live="polite" aria-atomic="true" style="position:fixed;top:1rem;right:1rem;z-index:9999;"></div>
     <script src="js/config.js"></script>
     <script src="js/core.js"></script>

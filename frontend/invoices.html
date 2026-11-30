@@ -4,6 +4,7 @@
     <meta charset="UTF-8" />
     <script src="js/theme.js"></script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="css/global.css" />
     <title>Invoice ledger — Aries</title>
     <meta
       name="description"
@@ -14,18 +15,12 @@
     <link
       href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"
       rel="stylesheet"
-    />
-    <link rel="stylesheet" href="css/aries.css" />
-    <link rel="stylesheet" href="css/invoices.css" />
-    <link rel="stylesheet" href="css/logo.css" />
-    <script src="js/logo.js" defer></script>
+    /><script src="js/logo.js" defer></script>
   </head>
-
   <body class="app invoices-page" data-protected="true">
     <a href="#main" class="inv-skip">Skip to workspace</a>
-
     <header class="site">
-      <a class="logo aries-logo-link" href="index.html" aria-label="Aries home"><aries-logo class="aries-logo--site" src="images/aries-logo.png"><img src="images/aries-logo.png" alt="" aria-hidden="true" /></aries-logo></a>
+      <a class="logo aries-logo-link" href="index.html" aria-label="Aries home"><aries-logo class="aries-logo--site" src="assets/brand/aries-logo.png"><img src="assets/brand/aries-logo.png" alt="" aria-hidden="true" /></aries-logo></a>
       <button class="mobile-menu-toggle" type="button" aria-label="Toggle menu" aria-expanded="false" aria-controls="primary-nav" onclick="window.Aries.toggleSiteNav(this)"><span></span><span></span><span></span></button>
       <nav class="primary" aria-label="Primary" id="primary-nav">
         <a href="index.html">Home</a>
@@ -33,25 +28,21 @@
         <span id="authSlot"><a href="login.html">Sign in</a></span>
       </nav>
     </header>
-
     <div class="app-shell inv-shell" id="main">
       <div class="dash inv-dash">
         <aside class="dash-side inv-side">
           <div class="mark">Aries</div>
           <p class="inv-side-label">Finance workspace</p>
-
           <nav class="dash-nav inv-nav" aria-label="Finance workspace">
             <a class="dash-nav-link" href="dashboard.html">Overview</a>
             <button class="active" type="button" aria-current="page">Invoices</button>
             <a class="dash-nav-link" href="payouts.html">Payouts</a>
           </nav>
-
           <div class="side-footer inv-side-foot">
             <span class="side-status">Billing records</span>
             <small>Invoices · payouts · revenue</small>
           </div>
         </aside>
-
         <div class="dash-main inv-main">
           <div class="dash-top inv-top">
             <div class="context inv-context">
@@ -63,7 +54,6 @@
             </div>
             <button class="cta solid primary-action inv-create" type="button" id="createBtn">New invoice</button>
           </div>
-
           <section class="inv-guide" aria-labelledby="inv-guide-title">
             <div class="inv-guide-head">
               <p class="kicker">Before you create</p>
@@ -93,7 +83,6 @@
               </article>
             </div>
           </section>
-
           <section class="inv-ledger-card" aria-labelledby="inv-ledger-title">
             <div class="inv-ledger-head">
               <div>
@@ -102,7 +91,6 @@
               </div>
               <p class="inv-ledger-hint">Search, filter, and sort the invoices already on record.</p>
             </div>
-
             <div class="empty-state inv-empty" id="invoices-empty">
               <div class="empty-state-icon">
                 <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
@@ -110,7 +98,6 @@
               <h3>No invoices on record</h3>
               <p>Create the first invoice to start a client billing trail.</p>
             </div>
-
             <div class="filled inv-filled" id="invoices-filled" style="display: none">
               <div class="list-toolbar inv-toolbar" data-list="invoices">
                 <label><span>Find</span><input type="search" data-control="search" placeholder="Short ID or currency" aria-label="Search invoices" /></label>
@@ -138,7 +125,6 @@
         </div>
       </div>
     </div>
-
     <div class="modal-overlay inv-modal-overlay" id="modal-overlay" aria-labelledby="invoice-modal-title" style="display: none">
       <div class="modal inv-modal">
         <div class="modal-head inv-modal-head">
@@ -190,7 +176,6 @@
         </form>
       </div>
     </div>
-
     <div id="toast-region" aria-live="polite" aria-atomic="true" style="position:fixed;top:1rem;right:1rem;z-index:9999;"></div>
     <script src="js/config.js"></script>
     <script src="js/core.js"></script>
@@ -201,10 +186,8 @@
       (function () {
         "use strict";
         const { api, showToast, openModal, closeModal } = window.Aries;
-
         const listState = { page: 1, search: "", status: "", sort: "-created_at" };
         let debounceTimer = null;
-
         const loadInvoices = async () => {
           const params = new URLSearchParams({
             page: String(listState.page), limit: "50", sort: listState.sort,
@@ -218,7 +201,6 @@
           const noResultsText = "No invoices match those filters.";
           const pager = document.querySelector('[data-pager="invoices"]');
           const filtered = Boolean(listState.search || listState.status);
-
           filled.setAttribute("aria-busy", "true");
           if (filtered) {
             noResults.hidden = false;
@@ -259,7 +241,6 @@
             filled.removeAttribute("aria-busy");
           }
         };
-
         document.querySelectorAll('[data-list="invoices"] [data-control]').forEach((control) => {
           const eventName = control.tagName === "INPUT" ? "input" : "change";
           control.addEventListener(eventName, () => {
@@ -276,11 +257,9 @@
         invoicesPager?.querySelector('[data-role="next"]')?.addEventListener("click", () => {
           listState.page += 1; loadInvoices();
         });
-
         const modal = document.getElementById("modal-overlay");
         document.getElementById("createBtn").addEventListener("click", () => openModal(modal));
         document.getElementById("modal-close").addEventListener("click", () => closeModal(modal));
-
         const amountInput = document.getElementById("amount");
         document.querySelectorAll(".inv-amount-control [data-spin]").forEach((button) => {
           button.addEventListener("click", () => {
@@ -291,7 +270,6 @@
             amountInput.dispatchEvent(new Event("input", { bubbles: true }));
           });
         });
-
         const dateInput = document.getElementById("dueDate");
         const dateTrigger = document.querySelector(".inv-date-trigger");
         const datePicker = document.createElement("div");
@@ -301,7 +279,6 @@
         ];
         let viewYear = new Date().getFullYear();
         let viewMonth = new Date().getMonth();
-
         datePicker.className = "inv-date-picker";
         datePicker.id = "inv-date-picker";
         datePicker.setAttribute("role", "dialog");
@@ -321,7 +298,6 @@
           </div>
         `;
         document.body.appendChild(datePicker);
-
         const dateValue = (year, month, day) =>
           `${year}-${String(month + 1).padStart(2, "0")}-${String(day).padStart(2, "0")}`;
         const parseDate = (value) => {
@@ -330,7 +306,6 @@
             ? { year: Number(match[1]), month: Number(match[2]) - 1, day: Number(match[3]) }
             : null;
         };
-
         const renderDatePicker = () => {
           const selected = parseDate(dateInput.value);
           const today = new Date();
@@ -339,7 +314,6 @@
           const daysInMonth = new Date(viewYear, viewMonth + 1, 0).getDate();
           const daysInPreviousMonth = new Date(viewYear, viewMonth, 0).getDate();
           const days = datePicker.querySelector(".inv-date-days");
-
           datePicker.querySelector(".inv-date-month").textContent = `${monthNames[viewMonth]} ${viewYear}`;
           days.textContent = "";
           for (let index = 0; index < 42; index += 1) {
@@ -376,7 +350,6 @@
             days.appendChild(button);
           }
         };
-
         const positionDatePicker = () => {
           const rect = dateTrigger.getBoundingClientRect();
           const width = datePicker.offsetWidth;
@@ -389,7 +362,6 @@
           datePicker.style.left = `${left}px`;
           datePicker.style.top = `${top}px`;
         };
-
         const openDatePicker = () => {
           const selected = parseDate(dateInput.value) || { year: viewYear, month: viewMonth };
           viewYear = selected.year;
@@ -400,12 +372,10 @@
           positionDatePicker();
           (datePicker.querySelector(".selected") || datePicker.querySelector(".today") || datePicker.querySelector(".inv-day:not(.muted)"))?.focus();
         };
-
         const closeDatePicker = () => {
           datePicker.hidden = true;
           dateTrigger.setAttribute("aria-expanded", "false");
         };
-
         dateTrigger.addEventListener("click", (event) => {
           event.stopPropagation();
           if (datePicker.hidden) {openDatePicker();} else {closeDatePicker();}
@@ -446,7 +416,6 @@
           dateInput.dispatchEvent(new Event("change", { bubbles: true }));
           closeDatePicker();
         });
-
         document.getElementById("invoiceForm").addEventListener("submit", async (e) => {
           e.preventDefault();
           const form = e.currentTarget;
@@ -472,7 +441,6 @@
             if (submit) {submit.disabled = false; submit.removeAttribute("aria-busy"); submit.textContent = originalText;}
           }
         });
-
         loadInvoices();
       })();
     </script>

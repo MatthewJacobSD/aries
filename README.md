@@ -955,7 +955,7 @@ guard, "No results found" states, and prev/next pagers.
 - [x] Android mobile agent (Kotlin)
 - [x] iOS mobile agent (Swift)
 - [x] Postman collections (API documentation)
-- [x] Unified CSS stylesheet (aries.css)
+- [x] Unified global stylesheet (`css/global.css`) importing grouped stylesheets from `css/base`, `layout`, `auth`, `marketing`, `workspace`, `detail`, and `features`
 - [x] Empty state components with icons
 - [x] Legal pages (privacy, terms, cookies, accessibility, data deletion)
 - [x] Cookie consent banner
@@ -976,7 +976,7 @@ guard, "No results found" states, and prev/next pagers.
 - [x] Skip-to-content + aria-live (accessibility)
 - [x] Demo data labeling on marketing pages
 - [x] PRAGMA foreign_keys=ON for SQLite
-- [x] Comprehensive backend test suite (158 tests, isolated in-memory SQLite; provider HTTP calls mocked)
+- [x] Comprehensive backend test suite (191 tests, isolated in-memory SQLite; provider HTTP calls mocked)
 - [x] Alembic migrations (initial 14 tables + files table + search indexes + OAuth identities, upgrade/downgrade tested)
 - [x] SMTP email notifications (password reset; templates + structured logs)
 - [x] Campaign file uploads (local disk, content validation, RBAC, audit metadata)

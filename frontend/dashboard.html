@@ -4,6 +4,7 @@
     <meta charset="UTF-8" />
     <script src="js/theme.js"></script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="css/global.css" />
     <title>Workspace — Aries</title>
     <meta
       name="description"
@@ -14,17 +15,12 @@
     <link
       href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"
       rel="stylesheet"
-    />
-    <link rel="stylesheet" href="css/aries.css" />
-    <link rel="stylesheet" href="css/dashboard-page.css" />
-    <link rel="stylesheet" href="css/logo.css" />
-    <script src="js/logo.js" defer></script>
+    /><script src="js/logo.js" defer></script>
   </head>
   <body class="app dashboard-page" data-protected="true">
     <a href="#main" class="db-skip">Skip to the workspace</a>
-
     <header class="site">
-      <a class="logo aries-logo-link" href="index.html" aria-label="Aries home"><aries-logo class="aries-logo--site" src="images/aries-logo.png"><img src="images/aries-logo.png" alt="" aria-hidden="true" /></aries-logo></a>
+      <a class="logo aries-logo-link" href="index.html" aria-label="Aries home"><aries-logo class="aries-logo--site" src="assets/brand/aries-logo.png"><img src="assets/brand/aries-logo.png" alt="" aria-hidden="true" /></aries-logo></a>
       <button
         class="mobile-menu-toggle"
         type="button"
@@ -96,7 +92,6 @@
             <h3 id="deskTitle">Workspace · Desk pulse</h3>
             <span class="live-dot connecting" id="wsStatus" role="status" aria-live="polite">Connecting live updates…</span>
           </div>
-
           <div class="pane on overview-pane" id="pane-overview">
             <div class="overview-intro">
               <div>
@@ -110,7 +105,6 @@
                 <a class="cta" href="desk.html">Ask the desk</a>
               </div>
             </div>
-
             <div class="empty-state overview-empty" id="overview-empty">
               <div class="empty-state-icon">
                 <svg viewBox="0 0 24 24">
@@ -126,7 +120,6 @@
                 <a class="cta" href="desk.html">Open the desk</a>
               </div>
             </div>
-
             <div class="overview-filled" id="overview-filled" style="display: none">
               <section class="overview-section" aria-labelledby="overview-snapshot-title">
                 <div class="overview-section-head">
@@ -138,7 +131,6 @@
                 </div>
                 <div class="metrics overview-metrics" id="overview-metrics"></div>
               </section>
-
               <div class="overview-columns">
                 <section class="overview-card" aria-labelledby="overview-focus-title">
                   <div class="overview-card-head">
@@ -150,7 +142,6 @@
                   </div>
                   <div class="overview-list" id="overview-focus"></div>
                 </section>
-
                 <section class="overview-card" aria-labelledby="overview-campaigns-title">
                   <div class="overview-card-head">
                     <div>
@@ -162,7 +153,6 @@
                   <div class="overview-list" id="overview-campaigns"></div>
                 </section>
               </div>
-
               <section class="overview-section" aria-labelledby="overview-activity-title">
                 <div class="overview-section-head">
                   <div>
@@ -186,7 +176,6 @@
               </section>
             </div>
           </div>
-
           <div class="pane revenue-pane" id="pane-revenue">
             <div class="revenue-intro">
               <div>
@@ -196,7 +185,6 @@
               </div>
               <span class="revenue-updated" id="revenue-updated"></span>
             </div>
-
             <div class="empty-state revenue-empty" id="revenue-empty">
               <div class="empty-state-icon">
                 <svg viewBox="0 0 24 24">
@@ -210,7 +198,6 @@
                 <a class="cta" href="#overview" data-overview-link="overview">Return to desk</a>
               </div>
             </div>
-
             <div class="revenue-filled" id="revenue-filled" style="display: none">
               <section class="revenue-section" aria-labelledby="revenue-snapshot-title">
                 <div class="revenue-section-head">
@@ -221,7 +208,6 @@
                 </div>
                 <div class="metrics revenue-metrics" id="revenue-metrics"></div>
               </section>
-
               <section class="revenue-note" aria-labelledby="revenue-note-title">
                 <span class="revenue-note-icon" aria-hidden="true">i</span>
                 <div>
@@ -229,7 +215,6 @@
                   <p id="revenue-note-text"></p>
                 </div>
               </section>
-
               <div class="revenue-columns">
                 <section class="revenue-card" aria-labelledby="revenue-invoices-title">
                   <div class="revenue-card-head">
@@ -253,7 +238,6 @@
                     </table>
                   </div>
                 </section>
-
                 <section class="revenue-card" aria-labelledby="revenue-payouts-title">
                   <div class="revenue-card-head">
                     <div>
@@ -279,7 +263,6 @@
               </div>
             </div>
           </div>
-
           <div class="pane creators-pane" id="pane-creators">
             <div class="creators-intro">
               <div>
@@ -289,7 +272,6 @@
               </div>
               <span class="creators-updated" id="creators-updated"></span>
             </div>
-
             <div class="empty-state creators-empty" id="creators-empty">
               <div class="empty-state-icon">
                 <svg viewBox="0 0 24 24">
@@ -303,7 +285,6 @@
                 <a class="cta" href="#overview" data-overview-link="overview">Return to desk</a>
               </div>
             </div>
-
             <div class="creators-filled" id="creators-filled" style="display: none">
               <section class="creators-section" aria-labelledby="creators-snapshot-title">
                 <div class="creators-section-head">
@@ -315,7 +296,6 @@
                 </div>
                 <div class="metrics creators-metrics" id="creators-metrics"></div>
               </section>
-
               <section class="creators-note" aria-labelledby="creators-note-title">
                 <span class="creators-note-icon" aria-hidden="true">i</span>
                 <div>
@@ -323,7 +303,6 @@
                   <p id="creators-note-text"></p>
                 </div>
               </section>
-
               <section class="creators-card" aria-labelledby="creators-list-title">
                 <div class="creators-card-head">
                   <div>
@@ -355,7 +334,6 @@
               </section>
             </div>
           </div>
-
           <div class="pane campaigns-pane" id="pane-campaigns">
             <div class="campaigns-intro">
               <div>
@@ -365,7 +343,6 @@
               </div>
               <span class="campaigns-updated" id="campaigns-updated"></span>
             </div>
-
             <div class="empty-state campaigns-empty" id="campaigns-empty">
               <div class="empty-state-icon">
                 <svg viewBox="0 0 24 24">
@@ -380,7 +357,6 @@
                 <a class="cta" href="#overview" data-overview-link="overview">Return to desk</a>
               </div>
             </div>
-
             <div class="campaigns-filled" id="campaigns-filled" style="display: none">
               <section class="campaigns-section" aria-labelledby="campaigns-snapshot-title">
                 <div class="campaigns-section-head">
@@ -392,7 +368,6 @@
                 </div>
                 <div class="metrics campaigns-metrics" id="campaigns-metrics"></div>
               </section>
-
               <section class="campaigns-note" aria-labelledby="campaigns-note-title">
                 <span class="campaigns-note-icon" aria-hidden="true">i</span>
                 <div>
@@ -400,7 +375,6 @@
                   <p id="campaigns-note-text"></p>
                 </div>
               </section>
-
               <section class="campaigns-card" aria-labelledby="campaigns-list-title">
                 <div class="campaigns-card-head">
                   <div>
@@ -432,7 +406,6 @@
               </section>
             </div>
           </div>
-
           <div class="pane tasks-pane" id="pane-tasks">
             <div class="tasks-intro">
               <div>
@@ -442,7 +415,6 @@
               </div>
               <span class="tasks-updated" id="tasks-updated"></span>
             </div>
-
             <div class="empty-state tasks-empty" id="tasks-empty">
               <div class="empty-state-icon">
                 <svg viewBox="0 0 24 24">
@@ -456,7 +428,6 @@
                 <a class="cta" href="#overview" data-overview-link="overview">Return to desk</a>
               </div>
             </div>
-
             <div class="tasks-filled" id="tasks-filled" style="display: none">
               <section class="tasks-section" aria-labelledby="tasks-snapshot-title">
                 <div class="tasks-section-head">
@@ -468,7 +439,6 @@
                 </div>
                 <div class="metrics tasks-metrics" id="tasks-metrics"></div>
               </section>
-
               <section class="tasks-note" aria-labelledby="tasks-note-title">
                 <span class="tasks-note-icon" aria-hidden="true">i</span>
                 <div>
@@ -476,7 +446,6 @@
                   <p id="tasks-note-text"></p>
                 </div>
               </section>
-
               <section class="tasks-card" aria-labelledby="tasks-list-title">
                 <div class="tasks-card-head">
                   <div>
@@ -518,7 +487,6 @@
               </section>
             </div>
           </div>
-
           <div class="pane clients-pane" id="pane-clients">
             <div class="clients-intro">
               <div>
@@ -528,7 +496,6 @@
               </div>
               <span class="clients-updated" id="clients-updated"></span>
             </div>
-
             <div class="empty-state clients-empty" id="clients-empty">
               <div class="empty-state-icon">
                 <svg viewBox="0 0 24 24">
@@ -541,7 +508,6 @@
                 <a class="cta" href="#overview" data-overview-link="overview">Return to desk</a>
               </div>
             </div>
-
             <div class="clients-filled" id="clients-filled" style="display: none">
               <section class="clients-section" aria-labelledby="clients-snapshot-title">
                 <div class="clients-section-head">
@@ -553,7 +519,6 @@
                 </div>
                 <div class="metrics clients-metrics" id="clients-metrics"></div>
               </section>
-
               <section class="clients-note" aria-labelledby="clients-note-title">
                 <span class="clients-note-icon" aria-hidden="true">i</span>
                 <div>
@@ -561,7 +526,6 @@
                   <p id="clients-note-text"></p>
                 </div>
               </section>
-
               <section class="clients-card" aria-labelledby="clients-list-title">
                 <div class="clients-card-head">
                   <div>
@@ -593,7 +557,6 @@
               </section>
             </div>
           </div>
-
           <div class="pane devices-pane" id="pane-devices">
             <div class="devices-intro">
               <div>
@@ -603,7 +566,6 @@
               </div>
               <span class="devices-updated" id="devices-updated"></span>
             </div>
-
             <div class="empty-state devices-empty" id="devices-empty">
               <div class="empty-state-icon">
                 <svg viewBox="0 0 24 24">
@@ -617,7 +579,6 @@
                 <a class="cta" href="#overview" data-overview-link="overview">Return to desk</a>
               </div>
             </div>
-
             <div class="devices-filled" id="devices-filled" style="display: none">
               <section class="devices-section" aria-labelledby="devices-snapshot-title">
                 <div class="devices-section-head">
@@ -629,7 +590,6 @@
                 </div>
                 <div class="metrics devices-metrics" id="devices-metrics"></div>
               </section>
-
               <section class="devices-note" aria-labelledby="devices-note-title">
                 <span class="devices-note-icon" aria-hidden="true">i</span>
                 <div>
@@ -637,7 +597,6 @@
                   <p id="devices-note-text"></p>
                 </div>
               </section>
-
               <section class="devices-card" aria-labelledby="devices-list-title">
                 <div class="devices-card-head">
                   <div>
@@ -670,7 +629,6 @@
               </section>
             </div>
           </div>
-
           <div class="pane integrations-pane" id="pane-integrations">
             <div class="integrations-intro">
               <div>
@@ -680,7 +638,6 @@
               </div>
               <span class="integrations-updated" id="integrations-updated"></span>
             </div>
-
             <div class="empty-state integrations-empty" id="integrations-empty">
               <div class="empty-state-icon">
                 <svg viewBox="0 0 24 24">
@@ -696,7 +653,6 @@
                 <a class="cta" href="#overview" data-overview-link="overview">Return to desk</a>
               </div>
             </div>
-
             <div class="integrations-filled" id="integrations-filled" style="display: none">
               <section class="integrations-section" aria-labelledby="integrations-snapshot-title">
                 <div class="integrations-section-head">
@@ -708,7 +664,6 @@
                 </div>
                 <div class="metrics integrations-metrics" id="integrations-metrics"></div>
               </section>
-
               <section class="integrations-note" aria-labelledby="integrations-note-title">
                 <span class="integrations-note-icon" aria-hidden="true">i</span>
                 <div>
@@ -716,7 +671,6 @@
                   <p id="integrations-note-text"></p>
                 </div>
               </section>
-
               <section class="integrations-card" aria-labelledby="integrations-list-title">
                 <div class="integrations-card-head">
                   <div>
@@ -746,7 +700,6 @@
                 </div>
                 <div class="list-pager" data-pager="integrations" hidden><span data-role="summary" aria-live="polite"></span><div class="pager-actions"><button type="button" data-role="prev">Previous</button><button type="button" data-role="next">Next</button></div></div>
               </section>
-
               <section class="integrations-card integrations-delivery-card" aria-labelledby="integrations-delivery-title">
                 <div class="integrations-card-head">
                   <div>
@@ -760,7 +713,6 @@
               </section>
             </div>
           </div>
-
           <div class="pane automation-pane" id="pane-automation">
             <div class="automation-intro">
               <div>
@@ -770,7 +722,6 @@
               </div>
               <span class="automation-updated" id="automation-updated"></span>
             </div>
-
             <div class="empty-state automation-empty" id="automation-empty">
               <div class="empty-state-icon">
                 <svg viewBox="0 0 24 24">
@@ -783,7 +734,6 @@
                 <a class="cta" href="#overview" data-overview-link="overview">Return to desk</a>
               </div>
             </div>
-
             <div class="automation-filled" id="automation-filled" style="display: none">
               <section class="automation-section" aria-labelledby="automation-snapshot-title">
                 <div class="automation-section-head">
@@ -795,7 +745,6 @@
                 </div>
                 <div class="metrics automation-metrics" id="automation-metrics"></div>
               </section>
-
               <section class="automation-note" aria-labelledby="automation-note-title">
                 <span class="automation-note-icon" aria-hidden="true">i</span>
                 <div>
@@ -803,7 +752,6 @@
                   <p id="automation-note-text"></p>
                 </div>
               </section>
-
               <section class="automation-card" aria-labelledby="automation-list-title">
                 <div class="automation-card-head">
                   <div>
@@ -837,7 +785,6 @@
               </section>
             </div>
           </div>
-
           <div class="pane" id="pane-settings">
             <p class="subhead"><a href="settings.html">Open account settings</a></p>
             <div class="filled" id="settings-filled">
