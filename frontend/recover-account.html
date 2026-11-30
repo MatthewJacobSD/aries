@@ -4,16 +4,24 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Recover account — Aries</title>
+    <meta
+      name="description"
+      content="Recover a deleted Aries account within the 30-day recovery window using the email address on the account."
+    />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600&family=Inter:wght@300;400;500&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"
       rel="stylesheet"
     />
+    <link rel="preload" as="image" href="images/auth-desk.jpg" />
     <link rel="stylesheet" href="css/aries.css" />
+    <link rel="stylesheet" href="css/recover-account.css" />
   </head>
-  <body class="auth-page">
-    <a href="#main" class="skip-to-content" style="position:absolute;left:-9999px;top:0;z-index:9999;padding:0.5rem 1rem;background:#d6b36a;color:#0c0b09;font-size:0.78rem;font-weight:600;text-decoration:none;" onfocus="this.style.left='0'" onblur="this.style.left='-9999px'">Skip to content</a>
+
+  <body class="recover-account-page">
+    <a href="#main" class="rc-skip">Skip to content</a>
+
     <header class="site">
       <a class="logo" href="index.html">Aries</a>
       <button class="mobile-menu-toggle" type="button" aria-label="Toggle menu" aria-expanded="false" aria-controls="primary-nav" onclick="window.Aries.toggleSiteNav(this)"><span></span><span></span><span></span></button>
@@ -24,43 +32,77 @@
       </nav>
     </header>
 
-    <div class="auth-shell">
-      <aside class="auth-visual">
+    <div class="rc-shell">
+      <aside class="rc-visual">
         <img src="images/auth-desk.jpg" alt="" />
-        <div class="auth-visual-copy">
-          <a class="logo" href="index.html">Aries</a>
-          <h1>Restore your account.</h1>
-          <p>Recover a deleted account within the 30-day window.</p>
+
+        <div class="rc-visual-content">
+          <a class="rc-visual-logo" href="index.html">Aries</a>
+
+          <div class="rc-visual-message">
+            <p class="rc-eyebrow">Account recovery</p>
+            <h1>Bring your workspace back.</h1>
+            <p>
+              Recover a deleted Aries account within the 30-day window, then sign in where you
+              left off.
+            </p>
+          </div>
+
+          <div class="rc-visual-index" aria-hidden="true">
+            <span>01 / Request</span>
+            <span>02 / Open link</span>
+            <span>03 / Restore</span>
+          </div>
         </div>
       </aside>
-      <main id="main" class="auth-panel">
-        <p class="note"><a href="index.html">Return to Home</a></p>
-        <header>
-          <p class="kicker">Account recovery</p>
-          <h2 id="heading">Recover account</h2>
-          <p class="lede" id="lede">Enter the email of the deleted account.</p>
-        </header>
-        <div id="authAlert" class="alert" role="status"></div>
-        <form id="requestForm">
-          <div class="field">
-            <label for="email">Email</label>
-            <input id="email" name="email" type="email" required />
+
+      <main id="main" class="rc-panel">
+        <div class="rc-panel-inner">
+          <p class="rc-back"><a href="index.html">← Return home</a></p>
+
+          <header class="rc-header">
+            <p class="rc-kicker">Account recovery</p>
+            <h2 id="heading">Recover account</h2>
+            <p class="rc-lede" id="lede">Enter the email of the deleted account.</p>
+          </header>
+
+          <div id="authAlert" class="alert" role="status"></div>
+
+          <form id="requestForm" class="rc-form">
+            <p class="rc-form-label">Step 01 · Request a link</p>
+            <div class="field rc-field">
+              <label for="email">Email address</label>
+              <input id="email" name="email" type="email" autocomplete="email" required />
+              <p class="rc-hint">Use the address that was on the deleted account.</p>
+            </div>
+            <button class="btn rc-submit" type="submit">Send recovery link</button>
+          </form>
+
+          <form id="confirmForm" class="rc-form" style="display:none;">
+            <p class="rc-form-label">Step 02 · Restore the account</p>
+            <div class="field rc-field">
+              <label for="token">Recovery token</label>
+              <input id="token" name="token" type="text" required autocomplete="one-time-code" spellcheck="false" />
+              <p class="rc-hint">Paste the full token from your recovery email.</p>
+            </div>
+            <button class="btn rc-submit" type="submit">Restore account</button>
+          </form>
+
+          <p class="rc-window">
+            Recovery is available for 30 days after deletion.
+          </p>
+
+          <div class="rc-progress" aria-hidden="true">
+            <span>Request a link</span>
+            <span>Open the recovery email</span>
+            <span>Restore your account</span>
           </div>
-          <button class="btn" type="submit">Send recovery link</button>
-        </form>
-        <p style="font-size:0.72rem;color:rgba(244,239,230,0.5);margin-top:0.5rem;">
-          Recovery is available for 30 days after deletion.
-        </p>
-        <form id="confirmForm" style="display:none;">
-          <div class="field">
-            <label for="token">Recovery token</label>
-            <input id="token" name="token" type="text" required />
-          </div>
-          <button class="btn" type="submit">Restore account</button>
-        </form>
-        <p class="note">Remember your password? <a href="login.html">Sign in</a></p>
+
+          <p class="rc-note">Remember your password? <a href="login.html">Sign in</a></p>
+        </div>
       </main>
     </div>
+
     <div id="toast-region" aria-live="polite" aria-atomic="true" style="position:fixed;top:1rem;right:1rem;z-index:9999;"></div>
     <script src="js/config.js"></script>
     <script src="js/core.js"></script>
