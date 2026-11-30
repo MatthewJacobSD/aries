@@ -6,7 +6,7 @@
     <title>Integrations — Aries</title>
     <meta
       name="description"
-      content="Connect Aries to the tools you already use and keep revenue, campaign, and workspace events moving between systems."
+      content="See how Aries records workspace events, routes them to connected destinations, and keeps delivery status visible."
     />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -14,11 +14,14 @@
       href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"
       rel="stylesheet"
     />
+    <link rel="preload" as="image" href="images/dashboard-desk.jpg" />
     <link rel="stylesheet" href="css/aries.css" />
+    <link rel="stylesheet" href="css/integration.css" />
   </head>
 
-  <body>
-    <a href="#main" class="skip-to-content" style="position:absolute;left:-9999px;top:0;z-index:9999;padding:0.5rem 1rem;background:#d6b36a;color:#0c0b09;font-size:0.78rem;font-weight:600;text-decoration:none;" onfocus="this.style.left='0'" onblur="this.style.left='-9999px'">Skip to content</a>
+  <body class="integration-page">
+    <a href="#main" class="int-skip">Skip to content</a>
+
     <header class="site">
       <a class="logo" href="index.html">Aries</a>
 
@@ -30,262 +33,303 @@
       </nav>
     </header>
 
-    <section class="hero" id="main">
-      <img src="images/dashboard-desk.jpg" alt="Operations desk with monitor and ledger" />
+    <main id="main">
+      <section class="hero int-hero" aria-labelledby="int-title">
+        <img src="images/dashboard-desk.jpg" alt="Operations desk with monitor and ledger" fetchpriority="high" />
 
-      <div class="hero-copy">
-        <p class="eyebrow">Connections · events · delivery</p>
+        <div class="int-wrap int-hero-inner">
+          <p class="eyebrow">Connections · events · delivery</p>
+          <h1 id="int-title">Keep every system <em>in the loop.</em></h1>
+          <p class="lede">
+            Aries sits between the workspace and the services already running your operation. Record
+            an event once, choose where it goes, and keep delivery visible from one place.
+          </p>
 
-        <h1>Integrations</h1>
+          <div class="cta-row">
+            <a class="cta solid" href="dashboard.html#integrations"> Open the working view </a>
+            <a class="cta" href="#delivery"> Inspect delivery state </a>
+          </div>
 
-        <p class="lede">
-          Connect Aries to the systems already running your business. Revenue, campaign, client, and
-          workspace events can move between services without relying on manual updates.
-        </p>
-
-        <div class="cta-row">
-          <a class="cta solid" href="dashboard.html#integrations"> Open the working view </a>
-
-          <a class="cta" href="#events"> See how events work </a>
-
+          <p class="int-hero-note">Connect · Emit · Deliver · Review</p>
         </div>
-      </div>
-    </section>
 
-    <div class="hero-bridge" id="heroBridge">
-      <div class="glow"></div>
-      <div class="line"></div>
-      <span class="label">Connect · Deliver · Verify · Retry</span>
-    </div>
+        <div class="int-hero-index" aria-hidden="true">
+          <span>01 / Connect</span>
+          <span>02 / Emit</span>
+          <span>03 / Deliver</span>
+          <span>04 / Review</span>
+        </div>
+      </section>
 
-    <section class="section" id="stack">
-      <p class="kicker">The connected stack</p>
-
-      <h2>Keep the tools that already do their job.</h2>
-
-      <p class="intro">
-        Aries is the operational layer between your workspace and the services around it. Connect
-        the systems you need, define what they should receive, and keep delivery visible from one
-        place.
-      </p>
-
-      <div class="grid-3">
-        <article class="card reveal">
-          <span class="tag">Finance</span>
-
-          <h3>Revenue and payouts</h3>
-
-          <p>
-            Pass relevant revenue and payout events to financial systems so the operational record
-            and the financial workflow stay aligned.
-          </p>
-        </article>
-
-        <article class="card reveal" data-delay="80">
-          <span class="tag">Campaigns</span>
-
-          <h3>Projects and approvals</h3>
-
-          <p>
-            Send campaign, content, assignment, and approval events to project tools without
-            maintaining the same status in multiple places.
-          </p>
-        </article>
-
-        <article class="card reveal" data-delay="160">
-          <span class="tag">Operations</span>
-
-          <h3>Alerts and automation</h3>
-
-          <p>
-            Route important events to the people or systems that need to act on them, while keeping
-            the original event available in the Aries record.
-          </p>
-        </article>
+      <div class="hero-bridge int-bridge" id="heroBridge">
+        <div class="glow"></div>
+        <div class="line"></div>
+        <span class="label">One event · many destinations · visible delivery</span>
       </div>
 
-      <div class="partners" style="margin-top: 1.2rem">
-        <div class="partner">Payment platforms</div>
-        <div class="partner">Accounting tools</div>
-        <div class="partner">Project management</div>
-        <div class="partner">Messaging</div>
-        <div class="partner">Webhooks</div>
-        <div class="partner">Custom APIs</div>
-      </div>
-    </section>
+      <section class="int-section int-stack" id="stack" aria-labelledby="stack-title">
+        <div class="int-wrap">
+          <header class="int-section-head reveal">
+            <p class="kicker">The connected stack</p>
+            <h2 id="stack-title">Keep the tools that already do their job.</h2>
+            <p class="intro">
+              Aries is the operational layer around your existing services. Connect what matters,
+              decide what each destination receives, and leave the rest of the stack alone.
+            </p>
+          </header>
 
-    <section class="section alt" id="events">
-      <p class="kicker">Event delivery</p>
+          <div class="int-route-grid">
+            <article class="int-route-card reveal">
+              <span class="int-route-label">Finance</span>
+              <span class="int-route-num" aria-hidden="true">01</span>
+              <h3>Revenue and payouts</h3>
+              <p>
+                Pass relevant revenue and payout events to financial systems so the operational
+                record and the financial workflow stay aligned.
+              </p>
+            </article>
 
-      <h2>One event can keep several systems informed.</h2>
+            <article class="int-route-card reveal" data-delay="80">
+              <span class="int-route-label">Campaigns</span>
+              <span class="int-route-num" aria-hidden="true">02</span>
+              <h3>Projects and approvals</h3>
+              <p>
+                Send campaign, content, assignment, and approval events to project tools without
+                maintaining the same status in multiple places.
+              </p>
+            </article>
 
-      <p class="intro">
-        Aries records an event once, then delivers it to the destinations configured for that event.
-        Each delivery can be tracked independently instead of disappearing into a background
-        process.
-      </p>
+            <article class="int-route-card reveal" data-delay="160">
+              <span class="int-route-label">Operations</span>
+              <span class="int-route-num" aria-hidden="true">03</span>
+              <h3>Alerts and automation</h3>
+              <p>
+                Route important events to the people or systems that need to act, while the original
+                event remains part of the Aries record.
+              </p>
+            </article>
+          </div>
 
-      <div style="background:rgba(216,184,120,0.12);border:1px solid rgba(216,184,120,0.3);padding:0.75rem 1rem;margin:1rem 0;font-size:0.72rem;color:#d8b878;">
-        <strong>Partial.</strong> Event delivery tracking is now available via the API. Campaign status changes
-        create events and attempt delivery to configured webhook URLs. View deliveries at
-        <a href="dashboard.html#integrations" style="color:#d6b36a;">the dashboard</a>.
-      </div>
-      <div class="queue" id="delivery-list" style="margin-top:1rem;"></div>
-    </section>
+          <div class="int-partners reveal" aria-label="Integration categories">
+            <span>Payment platforms</span>
+            <span>Accounting tools</span>
+            <span>Project management</span>
+            <span>Messaging</span>
+            <span>Webhooks</span>
+            <span>Custom APIs</span>
+          </div>
+        </div>
+      </section>
 
-    <section class="section" id="flow">
-      <p class="kicker">How it works</p>
+      <section class="int-section int-delivery" id="delivery" aria-labelledby="delivery-title">
+        <div class="int-wrap int-delivery-grid">
+          <div class="int-delivery-copy">
+            <header class="int-section-head reveal">
+              <p class="kicker">Event delivery</p>
+              <h2 id="delivery-title">One event can keep several systems informed.</h2>
+              <p class="intro">
+                An event is recorded once, then delivered to the destinations configured for it. Each
+                delivery can be reviewed on its own instead of disappearing into a background
+                process.
+              </p>
+            </header>
 
-      <h2>Simple enough to understand. Structured enough to automate.</h2>
+            <div class="int-status-note reveal" data-delay="80">
+              <strong>Partial.</strong> Event delivery tracking is now available via the API. Campaign
+              status changes create events and attempt delivery to configured webhook URLs. View
+              deliveries at <a href="dashboard.html#integrations">the dashboard</a>.
+            </div>
 
-      <p class="intro">
-        An integration should not require a second operational workflow. Aries keeps the process
-        around four steps: connect the destination, choose the events, deliver them, and monitor
-        what happened.
-      </p>
+            <p class="int-delivery-foot reveal" data-delay="120">
+              The public view reflects what the delivery endpoint returns. Connection details and
+              credential values stay out of the page.
+            </p>
+          </div>
 
-      <div class="grid-2 steps">
-        <article class="card reveal">
-          <h3>Connect a destination</h3>
+          <div class="int-console reveal" data-delay="80">
+            <div class="int-console-head">
+              <span>Delivery monitor</span>
+              <span class="int-console-source">API</span>
+            </div>
+            <div class="int-console-subhead">
+              <span>Recorded attempts</span>
+              <span>Status · destination · time</span>
+            </div>
+            <div class="queue" id="delivery-list" aria-live="polite">
+              <div class="queue-item"><b>Loading deliveries…</b><span>—</span></div>
+            </div>
+            <p class="int-console-foot">
+              Campaign status changes create events and attempt delivery to configured webhook URLs.
+            </p>
+          </div>
+        </div>
+      </section>
 
+      <section class="int-section int-flow" id="flow" aria-labelledby="flow-title">
+        <div class="int-wrap">
+          <header class="int-section-head reveal">
+            <p class="kicker">How it works</p>
+            <h2 id="flow-title">Four steps, not a second workflow.</h2>
+            <p class="intro">
+              An integration should not create another operational routine. Aries keeps the path from
+              destination to delivery easy to follow.
+            </p>
+          </header>
+
+          <div class="int-step-grid">
+            <article class="int-step reveal">
+              <span class="int-step-num" aria-hidden="true">01</span>
+              <h3>Connect a destination</h3>
+              <p>
+                Add the service or endpoint that should receive Aries events, with connection
+                details kept separate from event history.
+              </p>
+            </article>
+
+            <article class="int-step reveal" data-delay="60">
+              <span class="int-step-num" aria-hidden="true">02</span>
+              <h3>Choose what it receives</h3>
+              <p>
+                Subscribe a destination to the event types it needs instead of sending the whole
+                workspace to every connected system.
+              </p>
+            </article>
+
+            <article class="int-step reveal" data-delay="120">
+              <span class="int-step-num" aria-hidden="true">03</span>
+              <h3>Deliver the event</h3>
+              <p>
+                When an event occurs, Aries sends the configured payload and records the resulting
+                delivery status.
+              </p>
+            </article>
+
+            <article class="int-step reveal" data-delay="180">
+              <span class="int-step-num" aria-hidden="true">04</span>
+              <h3>Resolve exceptions</h3>
+              <p>
+                Failed deliveries stay visible so they can be retried, investigated, or disabled
+                without losing the original event.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="int-section int-trust" id="trust" aria-labelledby="trust-title">
+        <div class="int-wrap">
+          <header class="int-section-head reveal">
+            <p class="kicker">Delivery and security</p>
+            <h2 id="trust-title">Make the connection observable, not mysterious.</h2>
+            <p class="intro">
+              Integrations are easier to trust when failures stay visible and sensitive
+              configuration stays separate from the event record.
+            </p>
+          </header>
+
+          <div class="int-trust-grid">
+            <article class="int-trust-card reveal">
+              <span class="int-trust-label">Verification</span>
+              <h3>Confirm what arrives</h3>
+              <p>
+                Webhook signatures and request validation can help connected services confirm that
+                an incoming event came from the expected source and has not been altered in transit.
+              </p>
+            </article>
+
+            <article class="int-trust-card reveal" data-delay="60">
+              <span class="int-trust-label">History</span>
+              <h3>See what was delivered</h3>
+              <p>
+                Record successful responses, failures, and retry attempts so operators can
+                understand an integration without searching through another system.
+              </p>
+            </article>
+
+            <article class="int-trust-card reveal">
+              <span class="int-trust-label">Secrets</span>
+              <h3>Keep credentials out of view</h3>
+              <p>
+                API keys, signing secrets, bot tokens, and passwords belong in protected
+                configuration, not in public pages, event logs, or client-side code.
+              </p>
+            </article>
+
+            <article class="int-trust-card reveal" data-delay="60">
+              <span class="int-trust-label">Resilience</span>
+              <h3>Fail without losing the event</h3>
+              <p>
+                A destination going offline should not erase the underlying event. The event remains
+                part of the Aries record while delivery can be retried or reviewed.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="int-section int-connect" id="api" aria-labelledby="api-title">
+        <div class="int-wrap">
+          <header class="int-section-head reveal">
+            <p class="kicker">Built for extension</p>
+            <h2 id="api-title">Use a connector when one exists. Use an endpoint when it does not.</h2>
+            <p class="intro">
+              Start with the services your workspace needs most and leave room for custom
+              integrations. Standard event structures make it possible to connect another system
+              without rebuilding the underlying workflow.
+            </p>
+          </header>
+
+          <div class="int-connect-grid">
+            <article class="int-connect-card reveal">
+              <span class="int-connect-tag">Connectors</span>
+              <h3>Known services</h3>
+              <p>
+                Use a dedicated integration when Aries supports the service directly and can manage
+                its connection lifecycle.
+              </p>
+              <span class="int-connect-path">Dedicated connection</span>
+            </article>
+
+            <article class="int-connect-card reveal" data-delay="80">
+              <span class="int-connect-tag">Webhooks</span>
+              <h3>External endpoints</h3>
+              <p>
+                Send selected events to a compatible HTTPS endpoint when a dedicated connector is
+                not necessary.
+              </p>
+              <span class="int-connect-path">HTTPS endpoint</span>
+            </article>
+
+            <article class="int-connect-card reveal" data-delay="160">
+              <span class="int-connect-tag">API</span>
+              <h3>Custom workflows</h3>
+              <p>
+                Build against a documented interface when your operation needs behaviour that a
+                pre-built integration does not provide.
+              </p>
+              <span class="int-connect-path">Custom workflow</span>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="int-final" aria-labelledby="int-final-title">
+        <div class="int-wrap int-final-inner reveal">
+          <p class="kicker">See the workspace</p>
+          <h2 id="int-final-title">Open the integration view.</h2>
           <p>
-            Add the service or endpoint that should receive Aries events. Keep connection details
-            separate from the event history.
+            Review connection records and delivery activity in the working dashboard, then return
+            here for how the pieces fit together.
           </p>
-        </article>
+          <div class="cta-row">
+            <a class="cta solid" href="dashboard.html#integrations"> Open the working view </a>
+            <a class="cta" href="index.html"> Back to home </a>
+          </div>
+        </div>
+      </section>
+    </main>
 
-        <article class="card reveal" data-delay="80">
-          <h3>Choose what it receives</h3>
-
-          <p>
-            Subscribe a destination to the event types it actually needs instead of sending the
-            entire workspace to every connected system.
-          </p>
-        </article>
-
-        <article class="card reveal">
-          <h3>Deliver the event</h3>
-
-          <p>
-            When an event occurs, Aries sends the configured payload and records the resulting
-            delivery status.
-          </p>
-        </article>
-
-        <article class="card reveal" data-delay="80">
-          <h3>Resolve exceptions</h3>
-
-          <p>
-            Failed deliveries remain visible so they can be retried, investigated, or disabled
-            without losing the original event.
-          </p>
-        </article>
-      </div>
-    </section>
-
-    <section class="section alt" id="trust">
-      <p class="kicker">Delivery and security</p>
-
-      <h2>Make the connection observable, not mysterious.</h2>
-
-      <p class="intro">
-        Integrations become difficult to trust when failures disappear or credentials are exposed.
-        Aries should keep connection state, delivery history, and sensitive configuration clearly
-        separated.
-      </p>
-
-      <div class="grid-2">
-        <article class="card reveal">
-          <h3>Verify what you receive</h3>
-
-          <p>
-            Webhook signatures and request validation can help connected services confirm that an
-            incoming event came from the expected source and has not been altered in transit.
-          </p>
-        </article>
-
-        <article class="card reveal" data-delay="80">
-          <h3>See what was delivered</h3>
-
-          <p>
-            Record successful responses, failures, and retry attempts so operators can understand
-            the state of an integration without searching through another system.
-          </p>
-        </article>
-
-        <article class="card reveal">
-          <h3>Keep secrets out of the UI</h3>
-
-          <p>
-            API keys, signing secrets, and other credentials belong in protected configuration, not
-            in public pages, event logs, or client-side code.
-          </p>
-        </article>
-
-        <article class="card reveal" data-delay="80">
-          <h3>Fail without losing the event</h3>
-
-          <p>
-            A destination going offline should not erase the underlying event. The event remains
-            part of the Aries record while delivery can be retried or reviewed.
-          </p>
-        </article>
-      </div>
-    </section>
-
-    <section class="section" id="api">
-      <p class="kicker">Built for extension</p>
-
-      <h2>Use a connector when one exists. Use an endpoint when it does not.</h2>
-
-      <p class="intro">
-        Aries can start with the services your workspace needs most and leave room for custom
-        integrations. Standard event structures make it possible to connect another system without
-        rebuilding the underlying workflow.
-      </p>
-
-      <div class="grid-3">
-        <article class="card reveal">
-          <span class="tag">Connectors</span>
-
-          <h3>Known services</h3>
-
-          <p>
-            Use a dedicated integration when Aries supports the service directly and can manage its
-            connection lifecycle.
-          </p>
-        </article>
-
-        <article class="card reveal" data-delay="80">
-          <span class="tag">Webhooks</span>
-
-          <h3>External endpoints</h3>
-
-          <p>
-            Send selected events to a compatible HTTPS endpoint when a dedicated connector is not
-            necessary.
-          </p>
-        </article>
-
-        <article class="card reveal" data-delay="160">
-          <span class="tag">API</span>
-
-          <h3>Custom workflows</h3>
-
-          <p>
-            Build against a documented interface when your operation needs behaviour that a
-            pre-built integration does not provide.
-          </p>
-        </article>
-      </div>
-    </section>
-
-
-    <div class="return-home-wrap">
-          <a class="cta" href="index.html">Return to Home</a>
-    </div>
-
-    <footer class="site">
+    <footer class="site int-footer">
       <span>Aries · Agency Operations</span>
       <span>
         <a href="privacy.html">Privacy</a> ·
@@ -328,6 +372,6 @@
         })();
       })();
     </script>
-      <script src="js/cookie-consent.js"></script>
+    <script src="js/cookie-consent.js"></script>
   </body>
 </html>

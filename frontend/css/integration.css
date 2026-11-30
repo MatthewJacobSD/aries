@@ -1,0 +1,877 @@
+/* Aries integrations page.
+   Scoped to body.integration-page so the shared marketing stylesheet stays intact. */
+
+body.integration-page {
+  --int-bg: #0b0a08;
+  --int-bg-raised: #100f0c;
+  --int-panel: #15130f;
+  --int-line: rgba(244, 239, 230, 0.12);
+  --int-line-strong: rgba(244, 239, 230, 0.22);
+  --int-gold: #d6b36a;
+  --int-gold-bright: #f0c078;
+  --int-gold-line: rgba(214, 179, 106, 0.32);
+  --int-muted: rgba(244, 239, 230, 0.66);
+  --int-muted-strong: rgba(244, 239, 230, 0.82);
+  --int-max: 1240px;
+
+  background:
+    radial-gradient(circle at 90% 3%, rgba(214, 179, 106, 0.07), transparent 30rem),
+    var(--int-bg);
+  color: var(--cream);
+  overflow-x: hidden;
+}
+
+/* ------------------------------ Skip link ------------------------------ */
+body.integration-page .int-skip {
+  position: fixed;
+  top: 0;
+  left: 50%;
+  z-index: 100;
+  padding: 0.75rem 1.1rem;
+  background: var(--int-gold);
+  color: var(--int-bg);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  transform: translate(-50%, -120%);
+  transition: transform 0.2s var(--ease);
+}
+body.integration-page .int-skip:focus {
+  transform: translate(-50%, 0);
+}
+
+/* ------------------------------ Navigation ----------------------------- */
+body.integration-page header.site {
+  position: fixed;
+  padding: 1.15rem clamp(1.25rem, 4vw, 3.5rem);
+  background: rgba(11, 10, 8, 0.62);
+  border-bottom-color: transparent;
+}
+body.integration-page header.site.scrolled {
+  background: rgba(11, 10, 8, 0.94);
+  border-bottom-color: var(--int-line);
+}
+body.integration-page .logo {
+  font-size: 1.42rem;
+  letter-spacing: 0.42em;
+}
+body.integration-page nav.primary {
+  gap: clamp(0.85rem, 1.6vw, 1.6rem);
+}
+body.integration-page nav.primary a,
+body.integration-page nav.primary .nav-sign-in,
+body.integration-page #authSlot a {
+  color: var(--cream);
+  font-size: 0.68rem;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  opacity: 0.76;
+}
+body.integration-page nav.primary a:hover,
+body.integration-page nav.primary a[aria-current="page"] {
+  opacity: 1;
+}
+body.integration-page nav.primary .nav-sign-in,
+body.integration-page #authSlot a {
+  padding: 0.55rem 0.9rem;
+  border: 1px solid var(--int-gold-line);
+  color: var(--int-gold);
+  opacity: 1;
+}
+body.integration-page nav.primary .nav-sign-in:hover,
+body.integration-page #authSlot a:hover {
+  background: var(--int-gold);
+  border-color: var(--int-gold);
+  color: var(--int-bg);
+}
+body.integration-page .mobile-menu-toggle {
+  color: var(--cream);
+}
+body.integration-page .mobile-menu-toggle span {
+  background: currentColor;
+}
+
+/* -------------------------------- Buttons ------------------------------ */
+body.integration-page .cta-row {
+  gap: 0.75rem;
+  margin-top: 1.75rem;
+}
+body.integration-page .cta {
+  min-height: 46px;
+  padding: 0.9rem 1.5rem;
+  border-color: var(--int-line-strong);
+  color: var(--cream);
+  font-size: 0.66rem;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+}
+body.integration-page .cta.solid {
+  background: var(--int-gold);
+  border-color: var(--int-gold);
+  color: var(--int-bg);
+  font-weight: 600;
+}
+body.integration-page .cta:hover {
+  background: var(--int-gold-bright);
+  border-color: var(--int-gold-bright);
+  color: var(--int-bg);
+}
+body.integration-page .cta:focus-visible,
+body.integration-page .int-status-note a:focus-visible,
+body.integration-page .int-footer a:focus-visible {
+  outline: 2px solid var(--int-gold);
+  outline-offset: 4px;
+}
+
+/* --------------------------------- Hero -------------------------------- */
+body.integration-page .int-hero {
+  display: flex;
+  min-height: 100vh;
+  min-height: 100dvh;
+  align-items: flex-end;
+  isolation: isolate;
+  overflow: hidden;
+  padding: clamp(7rem, 15vh, 11rem) clamp(1.25rem, 7vw, 7rem) clamp(4.5rem, 11vh, 8rem);
+  background: var(--int-bg);
+}
+body.integration-page .int-hero img {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  width: 100%;
+  height: 120%;
+  object-fit: cover;
+  --parallax: 0px;
+  will-change: transform;
+  transform: translate3d(0, var(--parallax), 0);
+  object-position: center 50%;
+  filter: saturate(0.72) contrast(1.06);
+  transition: transform 0.3s linear;
+}
+body.integration-page .int-hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background:
+    radial-gradient(circle at 72% 22%, rgba(214, 179, 106, 0.14), transparent 34%),
+    linear-gradient(90deg, rgba(11, 10, 8, 0.72), rgba(11, 10, 8, 0.08) 78%);
+  pointer-events: none;
+}
+body.integration-page .int-hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(
+    180deg,
+    rgba(11, 10, 8, 0.36) 0%,
+    rgba(11, 10, 8, 0.14) 32%,
+    rgba(11, 10, 8, 0.95) 100%
+  );
+  pointer-events: none;
+}
+body.integration-page .int-wrap {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: var(--int-max);
+  margin: 0 auto;
+}
+body.integration-page .int-hero-inner {
+  max-width: 60rem;
+  opacity: 0;
+  transform: translateY(22px);
+  animation: intHeroIn 0.9s var(--ease) 0.1s forwards;
+}
+body.integration-page .int-hero .eyebrow {
+  margin-bottom: 1.1rem;
+  color: var(--int-gold-bright);
+  font-size: 0.68rem;
+  letter-spacing: 0.34em;
+}
+body.integration-page .int-hero h1 {
+  max-width: 18ch;
+  margin: 0;
+  color: var(--cream);
+  font-family: var(--font-display);
+  font-size: clamp(3.5rem, 7.2vw, 6.8rem);
+  font-weight: 400;
+  letter-spacing: 0.03em;
+  line-height: 0.96;
+  overflow-wrap: break-word;
+}
+body.integration-page .int-hero h1 em {
+  display: block;
+  color: var(--int-gold-bright);
+  font-style: italic;
+}
+body.integration-page .int-hero .lede {
+  max-width: 43rem;
+  margin: 1.5rem 0 0;
+  color: var(--int-muted-strong);
+  font-size: clamp(0.98rem, 1.15vw, 1.12rem);
+  font-weight: 300;
+  line-height: 1.72;
+}
+body.integration-page .int-hero-note {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem 1.25rem;
+  margin-top: 2.25rem;
+  color: var(--int-muted);
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+body.integration-page .int-hero-note::before {
+  content: "";
+  width: 2.2rem;
+  height: 1px;
+  align-self: center;
+  background: var(--int-gold);
+}
+body.integration-page .int-hero-index {
+  position: absolute;
+  right: clamp(1rem, 3vw, 3rem);
+  bottom: clamp(3rem, 8vh, 6rem);
+  z-index: 2;
+  display: grid;
+  gap: 0.7rem;
+  padding-left: 1rem;
+  border-left: 1px solid var(--int-gold-line);
+  color: var(--int-muted);
+  font-family: var(--font-mono);
+  font-size: 0.55rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+body.integration-page .int-hero-index span:first-child {
+  color: var(--int-gold-bright);
+}
+
+/* ------------------------------ Hero bridge ---------------------------- */
+body.integration-page .int-bridge {
+  height: clamp(8rem, 13vh, 12rem);
+  background: linear-gradient(180deg, rgba(11, 10, 8, 0.4), var(--int-bg));
+}
+body.integration-page .int-bridge .glow {
+  width: 88px;
+  height: 0;
+  background: radial-gradient(
+    ellipse 20px 46% at 50% 50%,
+    rgba(240, 192, 120, 0.45),
+    rgba(214, 179, 106, 0.1) 45%,
+    transparent 72%
+  );
+}
+body.integration-page .int-bridge .line {
+  width: 1px;
+  height: 0;
+  background: linear-gradient(180deg, transparent, var(--int-gold-bright) 16%, var(--int-gold) 50%, var(--int-gold-bright) 84%, transparent);
+}
+body.integration-page .int-bridge.visible .glow,
+body.integration-page .int-bridge.visible .line {
+  height: 100%;
+}
+body.integration-page .int-bridge .label {
+  padding: 0.9rem 1.4rem;
+  background: var(--int-bg);
+  border: 1px solid var(--int-gold-line);
+  box-shadow: 0 0 34px 20px var(--int-bg);
+  color: var(--int-gold);
+  font-size: 0.62rem;
+  letter-spacing: 0.24em;
+}
+
+/* ------------------------------ Sections ------------------------------- */
+body.integration-page .int-section {
+  padding: clamp(5rem, 9vw, 8.5rem) clamp(1.25rem, 5vw, 4rem);
+  background: var(--int-bg);
+  border-top: 1px solid var(--int-line);
+  scroll-margin-top: 5rem;
+}
+body.integration-page .int-delivery,
+body.integration-page .int-trust {
+  background: linear-gradient(180deg, var(--int-bg-raised), var(--int-bg) 86%);
+}
+body.integration-page .int-section-head {
+  max-width: 55rem;
+  margin-bottom: clamp(2.5rem, 5vw, 4.25rem);
+}
+body.integration-page .int-section .kicker,
+body.integration-page .int-final .kicker {
+  margin: 0 0 1rem;
+  color: var(--int-gold);
+  font-size: 0.64rem;
+  font-weight: 500;
+  letter-spacing: 0.3em;
+}
+body.integration-page .int-section h2 {
+  max-width: 28ch;
+  margin: 0;
+  color: var(--cream);
+  font-family: var(--font-display);
+  font-size: clamp(2.3rem, 4.4vw, 4.1rem);
+  font-weight: 400;
+  letter-spacing: 0.015em;
+  line-height: 1.02;
+  overflow-wrap: break-word;
+}
+body.integration-page .int-section .intro {
+  max-width: 46rem;
+  margin: 1.25rem 0 0;
+  color: var(--int-muted);
+  font-size: 1rem;
+  font-weight: 300;
+  line-height: 1.75;
+}
+
+/* ---------------------------- Connected stack -------------------------- */
+body.integration-page .int-route-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1px;
+  background: var(--int-line);
+  border: 1px solid var(--int-line);
+}
+body.integration-page .int-route-card {
+  position: relative;
+  min-width: 0;
+  padding: 2rem;
+  background: #12110e;
+  transition: background 0.35s var(--ease);
+}
+body.integration-page .int-route-card:hover {
+  background: #1a1712;
+}
+body.integration-page .int-route-card::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 1px;
+  background: linear-gradient(90deg, var(--int-gold), transparent);
+  opacity: 0.75;
+}
+body.integration-page .int-route-label {
+  display: block;
+  margin-bottom: 2.5rem;
+  color: var(--int-gold);
+  font-family: var(--font-mono);
+  font-size: 0.56rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+body.integration-page .int-route-num {
+  position: absolute;
+  top: 2rem;
+  right: 2rem;
+  color: var(--int-gold);
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  opacity: 0.72;
+}
+body.integration-page .int-route-card h3,
+body.integration-page .int-step h3,
+body.integration-page .int-trust-card h3,
+body.integration-page .int-connect-card h3 {
+  margin: 0 0 0.9rem;
+  color: var(--cream);
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 500;
+  line-height: 1.12;
+}
+body.integration-page .int-route-card p,
+body.integration-page .int-step p,
+body.integration-page .int-trust-card p,
+body.integration-page .int-connect-card p {
+  color: var(--int-muted);
+  font-size: 0.82rem;
+  font-weight: 300;
+  line-height: 1.7;
+}
+body.integration-page .int-partners {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-top: 1.5rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--int-line);
+}
+body.integration-page .int-partners span {
+  padding: 0.45rem 0.75rem;
+  border: 1px solid var(--int-line);
+  color: var(--int-muted);
+  font-family: var(--font-mono);
+  font-size: 0.55rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+/* ---------------------------- Event delivery --------------------------- */
+body.integration-page .int-delivery-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+  align-items: center;
+  gap: clamp(2rem, 6vw, 5rem);
+}
+body.integration-page .int-delivery-copy {
+  min-width: 0;
+}
+body.integration-page .int-delivery-copy .int-section-head {
+  margin-bottom: 0;
+}
+body.integration-page .int-status-note {
+  margin-top: 2rem;
+  padding: 1.1rem 1.25rem;
+  background: rgba(216, 184, 120, 0.08);
+  border: 1px solid rgba(216, 184, 120, 0.3);
+  border-left: 2px solid var(--int-gold-bright);
+  color: var(--int-muted-strong);
+  font-size: 0.78rem;
+  font-weight: 300;
+  line-height: 1.7;
+}
+body.integration-page .int-status-note strong {
+  color: var(--int-gold-bright);
+  font-weight: 600;
+}
+body.integration-page .int-status-note a {
+  color: var(--int-gold);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+body.integration-page .int-status-note a:hover {
+  color: var(--int-gold-bright);
+}
+body.integration-page .int-delivery-foot {
+  max-width: 34rem;
+  margin: 1.5rem 0 0;
+  color: var(--int-muted);
+  font-size: 0.78rem;
+  font-weight: 300;
+  line-height: 1.7;
+}
+body.integration-page .int-console {
+  min-width: 0;
+  padding: 1.25rem;
+  background: linear-gradient(155deg, rgba(214, 179, 106, 0.07), transparent 58%), #12110e;
+  border: 1px solid var(--int-line);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.28);
+}
+body.integration-page .int-console-head,
+body.integration-page .int-console-subhead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+body.integration-page .int-console-head {
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--int-line);
+  color: var(--cream);
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+}
+body.integration-page .int-console-source {
+  padding: 0.3rem 0.5rem;
+  border: 1px solid var(--int-gold-line);
+  color: var(--int-gold);
+  font-family: var(--font-mono);
+  font-size: 0.52rem;
+  letter-spacing: 0.16em;
+}
+body.integration-page .int-console-subhead {
+  padding: 0.9rem 0;
+  color: var(--int-muted);
+  font-family: var(--font-mono);
+  font-size: 0.52rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+body.integration-page .int-console .queue {
+  max-height: 18rem;
+  overflow-y: auto;
+  border: 1px solid var(--int-line);
+  background: rgba(11, 10, 8, 0.72);
+}
+body.integration-page .int-console .queue-item {
+  display: grid;
+  grid-template-columns: 7rem minmax(0, 1fr);
+  gap: 0.75rem;
+  padding: 0.9rem 1rem;
+  border-bottom: 1px solid var(--int-line);
+  font-size: 0.72rem;
+  line-height: 1.5;
+}
+body.integration-page .int-console .queue-item:last-child {
+  border-bottom: 0;
+}
+body.integration-page .int-console .queue-item b {
+  color: var(--int-gold-bright);
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  overflow-wrap: anywhere;
+}
+body.integration-page .int-console .queue-item span {
+  min-width: 0;
+  color: var(--int-muted);
+  font-weight: 300;
+  overflow-wrap: anywhere;
+}
+body.integration-page .int-console-foot {
+  margin: 1rem 0 0;
+  color: var(--int-muted);
+  font-family: var(--font-mono);
+  font-size: 0.55rem;
+  letter-spacing: 0.06em;
+  line-height: 1.6;
+}
+
+/* --------------------------------- Flow -------------------------------- */
+body.integration-page .int-step-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1px;
+  background: var(--int-line);
+  border: 1px solid var(--int-line);
+}
+body.integration-page .int-step {
+  position: relative;
+  min-width: 0;
+  padding: 2rem 1.6rem;
+  background: #12110e;
+  transition: background 0.35s var(--ease);
+}
+body.integration-page .int-step:hover {
+  background: #1a1712;
+}
+body.integration-page .int-step::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 1px;
+  background: linear-gradient(90deg, var(--int-gold), transparent);
+  opacity: 0.75;
+}
+body.integration-page .int-step-num {
+  display: block;
+  margin-bottom: 2.5rem;
+  color: var(--int-gold);
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.14em;
+}
+
+/* -------------------------------- Trust -------------------------------- */
+body.integration-page .int-trust-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+body.integration-page .int-trust-card {
+  min-width: 0;
+  padding: 2rem;
+  background: rgba(244, 239, 230, 0.018);
+  border: 1px solid var(--int-line);
+  transition:
+    border-color 0.3s var(--ease),
+    transform 0.4s var(--ease);
+}
+body.integration-page .int-trust-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--int-gold-line);
+}
+body.integration-page .int-trust-label {
+  display: block;
+  color: var(--int-gold);
+  font-family: var(--font-mono);
+  font-size: 0.56rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+/* -------------------------------- Connect ------------------------------ */
+body.integration-page .int-connect-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+}
+body.integration-page .int-connect-card {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  padding: 2rem;
+  background: linear-gradient(160deg, rgba(214, 179, 106, 0.08), transparent 58%), #12110e;
+  border: 1px solid var(--int-line);
+  border-top: 1px solid var(--int-gold);
+}
+body.integration-page .int-connect-tag {
+  display: block;
+  color: var(--int-gold);
+  font-size: 0.6rem;
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+}
+body.integration-page .int-connect-path {
+  display: inline-block;
+  width: fit-content;
+  margin-top: auto;
+  padding: 0.4rem 0.55rem;
+  border: 1px solid var(--int-gold-line);
+  color: var(--int-gold);
+  font-family: var(--font-mono);
+  font-size: 0.52rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+/* ------------------------------- Final CTA ----------------------------- */
+body.integration-page .int-final {
+  position: relative;
+  overflow: hidden;
+  padding: clamp(5rem, 9vw, 8rem) clamp(1.25rem, 5vw, 4rem);
+  background:
+    radial-gradient(circle at 50% 0%, rgba(214, 179, 106, 0.14), transparent 38rem),
+    linear-gradient(140deg, #17140e, var(--int-bg) 62%);
+  border-top: 1px solid var(--int-line);
+}
+body.integration-page .int-final::before {
+  content: "";
+  position: absolute;
+  inset: 1.25rem;
+  border: 1px solid rgba(214, 179, 106, 0.12);
+  pointer-events: none;
+}
+body.integration-page .int-final-inner {
+  max-width: 54rem;
+  margin: 0 auto;
+  text-align: center;
+}
+body.integration-page .int-final h2 {
+  margin: 0;
+  color: var(--cream);
+  font-family: var(--font-display);
+  font-size: clamp(2.8rem, 5.5vw, 5rem);
+  font-weight: 400;
+  letter-spacing: 0.02em;
+  line-height: 0.98;
+}
+body.integration-page .int-final p:not(.kicker) {
+  max-width: 38rem;
+  margin: 1.35rem auto 0;
+  color: var(--int-muted);
+  font-size: 1rem;
+  font-weight: 300;
+  line-height: 1.75;
+}
+body.integration-page .int-final .cta-row {
+  justify-content: center;
+}
+
+/* -------------------------------- Footer ------------------------------- */
+body.integration-page .int-footer {
+  align-items: center;
+  padding: 2rem clamp(1.25rem, 5vw, 4rem) 3.5rem;
+  background: var(--int-bg);
+  font-size: 0.62rem;
+}
+body.integration-page .int-footer a {
+  color: var(--int-muted);
+  transition: color 0.25s var(--ease);
+}
+body.integration-page .int-footer a:hover {
+  color: var(--int-gold);
+}
+
+/* -------------------------------- Reveals ------------------------------ */
+body.integration-page .reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition:
+    opacity 0.65s var(--ease),
+    transform 0.75s var(--ease);
+}
+body.integration-page .reveal.visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* ------------------------------ Animations ----------------------------- */
+@keyframes intHeroIn {
+  from {
+    opacity: 0;
+    transform: translateY(22px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* ------------------------------ Breakpoints ---------------------------- */
+@media (max-width: 1180px) {
+  body.integration-page .int-route-grid,
+  body.integration-page .int-connect-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  body.integration-page .int-step-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 980px) {
+  body.integration-page .int-delivery-grid {
+    grid-template-columns: 1fr;
+  }
+  body.integration-page .int-hero-index {
+    display: none;
+  }
+}
+
+@media (max-width: 800px) {
+  body.integration-page nav.primary {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: flex-start;
+    gap: 0;
+    padding: 0.75rem clamp(1.25rem, 4vw, 3.5rem) 1.25rem;
+    background: rgba(11, 10, 8, 0.97);
+    border-bottom: 1px solid var(--int-line);
+    box-shadow: var(--shadow-dropdown);
+  }
+  body.integration-page nav.primary.open {
+    display: flex;
+    max-height: calc(100vh - 4rem);
+    overflow-y: auto;
+  }
+  body.integration-page nav.primary a,
+  body.integration-page nav.primary .nav-sign-in {
+    width: 100%;
+    min-height: 44px;
+    padding: 0.8rem 0;
+    border: 0;
+    border-bottom: 1px solid var(--int-line);
+    text-align: left;
+  }
+  body.integration-page nav.primary .nav-sign-in,
+  body.integration-page #authSlot a {
+    padding-left: 0;
+    background: transparent;
+    color: var(--int-gold);
+  }
+}
+
+@media (max-width: 700px) {
+  body.integration-page .int-hero h1 {
+    font-size: clamp(3rem, 12vw, 4.8rem);
+  }
+  body.integration-page .int-route-grid,
+  body.integration-page .int-step-grid,
+  body.integration-page .int-trust-grid,
+  body.integration-page .int-connect-grid {
+    grid-template-columns: 1fr;
+  }
+  body.integration-page .int-route-label,
+  body.integration-page .int-step-num {
+    margin-bottom: 1rem;
+  }
+  body.integration-page .int-connect-path {
+    margin-top: 1.25rem;
+  }
+}
+
+@media (max-width: 640px) {
+  body.integration-page .int-hero {
+    min-height: 92vh;
+    min-height: 92dvh;
+  }
+  body.integration-page .int-hero h1 {
+    font-size: clamp(3.2rem, 15vw, 5.2rem);
+    letter-spacing: 0.025em;
+  }
+  body.integration-page .int-hero .lede {
+    font-size: 0.95rem;
+  }
+  body.integration-page .int-hero-note {
+    font-size: 0.55rem;
+  }
+  body.integration-page .int-route-card,
+  body.integration-page .int-step,
+  body.integration-page .int-trust-card,
+  body.integration-page .int-connect-card {
+    padding: 1.6rem;
+  }
+  body.integration-page .int-route-num {
+    top: 1.6rem;
+    right: 1.6rem;
+  }
+  body.integration-page .int-console .queue-item {
+    grid-template-columns: 1fr;
+    gap: 0.25rem;
+  }
+  body.integration-page .int-final::before {
+    inset: 0.65rem;
+  }
+  body.integration-page .int-footer {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.75rem;
+    line-height: 1.8;
+  }
+}
+
+@media (max-width: 560px) {
+  body.integration-page .cta-row {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  body.integration-page .cta {
+    width: 100%;
+  }
+  body.integration-page .int-bridge .label {
+    max-width: calc(100vw - 2rem);
+    padding: 0.8rem 1rem;
+    font-size: 0.55rem;
+    letter-spacing: 0.16em;
+  }
+  body.integration-page .int-console-subhead span:last-child {
+    display: none;
+  }
+}
+
+@media (max-width: 374px) {
+  body.integration-page header.site {
+    padding: 0.75rem 0.75rem;
+  }
+  body.integration-page .int-hero h1 {
+    font-size: clamp(2.9rem, 16vw, 4.2rem);
+  }
+  body.integration-page .int-hero-inner {
+    padding-right: 0.85rem;
+    padding-left: 0.85rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body.integration-page .int-hero-inner {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
+  body.integration-page .int-hero img {
+    transform: none;
+    transition: none;
+  }
+}
