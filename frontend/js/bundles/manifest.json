@@ -54,13 +54,6 @@
     "sha256": "6faacb3a850ce97e58c34f49f565b1e1ebc20567db6f71b02fde84f323a9e001",
     "bytes": 9946
   },
-  "demo": {
-    "files": [
-      "js/features/demo/demo-viewport.js"
-    ],
-    "sha256": "b5a2df2a1146f6d1a1ca5902febf4dbae2ba58895a6960deabe613bb4735a335",
-    "bytes": 8923
-  },
   "support": {
     "files": [
       "js/features/support/knowledge.js",

@@ -249,11 +249,6 @@ module.exports = [
     )
   },
   {
-    // Marketing demo viewport has no Aries dependencies.
-    files: ["js/features/demo/**/*.js"],
-    rules: restrictedWindow([], "js/features/demo/**/*.js may only use browser APIs.")
-  },
-  {
     // Shared detail-page state helpers.
     files: ["js/features/detail/**/*.js"],
     rules: restrictedWindow(

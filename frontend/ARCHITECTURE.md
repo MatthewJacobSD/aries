@@ -19,7 +19,6 @@ frontend/js/
 ├── features/          Page/feature-specific behaviour
 │   ├── auth/          Login, register, OAuth callback handling
 │   ├── dashboard/     Dashboard panes and operations
-│   ├── demo/          Marketing-page demo viewport
 │   ├── detail/        Shared detail-page state helpers
 │   ├── onboarding/    Onboarding flow
 │   ├── realtime/      WebSocket client

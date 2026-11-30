@@ -10,7 +10,6 @@
 /* Features styles */
 @import url("features/campaign.css");
 @import url("features/creator.css");
-@import url("features/demo.css");
 
 /* Layout styles */
 @import url("layout/dashboard.css");

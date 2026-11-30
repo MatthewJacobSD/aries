@@ -23,6 +23,5 @@
     "js/features/detail/detail.js"
   ],
   "auth": ["js/features/auth/auth.js"],
-  "demo": ["js/features/demo/demo-viewport.js"],
   "support": ["js/features/support/knowledge.js", "js/features/support/support.js"]
 }
