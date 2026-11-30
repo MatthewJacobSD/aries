@@ -2304,6 +2304,292 @@ body.app[data-desk="demo"] .empty-state {
   }
 }
 
+/**------------------------[Integrations]--------------------**/
+
+.integrations-pane [hidden] {
+  display: none !important;
+}
+
+.integrations-intro {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1.25rem;
+  padding-bottom: var(--space-md);
+  border-bottom: 1px solid var(--line);
+}
+
+.integrations-intro > div:first-child {
+  min-width: 0;
+}
+
+.integrations-intro h2 {
+  margin: 0.15rem 0 0.5rem;
+  font-family: "Cormorant Garamond", serif;
+  font-size: clamp(1.5rem, 2.6vw, 2.2rem);
+  font-weight: 500;
+  line-height: 1.1;
+  overflow-wrap: anywhere;
+}
+
+.integrations-intro .subhead {
+  margin-bottom: 0;
+}
+
+.integrations-updated {
+  flex-shrink: 0;
+  color: var(--muted);
+  font-size: 0.66rem;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+}
+
+.integrations-empty {
+  margin-top: 1rem;
+}
+
+.integrations-empty-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.integrations-empty-actions .cta {
+  margin-top: 0;
+}
+
+.integrations-filled {
+  display: grid;
+  gap: 1.4rem;
+  min-width: 0;
+  margin-top: 1.15rem;
+}
+
+.integrations-section,
+.integrations-card {
+  min-width: 0;
+}
+
+.integrations-section-head,
+.integrations-card-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 0.75rem;
+}
+
+.integrations-section-head > div,
+.integrations-card-head > div {
+  min-width: 0;
+}
+
+.integrations-section-head .kicker,
+.integrations-card-head .kicker {
+  margin-bottom: 0.15rem;
+}
+
+.integrations-section-head h3,
+.integrations-card-head h3 {
+  margin: 0;
+  font-family: "Cormorant Garamond", serif;
+  font-size: 1.2rem;
+  font-weight: 500;
+}
+
+.integrations-scope,
+.integrations-count {
+  flex-shrink: 0;
+  color: var(--muted);
+  font-size: 0.66rem;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+}
+
+.integrations-metrics {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin-bottom: 0;
+}
+
+.integrations-metrics .metric > strong {
+  font-size: clamp(1.3rem, 2vw, 1.85rem);
+}
+
+.integrations-note {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  padding: 0.9rem 1rem;
+  border: 1px solid var(--line);
+  border-left: 2px solid var(--gold-line);
+  background: var(--panel-soft);
+}
+
+.integrations-note-icon {
+  display: inline-flex;
+  flex: 0 0 1.5rem;
+  align-items: center;
+  justify-content: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  border: 1px solid var(--gold-line);
+  border-radius: 50%;
+  color: var(--gold);
+  font-family: "Cormorant Garamond", serif;
+  font-size: 0.95rem;
+  line-height: 1;
+}
+
+.integrations-note h3 {
+  margin: 0 0 0.25rem;
+  font-family: "Cormorant Garamond", serif;
+  font-size: 1rem;
+  font-weight: 500;
+}
+
+.integrations-note p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.8rem;
+  line-height: 1.55;
+}
+
+.integrations-card {
+  display: grid;
+  gap: 0.75rem;
+  padding: 1rem;
+  border: 1px solid var(--line);
+  background: var(--panel);
+}
+
+.integrations-toolbar {
+  margin-bottom: 0;
+}
+
+.integrations-card .no-results,
+.integrations-card .list-pager {
+  margin-top: 0;
+}
+
+.app-shell .table-wrap table.ledger.integrations-ledger {
+  min-width: 44rem;
+}
+
+.integrations-ledger th,
+.integrations-ledger td {
+  vertical-align: top;
+}
+
+.integrations-ledger td b {
+  font-weight: 500;
+  overflow-wrap: anywhere;
+}
+
+.integrations-row-note {
+  display: block;
+  margin-top: 0.15rem;
+  color: var(--muted);
+  font-size: 0.68rem;
+  overflow-wrap: anywhere;
+}
+
+.integrations-ref,
+.integrations-config {
+  color: var(--muted);
+  font-size: 0.7rem;
+  overflow-wrap: anywhere;
+}
+
+.integrations-ledger .badge {
+  white-space: nowrap;
+}
+
+.integrations-delivery-card {
+  gap: 0.85rem;
+}
+
+.integrations-deliveries {
+  display: grid;
+  gap: 0.6rem;
+  min-width: 0;
+}
+
+.integrations-delivery {
+  display: grid;
+  gap: 0.35rem;
+  padding: 0.7rem 0.8rem;
+  border: 1px solid var(--line);
+  background: var(--panel-soft);
+}
+
+.integrations-delivery-main,
+.integrations-delivery-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem 0.7rem;
+  min-width: 0;
+}
+
+.integrations-destination {
+  color: var(--cream);
+  font-size: 0.78rem;
+  overflow-wrap: anywhere;
+}
+
+.integrations-delivery-meta {
+  color: var(--muted);
+  font-size: 0.66rem;
+  letter-spacing: 0.03em;
+}
+
+.integrations-delivery-error {
+  margin: 0;
+  color: var(--muted);
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.68rem;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.integrations-delivery-empty {
+  padding: 0.85rem;
+  border: 1px dashed var(--line);
+  color: var(--muted);
+  font-size: 0.78rem;
+}
+
+.integrations-delivery-note {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.7rem;
+  line-height: 1.5;
+}
+
+@media (max-width: 800px) {
+  .integrations-intro {
+    flex-direction: column;
+  }
+}
+
+@media (max-width: 560px) {
+  .integrations-metrics {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .integrations-section-head,
+  .integrations-card-head {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 0.4rem;
+  }
+}
+
+@media (max-width: 380px) {
+  .integrations-metrics {
+    grid-template-columns: 1fr;
+  }
+}
+
 /**------------------------[Dashboard chat]--------------------**/
 
 .app-shell .dash-chat {

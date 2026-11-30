@@ -1324,18 +1324,199 @@
       },
     });
 
+    let integrationsSnapshotSeq = 0;
+    const loadIntegrationsSnapshot = async (data, items, state) => {
+      const metrics = document.getElementById("integrations-metrics");
+      if (!metrics) {return;}
+      const seq = ++integrationsSnapshotSeq;
+
+      const total = Number(data?.total ?? items.length) || 0;
+      const statusFiltered = Boolean(state.filters.status);
+      const isFilter = ([key, value]) =>
+        value && key !== "status" && key !== "sort";
+      const hasFilters = statusFiltered ||
+        Object.entries(state.preset).some(isFilter) ||
+        Object.entries(state.filters).some(isFilter);
+
+      const countQuery = () => {
+        const params = new URLSearchParams();
+        params.set("page", "1");
+        params.set("limit", "1");
+        Object.entries({ ...state.preset, ...state.filters }).forEach(([key, value]) => {
+          if (isFilter([key, value])) {params.set(key, value);}
+        });
+        return params.toString();
+      };
+
+      const countNote = (value, fromPage) => {
+        if (value === null) {return "Loading…";}
+        if (fromPage) {return "Current page";}
+        if (statusFiltered) {return "Across all connections";}
+        return total ? `${Math.round((value / total) * 100)}% of total` : "No connections";
+      };
+
+      const render = (connectedValue, errorValue, fromPage) => {
+        const updated = document.getElementById("integrations-updated");
+        if (updated) {
+          updated.textContent = `Updated ${new Date().toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit" })}`;
+        }
+        metrics.innerHTML = `
+          <div class="metric">
+            <span>${hasFilters ? "Matching connections" : "Total connections"}</span>
+            <strong>${formatNum(total)}</strong>
+            <small>${hasFilters ? "Current filters" : "Current scope"}</small>
+          </div>
+          <div class="metric">
+            <span>Connected</span>
+            <strong>${connectedValue === null ? "—" : formatNum(connectedValue)}</strong>
+            <small>${countNote(connectedValue, fromPage)}</small>
+          </div>
+          <div class="metric">
+            <span>Error</span>
+            <strong>${errorValue === null ? "—" : formatNum(errorValue)}</strong>
+            <small>${countNote(errorValue, fromPage)}</small>
+          </div>`;
+
+        const scope = document.getElementById("integrations-scope");
+        if (scope) {scope.textContent = hasFilters ? "Filtered view" : "Current scope";}
+        const count = document.getElementById("integrations-count");
+        if (count) {
+          count.textContent = total
+            ? `${formatNum(items.length)} shown${total > items.length ? ` of ${formatNum(total)}` : ""}`
+            : "0 shown";
+        }
+        const note = document.getElementById("integrations-note-text");
+        if (note) {
+          note.textContent = fromPage === null
+            ? `Counts come from the integration records${hasFilters ? " and reflect the current filters" : ""}. Loading full status totals… The table shows the stored type, status, creator, and number of config fields; values are never displayed and IDs are shortened.`
+            : fromPage
+              ? "Counts come from the integration records currently loaded. Full status totals were unavailable, so connected and error numbers reflect this page only. The table shows the stored type, status, creator, and number of config fields; values are never displayed and IDs are shortened."
+              : `Counts come from the integration records${hasFilters ? " and reflect the current filters" : ""}. ${statusFiltered ? "Connected and error totals ignore the status filter so they stay comparable; other statuses remain in the total." : "Other statuses remain in the total."} The table shows the stored type, status, creator, and number of config fields; values are never displayed and IDs are shortened.`;
+        }
+      };
+
+      render(null, null, null);
+
+      let connectedTotal = null;
+      let errorTotal = null;
+      try {
+        const [connectedData, errorData] = await Promise.all([
+          api(`/api/integrations?${countQuery()}&status=connected`),
+          api(`/api/integrations?${countQuery()}&status=error`),
+        ]);
+        if (seq !== integrationsSnapshotSeq) {return;}
+        if (connectedData && typeof connectedData.total === "number") {connectedTotal = connectedData.total;}
+        if (errorData && typeof errorData.total === "number") {errorTotal = errorData.total;}
+      } catch (_) {
+        if (seq !== integrationsSnapshotSeq) {return;}
+        // Fall back to the loaded page below if count lookups are unavailable.
+      }
+
+      const fromPage = connectedTotal === null || errorTotal === null;
+      const connectedCount = fromPage ? items.filter((i) => i.status === "connected").length : connectedTotal;
+      const errorCount = fromPage ? items.filter((i) => i.status === "error").length : errorTotal;
+      render(connectedCount, errorCount, fromPage);
+    };
+
+    const configFieldCount = (config) => {
+      try {
+        const parsed = JSON.parse(config || "{}");
+        const fields = parsed && typeof parsed === "object" && !Array.isArray(parsed)
+          ? Object.keys(parsed).length
+          : 0;
+        return fields ? `${formatNum(fields)} field${fields === 1 ? "" : "s"}` : "—";
+      } catch (_) {
+        return "—";
+      }
+    };
+
     const integrationsList = createListController({
       name: "integrations",
       endpoint: "/api/integrations",
       listId: "integrations-list",
+      onLoad: (data, items, state) => {
+        loadIntegrationsSnapshot(data, items, state).catch(() => {});
+      },
       render: (items) => {
         const list = document.getElementById("integrations-list");
         if (!list) {return;}
         list.innerHTML = items
-          .map((i) => `<div class="queue-item"><b>${escapeHtml(i.type)}</b><span class="badge">${escapeHtml(i.status)}</span></div>`)
+          .map((i) => `<tr>
+            <td>
+              <b>${humanLabel(i.type)}</b>
+              <span class="integrations-row-note mono">${escapeHtml(shortId(i.id))}</span>
+            </td>
+            <td>${statusBadge(i.status)}</td>
+            <td><span class="integrations-ref mono">${escapeHtml(shortId(i.creator_id))}</span></td>
+            <td><span class="integrations-config">${escapeHtml(configFieldCount(i.config))}</span></td>
+          </tr>`)
           .join("");
       },
     });
+
+    let integrationDeliverySeq = 0;
+    const loadIntegrationDeliveries = async () => {
+      const container = document.getElementById("integrations-deliveries");
+      if (!container) {return;}
+      const seq = ++integrationDeliverySeq;
+      const count = document.getElementById("integrations-delivery-count");
+      const note = document.getElementById("integrations-delivery-note");
+      container.innerHTML = '<div class="integrations-delivery-empty">Loading deliveries…</div>';
+      if (count) {count.textContent = "Loading…";}
+      if (note) {note.textContent = "";}
+
+      let deliveries = null;
+      try {
+        deliveries = await api("/api/integrations/deliveries");
+      } catch (_) {
+        deliveries = null;
+      }
+      if (seq !== integrationDeliverySeq) {return;}
+
+      if (deliveries === null) {
+        container.innerHTML = '<div class="integrations-delivery-empty">Delivery status not available.</div>';
+        if (count) {count.textContent = "Unavailable";}
+        if (note) {note.textContent = "The delivery endpoint did not return a response.";}
+        return;
+      }
+
+      const records = Array.isArray(deliveries) ? deliveries : [];
+      if (count) {count.textContent = `${formatNum(records.length)} recorded`;}
+      if (note) {
+        note.textContent = "Delivery records come from the integration delivery endpoint. Status, destination, attempt, HTTP result, and time are shown as recorded.";
+      }
+      if (!records.length) {
+        container.innerHTML = '<div class="integrations-delivery-empty">No delivery records found.</div>';
+        return;
+      }
+
+      container.innerHTML = records
+        .map((d) => {
+          const http = d.http_status === null || d.http_status === undefined
+            ? ""
+            : `<span>HTTP ${escapeHtml(String(d.http_status))}</span>`;
+          return `<div class="integrations-delivery">
+            <div class="integrations-delivery-main">
+              ${statusBadge(d.status)}
+              <span class="integrations-destination">${escapeHtml(d.destination || "—")}</span>
+            </div>
+            <div class="integrations-delivery-meta">
+              <span>Attempt ${formatNum(d.attempt ?? 0)}</span>
+              ${http}
+              <span>${escapeHtml(displayTimestamp(d.created_at))}</span>
+            </div>
+            ${d.last_error ? `<p class="integrations-delivery-error">${escapeHtml(d.last_error)}</p>` : ""}
+          </div>`;
+        })
+        .join("");
+    };
+
+    const refreshIntegrations = async () => {
+      await Promise.all([
+        Promise.resolve(integrationsList.refresh()),
+        loadIntegrationDeliveries().catch(() => {}),
+      ]);
+    };
 
     const loadSettings = async () => {
       const user = userData || (await api("/api/auth/me"));
@@ -1359,7 +1540,7 @@
         clients: clientsList.refresh,
         devices: devicesList.refresh,
         automation: automationList.refresh,
-        integrations: integrationsList.refresh,
+        integrations: refreshIntegrations,
         settings: loadSettings,
       };
       const loader = map[id];

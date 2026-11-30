@@ -661,9 +661,17 @@
             </div>
           </div>
 
-          <div class="pane" id="pane-integrations">
-            <p class="subhead">Integration records and delivery state.</p>
-            <div class="empty-state" id="integrations-empty">
+          <div class="pane integrations-pane" id="pane-integrations">
+            <div class="integrations-intro">
+              <div>
+                <p class="kicker">Integrations</p>
+                <h2 id="integrations-heading">Connected services</h2>
+                <p class="subhead">Service connections and delivery activity recorded for this workspace.</p>
+              </div>
+              <span class="integrations-updated" id="integrations-updated"></span>
+            </div>
+
+            <div class="empty-state integrations-empty" id="integrations-empty">
               <div class="empty-state-icon">
                 <svg viewBox="0 0 24 24">
                   <circle cx="12" cy="12" r="3" />
@@ -673,17 +681,73 @@
                 </svg>
               </div>
               <h3>No integrations yet</h3>
-              <p>Connect a service when your workspace is ready.</p>
-            </div>
-            <div class="filled" id="integrations-filled" style="display: none">
-              <div class="list-toolbar" data-list="integrations">
-                <label><span>Search</span><input type="search" data-control="search" placeholder="Service type" aria-label="Search integrations" /></label>
-                <label><span>Status</span><select data-control="status" aria-label="Filter integrations by status"><option value="">All statuses</option><option value="connected">Connected</option><option value="disconnected">Disconnected</option><option value="error">Error</option></select></label>
-                <label><span>Sort</span><select data-control="sort" aria-label="Sort integrations"><option value="-created_at">Newest</option><option value="created_at">Oldest</option><option value="type">Type A–Z</option><option value="-type">Type Z–A</option></select></label>
+              <p>Service connections will appear here once they are added from the integration workspace.</p>
+              <div class="integrations-empty-actions">
+                <a class="cta" href="#overview" data-overview-link="overview">Back to overview</a>
               </div>
-              <div class="no-results" id="integrations-no-results" hidden>No results found. Try a different search or filter.</div>
-              <div class="queue" id="integrations-list"></div>
-              <div class="list-pager" data-pager="integrations" hidden><span data-role="summary" aria-live="polite"></span><div class="pager-actions"><button type="button" data-role="prev">Previous</button><button type="button" data-role="next">Next</button></div></div>
+            </div>
+
+            <div class="integrations-filled" id="integrations-filled" style="display: none">
+              <section class="integrations-section" aria-labelledby="integrations-snapshot-title">
+                <div class="integrations-section-head">
+                  <div>
+                    <p class="kicker">At a glance</p>
+                    <h3 id="integrations-snapshot-title">Connection snapshot</h3>
+                  </div>
+                  <span class="integrations-scope" id="integrations-scope"></span>
+                </div>
+                <div class="metrics integrations-metrics" id="integrations-metrics"></div>
+              </section>
+
+              <section class="integrations-note" aria-labelledby="integrations-note-title">
+                <span class="integrations-note-icon" aria-hidden="true">i</span>
+                <div>
+                  <h3 id="integrations-note-title">How this view is built</h3>
+                  <p id="integrations-note-text"></p>
+                </div>
+              </section>
+
+              <section class="integrations-card" aria-labelledby="integrations-list-title">
+                <div class="integrations-card-head">
+                  <div>
+                    <p class="kicker">Connections</p>
+                    <h3 id="integrations-list-title">Service records</h3>
+                  </div>
+                  <span class="integrations-count" id="integrations-count"></span>
+                </div>
+                <div class="list-toolbar integrations-toolbar" data-list="integrations">
+                  <label><span>Search</span><input type="search" data-control="search" placeholder="Type or status" aria-label="Search integrations" /></label>
+                  <label><span>Status</span><select data-control="status" aria-label="Filter integrations by status"><option value="">All statuses</option><option value="connected">Connected</option><option value="disconnected">Disconnected</option><option value="error">Error</option></select></label>
+                  <label><span>Sort</span><select data-control="sort" aria-label="Sort integrations"><option value="-created_at">Newest</option><option value="created_at">Oldest</option><option value="type">Type A–Z</option><option value="-type">Type Z–A</option><option value="status">Status</option></select></label>
+                </div>
+                <div class="no-results" id="integrations-no-results" hidden>No results found. Try a different search or filter.</div>
+                <div class="table-wrap" tabindex="0" role="region" aria-label="Integration connections">
+                  <table class="ledger integrations-ledger">
+                    <thead>
+                      <tr>
+                        <th>Integration</th>
+                        <th>Status</th>
+                        <th>Creator</th>
+                        <th>Config</th>
+                      </tr>
+                    </thead>
+                    <tbody id="integrations-list"></tbody>
+                  </table>
+                </div>
+                <div class="list-pager" data-pager="integrations" hidden><span data-role="summary" aria-live="polite"></span><div class="pager-actions"><button type="button" data-role="prev">Previous</button><button type="button" data-role="next">Next</button></div></div>
+              </section>
+
+              <section class="integrations-card integrations-delivery-card" aria-labelledby="integrations-delivery-title">
+                <div class="integrations-card-head">
+                  <div>
+                    <p class="kicker">Activity</p>
+                    <h3 id="integrations-delivery-title">Delivery state</h3>
+                  </div>
+                  <span class="integrations-count" id="integrations-delivery-count"></span>
+                </div>
+                <div class="integrations-deliveries" id="integrations-deliveries"></div>
+                <p class="integrations-delivery-note" id="integrations-delivery-note"></p>
+              </section>
             </div>
           </div>
 
