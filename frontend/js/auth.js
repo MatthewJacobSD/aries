@@ -53,6 +53,12 @@
     if (!setAuthAlert("err", message)) {showToast("err", title, message);}
   }
 
+  function authErrorMessage(err, fallback) {
+    const message = err && typeof err.message === "string" ? err.message.trim() : "";
+    if (!message || message.includes("[object Object]")) {return fallback;}
+    return message;
+  }
+
   async function init() {
     const existingUser = await getSession();
     window.Aries.renderSiteNav?.(existingUser);
@@ -115,42 +121,75 @@
   if (registerForm) {
     registerForm.addEventListener("submit", async (e) => {
       e.preventDefault();
+      if (registerForm.dataset.busy === "true") {return;}
       const name = (document.getElementById("name").value || "").trim();
       const email = (document.getElementById("email").value || "").trim().toLowerCase();
       const password = document.getElementById("password").value || "";
       const confirm = document.getElementById("confirm").value || "";
 
+      if (name.length < 2) {
+        announceAuthError("Name too short", "Enter at least 2 characters for your name.");
+        return;
+      }
       if (password.length < 8) {
-        showToast("err", "Password too short", "Use at least 8 characters.");
+        announceAuthError("Password too short", "Use at least 8 characters.");
+        return;
+      }
+      if (!/[A-Z]/.test(password) || !/[a-z]/.test(password) || !/\d/.test(password)) {
+        announceAuthError(
+          "Password needs more variety",
+          "Use at least one uppercase letter, one lowercase letter, and one number."
+        );
         return;
       }
       if (password !== confirm) {
-        showToast("err", "Passwords do not match", "Please check both password fields.");
+        announceAuthError("Passwords do not match", "Check both password fields and try again.");
         return;
       }
 
       let succeeded = false;
+      let registered = false;
+      registerForm.dataset.busy = "true";
       setSubmitBusy(registerForm, true, "Creating account…");
+      setAuthAlert("ok", "Creating your account…");
       try {
-        showToast("ok", "Creating account", "Setting everything up…");
-        await api("/api/auth/register", {
+        const created = await api("/api/auth/register", {
           method: "POST",
           body: JSON.stringify({ email, password, full_name: name }),
         });
-        await api("/api/auth/login", {
+        if (!created || !created.id) {
+          throw new Error("We couldn't create the account. Check your details or try again.");
+        }
+        registered = true;
+        setAuthAlert("ok", "Account created. Signing you in…");
+        const signedIn = await api("/api/auth/login", {
           method: "POST",
           body: JSON.stringify({ username: email, password }),
         });
+        if (!signedIn || !signedIn.user) {
+          throw new Error("We couldn't sign you in after creating the account.");
+        }
         succeeded = true;
         setSubmitBusy(registerForm, true, "Redirecting…");
+        setAuthAlert("ok", "Account created. Opening setup…");
         localStorage.removeItem(ONBOARD_KEY);
-        showToast("ok", "Account created", "Next: a short setup…");
         setTimeout(() => {
           window.location.replace(safeNext(getParam("next")) || "onboarding.html");
         }, 800);
       } catch (err) {
-        showToast("err", "Registration failed", err.message || "Something went wrong.");
+        if (registered) {
+          announceAuthError(
+            "Account created",
+            "Your account is ready, but sign-in did not finish. Sign in with your email and password to continue."
+          );
+        } else {
+          announceAuthError(
+            "Registration failed",
+            authErrorMessage(err, "We couldn't create the account. Try again shortly.")
+          );
+        }
       } finally {
+        delete registerForm.dataset.busy;
         if (!succeeded) {setSubmitBusy(registerForm, false);}
       }
     });

@@ -3,17 +3,25 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Create account — Aries</title>
+    <title>Create an account — Aries</title>
+    <meta
+      name="description"
+      content="Create an Aries account with your work email or Google, then set up a workspace shaped around your agency's intake, records, and handoffs."
+    />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600&family=Inter:wght@300;400;500&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"
       rel="stylesheet"
     />
+    <link rel="preload" as="image" href="images/auth-observatory.jpg" />
     <link rel="stylesheet" href="css/aries.css" />
+    <link rel="stylesheet" href="css/register.css" />
   </head>
-  <body class="auth-page">
-    <a href="#main" class="skip-to-content" style="position:absolute;left:-9999px;top:0;z-index:9999;padding:0.5rem 1rem;background:#d6b36a;color:#0c0b09;font-size:0.78rem;font-weight:600;text-decoration:none;" onfocus="this.style.left='0'" onblur="this.style.left='-9999px'">Skip to content</a>
+
+  <body class="auth-page register-page">
+    <a href="#main" class="rg-skip">Skip to account creation</a>
+
     <header class="site">
       <a class="logo" href="index.html">Aries</a>
       <button class="mobile-menu-toggle" type="button" aria-label="Toggle menu" aria-expanded="false" aria-controls="primary-nav" onclick="window.Aries.toggleSiteNav(this)"><span></span><span></span><span></span></button>
@@ -24,90 +32,149 @@
       </nav>
     </header>
 
-    <div class="auth-shell">
-      <aside class="auth-visual">
+    <div class="rg-shell">
+      <aside class="rg-visual">
         <img src="images/auth-observatory.jpg" alt="" />
-        <div class="auth-visual-copy">
-          <a class="logo" href="index.html">Aries</a>
-          <h1>Open a workspace.</h1>
-          <p>
-            Register, then a short onboarding so the desk matches how your agency actually works.
-          </p>
+
+        <div class="rg-visual-content">
+          <a class="rg-visual-logo" href="index.html">Aries</a>
+
+          <div class="rg-visual-message">
+            <p class="rg-eyebrow">New workspace</p>
+            <h1>Set up a desk that fits the work.</h1>
+            <p>
+              Create your account, then choose how your agency handles intake, records, and
+              handoffs.
+            </p>
+          </div>
+
+          <div class="rg-visual-index" aria-hidden="true">
+            <span>01 / Create account</span>
+            <span>02 / Shape workspace</span>
+            <span>03 / Start work</span>
+          </div>
         </div>
       </aside>
-      <main id="main" class="auth-panel">
-        <header>
-          <p class="kicker">Account</p>
-          <h2>Create your account</h2>
-          <p class="lede">
-            Start with your account details. Aries will guide you through workspace setup next.
+
+      <main id="main" class="rg-panel">
+        <div class="rg-panel-inner">
+          <p class="rg-back"><a href="index.html">← Return home</a></p>
+
+          <header class="rg-header">
+            <p class="rg-kicker">New account</p>
+            <h2>Create your Aries account</h2>
+            <p class="rg-lede">
+              Start with the details your team will use to sign in. Google is available; email
+              setup takes one more step.
+            </p>
+          </header>
+
+          <div id="authAlert" class="alert" role="status" aria-live="polite" aria-atomic="true"></div>
+
+          <div class="rg-socials">
+            <button class="rg-social" type="button" data-provider="google">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path
+                  fill="#ea4335"
+                  d="M12 10.2v3.6h5.1c-.2 1.2-1.5 3.6-5.1 3.6-3.1 0-5.6-2.5-5.6-5.6S8.9 6.2 12 6.2c1.8 0 3 .7 3.7 1.4l2.5-2.4C16.7 3.7 14.6 2.7 12 2.7 6.9 2.7 2.7 6.9 2.7 12S6.9 21.3 12 21.3c5.5 0 9.1-3.9 9.1-9.3 0-.6 0-1-.1-1.8H12z"
+                />
+              </svg>
+              Continue with Google
+            </button>
+            <button class="rg-social" type="button" data-provider="facebook" disabled>
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path
+                  fill="#1877f2"
+                  d="M14.5 8.5h2.2V5.4h-2.2C12.1 5.4 11 7 11 9.3V11H8.7v3.2H11V22h3.3v-7.8h2.3l.5-3.2H14.3V9.5c0-.6.2-1 .2-1z"
+                />
+              </svg>
+              Facebook sign-up unavailable
+            </button>
+          </div>
+          <p class="rg-availability">
+            Facebook sign-up is not available. Use Google or your email instead.
           </p>
-        </header>
-        <div role="status"></div>
-        <div class="socials">
-          <button class="social" type="button" data-provider="google">
-            <svg viewBox="0 0 24 24" aria-hidden="true">
-              <path
-                fill="#ea4335"
-                d="M12 10.2v3.6h5.1c-.2 1.2-1.5 3.6-5.1 3.6-3.1 0-5.6-2.5-5.6-5.6S8.9 6.2 12 6.2c1.8 0 3 .7 3.7 1.4l2.5-2.4C16.7 3.7 14.6 2.7 12 2.7 6.9 2.7 2.7 6.9 2.7 12S6.9 21.3 12 21.3c5.5 0 9.1-3.9 9.1-9.3 0-.6 0-1-.1-1.8H12z"
+
+          <div class="rg-divider">or use your email</div>
+
+          <form id="registerForm" class="rg-form">
+            <div class="rg-field">
+              <label for="name">Full name</label>
+              <input
+                id="name"
+                name="name"
+                type="text"
+                autocomplete="name"
+                placeholder="Your name"
+                aria-describedby="nameHint"
+                required
               />
-            </svg>
-            Sign up with Google
-          </button>
-          <button class="social" type="button" data-provider="facebook">
-            <svg viewBox="0 0 24 24" aria-hidden="true">
-              <path
-                fill="#1877f2"
-                d="M14.5 8.5h2.2V5.4h-2.2C12.1 5.4 11 7 11 9.3V11H8.7v3.2H11V22h3.3v-7.8h2.3l.5-3.2H14.3V9.5c0-.6.2-1 .2-1z"
+              <p class="rg-hint" id="nameHint">This is how your name appears inside Aries.</p>
+            </div>
+
+            <div class="rg-field">
+              <label for="email">Work email</label>
+              <input
+                id="email"
+                name="email"
+                type="email"
+                autocomplete="email"
+                placeholder="name@company.com"
+                aria-describedby="emailHint"
+                required
               />
-            </svg>
-            Sign up with Facebook
-          </button>
+              <p class="rg-hint" id="emailHint">Use the address your team will sign in with.</p>
+            </div>
+
+            <div class="rg-row">
+              <div class="rg-field">
+                <label for="password">Password</label>
+                <input
+                  id="password"
+                  name="password"
+                  type="password"
+                  autocomplete="new-password"
+                  placeholder="Create a password"
+                  aria-describedby="passwordHint"
+                  required
+                  minlength="8"
+                />
+                <p class="rg-hint" id="passwordHint">
+                  At least 8 characters, with uppercase, lowercase, and a number.
+                </p>
+              </div>
+
+              <div class="rg-field">
+                <label for="confirm">Confirm password</label>
+                <input
+                  id="confirm"
+                  name="confirm"
+                  type="password"
+                  autocomplete="new-password"
+                  placeholder="Repeat password"
+                  aria-describedby="confirmHint"
+                  required
+                  minlength="8"
+                />
+                <p class="rg-hint" id="confirmHint">Repeat the same password.</p>
+              </div>
+            </div>
+
+            <button class="rg-submit" type="submit">Create account</button>
+          </form>
+
+          <div class="rg-notes">
+            <p class="rg-note">Already have an account? <a href="login.html">Sign in</a></p>
+            <p class="rg-note"><a href="index.html">Back to home</a></p>
+          </div>
         </div>
-        <div class="divider">or email</div>
-        <form id="registerForm">
-          <div class="field">
-            <label for="name">Full name</label>
-            <input id="name" name="name" type="text" autocomplete="name" required />
-          </div>
-          <div class="field">
-            <label for="email">Work email</label>
-            <input id="email" name="email" type="email" autocomplete="email" required />
-          </div>
-          <div class="row-2">
-            <div class="field">
-              <label for="password">Password</label>
-              <input
-                id="password"
-                name="password"
-                type="password"
-                autocomplete="new-password"
-                required
-                minlength="8"
-              />
-            </div>
-            <div class="field">
-              <label for="confirm">Confirm</label>
-              <input
-                id="confirm"
-                name="confirm"
-                type="password"
-                autocomplete="new-password"
-                required
-                minlength="8"
-              />
-            </div>
-          </div>
-          <button class="btn" type="submit">Create account</button>
-        </form>
-        <p class="note">Already have one? <a href="login.html">Sign in</a></p>
-        <p class="note"><a href="index.html">Return to Home</a></p>
       </main>
     </div>
+
     <div id="toast-region" aria-live="polite" aria-atomic="true" style="position:fixed;top:1rem;right:1rem;z-index:9999;"></div>
     <script src="js/config.js"></script>
     <script src="js/core.js"></script>
     <script src="js/auth.js"></script>
-      <script src="js/cookie-consent.js"></script>
+    <script src="js/cookie-consent.js"></script>
   </body>
 </html>
