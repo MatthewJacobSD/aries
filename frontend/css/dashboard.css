@@ -1340,6 +1340,257 @@ body.app[data-desk="demo"] .empty-state {
   }
 }
 
+/**------------------------[Tasks]--------------------**/
+
+.tasks-pane [hidden] {
+  display: none !important;
+}
+
+.tasks-intro {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1.25rem;
+  padding-bottom: var(--space-md);
+  border-bottom: 1px solid var(--line);
+}
+
+.tasks-intro > div:first-child {
+  min-width: 0;
+}
+
+.tasks-intro h2 {
+  margin: 0.15rem 0 0.5rem;
+  font-family: "Cormorant Garamond", serif;
+  font-size: clamp(1.5rem, 2.6vw, 2.2rem);
+  font-weight: 500;
+  line-height: 1.1;
+  overflow-wrap: anywhere;
+}
+
+.tasks-intro .subhead {
+  margin-bottom: 0;
+}
+
+.tasks-updated {
+  flex-shrink: 0;
+  color: var(--muted);
+  font-size: 0.66rem;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+}
+
+.tasks-empty {
+  margin-top: 1rem;
+}
+
+.tasks-empty-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.tasks-empty-actions .cta {
+  margin-top: 0;
+}
+
+.tasks-filled {
+  display: grid;
+  gap: 1.4rem;
+  min-width: 0;
+  margin-top: 1.15rem;
+}
+
+.tasks-section,
+.tasks-card {
+  min-width: 0;
+}
+
+.tasks-section-head,
+.tasks-card-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 0.75rem;
+}
+
+.tasks-section-head > div,
+.tasks-card-head > div {
+  min-width: 0;
+}
+
+.tasks-section-head .kicker,
+.tasks-card-head .kicker {
+  margin-bottom: 0.15rem;
+}
+
+.tasks-section-head h3,
+.tasks-card-head h3 {
+  margin: 0;
+  font-family: "Cormorant Garamond", serif;
+  font-size: 1.2rem;
+  font-weight: 500;
+}
+
+.tasks-scope,
+.tasks-count {
+  flex-shrink: 0;
+  color: var(--muted);
+  font-size: 0.66rem;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+}
+
+.tasks-metrics {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin-bottom: 0;
+}
+
+.tasks-metrics .metric > strong {
+  font-size: clamp(1.2rem, 1.8vw, 1.7rem);
+}
+
+.tasks-note {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  padding: 0.9rem 1rem;
+  border: 1px solid var(--line);
+  border-left: 2px solid var(--gold-line);
+  background: var(--panel-soft);
+}
+
+.tasks-note-icon {
+  display: inline-flex;
+  flex: 0 0 1.5rem;
+  align-items: center;
+  justify-content: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  border: 1px solid var(--gold-line);
+  border-radius: 50%;
+  color: var(--gold);
+  font-family: "Cormorant Garamond", serif;
+  font-size: 0.95rem;
+  line-height: 1;
+}
+
+.tasks-note h3 {
+  margin: 0 0 0.25rem;
+  font-family: "Cormorant Garamond", serif;
+  font-size: 1rem;
+  font-weight: 500;
+}
+
+.tasks-note p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.8rem;
+  line-height: 1.55;
+}
+
+.tasks-card {
+  display: grid;
+  gap: 0.75rem;
+  padding: 1rem;
+  border: 1px solid var(--line);
+  background: var(--panel);
+}
+
+.tasks-presets {
+  margin-bottom: 0;
+}
+
+.tasks-toolbar {
+  margin-bottom: 0;
+}
+
+.tasks-card .no-results,
+.tasks-card .list-pager {
+  margin-top: 0;
+}
+
+.tasks-ledger {
+  min-width: 42rem;
+}
+
+.tasks-ledger th,
+.tasks-ledger td {
+  vertical-align: top;
+}
+
+.tasks-ledger td a {
+  color: var(--cream);
+  text-decoration: none;
+}
+
+.tasks-ledger td a:hover,
+.tasks-ledger td a:focus-visible {
+  color: var(--gold);
+}
+
+.tasks-task-title {
+  display: block;
+  color: var(--cream);
+  font-size: 0.78rem;
+}
+
+.tasks-row-note {
+  display: block;
+  margin-top: 0.18rem;
+  color: var(--muted);
+  font-size: 0.68rem;
+  overflow-wrap: anywhere;
+}
+
+.tasks-blocked-note {
+  display: block;
+  margin-top: 0.2rem;
+  color: var(--warning);
+  font-size: 0.66rem;
+  overflow-wrap: anywhere;
+}
+
+.tasks-owner,
+.tasks-priority,
+.tasks-due {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.74rem;
+  white-space: nowrap;
+}
+
+.tasks-ledger .badge {
+  white-space: nowrap;
+}
+
+@media (max-width: 1100px) {
+  .tasks-metrics {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 800px) {
+  .tasks-intro {
+    flex-direction: column;
+  }
+}
+
+@media (max-width: 560px) {
+  .tasks-section-head,
+  .tasks-card-head {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 0.4rem;
+  }
+}
+
+@media (max-width: 400px) {
+  .tasks-metrics {
+    grid-template-columns: 1fr;
+  }
+}
+
 /**------------------------[Dashboard chat]--------------------**/
 
 .app-shell .dash-chat {

@@ -423,36 +423,89 @@
             </div>
           </div>
 
-          <div class="pane" id="pane-tasks">
-            <p class="subhead">Tasks with owners, priorities, and due dates.</p>
-            <div class="empty-state" id="tasks-empty">
+          <div class="pane tasks-pane" id="pane-tasks">
+            <div class="tasks-intro">
+              <div>
+                <p class="kicker">Queue</p>
+                <h2 id="tasks-heading">Working queue</h2>
+                <p class="subhead">Ownership, priority, and due dates from the workspace task records.</p>
+              </div>
+              <span class="tasks-updated" id="tasks-updated"></span>
+            </div>
+
+            <div class="empty-state tasks-empty" id="tasks-empty">
               <div class="empty-state-icon">
                 <svg viewBox="0 0 24 24">
                   <path d="M9 11l3 3L22 4" />
                   <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11" />
                 </svg>
               </div>
-              <h3>Nothing waiting</h3>
-              <p>Tasks appear when a file needs a person.</p>
+              <h3>No tasks yet</h3>
+              <p>Tasks will appear here once they are created in this workspace.</p>
+              <div class="tasks-empty-actions">
+                <a class="cta" href="#overview" data-overview-link="overview">Back to overview</a>
+              </div>
             </div>
-            <div class="filled" id="tasks-filled" style="display: none">
-              <div class="preset-filters" role="group" aria-label="Task presets">
-                <button class="task-filter-btn active" type="button" data-preset="all">All</button>
-                <button class="task-filter-btn" type="button" data-preset="mine">Mine</button>
-                <button class="task-filter-btn" type="button" data-preset="due_today">Due today</button>
-                <button class="task-filter-btn" type="button" data-preset="upcoming">Upcoming</button>
-                <button class="task-filter-btn" type="button" data-preset="blocked">Blocked</button>
-                <button class="task-filter-btn" type="button" data-preset="completed">Completed</button>
-              </div>
-              <div class="list-toolbar" data-list="tasks">
-                <label><span>Search</span><input type="search" data-control="search" placeholder="Title or description" aria-label="Search tasks" /></label>
-                <label><span>Status</span><select data-control="status" aria-label="Filter tasks by status"><option value="">All statuses</option><option value="pending">Pending</option><option value="in_progress">In progress</option><option value="blocked">Blocked</option><option value="completed">Completed</option><option value="cancelled">Cancelled</option></select></label>
-                <label><span>Priority</span><select data-control="priority" aria-label="Filter tasks by priority"><option value="">All priorities</option><option value="high">High</option><option value="medium">Medium</option><option value="low">Low</option></select></label>
-                <label><span>Sort</span><select data-control="sort" aria-label="Sort tasks"><option value="-created_at">Newest</option><option value="created_at">Oldest</option><option value="due_date">Due soonest</option><option value="-due_date">Due latest</option><option value="title">Title A–Z</option><option value="-title">Title Z–A</option></select></label>
-              </div>
-              <div class="no-results" id="tasks-no-results" hidden>No results found. Try a different search or filter.</div>
-              <div class="queue" id="tasks-list"></div>
-              <div class="list-pager" data-pager="tasks" hidden><span data-role="summary" aria-live="polite"></span><div class="pager-actions"><button type="button" data-role="prev">Previous</button><button type="button" data-role="next">Next</button></div></div>
+
+            <div class="tasks-filled" id="tasks-filled" style="display: none">
+              <section class="tasks-section" aria-labelledby="tasks-snapshot-title">
+                <div class="tasks-section-head">
+                  <div>
+                    <p class="kicker">At a glance</p>
+                    <h3 id="tasks-snapshot-title">Task snapshot</h3>
+                  </div>
+                  <span class="tasks-scope" id="tasks-scope"></span>
+                </div>
+                <div class="metrics tasks-metrics" id="tasks-metrics"></div>
+              </section>
+
+              <section class="tasks-note" aria-labelledby="tasks-note-title">
+                <span class="tasks-note-icon" aria-hidden="true">i</span>
+                <div>
+                  <h3 id="tasks-note-title">How this queue is built</h3>
+                  <p id="tasks-note-text"></p>
+                </div>
+              </section>
+
+              <section class="tasks-card" aria-labelledby="tasks-list-title">
+                <div class="tasks-card-head">
+                  <div>
+                    <p class="kicker">Queue</p>
+                    <h3 id="tasks-list-title">All tasks</h3>
+                  </div>
+                  <span class="tasks-count" id="tasks-count"></span>
+                </div>
+                <div class="preset-filters tasks-presets" role="group" aria-label="Task presets">
+                  <button class="task-filter-btn active" type="button" data-preset="all">All</button>
+                  <button class="task-filter-btn" type="button" data-preset="mine">Mine</button>
+                  <button class="task-filter-btn" type="button" data-preset="due_today">Due today</button>
+                  <button class="task-filter-btn" type="button" data-preset="upcoming">Upcoming</button>
+                  <button class="task-filter-btn" type="button" data-preset="blocked">Blocked</button>
+                  <button class="task-filter-btn" type="button" data-preset="completed">Completed</button>
+                </div>
+                <div class="list-toolbar tasks-toolbar" data-list="tasks">
+                  <label><span>Search</span><input type="search" data-control="search" placeholder="Title or description" aria-label="Search tasks" /></label>
+                  <label><span>Status</span><select data-control="status" aria-label="Filter tasks by status"><option value="">All statuses</option><option value="pending">Pending</option><option value="in_progress">In progress</option><option value="blocked">Blocked</option><option value="completed">Completed</option><option value="cancelled">Cancelled</option></select></label>
+                  <label><span>Priority</span><select data-control="priority" aria-label="Filter tasks by priority"><option value="">All priorities</option><option value="high">High</option><option value="medium">Medium</option><option value="low">Low</option></select></label>
+                  <label><span>Sort</span><select data-control="sort" aria-label="Sort tasks"><option value="-created_at">Newest</option><option value="created_at">Oldest</option><option value="due_date">Due soonest</option><option value="-due_date">Due latest</option><option value="title">Title A–Z</option><option value="-title">Title Z–A</option></select></label>
+                </div>
+                <div class="no-results" id="tasks-no-results" hidden>No results found. Try a different search or filter.</div>
+                <div class="table-wrap" tabindex="0" role="region" aria-label="Tasks">
+                  <table class="ledger tasks-ledger">
+                    <thead>
+                      <tr>
+                        <th>Task</th>
+                        <th>Status</th>
+                        <th>Owner</th>
+                        <th>Priority</th>
+                        <th>Due</th>
+                      </tr>
+                    </thead>
+                    <tbody id="tasks-list"></tbody>
+                  </table>
+                </div>
+                <div class="list-pager" data-pager="tasks" hidden><span data-role="summary" aria-live="polite"></span><div class="pager-actions"><button type="button" data-role="prev">Previous</button><button type="button" data-role="next">Next</button></div></div>
+              </section>
             </div>
           </div>
 

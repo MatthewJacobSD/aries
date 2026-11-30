@@ -258,6 +258,8 @@
 
     const statusBadge = (status) => `<span class="badge">${escapeHtml(status || "—")}</span>`;
 
+    const humanLabel = (value) => escapeHtml(String(value || "—").replace(/_/g, " "));
+
     const displayDate = (value) => {
       if (!value) {return "—";}
       const raw = String(value);
@@ -788,15 +790,136 @@
       },
     });
 
+    const loadTasksSnapshot = async (data, items, state) => {
+      const metrics = document.getElementById("tasks-metrics");
+      if (!metrics) {return;}
+
+      const total = Number(data?.total ?? items.length) || 0;
+      const statusFiltered = Boolean(state.filters.status || state.preset.status);
+      const hasFilters = statusFiltered || Object.keys(state.preset).some((key) => key !== "status") ||
+        Object.entries(state.filters).some(([key, value]) => key !== "status" && Boolean(value));
+
+      const countQuery = () => {
+        const params = new URLSearchParams();
+        params.set("page", "1");
+        params.set("limit", "1");
+        Object.entries({ ...state.preset, ...state.filters }).forEach(([key, value]) => {
+          if (value && key !== "status") {params.set(key, value);}
+        });
+        return params.toString();
+      };
+
+      let pendingTotal = null;
+      let inProgressTotal = null;
+      let blockedTotal = null;
+      let completedTotal = null;
+      try {
+        const [pendingData, inProgressData, blockedData, completedData] = await Promise.all([
+          api(`/api/tasks?${countQuery()}&status=pending`),
+          api(`/api/tasks?${countQuery()}&status=in_progress`),
+          api(`/api/tasks?${countQuery()}&status=blocked`),
+          api(`/api/tasks?${countQuery()}&status=completed`),
+        ]);
+        if (pendingData && typeof pendingData.total === "number") {pendingTotal = pendingData.total;}
+        if (inProgressData && typeof inProgressData.total === "number") {inProgressTotal = inProgressData.total;}
+        if (blockedData && typeof blockedData.total === "number") {blockedTotal = blockedData.total;}
+        if (completedData && typeof completedData.total === "number") {completedTotal = completedData.total;}
+      } catch (_) {
+        // Fall back to the loaded page below if count lookups are unavailable.
+      }
+
+      const fromPage = pendingTotal === null || inProgressTotal === null ||
+        blockedTotal === null || completedTotal === null;
+      const fromItems = (statuses) => items.filter((item) => statuses.includes(item.status)).length;
+      const activeCount = fromPage
+        ? fromItems(["pending", "in_progress"])
+        : pendingTotal + inProgressTotal;
+      const blockedCount = fromPage ? fromItems(["blocked"]) : blockedTotal;
+      const completedCount = fromPage ? fromItems(["completed"]) : completedTotal;
+      const countNote = (value) => {
+        if (fromPage) {return "Current page";}
+        if (statusFiltered) {return "Across all statuses";}
+        return total ? `${Math.round((value / total) * 100)}% of total` : "No tasks";
+      };
+
+      const updated = document.getElementById("tasks-updated");
+      if (updated) {
+        updated.textContent = `Updated ${new Date().toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit" })}`;
+      }
+      metrics.innerHTML = `
+        <div class="metric">
+          <span>${hasFilters ? "Matching tasks" : "Total tasks"}</span>
+          <strong>${formatNum(total)}</strong>
+          <small>${hasFilters ? "Current filters" : "Current scope"}</small>
+        </div>
+        <div class="metric">
+          <span>Active</span>
+          <strong>${formatNum(activeCount)}</strong>
+          <small>${countNote(activeCount)}</small>
+        </div>
+        <div class="metric">
+          <span>Blocked</span>
+          <strong>${formatNum(blockedCount)}</strong>
+          <small>${countNote(blockedCount)}</small>
+        </div>
+        <div class="metric">
+          <span>Completed</span>
+          <strong>${formatNum(completedCount)}</strong>
+          <small>${countNote(completedCount)}</small>
+        </div>`;
+
+      const scope = document.getElementById("tasks-scope");
+      if (scope) {scope.textContent = hasFilters ? "Filtered view" : "Current scope";}
+      const count = document.getElementById("tasks-count");
+      if (count) {
+        count.textContent = total
+          ? `${formatNum(items.length)} shown${total > items.length ? ` of ${formatNum(total)}` : ""}`
+          : "0 shown";
+      }
+      const note = document.getElementById("tasks-note-text");
+      if (note) {
+        note.textContent = fromPage
+          ? "Counts come from the task records currently loaded. Full status totals were unavailable, so these numbers reflect this page only. Active combines pending and in progress; blocked and completed are separate statuses."
+          : `Counts come from the task records returned by the API${hasFilters ? " and reflect the current filters" : ""}. Active combines pending and in progress. ${statusFiltered ? "Status totals ignore the status filter or preset so they stay comparable; " : ""}Cancelled tasks remain in the total. Owner is the stored assigned ID; unassigned tasks show Unassigned.`;
+      }
+    };
+
     const tasksList = createListController({
       name: "tasks",
       endpoint: "/api/tasks",
       listId: "tasks-list",
+      onLoad: (data, items, state) => {
+        loadTasksSnapshot(data, items, state).catch(() => {});
+      },
       render: (items) => {
         const list = document.getElementById("tasks-list");
         if (!list) {return;}
         list.innerHTML = items
-          .map((t) => `<div class="queue-item"><b>${escapeHtml(t.title)}</b><span class="badge">${escapeHtml(t.priority)}${t.blocked_reason ? " · " + escapeHtml(t.blocked_reason) : ""}${t.description ? " · " + escapeHtml(t.description.slice(0, 40)) : ""}</span></div>`)
+          .map((t) => {
+            const description = t.description ? String(t.description) : "";
+            const descriptionNote = description.length > 72 ? `${description.slice(0, 72)}…` : description;
+            const campaignNote = t.campaign_id
+              ? `<a href="campaign-detail.html?id=${encodeURIComponent(t.campaign_id)}">Campaign ${escapeHtml(shortId(t.campaign_id))}</a>`
+              : "";
+            const secondary = [campaignNote, descriptionNote ? escapeHtml(descriptionNote) : ""]
+              .filter(Boolean)
+              .join(" · ");
+            const owner = t.assigned_to ? shortId(t.assigned_to) : "Unassigned";
+            const blockedNote = t.status === "blocked" && t.blocked_reason
+              ? `<span class="tasks-blocked-note">${escapeHtml(t.blocked_reason)}</span>`
+              : "";
+            return `<tr>
+            <td>
+              <span class="tasks-task-title">${escapeHtml(t.title) || "—"}</span>
+              ${secondary ? `<span class="tasks-row-note">${secondary}</span>` : ""}
+              ${blockedNote}
+            </td>
+            <td><span class="badge">${humanLabel(t.status)}</span></td>
+            <td><span class="tasks-owner">${escapeHtml(owner)}</span></td>
+            <td><span class="tasks-priority">${humanLabel(t.priority)}</span></td>
+            <td><span class="tasks-due">${displayDate(t.due_date)}</span></td>
+          </tr>`;
+          })
           .join("");
       },
     });
