@@ -270,9 +270,17 @@
             </div>
           </div>
 
-          <div class="pane" id="pane-creators">
-            <p class="subhead">Creators and their current status.</p>
-            <div class="empty-state" id="creators-empty">
+          <div class="pane creators-pane" id="pane-creators">
+            <div class="creators-intro">
+              <div>
+                <p class="kicker">People</p>
+                <h2 id="creators-heading">Creator roster</h2>
+                <p class="subhead">Profiles, platforms, and revenue shares from the workspace creator records.</p>
+              </div>
+              <span class="creators-updated" id="creators-updated"></span>
+            </div>
+
+            <div class="empty-state creators-empty" id="creators-empty">
               <div class="empty-state-icon">
                 <svg viewBox="0 0 24 24">
                   <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
@@ -280,29 +288,61 @@
                 </svg>
               </div>
               <h3>No creators yet</h3>
-              <p>Add a creator when someone joins.</p>
+              <p>Creator profiles will appear here once they are added to this workspace.</p>
+              <div class="creators-empty-actions">
+                <a class="cta" href="#overview" data-overview-link="overview">Back to overview</a>
+              </div>
             </div>
-            <div class="filled" id="creators-filled" style="display: none">
-              <div class="list-toolbar" data-list="creators">
-                <label><span>Search</span><input type="search" data-control="search" placeholder="Name, handle, email" aria-label="Search creators" /></label>
-                <label><span>Status</span><select data-control="status" aria-label="Filter creators by status"><option value="">All statuses</option><option value="active">Active</option><option value="inactive">Inactive</option></select></label>
-                <label><span>Sort</span><select data-control="sort" aria-label="Sort creators"><option value="-created_at">Newest</option><option value="created_at">Oldest</option><option value="name">Name A–Z</option><option value="-name">Name Z–A</option></select></label>
-              </div>
-              <div class="no-results" id="creators-no-results" hidden>No results found. Try a different search or filter.</div>
-              <div class="table-wrap" tabindex="0" role="region" aria-label="Creators">
-                <table class="ledger">
-                  <thead>
-                    <tr>
-                      <th>Creator</th>
-                      <th>Platform</th>
-                      <th>Status</th>
-                      <th>Share</th>
-                    </tr>
-                  </thead>
-                  <tbody id="creators-list"></tbody>
-                </table>
-              </div>
-              <div class="list-pager" data-pager="creators" hidden><span data-role="summary" aria-live="polite"></span><div class="pager-actions"><button type="button" data-role="prev">Previous</button><button type="button" data-role="next">Next</button></div></div>
+
+            <div class="creators-filled" id="creators-filled" style="display: none">
+              <section class="creators-section" aria-labelledby="creators-snapshot-title">
+                <div class="creators-section-head">
+                  <div>
+                    <p class="kicker">At a glance</p>
+                    <h3 id="creators-snapshot-title">Creator snapshot</h3>
+                  </div>
+                  <span class="creators-scope" id="creators-scope"></span>
+                </div>
+                <div class="metrics creators-metrics" id="creators-metrics"></div>
+              </section>
+
+              <section class="creators-note" aria-labelledby="creators-note-title">
+                <span class="creators-note-icon" aria-hidden="true">i</span>
+                <div>
+                  <h3 id="creators-note-title">How this roster is built</h3>
+                  <p id="creators-note-text"></p>
+                </div>
+              </section>
+
+              <section class="creators-card" aria-labelledby="creators-list-title">
+                <div class="creators-card-head">
+                  <div>
+                    <p class="kicker">Directory</p>
+                    <h3 id="creators-list-title">All creators</h3>
+                  </div>
+                  <span class="creators-count" id="creators-count"></span>
+                </div>
+                <div class="list-toolbar creators-toolbar" data-list="creators">
+                  <label><span>Search</span><input type="search" data-control="search" placeholder="Name, handle, email" aria-label="Search creators" /></label>
+                  <label><span>Status</span><select data-control="status" aria-label="Filter creators by status"><option value="">All statuses</option><option value="active">Active</option><option value="inactive">Inactive</option></select></label>
+                  <label><span>Sort</span><select data-control="sort" aria-label="Sort creators"><option value="-created_at">Newest</option><option value="created_at">Oldest</option><option value="name">Name A–Z</option><option value="-name">Name Z–A</option></select></label>
+                </div>
+                <div class="no-results" id="creators-no-results" hidden>No results found. Try a different search or filter.</div>
+                <div class="table-wrap" tabindex="0" role="region" aria-label="Creators">
+                  <table class="ledger creators-ledger">
+                    <thead>
+                      <tr>
+                        <th>Creator</th>
+                        <th>Platform</th>
+                        <th>Status</th>
+                        <th>Revenue share</th>
+                      </tr>
+                    </thead>
+                    <tbody id="creators-list"></tbody>
+                  </table>
+                </div>
+                <div class="list-pager" data-pager="creators" hidden><span data-role="summary" aria-live="polite"></span><div class="pager-actions"><button type="button" data-role="prev">Previous</button><button type="button" data-role="next">Next</button></div></div>
+              </section>
             </div>
           </div>
 

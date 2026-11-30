@@ -892,6 +892,229 @@ body.app[data-desk="demo"] .empty-state {
   }
 }
 
+/**------------------------[Creators]--------------------**/
+
+.creators-pane [hidden] {
+  display: none !important;
+}
+
+.creators-intro {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1.25rem;
+  padding-bottom: var(--space-md);
+  border-bottom: 1px solid var(--line);
+}
+
+.creators-intro > div:first-child {
+  min-width: 0;
+}
+
+.creators-intro h2 {
+  margin: 0.15rem 0 0.5rem;
+  font-family: "Cormorant Garamond", serif;
+  font-size: clamp(1.5rem, 2.6vw, 2.2rem);
+  font-weight: 500;
+  line-height: 1.1;
+  overflow-wrap: anywhere;
+}
+
+.creators-intro .subhead {
+  margin-bottom: 0;
+}
+
+.creators-updated {
+  flex-shrink: 0;
+  color: var(--muted);
+  font-size: 0.66rem;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+}
+
+.creators-empty {
+  margin-top: 1rem;
+}
+
+.creators-empty-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.creators-empty-actions .cta {
+  margin-top: 0;
+}
+
+.creators-filled {
+  display: grid;
+  gap: 1.4rem;
+  min-width: 0;
+  margin-top: 1.15rem;
+}
+
+.creators-section,
+.creators-card {
+  min-width: 0;
+}
+
+.creators-section-head,
+.creators-card-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 0.75rem;
+}
+
+.creators-section-head > div,
+.creators-card-head > div {
+  min-width: 0;
+}
+
+.creators-section-head .kicker,
+.creators-card-head .kicker {
+  margin-bottom: 0.15rem;
+}
+
+.creators-section-head h3,
+.creators-card-head h3 {
+  margin: 0;
+  font-family: "Cormorant Garamond", serif;
+  font-size: 1.2rem;
+  font-weight: 500;
+}
+
+.creators-scope,
+.creators-count {
+  flex-shrink: 0;
+  color: var(--muted);
+  font-size: 0.66rem;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+}
+
+.creators-metrics {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin-bottom: 0;
+}
+
+.creators-metrics .metric > strong {
+  font-size: clamp(1.3rem, 2vw, 1.85rem);
+}
+
+.creators-note {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  padding: 0.9rem 1rem;
+  border: 1px solid var(--line);
+  border-left: 2px solid var(--gold-line);
+  background: var(--panel-soft);
+}
+
+.creators-note-icon {
+  display: inline-flex;
+  flex: 0 0 1.5rem;
+  align-items: center;
+  justify-content: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  border: 1px solid var(--gold-line);
+  border-radius: 50%;
+  color: var(--gold);
+  font-family: "Cormorant Garamond", serif;
+  font-size: 0.95rem;
+  line-height: 1;
+}
+
+.creators-note h3 {
+  margin: 0 0 0.25rem;
+  font-family: "Cormorant Garamond", serif;
+  font-size: 1rem;
+  font-weight: 500;
+}
+
+.creators-note p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.8rem;
+  line-height: 1.55;
+}
+
+.creators-card {
+  display: grid;
+  gap: 0.75rem;
+  padding: 1rem;
+  border: 1px solid var(--line);
+  background: var(--panel);
+}
+
+.creators-toolbar {
+  margin-bottom: 0;
+}
+
+.creators-card .no-results,
+.creators-card .list-pager {
+  margin-top: 0;
+}
+
+.creators-ledger th,
+.creators-ledger td {
+  vertical-align: top;
+}
+
+.creators-ledger td a {
+  color: var(--cream);
+  text-decoration: none;
+}
+
+.creators-ledger td a:hover,
+.creators-ledger td a:focus-visible {
+  color: var(--gold);
+}
+
+.creators-row-note {
+  display: block;
+  margin-top: 0.15rem;
+  color: var(--muted);
+  font-size: 0.68rem;
+  overflow-wrap: anywhere;
+}
+
+.creators-share {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.76rem;
+}
+
+.creators-ledger .badge {
+  white-space: nowrap;
+}
+
+@media (max-width: 800px) {
+  .creators-intro {
+    flex-direction: column;
+  }
+}
+
+@media (max-width: 560px) {
+  .creators-metrics {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .creators-section-head,
+  .creators-card-head {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 0.4rem;
+  }
+}
+
+@media (max-width: 400px) {
+  .creators-metrics {
+    grid-template-columns: 1fr;
+  }
+}
+
 /**------------------------[Dashboard chat]--------------------**/
 
 .app-shell .dash-chat {

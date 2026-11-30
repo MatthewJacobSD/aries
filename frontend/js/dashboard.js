@@ -109,6 +109,7 @@
         if (requestId !== latestRequest || !data) {return;}
         const items = Array.isArray(data) ? data : data.items || [];
         config.render(items);
+        if (config.onLoad) {config.onLoad(data, items, state);}
         if (!items.length && !filtered) {return showEmpty(config.name);}
         showFilled(config.name);
         if (!items.length) {
@@ -559,20 +560,114 @@
       setCount("revenue-payout-count", payouts.length, payoutTotal);
     };
 
+    const loadCreatorsSnapshot = async (data, items, state) => {
+      const metrics = document.getElementById("creators-metrics");
+      if (!metrics) {return;}
+
+      const total = Number(data?.total ?? items.length) || 0;
+      const statusFiltered = Boolean(state.filters.status);
+      const hasFilters = statusFiltered || Object.keys(state.preset).length > 0 ||
+        Object.entries(state.filters).some(([key, value]) => key !== "status" && Boolean(value));
+
+      const countQuery = () => {
+        const params = new URLSearchParams();
+        params.set("page", "1");
+        params.set("limit", "1");
+        Object.entries({ ...state.preset, ...state.filters }).forEach(([key, value]) => {
+          if (value && key !== "status") {params.set(key, value);}
+        });
+        return params.toString();
+      };
+
+      let activeTotal = null;
+      let inactiveTotal = null;
+      try {
+        const [activeData, inactiveData] = await Promise.all([
+          api(`/api/creators?${countQuery()}&status=active`),
+          api(`/api/creators?${countQuery()}&status=inactive`),
+        ]);
+        if (activeData && typeof activeData.total === "number") {activeTotal = activeData.total;}
+        if (inactiveData && typeof inactiveData.total === "number") {inactiveTotal = inactiveData.total;}
+      } catch (_) {
+        // Fall back to the loaded page below if count lookups are unavailable.
+      }
+
+      const fromPage = activeTotal === null || inactiveTotal === null;
+      const activeCount = activeTotal === null ? items.filter((c) => c.status === "active").length : activeTotal;
+      const inactiveCount = inactiveTotal === null ? items.filter((c) => c.status === "inactive").length : inactiveTotal;
+      const countNote = (value) => {
+        if (fromPage) {return "Current page";}
+        if (statusFiltered) {return "Across all profiles";}
+        return total ? `${Math.round((value / total) * 100)}% of total` : "No profiles";
+      };
+
+      const updated = document.getElementById("creators-updated");
+      if (updated) {
+        updated.textContent = `Updated ${new Date().toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit" })}`;
+      }
+      metrics.innerHTML = `
+        <div class="metric">
+          <span>${hasFilters ? "Matching creators" : "Total creators"}</span>
+          <strong>${formatNum(total)}</strong>
+          <small>${hasFilters ? "Current filters" : "All-time records"}</small>
+        </div>
+        <div class="metric">
+          <span>Active</span>
+          <strong>${formatNum(activeCount)}</strong>
+          <small>${countNote(activeCount)}</small>
+        </div>
+        <div class="metric">
+          <span>Inactive</span>
+          <strong>${formatNum(inactiveCount)}</strong>
+          <small>${countNote(inactiveCount)}</small>
+        </div>`;
+
+      const scope = document.getElementById("creators-scope");
+      if (scope) {scope.textContent = hasFilters ? "Filtered view" : "All-time records";}
+      const count = document.getElementById("creators-count");
+      if (count) {
+        count.textContent = total
+          ? `${formatNum(items.length)} shown${total > items.length ? ` of ${formatNum(total)}` : ""}`
+          : "0 shown";
+      }
+      const note = document.getElementById("creators-note-text");
+      if (note) {
+        note.textContent = fromPage
+          ? "Counts come from the creator records currently loaded. Full status totals were unavailable, so active and inactive numbers reflect this page only. Revenue share is the percentage stored on each profile."
+          : `Counts come from the creator records${hasFilters ? " and reflect the current filters" : ""}. ${statusFiltered ? "Active and inactive totals ignore the status filter so they stay comparable; other statuses remain in the total." : "Other statuses remain in the total."} Revenue share is the percentage stored on each profile.`;
+      }
+    };
+
     const creatorsList = createListController({
       name: "creators",
       endpoint: "/api/creators",
       listId: "creators-list",
+      onLoad: (data, items, state) => {
+        loadCreatorsSnapshot(data, items, state).catch(() => {});
+      },
       render: (items) => {
         const list = document.getElementById("creators-list");
         if (!list) {return;}
         list.innerHTML = items
-          .map((c) => `<tr>
-            <td><a href="creator-detail.html?id=${c.id}">${escapeHtml(c.name)}</a></td>
-            <td>${escapeHtml(c.platform)}</td>
-            <td>${escapeHtml(c.status)}</td>
-            <td>${Math.round((c.revenue_share || 0) * 100)}%</td>
-          </tr>`)
+          .map((c) => {
+            const handle = c.handle
+              ? String(c.handle).startsWith("@") ? String(c.handle) : `@${c.handle}`
+              : "";
+            const secondary = handle || c.email || shortId(c.id);
+            const share = Math.round((Number(c.revenue_share) || 0) * 100);
+            return `<tr>
+            <td>
+              <a href="creator-detail.html?id=${encodeURIComponent(c.id || "")}">${escapeHtml(c.name)}</a>
+              <span class="creators-row-note">${escapeHtml(secondary)}</span>
+            </td>
+            <td>
+              <strong>${escapeHtml(c.platform || "—")}</strong>
+              <span class="creators-row-note mono">${escapeHtml(shortId(c.id))}</span>
+            </td>
+            <td>${statusBadge(c.status)}</td>
+            <td><span class="creators-share">${share}%</span></td>
+          </tr>`;
+          })
           .join("");
       },
     });
