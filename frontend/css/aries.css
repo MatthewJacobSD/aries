@@ -15,3 +15,15 @@
 @import url("./settings.css");
 @import url("./campaign.css");
 @import url("./creator.css");
+
+/* Shared table spacing. Kept last so every table gets the same breathing room,
+   including cells that previously removed padding at the table edges. */
+table th,
+table td {
+  padding: 0.75rem 0.9rem !important;
+  vertical-align: middle;
+}
+
+table th {
+  text-align: center !important;
+}
