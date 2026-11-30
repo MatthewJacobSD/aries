@@ -474,7 +474,7 @@
             : "No providers linked";
           document.querySelectorAll("[data-oauth-status]").forEach((el) => {
             const provider = el.getAttribute("data-oauth-status");
-            el.textContent = data.linked.includes(provider) ? "Linked" : "";
+            el.textContent = data.linked.includes(provider) ? "Linked" : "Not linked";
           });
           document.querySelectorAll("[data-oauth-link]").forEach((btn) => {
             const provider = btn.getAttribute("data-oauth-link");
