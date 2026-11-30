@@ -15,9 +15,12 @@
       rel="stylesheet"
     />
     <link rel="stylesheet" href="css/aries.css" />
+    <link rel="stylesheet" href="css/terms.css" />
   </head>
-  <body>
-    <a href="#main" class="skip-to-content" style="position:absolute;left:-9999px;top:0;z-index:9999;padding:0.5rem 1rem;background:#d6b36a;color:#0c0b09;font-size:0.78rem;font-weight:600;text-decoration:none;" onfocus="this.style.left='0'" onblur="this.style.left='-9999px'">Skip to content</a>
+
+  <body class="terms-page">
+    <a href="#main" class="tm-skip">Skip to content</a>
+
     <header class="site">
       <a class="logo" href="index.html">Aries</a>
       <button class="mobile-menu-toggle" type="button" aria-label="Toggle menu" aria-expanded="false" aria-controls="primary-nav" onclick="window.Aries.toggleSiteNav(this)"><span></span><span></span><span></span></button>
@@ -28,129 +31,229 @@
       </nav>
     </header>
 
-    <section class="section" id="main">
-      <p class="kicker">Legal</p>
-      <h1>Terms of Service</h1>
-      <p class="intro">
-        Last updated: 2026-11-28
-      </p>
+    <main id="main">
+      <section class="tm-hero" aria-labelledby="tm-title">
+        <div class="tm-wrap tm-hero-inner">
+          <p class="eyebrow">Legal / Terms</p>
+          <h1 id="tm-title">Terms of <em>Service</em></h1>
+          <p class="lede">
+            These terms set out the rules and conditions for using Aries. By creating an
+            account or using the service, you agree to them.
+          </p>
+          <p class="tm-updated">Last updated: 2026-11-28</p>
+        </div>
+      </section>
 
-      <div class="card" style="max-width: 800px; margin: 0 auto;">
-        <h2>1. Acceptance of terms</h2>
-        <p>
-          By creating an account or using Aries, you agree to these Terms of Service.
-          If you do not agree, do not use the service.
-        </p>
+      <section class="tm-summary" aria-label="Terms at a glance">
+        <div class="tm-wrap tm-summary-grid">
+          <article class="tm-summary-card reveal">
+            <span class="tm-summary-label">Agreement</span>
+            <strong>Clear terms</strong>
+            <p>Creating an account or using Aries means accepting these Terms of Service.</p>
+          </article>
 
-        <h2>2. Description of service</h2>
-        <p>
-          Aries is an operational workspace for creator agencies. It provides tools for
-          managing creators, campaigns, tasks, clients, revenue records, devices, and
-          integrations. Some features described on the website may be in development
-          and not yet available.
-        </p>
+          <article class="tm-summary-card reveal" data-delay="60">
+            <span class="tm-summary-label">Accounts</span>
+            <strong>Your responsibility</strong>
+            <p>Keep your credentials secure and use the service lawfully.</p>
+          </article>
 
-        <h2>3. Account responsibility</h2>
-        <p>
-          You are responsible for maintaining the security of your account credentials.
-          You are responsible for all activity that occurs under your account. The first
-          user to register becomes the agency administrator. Subsequent users are
-          assigned the creator role by default.
-        </p>
-        <p>
-          You must not share your password or allow others to access your account.
-          If you suspect unauthorized access, change your password immediately and
-          notify us.
-        </p>
+          <article class="tm-summary-card reveal" data-delay="120">
+            <span class="tm-summary-label">Control</span>
+            <strong>Changes &amp; deletion</strong>
+            <p>Delete your account in Settings, see updates here, and contact us directly.</p>
+          </article>
+        </div>
+      </section>
 
-        <h2>4. Acceptable use</h2>
-        <p>You agree not to:</p>
-        <ul>
-          <li>Use Aries for any illegal purpose or in violation of any applicable law.</li>
-          <li>Attempt to gain unauthorized access to other users' data or the system itself.</li>
-          <li>Interfere with or disrupt the service or its infrastructure.</li>
-          <li>Upload or transmit malicious code, viruses, or harmful content.</li>
-          <li>Use the service to harass, abuse, or harm others.</li>
-          <li>Scrape, reverse-engineer, or attempt to extract data beyond your authorized access.</li>
-          <li>Store or transmit content that infringes on intellectual property rights.</li>
-        </ul>
+      <div class="tm-wrap tm-document">
+        <aside class="tm-index" aria-label="On this page">
+          <p class="tm-index-title">On this page</p>
+          <nav>
+            <a href="#acceptance"><span>01</span> Acceptance of terms</a>
+            <a href="#service"><span>02</span> Description of service</a>
+            <a href="#account"><span>03</span> Account responsibility</a>
+            <a href="#use"><span>04</span> Acceptable use</a>
+            <a href="#ownership"><span>05</span> Data and content ownership</a>
+            <a href="#availability"><span>06</span> Service availability</a>
+            <a href="#liability"><span>07</span> Limitation of liability</a>
+            <a href="#termination"><span>08</span> Termination</a>
+            <a href="#changes"><span>09</span> Changes to these terms</a>
+            <a href="#contact"><span>10</span> Contact</a>
+          </nav>
+        </aside>
 
-        <h2>5. Data and content ownership</h2>
-        <p>
-          You retain ownership of the data you enter into Aries (campaign briefs, task
-          descriptions, client records, etc.). By using the service, you grant us a
-          limited license to store, process, and display this data as necessary to
-          provide the service.
-        </p>
-        <p>
-          Aries and its underlying code, design, and branding are owned by the operator
-          and protected by intellectual property law. You may not copy, modify, or
-          distribute any part of the service without written permission.
-        </p>
+        <div class="tm-article">
+          <article class="tm-block reveal" id="acceptance" aria-labelledby="acceptance-title">
+            <span class="tm-block-num" aria-hidden="true">01</span>
+            <p class="tm-kicker">Agreement</p>
+            <h2 id="acceptance-title">1. Acceptance of terms</h2>
+            <p>
+              By creating an account or using Aries, you agree to these Terms of Service.
+              If you do not agree, do not use the service.
+            </p>
+          </article>
 
-        <h2>6. Service availability</h2>
-        <p>
-          Aries is provided "as is" and "as available." We do not guarantee uninterrupted
-          service, error-free operation, or that the service will meet your specific
-          requirements. We may modify, suspend, or discontinue any part of the service
-          at any time without notice.
-        </p>
-        <p>
-          Some features described on the website may be in development and not yet
-          available. The website may display sample or demo data that does not reflect
-          actual system state.
-        </p>
+          <article class="tm-block reveal" id="service" aria-labelledby="service-title">
+            <span class="tm-block-num" aria-hidden="true">02</span>
+            <p class="tm-kicker">Service</p>
+            <h2 id="service-title">2. Description of service</h2>
+            <p>
+              Aries is an operational workspace for creator agencies. It provides tools for
+              managing creators, campaigns, tasks, clients, revenue records, devices, and
+              integrations. Some features described on the website may be in development
+              and not yet available.
+            </p>
+          </article>
 
-        <h2>7. Limitation of liability</h2>
-        <p>
-          To the maximum extent permitted by law, the operator shall not be liable for
-          any indirect, incidental, special, consequential, or punitive damages,
-          including but not limited to loss of profits, data, or business opportunities,
-          arising from your use of or inability to use the service.
-        </p>
-        <p>
-          Our total liability for any claim related to the service shall not exceed the
-          amount you paid for the service in the 12 months preceding the claim.
-        </p>
+          <article class="tm-block reveal" id="account" aria-labelledby="account-title">
+            <span class="tm-block-num" aria-hidden="true">03</span>
+            <p class="tm-kicker">Accounts</p>
+            <h2 id="account-title">3. Account responsibility</h2>
+            <p>
+              You are responsible for maintaining the security of your account credentials.
+              You are responsible for all activity that occurs under your account. The first
+              user to register becomes the agency administrator. Subsequent users are
+              assigned the creator role by default.
+            </p>
+            <p>
+              You must not share your password or allow others to access your account.
+              If you suspect unauthorized access, change your password immediately and
+              notify us.
+            </p>
+          </article>
 
-        <h2>8. Termination</h2>
-        <p>
-          You may stop using Aries at any time. You can delete your account yourself
-          in Settings under Account actions; see the
-          <a href="data-deletion.html">Data Deletion Instructions</a>. Deletion removes
-          your account, password reset tokens, linked Google/Facebook sign-in records,
-          task assignments, and session cookie.
-          Workspace records, uploaded files, integration records, and the append-only
-          activity log are retained, and historical author and actor IDs no longer
-          resolve to an account.
-        </p>
-        <p>
-          If you cannot sign in, you may also request deletion by contacting us at
-          <a href="mailto:contact@aries.example">contact@aries.example</a>. We aim to
-          respond within 30 days and may ask you to verify that you control the account.
-        </p>
-        <p>
-          We reserve the right to suspend or terminate your account if you violate
-          these Terms or engage in harmful activity. Upon termination, your right to
-          access the service ends immediately.
-        </p>
+          <article class="tm-block reveal" id="use" aria-labelledby="use-title">
+            <span class="tm-block-num" aria-hidden="true">04</span>
+            <p class="tm-kicker">Use</p>
+            <h2 id="use-title">4. Acceptable use</h2>
+            <p>You agree not to:</p>
+            <ul class="tm-list">
+              <li>Use Aries for any illegal purpose or in violation of any applicable law.</li>
+              <li>Attempt to gain unauthorized access to other users' data or the system itself.</li>
+              <li>Interfere with or disrupt the service or its infrastructure.</li>
+              <li>Upload or transmit malicious code, viruses, or harmful content.</li>
+              <li>Use the service to harass, abuse, or harm others.</li>
+              <li>Scrape, reverse-engineer, or attempt to extract data beyond your authorized access.</li>
+              <li>Store or transmit content that infringes on intellectual property rights.</li>
+            </ul>
+          </article>
 
-        <h2>9. Changes to these terms</h2>
-        <p>
-          We may update these Terms from time to time. Changes will be posted on this
-          page with an updated date. Continued use of the service after changes
-          constitutes acceptance of the new terms.
-        </p>
+          <article class="tm-block reveal" id="ownership" aria-labelledby="ownership-title">
+            <span class="tm-block-num" aria-hidden="true">05</span>
+            <p class="tm-kicker">Ownership</p>
+            <h2 id="ownership-title">5. Data and content ownership</h2>
+            <p>
+              You retain ownership of the data you enter into Aries (campaign briefs, task
+              descriptions, client records, etc.). By using the service, you grant us a
+              limited license to store, process, and display this data as necessary to
+              provide the service.
+            </p>
+            <p>
+              Aries and its underlying code, design, and branding are owned by the operator
+              and protected by intellectual property law. You may not copy, modify, or
+              distribute any part of the service without written permission.
+            </p>
+          </article>
 
-        <h2>10. Contact</h2>
-        <p>
-          For questions about these Terms, contact:
-          <a href="mailto:contact@aries.example">contact@aries.example</a>
-        </p>
+          <article class="tm-block reveal" id="availability" aria-labelledby="availability-title">
+            <span class="tm-block-num" aria-hidden="true">06</span>
+            <p class="tm-kicker">Availability</p>
+            <h2 id="availability-title">6. Service availability</h2>
+            <p>
+              Aries is provided "as is" and "as available." We do not guarantee uninterrupted
+              service, error-free operation, or that the service will meet your specific
+              requirements. We may modify, suspend, or discontinue any part of the service
+              at any time without notice.
+            </p>
+            <p>
+              Some features described on the website may be in development and not yet
+              available. The website may display sample or demo data that does not reflect
+              actual system state.
+            </p>
+          </article>
+
+          <article class="tm-block reveal" id="liability" aria-labelledby="liability-title">
+            <span class="tm-block-num" aria-hidden="true">07</span>
+            <p class="tm-kicker">Liability</p>
+            <h2 id="liability-title">7. Limitation of liability</h2>
+            <p>
+              To the maximum extent permitted by law, the operator shall not be liable for
+              any indirect, incidental, special, consequential, or punitive damages,
+              including but not limited to loss of profits, data, or business opportunities,
+              arising from your use of or inability to use the service.
+            </p>
+            <p>
+              Our total liability for any claim related to the service shall not exceed the
+              amount you paid for the service in the 12 months preceding the claim.
+            </p>
+          </article>
+
+          <article class="tm-block tm-block--note reveal" id="termination" aria-labelledby="termination-title">
+            <span class="tm-block-num" aria-hidden="true">08</span>
+            <p class="tm-kicker">Termination</p>
+            <h2 id="termination-title">8. Termination</h2>
+            <p>
+              You may stop using Aries at any time. You can delete your account yourself
+              in Settings under Account actions; see the
+              <a href="data-deletion.html">Data Deletion Instructions</a>. Deletion removes
+              your account, password reset tokens, linked Google/Facebook sign-in records,
+              task assignments, and session cookie.
+              Workspace records, uploaded files, integration records, and the append-only
+              activity log are retained, and historical author and actor IDs no longer
+              resolve to an account.
+            </p>
+            <p>
+              If you cannot sign in, you may also request deletion by contacting us at
+              <a href="mailto:contact@aries.example">contact@aries.example</a>. We aim to
+              respond within 30 days and may ask you to verify that you control the account.
+            </p>
+            <p>
+              We reserve the right to suspend or terminate your account if you violate
+              these Terms or engage in harmful activity. Upon termination, your right to
+              access the service ends immediately.
+            </p>
+          </article>
+
+          <article class="tm-block reveal" id="changes" aria-labelledby="changes-title">
+            <span class="tm-block-num" aria-hidden="true">09</span>
+            <p class="tm-kicker">Changes</p>
+            <h2 id="changes-title">9. Changes to these terms</h2>
+            <p>
+              We may update these Terms from time to time. Changes will be posted on this
+              page with an updated date. Continued use of the service after changes
+              constitutes acceptance of the new terms.
+            </p>
+          </article>
+
+          <article class="tm-block reveal" id="contact" aria-labelledby="contact-title">
+            <span class="tm-block-num" aria-hidden="true">10</span>
+            <p class="tm-kicker">Contact</p>
+            <h2 id="contact-title">10. Contact</h2>
+            <div class="tm-note">
+              <p>
+                For questions about these Terms, contact:
+                <a href="mailto:contact@aries.example">contact@aries.example</a>
+              </p>
+            </div>
+          </article>
+        </div>
       </div>
-    </section>
 
-    <footer class="site">
+      <section class="tm-final" aria-labelledby="tm-final-title">
+        <div class="tm-wrap tm-final-inner reveal">
+          <p class="tm-kicker">Related reading</p>
+          <h2 id="tm-final-title">Want the wider picture?</h2>
+          <p>Read the privacy policy or the data deletion instructions for the full context.</p>
+          <div class="cta-row">
+            <a class="cta solid" href="privacy.html"> Read privacy policy </a>
+            <a class="cta" href="data-deletion.html"> Read data deletion instructions </a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site tm-footer">
       <span>Aries · Agency Operations</span>
       <span>
         <a href="privacy.html">Privacy</a> ·
@@ -167,6 +270,6 @@
     <script src="js/core.js"></script>
     <script src="js/session.js"></script>
     <script src="js/main.js"></script>
-      <script src="js/cookie-consent.js"></script>
+    <script src="js/cookie-consent.js"></script>
   </body>
 </html>
