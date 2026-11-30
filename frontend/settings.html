@@ -4,6 +4,10 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Settings — Aries</title>
+    <meta
+      name="description"
+      content="Manage your Aries account details, sign-in security, active sessions, preferences, and recovery paths."
+    />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -11,14 +15,16 @@
       rel="stylesheet"
     />
     <link rel="stylesheet" href="css/aries.css" />
+    <link rel="stylesheet" href="css/settings-page.css" />
     <link rel="stylesheet" href="css/logo.css" />
     <script src="js/logo.js" defer></script>
   </head>
 
-  <body class="app" data-protected="true">
+  <body class="app settings-page" data-protected="true">
+    <a href="#main" class="stg-skip">Skip to settings</a>
+
     <header class="site">
       <a class="logo aries-logo-link" href="index.html" aria-label="Aries home"><aries-logo class="aries-logo--site" src="images/aries-logo.png"><img src="images/aries-logo.png" alt="" aria-hidden="true" /></aries-logo></a>
-
       <button class="mobile-menu-toggle" type="button" aria-label="Toggle menu" aria-expanded="false" aria-controls="primary-nav" onclick="window.Aries.toggleSiteNav(this)"><span></span><span></span><span></span></button>
       <nav class="primary" aria-label="Primary" id="primary-nav">
         <a href="index.html">Home</a>
@@ -27,9 +33,9 @@
       </nav>
     </header>
 
-    <div class="app-shell">
-      <div class="dash settings-shell">
-        <aside class="dash-side" id="account-side">
+    <div class="app-shell stg-shell">
+      <div class="dash settings-shell stg-dash">
+        <aside class="dash-side stg-side" id="account-side">
           <div class="mark">ARIES</div>
           <nav class="dash-nav account-nav" aria-label="Account navigation">
             <a class="dash-nav-link" href="dashboard.html">Overview</a>
@@ -38,241 +44,286 @@
             <a class="dash-nav-link active" href="settings.html" aria-current="page">Settings</a>
           </nav>
           <button class="dash-side-close" type="button" aria-label="Close account navigation">×</button>
+          <div class="stg-side-note" aria-hidden="true">
+            <span>Account workspace</span>
+            <span>Settings</span>
+          </div>
         </aside>
 
-        <main id="main" class="dash-main">
-          <div class="dash-top">
+        <main id="main" class="dash-main stg-main">
+          <div class="dash-top stg-top">
             <button
-              class="dash-drawer-toggle account-drawer-toggle"
+              class="dash-drawer-toggle account-drawer-toggle stg-menu"
               type="button"
               aria-label="Toggle account navigation"
               aria-expanded="false"
               aria-controls="account-side"
             >Account menu</button>
             <div>
+              <p class="kicker">Account workspace</p>
               <h3>Settings</h3>
               <p class="subhead" id="workspaceName">Workspace</p>
             </div>
-            <span class="live-dot" id="roleBadge"></span>
+            <span class="live-dot stg-role" id="roleBadge"></span>
           </div>
 
-          <!-- 1. Profile -->
-          <section class="settings-section" aria-labelledby="profile-heading">
-            <div class="settings-section-head">
-              <div>
-                <span class="kicker">Profile</span>
-                <h3 id="profile-heading">Your account</h3>
-              </div>
-              <span class="settings-status" id="profileStatus">Loading...</span>
-            </div>
-
-            <form id="profileForm">
-              <div class="settings-field">
-                <label for="fullName">Full name</label>
-                <input id="fullName" name="full_name" type="text" />
-              </div>
-              <div class="settings-field">
-                <label for="email">Email</label>
-                <input id="email" name="email" type="email" readonly />
-                <span id="emailVerifiedBadge" class="settings-status" style="margin-top:0.25rem;display:none;">Verified</span>
-              </div>
-              <p style="font-size:0.72rem;color:rgba(244,239,230,0.5);margin-top:0.25rem;">
-                Email changes require confirmation. Use the Email section below.
+          <section class="stg-hero" aria-labelledby="settings-heading">
+            <div class="stg-hero-copy">
+              <p class="kicker">Account control center</p>
+              <h1 id="settings-heading">Everything about your account, in one place.</h1>
+              <p>
+                Keep your details accurate, protect the ways you sign in, and know exactly where
+                password, email, and account-recovery flows lead.
               </p>
-              <button class="cta" type="submit" id="saveProfileBtn" style="margin-top: 0.75rem" disabled>Save changes</button>
-            </form>
-          </section>
-
-          <!-- 2. Security: Email -->
-          <section class="settings-section" aria-labelledby="email-change-heading">
-            <div class="settings-section-head">
-              <div>
-                <span class="kicker">Security</span>
-                <h3 id="email-change-heading">Change email</h3>
-              </div>
             </div>
-            <form id="emailChangeForm">
-              <div class="settings-field">
-                <label for="newEmail">New email</label>
-                <input id="newEmail" name="new_email" type="email" />
-              </div>
-              <div class="settings-field">
-                <label for="emailCurrentPassword">Current password</label>
-                <input id="emailCurrentPassword" name="current_password" type="password" autocomplete="current-password" />
-              </div>
-              <button class="cta" type="submit" style="margin-top: 0.75rem">Request email change</button>
-            </form>
-            <div id="emailChangeAlert" class="alert" role="status" style="margin-top: 0.75rem"></div>
-          </section>
-
-          <!-- 2. Security: Password -->
-          <section class="settings-section" aria-labelledby="password-heading">
-            <div class="settings-section-head">
-              <div>
-                <span class="kicker">Security</span>
-                <h3 id="password-heading">Change password</h3>
-              </div>
-            </div>
-
-            <form id="passwordForm">
-              <div class="settings-field">
-                <label for="currentPassword">Current password</label>
-                <input id="currentPassword" name="current_password" type="password" autocomplete="current-password" />
-              </div>
-              <div class="settings-field">
-                <label for="newPassword">New password</label>
-                <input id="newPassword" name="new_password" type="password" autocomplete="new-password" />
-                <div id="passwordStrength" style="font-size:0.72rem;margin-top:0.25rem;color:rgba(244,239,230,0.5);"></div>
-              </div>
-              <div class="settings-field">
-                <label for="confirmPassword">Confirm new password</label>
-                <input id="confirmPassword" name="confirm_password" type="password" autocomplete="new-password" />
-              </div>
-              <button class="cta" type="submit" style="margin-top: 0.75rem">Update password</button>
-            </form>
-            <p style="font-size:0.72rem;color:rgba(244,239,230,0.5);margin-top:0.5rem;">
-              Other sessions will be signed out after a successful change.
-            </p>
-            <div id="passwordAlert" class="alert" role="status" style="margin-top: 0.75rem"></div>
-          </section>
-
-          <!-- 2. Security: Active sessions -->
-          <section class="settings-section" aria-labelledby="sessions-heading">
-            <div class="settings-section-head">
-              <div>
-                <span class="kicker">Security</span>
-                <h3 id="sessions-heading">Active sessions</h3>
-              </div>
-              <span class="settings-status" id="sessionsStatus">Loading...</span>
-            </div>
-            <div id="sessionsList" style="display:flex;flex-direction:column;gap:0.5rem;margin-top:0.5rem;"></div>
-            <div style="margin-top:0.75rem;display:flex;align-items:center;gap:0.75rem;flex-wrap:wrap;">
-              <button class="cta" type="button" id="revokeOthersBtn" style="padding:0.4rem 0.8rem;font-size:0.62rem;">Sign out all other sessions</button>
-              <label class="settings-checkbox">
-                <input type="checkbox" id="showIpToggle" checked /> Show IP address
-              </label>
+            <div class="stg-hero-actions" aria-label="Workspace links">
+              <a class="cta stg-cta" href="profile.html">View profile</a>
+              <a class="stg-text-link" href="desk.html">Open Desk Room <span aria-hidden="true">→</span></a>
             </div>
           </section>
 
-          <!-- 3. Connected Accounts -->
-          <section class="settings-section" aria-labelledby="oauth-heading">
-            <div class="settings-section-head">
-              <div>
-                <span class="kicker">Connected accounts</span>
-                <h3 id="oauth-heading">Social sign-in</h3>
-              </div>
-              <span class="settings-status" id="oauthStatus">Loading...</span>
-            </div>
-            <div style="display:flex;flex-direction:column;gap:0.5rem;">
-              <div style="display:flex;align-items:center;justify-content:space-between;gap:1rem;">
-                <span>Google</span>
-                <div style="display:flex;align-items:center;gap:0.5rem;">
-                  <span id="googleStatus" class="settings-status" data-oauth-status="google" aria-live="polite"></span>
-                  <button class="cta" type="button" data-oauth-link="google" style="padding:0.4rem 0.8rem;font-size:0.62rem;">Link Google</button>
-                  <button class="cta" type="button" data-oauth-unlink="google" style="padding:0.4rem 0.8rem;font-size:0.62rem;display:none;">Unlink</button>
+          <div class="stg-layout">
+            <div class="stg-sections">
+              <!-- 1. Profile -->
+              <section class="stg-card" aria-labelledby="profile-heading">
+                <div class="stg-card-head">
+                  <div>
+                    <p class="kicker">Profile</p>
+                    <h2 id="profile-heading">Your account</h2>
+                  </div>
+                  <span class="stg-status" id="profileStatus">Loading...</span>
                 </div>
-              </div>
-              <div style="display:flex;align-items:center;justify-content:space-between;gap:1rem;">
-                <span>Facebook</span>
-                <div style="display:flex;align-items:center;gap:0.5rem;">
-                  <span id="facebookStatus" class="settings-status" data-oauth-status="facebook" aria-live="polite"></span>
-                  <button class="cta" type="button" data-oauth-link="facebook" style="padding:0.4rem 0.8rem;font-size:0.62rem;">Link Facebook</button>
+                <form id="profileForm" class="stg-form">
+                  <div class="stg-field">
+                    <label for="fullName">Full name</label>
+                    <input id="fullName" name="full_name" type="text" />
+                  </div>
+                  <div class="stg-field">
+                    <label for="email">Email</label>
+                    <input id="email" name="email" type="email" readonly />
+                    <span id="emailVerifiedBadge" class="stg-status stg-status--good" style="margin-top:0.25rem;display:none;">Verified</span>
+                  </div>
+                  <p class="stg-hint">Email changes require confirmation. Use the Email section below.</p>
+                  <button class="cta stg-cta" type="submit" id="saveProfileBtn" disabled>Save changes</button>
+                </form>
+              </section>
+
+              <!-- 2. Security: Email -->
+              <section class="stg-card" aria-labelledby="email-change-heading">
+                <div class="stg-card-head">
+                  <div>
+                    <p class="kicker">Security</p>
+                    <h2 id="email-change-heading">Change email</h2>
+                  </div>
                 </div>
-              </div>
-            </div>
-            <p style="font-size:0.72rem;color:rgba(244,239,230,0.5);margin-top:0.5rem;">
-              Google links a verified matching email automatically. Facebook sign-in is temporarily
-              unavailable while we finish troubleshooting. You'll see a notice if you try to link it.
-            </p>
-          </section>
+                <form id="emailChangeForm" class="stg-form">
+                  <div class="stg-field">
+                    <label for="newEmail">New email</label>
+                    <input id="newEmail" name="new_email" type="email" />
+                  </div>
+                  <div class="stg-field">
+                    <label for="emailCurrentPassword">Current password</label>
+                    <input id="emailCurrentPassword" name="current_password" type="password" autocomplete="current-password" />
+                  </div>
+                  <button class="cta stg-cta" type="submit">Request email change</button>
+                </form>
+                <div id="emailChangeAlert" class="alert" role="status"></div>
+              </section>
 
-          <!-- 4. Preferences -->
-          <section class="settings-section" aria-labelledby="prefs-heading">
-            <div class="settings-section-head">
-              <div>
-                <span class="kicker">Preferences</span>
-                <h3 id="prefs-heading">Workspace preferences</h3>
-              </div>
-              <span class="settings-status" id="prefsStatus">Loading...</span>
-            </div>
-            <div class="settings-field">
-              <label for="themePref">Theme</label>
-              <input id="themePref" type="text" value="Dark" readonly />
-              <p style="font-size:0.72rem;color:rgba(244,239,230,0.5);margin-top:0.25rem;">Theme is fixed to dark for now.</p>
-            </div>
-            <div class="settings-field">
-              <label for="languagePref">Language</label>
-              <select id="languagePref">
-                <option value="en" selected>English</option>
-                <option value="es" disabled>Spanish (coming soon)</option>
-                <option value="fr" disabled>French (coming soon)</option>
-                <option value="zh" disabled>Chinese (coming soon)</option>
-              </select>
-            </div>
-            <div class="settings-field">
-              <label class="settings-checkbox">
-                <input type="checkbox" id="emailNotifPref" checked /> Email notifications (security & account)
-              </label>
-            </div>
-            <div class="settings-field">
-              <label class="settings-checkbox">
-                <input type="checkbox" id="showIpPref" checked /> Show IP address in Active sessions
-              </label>
-            </div>
-            <button class="cta" type="button" id="savePrefsBtn" style="margin-top:0.75rem;">Save preferences</button>
-            <div id="prefsAlert" class="alert" role="status" style="margin-top:0.75rem"></div>
-          </section>
-
-          <!-- 5. Data & Privacy -->
-          <section class="settings-section" aria-labelledby="data-heading">
-            <div class="settings-section-head">
-              <div>
-                <span class="kicker">Data & Privacy</span>
-                <h3 id="data-heading">Your data</h3>
-              </div>
-            </div>
-            <p style="font-size:0.78rem;color:rgba(244,239,230,0.6);">
-              Workspace records and activity logs are retained according to our data retention policy.
-              Accounts can be recovered for 30 days after deletion.
-            </p>
-            <p style="font-size:0.78rem;margin-top:0.5rem;">
-              <a href="data-deletion.html" style="color:var(--gold);">View data deletion policy</a>
-            </p>
-          </section>
-
-          <!-- 6. Danger Zone -->
-          <section class="settings-section" aria-labelledby="danger-heading" style="border:1px solid rgba(229,80,80,0.4);background:rgba(229,80,80,0.05);border-radius:4px;padding:1.5rem;">
-            <div class="settings-section-head">
-              <div>
-                <span class="kicker" style="color:#e55;">Danger zone</span>
-                <h3 id="danger-heading" style="color:#e55;">Dangerous actions</h3>
-              </div>
-            </div>
-
-            <div style="display:flex;flex-direction:column;gap:1rem;">
-              <div style="display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;padding:0.75rem 0;border-bottom:1px solid rgba(229,80,80,0.15);">
-                <div>
-                  <div style="font-size:0.85rem;color:var(--cream);">Sign out</div>
-                  <div style="font-size:0.72rem;color:rgba(244,239,230,0.5);">End your current session on this device.</div>
+              <!-- 2. Security: Password -->
+              <section class="stg-card" aria-labelledby="password-heading">
+                <div class="stg-card-head">
+                  <div>
+                    <p class="kicker">Security</p>
+                    <h2 id="password-heading">Change password</h2>
+                  </div>
                 </div>
-                <button class="cta" type="button" id="signOutBtn" style="border-color: rgba(229, 80, 80, 0.5); color: #e55;">Sign out</button>
-              </div>
+                <form id="passwordForm" class="stg-form">
+                  <div class="stg-field">
+                    <label for="currentPassword">Current password</label>
+                    <input id="currentPassword" name="current_password" type="password" autocomplete="current-password" />
+                  </div>
+                  <div class="stg-field">
+                    <label for="newPassword">New password</label>
+                    <input id="newPassword" name="new_password" type="password" autocomplete="new-password" />
+                    <div id="passwordStrength" class="stg-strength"></div>
+                  </div>
+                  <div class="stg-field">
+                    <label for="confirmPassword">Confirm new password</label>
+                    <input id="confirmPassword" name="confirm_password" type="password" autocomplete="new-password" />
+                  </div>
+                  <button class="cta stg-cta" type="submit">Update password</button>
+                </form>
+                <p class="stg-hint">Other sessions will be signed out after a successful change.</p>
+                <div id="passwordAlert" class="alert" role="status"></div>
+              </section>
 
-              <div style="display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;padding:0.75rem 0;">
-                <div>
-                  <div style="font-size:0.85rem;color:#e55;">Delete account</div>
-                  <div style="font-size:0.72rem;color:rgba(244,239,230,0.5);">Schedule deletion with a 30-day recovery window.</div>
+              <!-- 2. Security: Active sessions -->
+              <section class="stg-card" aria-labelledby="sessions-heading">
+                <div class="stg-card-head">
+                  <div>
+                    <p class="kicker">Security</p>
+                    <h2 id="sessions-heading">Active sessions</h2>
+                  </div>
+                  <span class="stg-status" id="sessionsStatus">Loading...</span>
                 </div>
-                <button class="cta" type="button" id="deleteAccountBtn" style="border-color: rgba(229, 80, 80, 0.5); color: #e55;">Delete account</button>
-              </div>
+                <div id="sessionsList" class="stg-session-list"></div>
+                <div class="stg-action-row">
+                  <button class="cta stg-cta" type="button" id="revokeOthersBtn">Sign out all other sessions</button>
+                  <label class="stg-checkbox">
+                    <input type="checkbox" id="showIpToggle" checked /> Show IP address
+                  </label>
+                </div>
+              </section>
+
+              <!-- 3. Connected Accounts -->
+              <section class="stg-card" aria-labelledby="oauth-heading">
+                <div class="stg-card-head">
+                  <div>
+                    <p class="kicker">Connected accounts</p>
+                    <h2 id="oauth-heading">Social sign-in</h2>
+                  </div>
+                  <span class="stg-status" id="oauthStatus">Loading...</span>
+                </div>
+                <div class="stg-provider-list">
+                  <div class="stg-provider">
+                    <span>Google</span>
+                    <div class="stg-provider-actions">
+                      <span id="googleStatus" class="stg-status" data-oauth-status="google" aria-live="polite"></span>
+                      <button class="cta stg-cta" type="button" data-oauth-link="google">Link Google</button>
+                      <button class="cta stg-cta" type="button" data-oauth-unlink="google" style="display:none;">Unlink</button>
+                    </div>
+                  </div>
+                  <div class="stg-provider">
+                    <span>Facebook</span>
+                    <div class="stg-provider-actions">
+                      <span id="facebookStatus" class="stg-status" data-oauth-status="facebook" aria-live="polite"></span>
+                      <button class="cta stg-cta" type="button" data-oauth-link="facebook">Link Facebook</button>
+                    </div>
+                  </div>
+                </div>
+                <p class="stg-hint">
+                  Google links a verified matching email automatically. Facebook sign-in is temporarily
+                  unavailable while we finish troubleshooting. You'll see a notice if you try to link it.
+                </p>
+              </section>
+
+              <!-- 4. Preferences -->
+              <section class="stg-card" aria-labelledby="prefs-heading">
+                <div class="stg-card-head">
+                  <div>
+                    <p class="kicker">Preferences</p>
+                    <h2 id="prefs-heading">Workspace preferences</h2>
+                  </div>
+                  <span class="stg-status" id="prefsStatus">Loading...</span>
+                </div>
+                <div class="stg-form">
+                  <div class="stg-field">
+                    <label for="themePref">Theme</label>
+                    <input id="themePref" type="text" value="Dark" readonly />
+                    <p class="stg-hint">Theme is fixed to dark for now.</p>
+                  </div>
+                  <div class="stg-field">
+                    <label for="languagePref">Language</label>
+                    <select id="languagePref">
+                      <option value="en" selected>English</option>
+                      <option value="es" disabled>Spanish (coming soon)</option>
+                      <option value="fr" disabled>French (coming soon)</option>
+                      <option value="zh" disabled>Chinese (coming soon)</option>
+                    </select>
+                  </div>
+                  <div class="stg-field">
+                    <label class="stg-checkbox">
+                      <input type="checkbox" id="emailNotifPref" checked /> Email notifications (security & account)
+                    </label>
+                  </div>
+                  <div class="stg-field">
+                    <label class="stg-checkbox">
+                      <input type="checkbox" id="showIpPref" checked /> Show IP address in Active sessions
+                    </label>
+                  </div>
+                  <button class="cta stg-cta" type="button" id="savePrefsBtn">Save preferences</button>
+                </div>
+                <div id="prefsAlert" class="alert" role="status"></div>
+              </section>
+
+              <!-- 5. Data & Privacy -->
+              <section class="stg-card" aria-labelledby="data-heading">
+                <div class="stg-card-head">
+                  <div>
+                    <p class="kicker">Data & Privacy</p>
+                    <h2 id="data-heading">Your data</h2>
+                  </div>
+                </div>
+                <p class="stg-copy">
+                  Workspace records and activity logs are retained according to our data retention policy.
+                  Accounts can be recovered for 30 days after deletion.
+                </p>
+                <div class="stg-inline-links">
+                  <a href="data-deletion.html">View data deletion policy <span aria-hidden="true">→</span></a>
+                  <a href="privacy.html">Read privacy policy <span aria-hidden="true">→</span></a>
+                </div>
+              </section>
+
+              <!-- 6. Danger Zone -->
+              <section class="stg-card stg-card--danger" aria-labelledby="danger-heading">
+                <div class="stg-card-head">
+                  <div>
+                    <p class="kicker">Danger zone</p>
+                    <h2 id="danger-heading">Dangerous actions</h2>
+                  </div>
+                </div>
+                <div class="stg-danger-list">
+                  <div class="stg-danger-row">
+                    <div>
+                      <strong>Sign out</strong>
+                      <span>End your current session on this device.</span>
+                    </div>
+                    <button class="cta stg-cta stg-cta--danger" type="button" id="signOutBtn">Sign out</button>
+                  </div>
+                  <div class="stg-danger-row">
+                    <div>
+                      <strong>Delete account</strong>
+                      <span>Schedule deletion with a 30-day recovery window.</span>
+                    </div>
+                    <button class="cta stg-cta stg-cta--danger" type="button" id="deleteAccountBtn">Delete account</button>
+                  </div>
+                </div>
+                <p class="stg-hint stg-danger-note">
+                  Deleting your account schedules it for deletion with a 30-day recovery window. Your user record,
+                  password-reset tokens, and linked social sign-ins will be removed; task assignments cleared;
+                  workspace records and activity logs retained. This cannot be undone after the recovery window closes.
+                </p>
+              </section>
             </div>
 
-            <p style="font-size:0.72rem;color:rgba(244,239,230,0.5);margin-top:1rem;line-height:1.6;">
-              Deleting your account schedules it for deletion with a 30-day recovery window. Your user record,
-              password-reset tokens, and linked social sign-ins will be removed; task assignments cleared;
-              workspace records and activity logs retained. This cannot be undone after the recovery window closes.
-            </p>
-          </section>
+            <aside class="stg-rail" aria-label="Security and account help">
+              <section class="stg-card stg-rail-card" aria-labelledby="security-map-heading">
+                <p class="kicker">Security map</p>
+                <h2 id="security-map-heading">Know where to go</h2>
+                <p>Use these documented flows alongside the controls on this page.</p>
+                <nav class="stg-link-list" aria-label="Account security links">
+                  <a class="stg-link" href="#profile-heading"><span><strong>Your account</strong><small>Name and verified email</small></span></a>
+                  <a class="stg-link" href="confirm-email.html"><span><strong>Confirm email</strong><small>Verify a changed address</small></span></a>
+                  <a class="stg-link" href="#password-heading"><span><strong>Change password</strong><small>Update your sign-in credential</small></span></a>
+                  <a class="stg-link" href="forgot-password.html"><span><strong>Forgot password</strong><small>Request a reset link</small></span></a>
+                  <a class="stg-link" href="reset-password.html"><span><strong>Reset password</strong><small>Complete a reset token</small></span></a>
+                  <a class="stg-link" href="#sessions-heading"><span><strong>Active sessions</strong><small>Review and revoke devices</small></span></a>
+                  <a class="stg-link" href="recover-account.html"><span><strong>Recover account</strong><small>Restore within 30 days</small></span></a>
+                </nav>
+              </section>
+
+              <section class="stg-card stg-rail-card stg-note-card" aria-labelledby="data-help-heading">
+                <p class="kicker">Data & privacy</p>
+                <h2 id="data-help-heading">Read before you decide</h2>
+                <p>Deletion and privacy policies explain what is removed, retained, and recoverable.</p>
+                <div class="stg-note-links">
+                  <a href="data-deletion.html">Data deletion policy <span aria-hidden="true">→</span></a>
+                  <a href="privacy.html">Privacy policy <span aria-hidden="true">→</span></a>
+                </div>
+              </section>
+            </aside>
+          </div>
         </main>
       </div>
     </div>

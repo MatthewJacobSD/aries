@@ -1,0 +1,950 @@
+/* Aries account settings workspace.
+   Scoped to body.settings-page so the shared settings.css foundation used by
+   dashboard, Desk Room, and detail pages stays untouched. */
+
+body.settings-page {
+  --stg-bg: #0b0a08;
+  --stg-panel: #12110e;
+  --stg-panel-raised: #17140f;
+  --stg-line: rgba(244, 239, 230, 0.12);
+  --stg-line-strong: rgba(244, 239, 230, 0.22);
+  --stg-gold: #d6b36a;
+  --stg-gold-bright: #f0c078;
+  --stg-gold-line: rgba(214, 179, 106, 0.32);
+  --stg-muted: rgba(244, 239, 230, 0.66);
+  --stg-muted-strong: rgba(244, 239, 230, 0.84);
+  --stg-good: #7dcea0;
+  --stg-danger: #e57373;
+
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at 94% 0%, rgba(214, 179, 106, 0.075), transparent 30rem),
+    radial-gradient(circle at 0% 100%, rgba(125, 206, 160, 0.03), transparent 32rem),
+    var(--stg-bg);
+  color: var(--cream);
+  overflow-x: hidden;
+}
+
+body.settings-page [hidden] {
+  display: none !important;
+}
+
+body.settings-page :focus-visible {
+  outline: 2px solid var(--stg-gold);
+  outline-offset: 2px;
+}
+
+/* ------------------------------ Skip link ------------------------------ */
+body.settings-page .stg-skip {
+  position: fixed;
+  top: 0;
+  left: 50%;
+  z-index: 110;
+  padding: 0.7rem 1rem;
+  background: var(--stg-gold);
+  color: var(--stg-bg);
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  transform: translate(-50%, -120%);
+  transition: transform 0.2s var(--ease);
+}
+body.settings-page .stg-skip:focus {
+  transform: translate(-50%, 0);
+}
+
+/* ------------------------------ Navigation ----------------------------- */
+body.settings-page header.site {
+  padding: 1rem clamp(1rem, 2.4vw, 2rem);
+  background: rgba(11, 10, 8, 0.82);
+  border-bottom-color: var(--stg-line);
+}
+body.settings-page header.site.scrolled {
+  background: rgba(11, 10, 8, 0.96);
+  border-bottom-color: var(--stg-gold-line);
+}
+body.settings-page .logo {
+  color: var(--cream);
+  font-size: 1.12rem;
+  letter-spacing: 0.36em;
+}
+body.settings-page nav.primary a,
+body.settings-page .mobile-menu-toggle {
+  color: var(--cream);
+}
+body.settings-page .mobile-menu-toggle span {
+  background: currentColor;
+}
+
+/* --------------------------- Shell and sidebar ------------------------- */
+body.settings-page .stg-shell {
+  min-height: 100vh;
+  padding: 4.75rem clamp(0.75rem, 2vw, 1.5rem) 1.5rem;
+}
+body.settings-page .app-shell .dash.stg-dash {
+  grid-template-columns: 232px minmax(0, 1fr);
+  min-height: calc(100vh - 6.25rem);
+  background: rgba(16, 15, 13, 0.96);
+  border: 1px solid var(--stg-line);
+  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.24);
+}
+body.settings-page .stg-side {
+  min-width: 0;
+  padding: 1.4rem 1rem 1rem;
+  background:
+    radial-gradient(circle at 0% 0%, rgba(214, 179, 106, 0.09), transparent 17rem),
+    #14120f;
+  border-right: 1px solid var(--stg-line);
+}
+body.settings-page .stg-side .mark {
+  margin: 0 0 1.4rem;
+  padding: 0 0.5rem 1.1rem;
+  border-bottom: 1px solid var(--stg-line);
+  color: var(--cream);
+  font-family: var(--font-display);
+  font-size: 1rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+}
+body.settings-page .stg-side .dash-nav {
+  display: grid;
+  gap: 0.3rem;
+}
+body.settings-page .stg-side .dash-nav a {
+  width: 100%;
+  min-height: 42px;
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.6rem 0.7rem;
+  border: 1px solid transparent;
+  border-left: 2px solid transparent;
+  background: transparent;
+  color: var(--stg-muted);
+  font-family: var(--font-body);
+  font-size: 0.73rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-align: left;
+  text-decoration: none;
+  transition:
+    color 0.2s var(--ease),
+    background 0.2s var(--ease),
+    border-color 0.2s var(--ease);
+}
+body.settings-page .stg-side .dash-nav a::before {
+  content: "";
+  width: 5px;
+  height: 5px;
+  flex: 0 0 5px;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+  opacity: 0.55;
+}
+body.settings-page .stg-side .dash-nav a:hover {
+  background: rgba(244, 239, 230, 0.04);
+  color: var(--cream);
+}
+body.settings-page .stg-side .dash-nav a.active {
+  background: linear-gradient(90deg, rgba(214, 179, 106, 0.13), rgba(214, 179, 106, 0.02));
+  border-color: transparent;
+  border-left-color: var(--stg-gold);
+  color: var(--cream);
+}
+body.settings-page .stg-side .dash-nav a.active::before {
+  border-color: var(--stg-gold);
+  background: var(--stg-gold);
+  box-shadow: 0 0 8px rgba(214, 179, 106, 0.35);
+  opacity: 1;
+}
+body.settings-page .stg-side .dash-side-close {
+  display: none;
+}
+body.settings-page .stg-side-note {
+  display: grid;
+  gap: 0.2rem;
+  margin-top: 1.5rem;
+  padding: 0.85rem;
+  border: 1px solid var(--stg-line);
+  border-radius: var(--radius-sm);
+  color: var(--stg-muted);
+  font-family: var(--font-mono);
+  font-size: 0.56rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+body.settings-page .stg-side-note span:last-child {
+  color: var(--stg-gold);
+}
+
+/* ------------------------------- Main area ----------------------------- */
+body.settings-page .stg-main {
+  min-width: 0;
+  padding: 1.6rem clamp(1rem, 2.4vw, 2rem) 2.5rem;
+  overflow: visible;
+}
+body.settings-page .stg-top {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+  margin-bottom: 1.35rem;
+  padding-bottom: 1.1rem;
+  border-bottom: 1px solid var(--stg-line);
+}
+body.settings-page .stg-top > div {
+  min-width: 0;
+}
+body.settings-page .stg-top .kicker {
+  margin-bottom: 0.3rem;
+  color: var(--stg-gold);
+  font-family: var(--font-mono);
+  font-size: 0.58rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+body.settings-page .stg-top h3 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.45rem;
+  font-weight: 400;
+  line-height: 1.2;
+}
+body.settings-page .stg-top .subhead {
+  max-width: 42rem;
+  margin: 0.35rem 0 0;
+  color: var(--stg-muted);
+  font-size: 0.72rem;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+body.settings-page .stg-role {
+  flex: 0 0 auto;
+  margin-left: auto;
+  padding: 0.35rem 0.6rem;
+  border: 1px solid var(--stg-gold-line);
+  border-radius: var(--radius-sm);
+  background: rgba(214, 179, 106, 0.06);
+  color: var(--stg-gold);
+  font-family: var(--font-mono);
+  font-size: 0.56rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+body.settings-page .stg-role::before {
+  display: none;
+}
+body.settings-page .stg-menu {
+  display: none;
+}
+
+/* -------------------------------- Hero --------------------------------- */
+body.settings-page .stg-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 1.5rem;
+  align-items: end;
+  margin-bottom: 1.35rem;
+  padding: 1.65rem 1.7rem;
+  background:
+    linear-gradient(120deg, rgba(214, 179, 106, 0.09), rgba(214, 179, 106, 0.01) 58%),
+    var(--stg-panel);
+  border: 1px solid var(--stg-line);
+  border-left: 3px solid var(--stg-gold);
+  overflow: hidden;
+}
+body.settings-page .stg-hero-copy {
+  min-width: 0;
+}
+body.settings-page .stg-hero .kicker {
+  margin-bottom: 0.5rem;
+  color: var(--stg-gold);
+  font-family: var(--font-mono);
+  font-size: 0.58rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+body.settings-page .stg-hero h1 {
+  max-width: 26ch;
+  margin: 0 0 0.75rem;
+  font-family: var(--font-display);
+  font-size: clamp(1.8rem, 3.4vw, 2.6rem);
+  font-weight: 400;
+  line-height: 1.08;
+  overflow-wrap: anywhere;
+}
+body.settings-page .stg-hero p {
+  max-width: 48rem;
+  margin: 0;
+  color: var(--stg-muted);
+  font-size: 0.76rem;
+  line-height: 1.7;
+}
+body.settings-page .stg-hero-actions {
+  display: grid;
+  gap: 0.65rem;
+  justify-items: end;
+}
+body.settings-page .stg-text-link {
+  color: var(--stg-gold);
+  font-size: 0.68rem;
+  letter-spacing: 0.06em;
+  text-decoration: none;
+  text-underline-offset: 3px;
+}
+body.settings-page .stg-text-link:hover {
+  color: var(--stg-gold-bright);
+  text-decoration: underline;
+}
+
+/* -------------------------- Content and rail --------------------------- */
+body.settings-page .stg-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(15rem, 19rem);
+  gap: 1.25rem;
+  align-items: start;
+}
+body.settings-page .stg-sections,
+body.settings-page .stg-rail {
+  display: grid;
+  gap: 1rem;
+  min-width: 0;
+}
+body.settings-page .stg-rail {
+  position: sticky;
+  top: 5.5rem;
+}
+
+/* ------------------------------- Cards --------------------------------- */
+body.settings-page .stg-card {
+  min-width: 0;
+  padding: 1.35rem 1.4rem;
+  background: rgba(18, 17, 14, 0.92);
+  border: 1px solid var(--stg-line);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.16);
+}
+body.settings-page .stg-card-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+body.settings-page .stg-card-head > div {
+  min-width: 0;
+}
+body.settings-page .stg-card-head .kicker,
+body.settings-page .stg-rail-card .kicker {
+  margin-bottom: 0.35rem;
+  color: var(--stg-gold);
+  font-family: var(--font-mono);
+  font-size: 0.55rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+body.settings-page .stg-card-head h2,
+body.settings-page .stg-rail-card h2 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.4rem;
+  font-weight: 400;
+  line-height: 1.15;
+  overflow-wrap: anywhere;
+}
+body.settings-page .stg-card > p,
+body.settings-page .stg-rail-card > p {
+  color: var(--stg-muted);
+  font-size: 0.74rem;
+  line-height: 1.65;
+}
+body.settings-page .stg-hint {
+  margin: 0.75rem 0 0;
+  color: var(--stg-muted);
+  font-size: 0.7rem;
+  line-height: 1.6;
+}
+body.settings-page .stg-copy {
+  margin: 0 0 0.85rem;
+  color: var(--stg-muted);
+  font-size: 0.76rem;
+  line-height: 1.65;
+}
+
+/* ------------------------------- Status -------------------------------- */
+body.settings-page .stg-status {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  padding: 0.25rem 0.6rem;
+  border: 1px solid var(--stg-line);
+  border-radius: var(--radius-sm);
+  background: rgba(244, 239, 230, 0.02);
+  color: var(--stg-muted);
+  font-family: var(--font-mono);
+  font-size: 0.56rem;
+  letter-spacing: 0.08em;
+  line-height: 1.4;
+  text-transform: uppercase;
+}
+body.settings-page .stg-status--good {
+  border-color: rgba(125, 206, 160, 0.32);
+  background: rgba(125, 206, 160, 0.06);
+  color: var(--stg-good);
+}
+
+/* -------------------------------- Forms -------------------------------- */
+body.settings-page .stg-form {
+  display: grid;
+  gap: 0.9rem;
+}
+body.settings-page .stg-field {
+  display: grid;
+  gap: 0.4rem;
+  min-width: 0;
+}
+body.settings-page .stg-field > label:not(.stg-checkbox) {
+  color: var(--stg-muted);
+  font-family: var(--font-mono);
+  font-size: 0.58rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+body.settings-page .stg-field input,
+body.settings-page .stg-field select {
+  width: 100%;
+  min-height: 42px;
+  padding: 0.65rem 0.75rem;
+  border: 1px solid var(--stg-line);
+  border-radius: var(--radius-sm);
+  background: var(--stg-bg);
+  color: var(--cream);
+  font-family: var(--font-body);
+  font-size: 0.78rem;
+  outline: none;
+  transition: border-color 0.2s var(--ease);
+}
+body.settings-page .stg-field input:hover,
+body.settings-page .stg-field select:hover {
+  border-color: var(--stg-line-strong);
+}
+body.settings-page .stg-field input:focus,
+body.settings-page .stg-field select:focus {
+  border-color: var(--stg-gold);
+}
+body.settings-page .stg-field input[readonly] {
+  color: var(--stg-muted);
+  cursor: default;
+  opacity: 0.75;
+}
+body.settings-page .stg-field select option {
+  background: var(--stg-bg);
+  color: var(--cream);
+}
+body.settings-page .stg-checkbox {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  color: var(--stg-muted-strong);
+  font-size: 0.76rem;
+  line-height: 1.5;
+  cursor: pointer;
+}
+body.settings-page input[type="checkbox"] {
+  appearance: none;
+  -webkit-appearance: none;
+  position: relative;
+  width: 1.05rem;
+  height: 1.05rem;
+  flex: 0 0 1.05rem;
+  margin: 0;
+  border: 1px solid var(--stg-line-strong);
+  border-radius: 2px;
+  background: var(--stg-bg);
+  cursor: pointer;
+  transition:
+    border-color 0.2s var(--ease),
+    background 0.2s var(--ease);
+}
+body.settings-page input[type="checkbox"]:checked {
+  border-color: var(--stg-gold);
+  background: var(--stg-gold);
+}
+body.settings-page input[type="checkbox"]:checked::after {
+  content: "✓";
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--stg-bg);
+  font-family: system-ui, sans-serif;
+  font-size: 0.78rem;
+  font-weight: 700;
+  line-height: 1;
+}
+body.settings-page .stg-strength {
+  min-height: 1rem;
+  color: var(--stg-muted);
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.04em;
+}
+
+/* ------------------------------- Alerts -------------------------------- */
+body.settings-page .alert {
+  display: none;
+  margin-top: 0.85rem;
+  padding: 0.7rem 0.85rem;
+  border: 1px solid var(--stg-line);
+  border-radius: var(--radius-sm);
+  font-size: 0.72rem;
+  line-height: 1.55;
+}
+body.settings-page .alert.show {
+  display: block;
+}
+body.settings-page .alert.show.ok {
+  border-color: rgba(125, 206, 160, 0.35);
+  background: rgba(125, 206, 160, 0.07);
+  color: #a9e4c2;
+}
+body.settings-page .alert.show.err {
+  border-color: rgba(229, 80, 80, 0.35);
+  background: rgba(229, 80, 80, 0.07);
+  color: #ff9a9a;
+}
+
+/* ------------------------------- Buttons ------------------------------- */
+body.settings-page .stg-card .cta {
+  min-height: 40px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.55rem 0.9rem;
+  border: 1px solid var(--stg-gold-line);
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--cream);
+  font-size: 0.64rem;
+  letter-spacing: 0.12em;
+  text-decoration: none;
+  text-transform: uppercase;
+  transition:
+    border-color 0.2s var(--ease),
+    background 0.2s var(--ease),
+    color 0.2s var(--ease);
+}
+body.settings-page .stg-card .cta:hover:not(:disabled) {
+  border-color: var(--stg-gold);
+  background: var(--stg-gold);
+  color: var(--stg-bg);
+}
+body.settings-page .stg-card .cta--danger {
+  border-color: rgba(229, 80, 80, 0.5);
+  color: var(--stg-danger);
+}
+body.settings-page .stg-card .cta--danger:hover:not(:disabled) {
+  border-color: var(--stg-danger);
+  background: rgba(229, 80, 80, 0.12);
+  color: #ff9a9a;
+}
+body.settings-page .stg-card .cta[disabled] {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* ------------------------------- Sessions ------------------------------ */
+body.settings-page .stg-session-list {
+  display: grid;
+  gap: 0;
+  min-width: 0;
+}
+body.settings-page .stg-session-list:empty::after {
+  content: "Loading sessions…";
+  color: var(--stg-muted);
+  font-size: 0.72rem;
+}
+body.settings-page .stg-session-list > div {
+  min-width: 0;
+  border-bottom: 1px solid var(--stg-line) !important;
+}
+body.settings-page .stg-session-list > div:last-child {
+  border-bottom: 0 !important;
+}
+body.settings-page .stg-session-list .settings-status {
+  margin-left: 0.4rem;
+  padding: 0.15rem 0.45rem;
+  border: 1px solid rgba(125, 206, 160, 0.32);
+  border-radius: var(--radius-sm);
+  background: rgba(125, 206, 160, 0.06);
+  color: var(--stg-good);
+  font-family: var(--font-mono);
+  font-size: 0.55rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+body.settings-page .stg-action-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  margin-top: 1rem;
+}
+
+/* ------------------------- Connected providers ------------------------- */
+body.settings-page .stg-provider-list {
+  display: grid;
+  gap: 0;
+}
+body.settings-page .stg-provider {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+  padding: 0.85rem 0;
+  border-bottom: 1px solid var(--stg-line);
+}
+body.settings-page .stg-provider:last-child {
+  border-bottom: 0;
+  padding-bottom: 0;
+}
+body.settings-page .stg-provider > span {
+  color: var(--cream);
+  font-size: 0.82rem;
+}
+body.settings-page .stg-provider-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+/* --------------------------- Inline link rows -------------------------- */
+body.settings-page .stg-inline-links {
+  display: grid;
+  gap: 0.55rem;
+}
+body.settings-page .stg-inline-links a,
+body.settings-page .stg-note-links a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  min-height: 40px;
+  padding: 0.55rem 0.7rem;
+  border: 1px solid var(--stg-line);
+  border-radius: var(--radius-sm);
+  background: rgba(244, 239, 230, 0.025);
+  color: var(--stg-gold);
+  font-size: 0.7rem;
+  text-decoration: none;
+  transition:
+    border-color 0.2s var(--ease),
+    background 0.2s var(--ease),
+    color 0.2s var(--ease);
+}
+body.settings-page .stg-inline-links a:hover,
+body.settings-page .stg-note-links a:hover {
+  border-color: var(--stg-gold-line);
+  background: rgba(214, 179, 106, 0.06);
+  color: var(--stg-gold-bright);
+}
+
+/* ----------------------------- Danger zone ----------------------------- */
+body.settings-page .stg-card--danger {
+  border-color: rgba(229, 80, 80, 0.4);
+  background:
+    linear-gradient(120deg, rgba(229, 80, 80, 0.055), transparent 60%),
+    var(--stg-panel);
+  box-shadow: none;
+}
+body.settings-page .stg-card--danger .kicker,
+body.settings-page .stg-card--danger h2 {
+  color: var(--stg-danger);
+}
+body.settings-page .stg-danger-list {
+  display: grid;
+  gap: 0;
+}
+body.settings-page .stg-danger-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+  padding: 0.85rem 0;
+  border-bottom: 1px solid rgba(229, 80, 80, 0.16);
+}
+body.settings-page .stg-danger-row:last-child {
+  border-bottom: 0;
+  padding-bottom: 0;
+}
+body.settings-page .stg-danger-row > div {
+  min-width: 0;
+}
+body.settings-page .stg-danger-row strong {
+  display: block;
+  margin-bottom: 0.2rem;
+  color: var(--cream);
+  font-size: 0.84rem;
+  font-weight: 500;
+}
+body.settings-page .stg-danger-row span {
+  display: block;
+  color: var(--stg-muted);
+  font-size: 0.7rem;
+  line-height: 1.5;
+}
+body.settings-page .stg-danger-row:nth-child(2) strong {
+  color: var(--stg-danger);
+}
+body.settings-page .stg-danger-note {
+  border-left: 2px solid rgba(229, 80, 80, 0.45);
+  padding-left: 0.85rem;
+}
+
+/* ------------------------------- Rail cards ---------------------------- */
+body.settings-page .stg-link-list {
+  display: grid;
+  gap: 0.5rem;
+  margin-top: 1rem;
+}
+body.settings-page .stg-link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  min-height: 48px;
+  padding: 0.65rem 0.75rem;
+  border: 1px solid var(--stg-line);
+  border-radius: var(--radius-sm);
+  background: rgba(244, 239, 230, 0.025);
+  color: var(--stg-muted-strong);
+  text-decoration: none;
+  transition:
+    border-color 0.2s var(--ease),
+    background 0.2s var(--ease),
+    color 0.2s var(--ease);
+}
+body.settings-page .stg-link > span {
+  min-width: 0;
+}
+body.settings-page .stg-link strong {
+  display: block;
+  font-size: 0.72rem;
+  font-weight: 500;
+  overflow-wrap: anywhere;
+}
+body.settings-page .stg-link small {
+  display: block;
+  margin-top: 0.2rem;
+  color: var(--stg-muted);
+  font-size: 0.62rem;
+  line-height: 1.4;
+}
+body.settings-page .stg-link::after {
+  content: "→";
+  flex: 0 0 auto;
+  color: var(--stg-gold);
+  font-family: var(--font-mono);
+}
+body.settings-page .stg-link:hover {
+  border-color: var(--stg-gold-line);
+  background: rgba(214, 179, 106, 0.06);
+  color: var(--cream);
+}
+body.settings-page .stg-note-card {
+  border-left: 3px solid var(--stg-gold);
+}
+body.settings-page .stg-note-links {
+  display: grid;
+  gap: 0.5rem;
+  margin-top: 1rem;
+}
+
+/* ------------------------------- Responsive ---------------------------- */
+@media (min-width: 1921px) {
+  body.settings-page .stg-main {
+    max-width: 1440px;
+    margin: 0 auto;
+  }
+}
+
+@media (max-width: 1180px) {
+  body.settings-page .stg-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  body.settings-page .stg-rail {
+    position: static;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 1080px) {
+  body.settings-page .stg-shell {
+    padding: 4.4rem 0.8rem 0.8rem;
+  }
+  body.settings-page .app-shell .dash.stg-dash {
+    grid-template-columns: minmax(0, 1fr);
+    min-height: auto;
+  }
+  body.settings-page .stg-side {
+    padding: 1rem;
+    border-right: 0;
+    border-bottom: 1px solid var(--stg-line);
+  }
+  body.settings-page .stg-side .mark {
+    margin-bottom: 0.85rem;
+    padding-bottom: 0.8rem;
+  }
+  body.settings-page .stg-side .dash-nav {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  body.settings-page .stg-side .dash-nav a {
+    justify-content: center;
+    text-align: center;
+  }
+  body.settings-page .stg-side-note {
+    display: none;
+  }
+  body.settings-page .stg-main {
+    padding: 1.25rem 1rem 2rem;
+  }
+  body.settings-page .stg-menu {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 auto;
+    min-height: 38px;
+    padding: 0.45rem 0.7rem;
+    border: 1px solid var(--stg-line-strong);
+    border-radius: var(--radius-sm);
+    background: transparent;
+    color: var(--stg-muted-strong);
+    font-family: var(--font-body);
+    font-size: 0.62rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    cursor: pointer;
+  }
+}
+
+@media (max-width: 800px) {
+  body.settings-page header.site {
+    padding: 0.9rem 1rem;
+  }
+  body.settings-page .stg-side .dash-nav a {
+    font-size: 0.62rem;
+    letter-spacing: 0.05em;
+  }
+  body.settings-page .stg-top {
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+  body.settings-page .stg-role {
+    margin-left: 0;
+  }
+  body.settings-page .stg-hero {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.15rem;
+    padding: 1.25rem 1.3rem;
+  }
+  body.settings-page .stg-hero-actions {
+    justify-items: start;
+  }
+  body.settings-page .stg-rail {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  body.settings-page .stg-card-head {
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+}
+
+@media (max-width: 560px) {
+  body.settings-page .stg-shell {
+    padding: 4.1rem 0.5rem 0.5rem;
+  }
+  body.settings-page .stg-side .dash-nav {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  body.settings-page .stg-main {
+    padding: 1rem 0.7rem 1.75rem;
+  }
+  body.settings-page .stg-top h3 {
+    font-size: 1.25rem;
+  }
+  body.settings-page .stg-top .subhead {
+    font-size: 0.66rem;
+  }
+  body.settings-page .stg-hero h1 {
+    font-size: 1.7rem;
+  }
+  body.settings-page .stg-card {
+    padding: 1.05rem 1rem;
+  }
+  body.settings-page .stg-card-head h2,
+  body.settings-page .stg-rail-card h2 {
+    font-size: 1.25rem;
+  }
+  body.settings-page .stg-provider {
+    align-items: flex-start;
+  }
+}
+
+@media (max-width: 374px) {
+  body.settings-page .stg-hero h1 {
+    font-size: 1.5rem;
+  }
+  body.settings-page .stg-role {
+    font-size: 0.5rem;
+  }
+}
+
+@media (hover: none) and (pointer: coarse) {
+  body.settings-page .stg-menu,
+  body.settings-page .stg-link,
+  body.settings-page .stg-inline-links a,
+  body.settings-page .stg-note-links a,
+  body.settings-page .stg-card .cta {
+    min-height: 44px;
+  }
+  body.settings-page input[type="checkbox"] {
+    width: 20px;
+    height: 20px;
+  }
+  body.settings-page input,
+  body.settings-page select {
+    font-size: 16px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body.settings-page .stg-skip,
+  body.settings-page .stg-side .dash-nav a,
+  body.settings-page .stg-link,
+  body.settings-page .stg-inline-links a,
+  body.settings-page .stg-note-links a,
+  body.settings-page .stg-card .cta,
+  body.settings-page input[type="checkbox"] {
+    transition: none;
+  }
+}
+
+@media print {
+  body.settings-page header.site,
+  body.settings-page .stg-side,
+  body.settings-page .stg-menu,
+  body.settings-page .stg-rail {
+    display: none !important;
+  }
+  body.settings-page .stg-shell {
+    padding: 0;
+  }
+  body.settings-page .stg-dash {
+    border: 0;
+    box-shadow: none;
+  }
+}
