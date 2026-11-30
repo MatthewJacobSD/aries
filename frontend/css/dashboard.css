@@ -1115,6 +1115,231 @@ body.app[data-desk="demo"] .empty-state {
   }
 }
 
+/**------------------------[Campaigns]--------------------**/
+
+.campaigns-pane [hidden] {
+  display: none !important;
+}
+
+.campaigns-intro {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1.25rem;
+  padding-bottom: var(--space-md);
+  border-bottom: 1px solid var(--line);
+}
+
+.campaigns-intro > div:first-child {
+  min-width: 0;
+}
+
+.campaigns-intro h2 {
+  margin: 0.15rem 0 0.5rem;
+  font-family: "Cormorant Garamond", serif;
+  font-size: clamp(1.5rem, 2.6vw, 2.2rem);
+  font-weight: 500;
+  line-height: 1.1;
+  overflow-wrap: anywhere;
+}
+
+.campaigns-intro .subhead {
+  margin-bottom: 0;
+}
+
+.campaigns-updated {
+  flex-shrink: 0;
+  color: var(--muted);
+  font-size: 0.66rem;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+}
+
+.campaigns-empty {
+  margin-top: 1rem;
+}
+
+.campaigns-empty-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.campaigns-empty-actions .cta {
+  margin-top: 0;
+}
+
+.campaigns-filled {
+  display: grid;
+  gap: 1.4rem;
+  min-width: 0;
+  margin-top: 1.15rem;
+}
+
+.campaigns-section,
+.campaigns-card {
+  min-width: 0;
+}
+
+.campaigns-section-head,
+.campaigns-card-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 0.75rem;
+}
+
+.campaigns-section-head > div,
+.campaigns-card-head > div {
+  min-width: 0;
+}
+
+.campaigns-section-head .kicker,
+.campaigns-card-head .kicker {
+  margin-bottom: 0.15rem;
+}
+
+.campaigns-section-head h3,
+.campaigns-card-head h3 {
+  margin: 0;
+  font-family: "Cormorant Garamond", serif;
+  font-size: 1.2rem;
+  font-weight: 500;
+}
+
+.campaigns-scope,
+.campaigns-count {
+  flex-shrink: 0;
+  color: var(--muted);
+  font-size: 0.66rem;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+}
+
+.campaigns-metrics {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin-bottom: 0;
+}
+
+.campaigns-metrics .metric > strong {
+  font-size: clamp(1.3rem, 2vw, 1.85rem);
+}
+
+.campaigns-note {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  padding: 0.9rem 1rem;
+  border: 1px solid var(--line);
+  border-left: 2px solid var(--gold-line);
+  background: var(--panel-soft);
+}
+
+.campaigns-note-icon {
+  display: inline-flex;
+  flex: 0 0 1.5rem;
+  align-items: center;
+  justify-content: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  border: 1px solid var(--gold-line);
+  border-radius: 50%;
+  color: var(--gold);
+  font-family: "Cormorant Garamond", serif;
+  font-size: 0.95rem;
+  line-height: 1;
+}
+
+.campaigns-note h3 {
+  margin: 0 0 0.25rem;
+  font-family: "Cormorant Garamond", serif;
+  font-size: 1rem;
+  font-weight: 500;
+}
+
+.campaigns-note p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.8rem;
+  line-height: 1.55;
+}
+
+.campaigns-card {
+  display: grid;
+  gap: 0.75rem;
+  padding: 1rem;
+  border: 1px solid var(--line);
+  background: var(--panel);
+}
+
+.campaigns-toolbar {
+  margin-bottom: 0;
+}
+
+.campaigns-card .no-results,
+.campaigns-card .list-pager {
+  margin-top: 0;
+}
+
+.campaigns-ledger th,
+.campaigns-ledger td {
+  vertical-align: top;
+}
+
+.campaigns-ledger td a {
+  color: var(--cream);
+  text-decoration: none;
+}
+
+.campaigns-ledger td a:hover,
+.campaigns-ledger td a:focus-visible {
+  color: var(--gold);
+}
+
+.campaigns-row-note {
+  display: block;
+  margin-top: 0.15rem;
+  color: var(--muted);
+  font-size: 0.68rem;
+  overflow-wrap: anywhere;
+}
+
+.campaigns-money,
+.campaigns-window {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.76rem;
+  white-space: nowrap;
+}
+
+.campaigns-ledger .badge {
+  white-space: nowrap;
+}
+
+@media (max-width: 800px) {
+  .campaigns-intro {
+    flex-direction: column;
+  }
+}
+
+@media (max-width: 560px) {
+  .campaigns-metrics {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .campaigns-section-head,
+  .campaigns-card-head {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 0.4rem;
+  }
+}
+
+@media (max-width: 400px) {
+  .campaigns-metrics {
+    grid-template-columns: 1fr;
+  }
+}
+
 /**------------------------[Dashboard chat]--------------------**/
 
 .app-shell .dash-chat {

@@ -672,15 +672,118 @@
       },
     });
 
+    const loadCampaignsSnapshot = async (data, items, state) => {
+      const metrics = document.getElementById("campaigns-metrics");
+      if (!metrics) {return;}
+
+      const total = Number(data?.total ?? items.length) || 0;
+      const statusFiltered = Boolean(state.filters.status);
+      const hasFilters = statusFiltered || Object.keys(state.preset).length > 0 ||
+        Object.entries(state.filters).some(([key, value]) => key !== "status" && Boolean(value));
+
+      const countQuery = () => {
+        const params = new URLSearchParams();
+        params.set("page", "1");
+        params.set("limit", "1");
+        Object.entries({ ...state.preset, ...state.filters }).forEach(([key, value]) => {
+          if (value && key !== "status") {params.set(key, value);}
+        });
+        return params.toString();
+      };
+
+      let activeTotal = null;
+      let reviewTotal = null;
+      let completedTotal = null;
+      try {
+        const [activeData, reviewData, completedData] = await Promise.all([
+          api(`/api/campaigns?${countQuery()}&status=active`),
+          api(`/api/campaigns?${countQuery()}&status=review`),
+          api(`/api/campaigns?${countQuery()}&status=completed`),
+        ]);
+        if (activeData && typeof activeData.total === "number") {activeTotal = activeData.total;}
+        if (reviewData && typeof reviewData.total === "number") {reviewTotal = reviewData.total;}
+        if (completedData && typeof completedData.total === "number") {completedTotal = completedData.total;}
+      } catch (_) {
+        // Fall back to the loaded page below if count lookups are unavailable.
+      }
+
+      const fromPage = activeTotal === null || reviewTotal === null || completedTotal === null;
+      const fromItems = (statuses) => items.filter((item) => statuses.includes(item.status)).length;
+      const inFlightCount = fromPage ? fromItems(["active", "review"]) : activeTotal + reviewTotal;
+      const completedCount = fromPage ? fromItems(["completed"]) : completedTotal;
+      const countNote = (value) => {
+        if (fromPage) {return "Current page";}
+        if (statusFiltered) {return "Across all campaigns";}
+        return total ? `${Math.round((value / total) * 100)}% of total` : "No campaigns";
+      };
+
+      const updated = document.getElementById("campaigns-updated");
+      if (updated) {
+        updated.textContent = `Updated ${new Date().toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit" })}`;
+      }
+      metrics.innerHTML = `
+        <div class="metric">
+          <span>${hasFilters ? "Matching campaigns" : "Total campaigns"}</span>
+          <strong>${formatNum(total)}</strong>
+          <small>${hasFilters ? "Current filters" : "Current scope"}</small>
+        </div>
+        <div class="metric">
+          <span>In flight</span>
+          <strong>${formatNum(inFlightCount)}</strong>
+          <small>${countNote(inFlightCount)}</small>
+        </div>
+        <div class="metric">
+          <span>Completed</span>
+          <strong>${formatNum(completedCount)}</strong>
+          <small>${countNote(completedCount)}</small>
+        </div>`;
+
+      const scope = document.getElementById("campaigns-scope");
+      if (scope) {scope.textContent = hasFilters ? "Filtered view" : "Current scope";}
+      const count = document.getElementById("campaigns-count");
+      if (count) {
+        count.textContent = total
+          ? `${formatNum(items.length)} shown${total > items.length ? ` of ${formatNum(total)}` : ""}`
+          : "0 shown";
+      }
+      const note = document.getElementById("campaigns-note-text");
+      if (note) {
+        note.textContent = fromPage
+          ? "Counts come from the campaign records currently loaded. Full status totals were unavailable, so in-flight and completed numbers reflect this page only. In flight combines active and review; budget is the amount stored on each campaign."
+          : `Counts come from the campaign records visible to your role${hasFilters ? " and reflect the current filters" : ""}. In flight combines active and review. ${statusFiltered ? "Status totals ignore the status filter so they stay comparable; other statuses remain in the total." : "Other statuses remain in the total."} Budget is the amount stored on each campaign.`;
+      }
+    };
+
     const campaignsList = createListController({
       name: "campaigns",
       endpoint: "/api/campaigns",
       listId: "campaigns-list",
+      onLoad: (data, items, state) => {
+        loadCampaignsSnapshot(data, items, state).catch(() => {});
+      },
       render: (items) => {
         const list = document.getElementById("campaigns-list");
         if (!list) {return;}
         list.innerHTML = items
-          .map((c) => `<div class="queue-item"><b><a href="campaign-detail.html?id=${c.id}">${escapeHtml(c.name)}</a></b><span>${escapeHtml(c.status)}</span></div>`)
+          .map((c) => {
+            const brief = c.brief ? String(c.brief) : "";
+            const briefNote = brief.length > 80 ? `${brief.slice(0, 80)}…` : brief;
+            const clientNote = c.client_id ? `Client ${shortId(c.client_id)}` : "Client not set";
+            const secondary = [clientNote, briefNote].filter(Boolean).join(" · ");
+            const budget = Number(c.budget) > 0 ? moneyWithCurrency(c.budget, "usd") : "—";
+            const start = displayDate(c.start_date);
+            const end = displayDate(c.end_date);
+            const window = start === "—" && end === "—" ? "—" : `${start} – ${end}`;
+            return `<tr>
+            <td>
+              <a href="campaign-detail.html?id=${encodeURIComponent(c.id || "")}">${escapeHtml(c.name)}</a>
+              <span class="campaigns-row-note">${escapeHtml(secondary)}</span>
+            </td>
+            <td>${statusBadge(c.status)}</td>
+            <td><span class="campaigns-money">${budget}</span></td>
+            <td><span class="campaigns-window">${window}</span></td>
+          </tr>`;
+          })
           .join("");
       },
     });

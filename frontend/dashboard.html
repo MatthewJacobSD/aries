@@ -346,9 +346,17 @@
             </div>
           </div>
 
-          <div class="pane" id="pane-campaigns">
-            <p class="subhead">Campaigns and their current status.</p>
-            <div class="empty-state" id="campaigns-empty">
+          <div class="pane campaigns-pane" id="pane-campaigns">
+            <div class="campaigns-intro">
+              <div>
+                <p class="kicker">Work</p>
+                <h2 id="campaigns-heading">Campaign pipeline</h2>
+                <p class="subhead">Campaigns, budgets, and delivery windows from the workspace campaign records.</p>
+              </div>
+              <span class="campaigns-updated" id="campaigns-updated"></span>
+            </div>
+
+            <div class="empty-state campaigns-empty" id="campaigns-empty">
               <div class="empty-state-icon">
                 <svg viewBox="0 0 24 24">
                   <polygon
@@ -356,18 +364,62 @@
                   />
                 </svg>
               </div>
-              <h3>No campaigns</h3>
-              <p>Name the first piece of work.</p>
-            </div>
-            <div class="filled" id="campaigns-filled" style="display: none">
-              <div class="list-toolbar" data-list="campaigns">
-                <label><span>Search</span><input type="search" data-control="search" placeholder="Name or brief" aria-label="Search campaigns" /></label>
-                <label><span>Status</span><select data-control="status" aria-label="Filter campaigns by status"><option value="">All statuses</option><option value="draft">Draft</option><option value="active">Active</option><option value="completed">Completed</option><option value="cancelled">Cancelled</option></select></label>
-                <label><span>Sort</span><select data-control="sort" aria-label="Sort campaigns"><option value="-created_at">Newest</option><option value="created_at">Oldest</option><option value="name">Name A–Z</option><option value="-name">Name Z–A</option></select></label>
+              <h3>No campaigns yet</h3>
+              <p>Campaigns will appear here once they are created in this workspace.</p>
+              <div class="campaigns-empty-actions">
+                <a class="cta" href="#overview" data-overview-link="overview">Back to overview</a>
               </div>
-              <div class="no-results" id="campaigns-no-results" hidden>No results found. Try a different search or filter.</div>
-              <div class="queue" id="campaigns-list"></div>
-              <div class="list-pager" data-pager="campaigns" hidden><span data-role="summary" aria-live="polite"></span><div class="pager-actions"><button type="button" data-role="prev">Previous</button><button type="button" data-role="next">Next</button></div></div>
+            </div>
+
+            <div class="campaigns-filled" id="campaigns-filled" style="display: none">
+              <section class="campaigns-section" aria-labelledby="campaigns-snapshot-title">
+                <div class="campaigns-section-head">
+                  <div>
+                    <p class="kicker">At a glance</p>
+                    <h3 id="campaigns-snapshot-title">Campaign snapshot</h3>
+                  </div>
+                  <span class="campaigns-scope" id="campaigns-scope"></span>
+                </div>
+                <div class="metrics campaigns-metrics" id="campaigns-metrics"></div>
+              </section>
+
+              <section class="campaigns-note" aria-labelledby="campaigns-note-title">
+                <span class="campaigns-note-icon" aria-hidden="true">i</span>
+                <div>
+                  <h3 id="campaigns-note-title">How this pipeline is built</h3>
+                  <p id="campaigns-note-text"></p>
+                </div>
+              </section>
+
+              <section class="campaigns-card" aria-labelledby="campaigns-list-title">
+                <div class="campaigns-card-head">
+                  <div>
+                    <p class="kicker">Register</p>
+                    <h3 id="campaigns-list-title">All campaigns</h3>
+                  </div>
+                  <span class="campaigns-count" id="campaigns-count"></span>
+                </div>
+                <div class="list-toolbar campaigns-toolbar" data-list="campaigns">
+                  <label><span>Search</span><input type="search" data-control="search" placeholder="Name or brief" aria-label="Search campaigns" /></label>
+                  <label><span>Status</span><select data-control="status" aria-label="Filter campaigns by status"><option value="">All statuses</option><option value="draft">Draft</option><option value="active">Active</option><option value="review">Review</option><option value="completed">Completed</option><option value="cancelled">Cancelled</option></select></label>
+                  <label><span>Sort</span><select data-control="sort" aria-label="Sort campaigns"><option value="-created_at">Newest</option><option value="created_at">Oldest</option><option value="name">Name A–Z</option><option value="-name">Name Z–A</option><option value="-budget">Budget high–low</option><option value="budget">Budget low–high</option><option value="start_date">Start date</option><option value="end_date">End date</option></select></label>
+                </div>
+                <div class="no-results" id="campaigns-no-results" hidden>No results found. Try a different search or filter.</div>
+                <div class="table-wrap" tabindex="0" role="region" aria-label="Campaigns">
+                  <table class="ledger campaigns-ledger">
+                    <thead>
+                      <tr>
+                        <th>Campaign</th>
+                        <th>Status</th>
+                        <th>Budget</th>
+                        <th>Window</th>
+                      </tr>
+                    </thead>
+                    <tbody id="campaigns-list"></tbody>
+                  </table>
+                </div>
+                <div class="list-pager" data-pager="campaigns" hidden><span data-role="summary" aria-live="polite"></span><div class="pager-actions"><button type="button" data-role="prev">Previous</button><button type="button" data-role="next">Next</button></div></div>
+              </section>
             </div>
           </div>
 
