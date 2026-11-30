@@ -474,6 +474,83 @@
   }
 }
 
+/* ------------------------[Profile spacing]------------------------ */
+.settings-shell .profile-main {
+  padding: 2rem 2.5rem 4rem;
+}
+
+.profile-main .dash-top {
+  margin-bottom: 1rem;
+}
+
+.profile-main .dash-top .subhead {
+  margin-bottom: 0;
+  font-size: var(--fs-body);
+  line-height: 1.6;
+}
+
+.profile-main > .settings-section {
+  padding: 2.25rem 0;
+}
+
+.profile-main > .settings-section:first-of-type {
+  padding-top: 0.5rem;
+}
+
+.profile-main .settings-section-head {
+  margin-bottom: 1.25rem;
+}
+
+.profile-main .settings-section-head h2 {
+  font-size: 1.55rem;
+  line-height: 1.2;
+}
+
+.profile-main > .settings-section > p,
+.profile-main .settings-footnote {
+  font-size: var(--fs-body);
+  line-height: 1.7;
+}
+
+.profile-main .assistant-grid {
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 1.5rem;
+  margin-top: 1.5rem;
+}
+
+.profile-main .assistant-card {
+  gap: 1rem;
+  padding: 1.5rem;
+}
+
+.profile-main .assistant-card p {
+  font-size: var(--fs-body);
+  line-height: 1.65;
+}
+
+.profile-main .settings-security {
+  padding: 1.5rem;
+}
+
+@media (max-width: 800px) {
+  .settings-shell .profile-main {
+    padding: 1.5rem 1.25rem 3rem;
+  }
+  .profile-main .assistant-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.25rem;
+  }
+  .profile-main .assistant-card {
+    padding: 1.25rem;
+  }
+}
+
+@media (max-width: 560px) {
+  .settings-shell .profile-main {
+    padding: 1.25rem 1rem 2.5rem;
+  }
+}
+
 /* ------------------------[Responsive: Print]------------------------ */
 @media print {
   header.site, footer.site, .chat-fab, .live-panel {
