@@ -684,6 +684,214 @@ body.app[data-desk="demo"] .empty-state {
   }
 }
 
+/**------------------------[Revenue]--------------------**/
+
+.revenue-pane [hidden] {
+  display: none !important;
+}
+
+.revenue-intro {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1.25rem;
+  padding-bottom: var(--space-md);
+  border-bottom: 1px solid var(--line);
+}
+
+.revenue-intro > div:first-child {
+  min-width: 0;
+}
+
+.revenue-intro h2 {
+  margin: 0.15rem 0 0.5rem;
+  font-family: "Cormorant Garamond", serif;
+  font-size: clamp(1.5rem, 2.6vw, 2.2rem);
+  font-weight: 500;
+  line-height: 1.1;
+  overflow-wrap: anywhere;
+}
+
+.revenue-intro .subhead {
+  margin-bottom: 0;
+}
+
+.revenue-updated {
+  flex-shrink: 0;
+  color: var(--muted);
+  font-size: 0.66rem;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+}
+
+.revenue-empty {
+  margin-top: 1rem;
+}
+
+.revenue-empty-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.revenue-empty-actions .cta {
+  margin-top: 0;
+}
+
+.revenue-filled {
+  display: grid;
+  gap: 1.4rem;
+  min-width: 0;
+  margin-top: 1.15rem;
+}
+
+.revenue-section,
+.revenue-card {
+  min-width: 0;
+}
+
+.revenue-section-head {
+  margin-bottom: 0.75rem;
+}
+
+.revenue-section-head .kicker,
+.revenue-card-head .kicker {
+  margin-bottom: 0.15rem;
+}
+
+.revenue-section-head h3,
+.revenue-card-head h3 {
+  margin: 0;
+  font-family: "Cormorant Garamond", serif;
+  font-size: 1.2rem;
+  font-weight: 500;
+}
+
+.revenue-metrics {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin-bottom: 0;
+}
+
+.revenue-metrics .metric > strong {
+  font-size: clamp(1.3rem, 2vw, 1.85rem);
+}
+
+.revenue-note {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  padding: 0.9rem 1rem;
+  border: 1px solid var(--line);
+  border-left: 2px solid var(--gold-line);
+  background: var(--panel-soft);
+}
+
+.revenue-note-icon {
+  display: inline-flex;
+  flex: 0 0 1.5rem;
+  align-items: center;
+  justify-content: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  border: 1px solid var(--gold-line);
+  border-radius: 50%;
+  color: var(--gold);
+  font-family: "Cormorant Garamond", serif;
+  font-size: 0.95rem;
+  line-height: 1;
+}
+
+.revenue-note h3 {
+  margin: 0 0 0.25rem;
+  font-family: "Cormorant Garamond", serif;
+  font-size: 1rem;
+  font-weight: 500;
+}
+
+.revenue-note p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.8rem;
+  line-height: 1.55;
+}
+
+.revenue-columns {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.revenue-card {
+  padding: 1rem;
+  border: 1px solid var(--line);
+  background: var(--panel);
+}
+
+.revenue-card-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 0.75rem;
+}
+
+.revenue-card-head > div {
+  min-width: 0;
+}
+
+.revenue-count {
+  flex-shrink: 0;
+  color: var(--muted);
+  font-size: 0.66rem;
+  white-space: nowrap;
+}
+
+.revenue-ledger th,
+.revenue-ledger td {
+  vertical-align: top;
+}
+
+.revenue-row-note {
+  display: block;
+  margin-top: 0.15rem;
+  color: var(--muted);
+  font-size: 0.68rem;
+  overflow-wrap: anywhere;
+}
+
+.revenue-ledger .badge {
+  white-space: nowrap;
+}
+
+@media (max-width: 1080px) {
+  .revenue-columns {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 800px) {
+  .revenue-intro {
+    flex-direction: column;
+  }
+}
+
+@media (max-width: 560px) {
+  .revenue-metrics {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .revenue-card-head {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 0.4rem;
+  }
+}
+
+@media (max-width: 400px) {
+  .revenue-metrics {
+    grid-template-columns: 1fr;
+  }
+}
+
 /**------------------------[Dashboard chat]--------------------**/
 
 .app-shell .dash-chat {

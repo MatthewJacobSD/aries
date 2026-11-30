@@ -245,7 +245,7 @@
       const required = link.getAttribute("data-min-role");
       if (required && !hasMinRole(required)) {link.hidden = true;}
     });
-    document.getElementById("pane-overview")?.addEventListener("click", (event) => {
+    document.addEventListener("click", (event) => {
       const link = event.target.closest("[data-overview-link]");
       if (!link || link.hidden) {return;}
       event.preventDefault();
@@ -263,6 +263,16 @@
       const date = new Date(raw.length === 10 ? `${raw}T00:00:00` : raw);
       if (Number.isNaN(date.getTime())) {return escapeHtml(raw);}
       return date.toLocaleDateString("en-US", { month: "short", day: "numeric" });
+    };
+
+    const moneyWithCurrency = (value, currency) => {
+      const code = (currency || "usd").toUpperCase();
+      return code === "USD" ? `$${formatNum(value || 0)}` : `${code} ${formatNum(value || 0)}`;
+    };
+
+    const shortId = (value) => {
+      const id = String(value || "");
+      return id.length > 8 ? `${id.slice(0, 8)}…` : id || "—";
     };
 
     const loadOverview = async () => {
@@ -425,21 +435,128 @@
     };
 
     const loadRevenue = async () => {
-      const data = await api("/api/payments/revenue?period=monthly");
-      if (!data || (data.gross === 0 && data.outstanding === 0)) {return showEmpty("revenue");}
+      const [data, invoicesData, payoutsData] = await Promise.all([
+        api("/api/payments/revenue?period=monthly"),
+        api("/api/payments/invoices?page=1&limit=5&sort=-created_at"),
+        api("/api/payments/payouts?page=1&limit=5&sort=-created_at"),
+      ]);
+      const invoices = listFrom(invoicesData);
+      const payouts = listFrom(payoutsData);
+      const hasData = Boolean(
+        (data && (data.gross > 0 || data.outstanding > 0 || data.invoice_count > 0 || data.payout_count > 0)) ||
+          invoices.length ||
+          payouts.length,
+      );
+      if (!hasData) {return showEmpty("revenue");}
       showFilled("revenue");
-      const el = document.getElementById("revenue-metrics");
-      if (el) {
-        el.innerHTML = `
-          <div class="metric"><span>Gross (from invoices)</span><strong>$${formatNum(data.gross)}</strong></div>
-          <div class="metric"><span>Fees</span><strong class="${data.fees !== null ? "" : "is-text"}">${data.fees !== null ? "$" + formatNum(data.fees) : "Not calculated"}</strong></div>
-          <div class="metric"><span>Net</span><strong class="${data.net !== null ? "" : "is-text"}">${data.net !== null ? "$" + formatNum(data.net) : "Not calculated"}</strong></div>
-          <div class="metric"><span>Outstanding (unpaid payouts)</span><strong>$${formatNum(data.outstanding)}</strong></div>
-          <div class="metric"><span>Invoices</span><strong>${data.invoice_count || 0}</strong></div>
-          <div class="metric"><span>Payouts</span><strong>${data.payout_count || 0}</strong></div>
-          ${data.source ? `<div class="metric"><span>Source</span><strong class="is-text">${escapeHtml(data.source)}</strong></div>` : ""}
-          ${data.as_of ? `<div class="metric"><span>As of</span><strong class="is-text">${new Date(data.as_of).toLocaleString()}</strong></div>` : ""}`;
+
+      const timestamp = (value) => {
+        const date = new Date(value);
+        return Number.isNaN(date.getTime()) ? escapeHtml(String(value)) : date.toLocaleString();
+      };
+      const updated = document.getElementById("revenue-updated");
+      if (updated) {
+        updated.textContent = data?.as_of
+          ? `As of ${timestamp(data.as_of)}`
+          : `Updated ${new Date().toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit" })}`;
       }
+
+      const feesCalculated = Boolean(data?.calculated?.fees) && data.fees !== null && data.fees !== undefined;
+      const netCalculated = Boolean(data?.calculated?.net) && data.net !== null && data.net !== undefined;
+      const feesValue = feesCalculated ? moneyWithCurrency(data.fees, "usd") : "Not calculated";
+      const netValue = netCalculated ? moneyWithCurrency(data.net, "usd") : "Not calculated";
+      const invoiceTotal = Number(data?.invoice_count || invoicesData?.total || invoices.length) || 0;
+      const payoutTotal = Number(data?.payout_count || payoutsData?.total || payouts.length) || 0;
+
+      const metrics = document.getElementById("revenue-metrics");
+      if (metrics) {
+        metrics.innerHTML = `
+          <div class="metric">
+            <span>Gross invoiced</span>
+            <strong>$${formatNum(data?.gross)}</strong>
+            <small>${formatNum(invoiceTotal)} invoices</small>
+          </div>
+          <div class="metric">
+            <span>Fees</span>
+            <strong class="${feesCalculated ? "" : "is-text"}">${feesValue}</strong>
+            <small>${feesCalculated ? "Included in net" : "No fee model yet"}</small>
+          </div>
+          <div class="metric">
+            <span>Net</span>
+            <strong class="${netCalculated ? "" : "is-text"}">${netValue}</strong>
+            <small>${netCalculated ? "After fees" : "Unavailable until fees are configured"}</small>
+          </div>
+          <div class="metric">
+            <span>Outstanding payouts</span>
+            <strong>$${formatNum(data?.outstanding)}</strong>
+            <small>${formatNum(payoutTotal)} payouts on record</small>
+          </div>
+          <div class="metric">
+            <span>Invoices</span>
+            <strong>${formatNum(invoiceTotal)}</strong>
+            <small>All-time records</small>
+          </div>
+          <div class="metric">
+            <span>Payouts</span>
+            <strong>${formatNum(payoutTotal)}</strong>
+            <small>All-time records</small>
+          </div>`;
+      }
+
+      const note = document.getElementById("revenue-note-text");
+      if (note) {
+        note.textContent =
+          feesCalculated && netCalculated
+            ? "Fees and net come from your connected billing data. Gross is the sum of recorded invoices; outstanding is the sum of payouts that have not cleared or been paid."
+            : "Fees and net are not calculated yet because no fee model is configured. Gross is the sum of recorded invoices; outstanding is the sum of payouts that have not cleared or been paid.";
+      }
+
+      const invoiceBody = document.getElementById("revenue-invoices");
+      if (invoiceBody) {
+        invoiceBody.innerHTML = invoices.length
+          ? invoices
+              .map(
+                (invoice) => `<tr>
+            <td>
+              <span class="mono">${escapeHtml(shortId(invoice.id))}</span>
+              <span class="revenue-row-note">Client ${escapeHtml(shortId(invoice.client_id))}</span>
+            </td>
+            <td>${moneyWithCurrency(invoice.amount, invoice.currency)}</td>
+            <td>${statusBadge(invoice.status)}</td>
+            <td>${displayDate(invoice.due_date || invoice.created_at)}</td>
+          </tr>`,
+              )
+              .join("")
+          : `<tr><td colspan="4">No invoices recorded</td></tr>`;
+      }
+      const payoutBody = document.getElementById("revenue-payouts");
+      if (payoutBody) {
+        payoutBody.innerHTML = payouts.length
+          ? payouts
+              .map((payout) => {
+                const noteText = payout.description
+                  ? escapeHtml(String(payout.description).slice(0, 48))
+                  : `Creator ${escapeHtml(shortId(payout.creator_id))}`;
+                return `<tr>
+            <td>
+              <span class="mono">${escapeHtml(shortId(payout.id))}</span>
+              <span class="revenue-row-note">${noteText}</span>
+            </td>
+            <td>${moneyWithCurrency(payout.amount, payout.currency)}</td>
+            <td>${statusBadge(payout.status)}</td>
+            <td>${displayDate(payout.created_at)}</td>
+          </tr>`;
+              })
+              .join("")
+          : `<tr><td colspan="4">No payouts recorded</td></tr>`;
+      }
+
+      const setCount = (id, shown, total) => {
+        const el = document.getElementById(id);
+        if (el) {el.textContent = total > shown ? `Latest ${shown} of ${formatNum(total)}` : `${formatNum(total)} total`;}
+      };
+      setCount("revenue-invoice-count", invoices.length, invoiceTotal);
+      setCount("revenue-payout-count", payouts.length, payoutTotal);
     };
 
     const creatorsList = createListController({

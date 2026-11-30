@@ -177,20 +177,96 @@
             </div>
           </div>
 
-          <div class="pane" id="pane-revenue">
-            <p class="subhead">Gross, fees, and outstanding amounts.</p>
-            <div class="empty-state" id="revenue-empty">
+          <div class="pane revenue-pane" id="pane-revenue">
+            <div class="revenue-intro">
+              <div>
+                <p class="kicker">Payments</p>
+                <h2 id="revenue-heading">Revenue overview</h2>
+                <p class="subhead">Invoice totals and unpaid payouts from your workspace records.</p>
+              </div>
+              <span class="revenue-updated" id="revenue-updated"></span>
+            </div>
+
+            <div class="empty-state revenue-empty" id="revenue-empty">
               <div class="empty-state-icon">
                 <svg viewBox="0 0 24 24">
                   <line x1="12" y1="1" x2="12" y2="23" />
                   <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6" />
                 </svg>
               </div>
-              <h3>No revenue yet</h3>
-              <p>When revenue posts, it will show here.</p>
+              <h3>No revenue records yet</h3>
+              <p>Invoices and payouts will appear here once they are recorded in this workspace.</p>
+              <div class="revenue-empty-actions">
+                <a class="cta" href="#overview" data-overview-link="overview">Back to overview</a>
+              </div>
             </div>
-            <div class="filled" id="revenue-filled" style="display: none">
-              <div class="metrics" id="revenue-metrics"></div>
+
+            <div class="revenue-filled" id="revenue-filled" style="display: none">
+              <section class="revenue-section" aria-labelledby="revenue-snapshot-title">
+                <div class="revenue-section-head">
+                  <div>
+                    <p class="kicker">All records</p>
+                    <h3 id="revenue-snapshot-title">Revenue snapshot</h3>
+                  </div>
+                </div>
+                <div class="metrics revenue-metrics" id="revenue-metrics"></div>
+              </section>
+
+              <section class="revenue-note" aria-labelledby="revenue-note-title">
+                <span class="revenue-note-icon" aria-hidden="true">i</span>
+                <div>
+                  <h3 id="revenue-note-title">How these numbers are calculated</h3>
+                  <p id="revenue-note-text"></p>
+                </div>
+              </section>
+
+              <div class="revenue-columns">
+                <section class="revenue-card" aria-labelledby="revenue-invoices-title">
+                  <div class="revenue-card-head">
+                    <div>
+                      <p class="kicker">Billing</p>
+                      <h3 id="revenue-invoices-title">Invoices</h3>
+                    </div>
+                    <span class="revenue-count" id="revenue-invoice-count"></span>
+                  </div>
+                  <div class="table-wrap" tabindex="0" role="region" aria-label="Recent invoices">
+                    <table class="ledger revenue-ledger">
+                      <thead>
+                        <tr>
+                          <th>Reference</th>
+                          <th>Amount</th>
+                          <th>Status</th>
+                          <th>When</th>
+                        </tr>
+                      </thead>
+                      <tbody id="revenue-invoices"></tbody>
+                    </table>
+                  </div>
+                </section>
+
+                <section class="revenue-card" aria-labelledby="revenue-payouts-title">
+                  <div class="revenue-card-head">
+                    <div>
+                      <p class="kicker">Creator payments</p>
+                      <h3 id="revenue-payouts-title">Payouts</h3>
+                    </div>
+                    <span class="revenue-count" id="revenue-payout-count"></span>
+                  </div>
+                  <div class="table-wrap" tabindex="0" role="region" aria-label="Recent payouts">
+                    <table class="ledger revenue-ledger">
+                      <thead>
+                        <tr>
+                          <th>Reference</th>
+                          <th>Amount</th>
+                          <th>Status</th>
+                          <th>When</th>
+                        </tr>
+                      </thead>
+                      <tbody id="revenue-payouts"></tbody>
+                    </table>
+                  </div>
+                </section>
+              </div>
             </div>
           </div>
 
