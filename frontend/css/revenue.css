@@ -1,0 +1,881 @@
+/* Aries revenue page.
+   Scoped to body.revenue-page so the shared marketing stylesheet remains intact. */
+
+body.revenue-page {
+  --rv-bg: #0b0a08;
+  --rv-bg-raised: #100f0c;
+  --rv-panel: #15130f;
+  --rv-line: rgba(244, 239, 230, 0.12);
+  --rv-line-strong: rgba(244, 239, 230, 0.22);
+  --rv-gold: #d6b36a;
+  --rv-gold-bright: #f0c078;
+  --rv-gold-line: rgba(214, 179, 106, 0.32);
+  --rv-muted: rgba(244, 239, 230, 0.66);
+  --rv-muted-strong: rgba(244, 239, 230, 0.82);
+  --rv-max: 1240px;
+  --rv-good: #7dcea0;
+  --rv-bad: #d9897a;
+
+  background:
+    radial-gradient(circle at 90% 3%, rgba(214, 179, 106, 0.07), transparent 30rem),
+    var(--rv-bg);
+  color: var(--cream);
+  overflow-x: hidden;
+}
+
+/* ------------------------------ Skip link ------------------------------ */
+body.revenue-page .rv-skip {
+  position: fixed;
+  top: 0;
+  left: 50%;
+  z-index: 100;
+  padding: 0.75rem 1.1rem;
+  background: var(--rv-gold);
+  color: var(--rv-bg);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  transform: translate(-50%, -120%);
+  transition: transform 0.2s var(--ease);
+}
+body.revenue-page .rv-skip:focus {
+  transform: translate(-50%, 0);
+}
+
+/* ------------------------------ Navigation ----------------------------- */
+body.revenue-page header.site {
+  position: fixed;
+  padding: 1.15rem clamp(1.25rem, 4vw, 3.5rem);
+  background: rgba(11, 10, 8, 0.62);
+  border-bottom-color: transparent;
+}
+body.revenue-page header.site.scrolled {
+  background: rgba(11, 10, 8, 0.94);
+  border-bottom-color: var(--rv-line);
+}
+body.revenue-page .logo {
+  font-size: 1.42rem;
+  letter-spacing: 0.42em;
+}
+body.revenue-page nav.primary {
+  gap: clamp(0.85rem, 1.6vw, 1.6rem);
+}
+body.revenue-page nav.primary a,
+body.revenue-page nav.primary .nav-sign-in,
+body.revenue-page #authSlot a {
+  color: var(--cream);
+  font-size: 0.68rem;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  opacity: 0.76;
+}
+body.revenue-page nav.primary a:hover,
+body.revenue-page nav.primary a[aria-current="page"] {
+  opacity: 1;
+}
+body.revenue-page nav.primary .nav-sign-in,
+body.revenue-page #authSlot a {
+  padding: 0.55rem 0.9rem;
+  border: 1px solid var(--rv-gold-line);
+  color: var(--rv-gold);
+  opacity: 1;
+}
+body.revenue-page nav.primary .nav-sign-in:hover,
+body.revenue-page #authSlot a:hover {
+  background: var(--rv-gold);
+  border-color: var(--rv-gold);
+  color: var(--rv-bg);
+}
+body.revenue-page .mobile-menu-toggle {
+  color: var(--cream);
+}
+body.revenue-page .mobile-menu-toggle span {
+  background: currentColor;
+}
+
+/* -------------------------------- Buttons ------------------------------ */
+body.revenue-page .cta-row {
+  gap: 0.75rem;
+  margin-top: 1.75rem;
+}
+body.revenue-page .cta {
+  min-height: 46px;
+  padding: 0.9rem 1.5rem;
+  border-color: var(--rv-line-strong);
+  color: var(--cream);
+  font-size: 0.66rem;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+}
+body.revenue-page .cta.solid {
+  background: var(--rv-gold);
+  border-color: var(--rv-gold);
+  color: var(--rv-bg);
+  font-weight: 600;
+}
+body.revenue-page .cta:hover {
+  background: var(--rv-gold-bright);
+  border-color: var(--rv-gold-bright);
+  color: var(--rv-bg);
+}
+body.revenue-page .cta:focus-visible,
+body.revenue-page .rv-footer a:focus-visible {
+  outline: 2px solid var(--rv-gold);
+  outline-offset: 4px;
+}
+
+/* --------------------------------- Hero -------------------------------- */
+body.revenue-page .rv-hero {
+  display: flex;
+  min-height: 100vh;
+  min-height: 100dvh;
+  align-items: flex-end;
+  isolation: isolate;
+  overflow: hidden;
+  padding: clamp(7rem, 15vh, 11rem) clamp(1.25rem, 7vw, 7rem) clamp(4.5rem, 11vh, 8rem);
+  background: var(--rv-bg);
+}
+body.revenue-page .rv-hero img {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  width: 100%;
+  height: 120%;
+  object-fit: cover;
+  --parallax: 0px;
+  will-change: transform;
+  transform: translate3d(0, var(--parallax), 0);
+  object-position: center 52%;
+  filter: saturate(0.72) contrast(1.06);
+  transition: transform 0.3s linear;
+}
+body.revenue-page .rv-hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background:
+    radial-gradient(circle at 72% 22%, rgba(214, 179, 106, 0.14), transparent 34%),
+    linear-gradient(90deg, rgba(11, 10, 8, 0.7), rgba(11, 10, 8, 0.08) 78%);
+  pointer-events: none;
+}
+body.revenue-page .rv-hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(
+    180deg,
+    rgba(11, 10, 8, 0.34) 0%,
+    rgba(11, 10, 8, 0.12) 32%,
+    rgba(11, 10, 8, 0.95) 100%
+  );
+  pointer-events: none;
+}
+body.revenue-page .rv-wrap {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: var(--rv-max);
+  margin: 0 auto;
+}
+body.revenue-page .rv-hero-inner {
+  max-width: 60rem;
+  opacity: 0;
+  transform: translateY(22px);
+  animation: rvHeroIn 0.9s var(--ease) 0.1s forwards;
+}
+body.revenue-page .rv-hero .eyebrow {
+  margin-bottom: 1.1rem;
+  color: var(--rv-gold-bright);
+  font-size: 0.68rem;
+  letter-spacing: 0.34em;
+}
+body.revenue-page .rv-hero h1 {
+  max-width: 19ch;
+  margin: 0;
+  color: var(--cream);
+  font-family: var(--font-display);
+  font-size: clamp(3.5rem, 7.2vw, 6.8rem);
+  font-weight: 400;
+  letter-spacing: 0.03em;
+  line-height: 0.96;
+}
+body.revenue-page .rv-hero h1 em {
+  display: block;
+  color: var(--rv-gold-bright);
+  font-style: italic;
+}
+body.revenue-page .rv-hero .lede {
+  max-width: 43rem;
+  margin: 1.5rem 0 0;
+  color: var(--rv-muted-strong);
+  font-size: clamp(0.98rem, 1.15vw, 1.12rem);
+  font-weight: 300;
+  line-height: 1.72;
+}
+body.revenue-page .rv-hero-note {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem 1.25rem;
+  margin-top: 2.25rem;
+  color: var(--rv-muted);
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+body.revenue-page .rv-hero-note::before {
+  content: "";
+  width: 2.2rem;
+  height: 1px;
+  align-self: center;
+  background: var(--rv-gold);
+}
+body.revenue-page .rv-hero-index {
+  position: absolute;
+  right: clamp(1rem, 3vw, 3rem);
+  bottom: clamp(3rem, 8vh, 6rem);
+  z-index: 2;
+  display: grid;
+  gap: 0.7rem;
+  padding-left: 1rem;
+  border-left: 1px solid var(--rv-gold-line);
+  color: var(--rv-muted);
+  font-family: var(--font-mono);
+  font-size: 0.55rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+body.revenue-page .rv-hero-index span:nth-child(1) {
+  color: var(--rv-gold-bright);
+}
+
+/* ------------------------------ Hero bridge ---------------------------- */
+body.revenue-page .rv-bridge {
+  height: clamp(8rem, 13vh, 12rem);
+  background: linear-gradient(180deg, rgba(11, 10, 8, 0.4), var(--rv-bg));
+}
+body.revenue-page .rv-bridge .glow {
+  width: 88px;
+  height: 0;
+  background: radial-gradient(
+    ellipse 20px 46% at 50% 50%,
+    rgba(240, 192, 120, 0.45),
+    rgba(214, 179, 106, 0.1) 45%,
+    transparent 72%
+  );
+}
+body.revenue-page .rv-bridge .line {
+  width: 1px;
+  height: 0;
+  background: linear-gradient(180deg, transparent, var(--rv-gold-bright) 16%, var(--rv-gold) 50%, var(--rv-gold-bright) 84%, transparent);
+}
+body.revenue-page .rv-bridge.visible .glow,
+body.revenue-page .rv-bridge.visible .line {
+  height: 100%;
+}
+body.revenue-page .rv-bridge .label {
+  padding: 0.9rem 1.4rem;
+  background: var(--rv-bg);
+  border: 1px solid var(--rv-gold-line);
+  box-shadow: 0 0 34px 20px var(--rv-bg);
+  color: var(--rv-gold);
+  font-size: 0.62rem;
+  letter-spacing: 0.24em;
+}
+
+/* ------------------------------ Sections ------------------------------- */
+body.revenue-page .rv-section {
+  padding: clamp(5rem, 9vw, 8.5rem) clamp(1.25rem, 5vw, 4rem);
+  background: var(--rv-bg);
+  border-top: 1px solid var(--rv-line);
+  scroll-margin-top: 5rem;
+}
+body.revenue-page .rv-ledger-section {
+  background: linear-gradient(180deg, var(--rv-bg-raised), var(--rv-bg) 86%);
+}
+body.revenue-page .rv-section-head {
+  max-width: 55rem;
+  margin-bottom: clamp(2.5rem, 5vw, 4.25rem);
+}
+body.revenue-page .rv-ledger-section .rv-section-head {
+  margin-bottom: 2rem;
+}
+body.revenue-page .rv-section .kicker,
+body.revenue-page .rv-final .kicker {
+  margin: 0 0 1rem;
+  color: var(--rv-gold);
+  font-size: 0.64rem;
+  font-weight: 500;
+  letter-spacing: 0.3em;
+}
+body.revenue-page .rv-section h2 {
+  max-width: 25ch;
+  margin: 0;
+  color: var(--cream);
+  font-family: var(--font-display);
+  font-size: clamp(2.3rem, 4.4vw, 4.1rem);
+  font-weight: 400;
+  letter-spacing: 0.015em;
+  line-height: 1.02;
+}
+body.revenue-page .rv-section .intro {
+  max-width: 46rem;
+  margin: 1.25rem 0 0;
+  color: var(--rv-muted);
+  font-size: 1rem;
+  font-weight: 300;
+  line-height: 1.75;
+}
+body.revenue-page .rv-card-label {
+  display: block;
+  color: var(--rv-gold);
+  font-size: 0.6rem;
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+}
+body.revenue-page .rv-card-label {
+  font-family: var(--font-mono);
+  letter-spacing: 0.16em;
+}
+
+/* --------------------------------- Flow -------------------------------- */
+body.revenue-page .rv-flow-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1px;
+  background: var(--rv-line);
+  border: 1px solid var(--rv-line);
+}
+body.revenue-page .rv-step {
+  position: relative;
+  min-width: 0;
+  padding: 2rem 1.6rem;
+  background: #12110e;
+  transition: background 0.35s var(--ease);
+}
+body.revenue-page .rv-step:hover {
+  background: #1a1712;
+}
+body.revenue-page .rv-step::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 1px;
+  background: linear-gradient(90deg, var(--rv-gold), transparent);
+  opacity: 0.75;
+}
+body.revenue-page .rv-step-num {
+  display: block;
+  margin-bottom: 2.5rem;
+  color: var(--rv-gold);
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.14em;
+}
+body.revenue-page .rv-step h3,
+body.revenue-page .rv-card h3 {
+  margin: 0.8rem 0 0.9rem;
+  color: var(--cream);
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 500;
+  line-height: 1.12;
+}
+body.revenue-page .rv-step p,
+body.revenue-page .rv-card p {
+  color: var(--rv-muted);
+  font-size: 0.82rem;
+  font-weight: 300;
+  line-height: 1.7;
+}
+
+/* ------------------------------- Anatomy ------------------------------- */
+body.revenue-page .rv-card-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+}
+body.revenue-page .rv-card {
+  min-width: 0;
+  padding: 2rem;
+  background: rgba(244, 239, 230, 0.018);
+  border: 1px solid var(--rv-line);
+  transition:
+    border-color 0.3s var(--ease),
+    transform 0.4s var(--ease);
+}
+body.revenue-page .rv-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--rv-gold-line);
+}
+
+/* -------------------------------- Footer ------------------------------- */
+body.revenue-page .rv-footer {
+  align-items: center;
+  padding: 2rem clamp(1.25rem, 5vw, 4rem) 3.5rem;
+  background: var(--rv-bg);
+  font-size: 0.62rem;
+}
+body.revenue-page .rv-footer a {
+  color: var(--rv-muted);
+  transition: color 0.25s var(--ease);
+}
+body.revenue-page .rv-footer a:hover {
+  color: var(--rv-gold);
+}
+
+/* -------------------------------- Reveals ------------------------------ */
+body.revenue-page .reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition:
+    opacity 0.65s var(--ease),
+    transform 0.75s var(--ease);
+}
+body.revenue-page .reveal.visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* ------------------------------ Animations ----------------------------- */
+@keyframes rvHeroIn {
+  from {
+    opacity: 0;
+    transform: translateY(22px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+/* -------------------------------- Metrics ------------------------------- */
+body.revenue-page .rv-metrics {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1px;
+  background: var(--rv-line);
+  border: 1px solid var(--rv-line);
+  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.18);
+}
+body.revenue-page .rv-metrics-secondary {
+  margin-top: 0.7rem;
+}
+body.revenue-page .metrics .metric {
+  min-width: 0;
+  padding: 1.6rem 1.5rem;
+  background: #12110e;
+}
+body.revenue-page .metrics .metric span {
+  display: block;
+  margin-bottom: 1.1rem;
+  color: var(--rv-gold);
+  font-family: var(--font-mono);
+  font-size: 0.58rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+body.revenue-page .metrics .metric strong {
+  display: block;
+  color: var(--cream);
+  font-family: var(--font-display);
+  font-size: clamp(1.6rem, 3vw, 2.4rem);
+  font-weight: 400;
+  line-height: 1;
+  overflow-wrap: anywhere;
+}
+body.revenue-page .metrics .metric strong.is-text {
+  color: var(--rv-muted);
+  font-family: var(--font-body);
+  font-size: 0.82rem;
+  font-weight: 300;
+  line-height: 1.45;
+}
+
+/* --------------------------- Ledger workspace --------------------------- */
+body.revenue-page .rv-ledger-section {
+  background: linear-gradient(180deg, var(--rv-bg-raised), var(--rv-bg) 86%);
+}
+body.revenue-page .rv-ledger-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  align-items: start;
+  gap: clamp(1.5rem, 4vw, 3rem);
+}
+body.revenue-page .rv-ledger-visual {
+  position: relative;
+  min-width: 0;
+  margin: 0;
+  padding: 0.65rem;
+  background: linear-gradient(150deg, rgba(214, 179, 106, 0.12), transparent 55%), #11100d;
+  border: 1px solid var(--rv-line);
+}
+body.revenue-page .rv-ledger-visual img {
+  width: 100%;
+  height: 100%;
+  min-height: 30rem;
+  object-fit: cover;
+  filter: saturate(0.74) contrast(1.06);
+}
+body.revenue-page .rv-ledger-visual figcaption {
+  position: absolute;
+  right: 1.4rem;
+  bottom: 1.4rem;
+  left: 1.4rem;
+  padding: 0.7rem 0.9rem;
+  background: rgba(11, 10, 8, 0.88);
+  border: 1px solid var(--rv-gold-line);
+  color: var(--rv-gold);
+  font-family: var(--font-mono);
+  font-size: 0.55rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+body.revenue-page .rv-dash-card {
+  min-width: 0;
+  padding: clamp(1.1rem, 2.4vw, 1.5rem);
+  background: rgba(244, 239, 230, 0.025);
+  border: 1px solid var(--rv-line);
+}
+body.revenue-page .rv-dash-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-bottom: 1rem;
+  margin-bottom: 1rem;
+  border-bottom: 1px solid var(--rv-line);
+}
+body.revenue-page .rv-dash-top h3 {
+  margin: 0;
+  color: var(--cream);
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-weight: 400;
+  line-height: 1.2;
+}
+body.revenue-page .live-dot {
+  flex: 0 0 auto;
+  padding: 0.35rem 0.6rem;
+  border: 1px solid var(--rv-gold-line);
+  color: var(--rv-gold);
+  font-family: var(--font-mono);
+  font-size: 0.52rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+body.revenue-page .live-dot::before {
+  content: "";
+  display: inline-block;
+  width: 5px;
+  height: 5px;
+  margin-right: 0.45rem;
+  border-radius: 50%;
+  background: var(--rv-good);
+  box-shadow: 0 0 9px rgba(125, 206, 160, 0.35);
+  vertical-align: 1px;
+}
+body.revenue-page .rv-bars {
+  display: flex;
+  align-items: flex-end;
+  gap: clamp(2px, 0.4vw, 6px);
+  height: 7rem;
+  margin-bottom: 1.25rem;
+  padding: 0 0.25rem 0;
+  border-bottom: 1px solid var(--rv-line);
+}
+body.revenue-page .rv-bars i {
+  flex: 1 1 0;
+  min-width: 2px;
+  background: linear-gradient(180deg, var(--rv-gold-bright), rgba(214, 179, 106, 0.12));
+}
+body.revenue-page .rv-table-wrap {
+  overflow-x: auto;
+}
+body.revenue-page .rv-ledger-table {
+  width: 100%;
+  border-collapse: collapse;
+  color: var(--cream);
+  font-size: 0.72rem;
+  text-align: left;
+}
+body.revenue-page .rv-ledger-table th {
+  padding: 0.65rem 0.7rem;
+  border-bottom: 1px solid var(--rv-line-strong);
+  color: var(--rv-gold);
+  font-family: var(--font-mono);
+  font-size: 0.54rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+body.revenue-page .rv-ledger-table td {
+  padding: 0.7rem;
+  border-bottom: 1px solid var(--rv-line);
+  color: var(--rv-muted-strong);
+  white-space: nowrap;
+}
+body.revenue-page .rv-ledger-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+body.revenue-page .rv-ledger-table .mono {
+  color: var(--rv-muted);
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+}
+
+/* -------------------------------- Audit log ----------------------------- */
+body.revenue-page .rv-log-stream {
+  display: grid;
+  gap: 1px;
+  background: var(--rv-line);
+  border: 1px solid var(--rv-line);
+}
+body.revenue-page .rv-log-row {
+  display: grid;
+  grid-template-columns: 5.5rem 4.5rem 3rem minmax(0, 1fr);
+  align-items: center;
+  gap: 0.75rem;
+  min-width: 0;
+  min-height: 2.75rem;
+  padding: 0.65rem 0.9rem;
+  background: #12110e;
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  line-height: 1.5;
+}
+body.revenue-page .rv-log-row.warn {
+  background: rgba(217, 137, 122, 0.07);
+}
+body.revenue-page .rv-log-row .ts {
+  color: var(--rv-muted);
+}
+body.revenue-page .rv-log-row .src {
+  color: var(--rv-muted-strong);
+  font-size: 0.54rem;
+  letter-spacing: 0.12em;
+}
+body.revenue-page .rv-log-row .src.audit {
+  color: var(--rv-gold);
+}
+body.revenue-page .rv-log-row .src.deliver {
+  color: var(--rv-muted);
+}
+body.revenue-page .rv-log-row .ok {
+  color: var(--rv-good);
+}
+body.revenue-page .rv-log-row .retry {
+  color: var(--rv-bad);
+  font-size: 0.54rem;
+  letter-spacing: 0.1em;
+}
+body.revenue-page .rv-log-row .msg {
+  min-width: 0;
+  color: var(--rv-muted-strong);
+  overflow-wrap: anywhere;
+}
+body.revenue-page .rv-event-cards {
+  margin-top: 1rem;
+}
+body.revenue-page .rv-card-label {
+  margin-bottom: 0.6rem;
+}
+
+/* -------------------------------- Final CTA ----------------------------- */
+body.revenue-page .rv-final {
+  position: relative;
+  overflow: hidden;
+  padding: clamp(4rem, 8vw, 7rem) clamp(1.25rem, 5vw, 4rem);
+  background:
+    radial-gradient(circle at 50% 0%, rgba(214, 179, 106, 0.14), transparent 38rem),
+    linear-gradient(140deg, #17140e, var(--rv-bg) 62%);
+  border-top: 1px solid var(--rv-line);
+  text-align: center;
+}
+body.revenue-page .rv-final::before {
+  content: "";
+  position: absolute;
+  inset: 1.25rem;
+  border: 1px solid rgba(214, 179, 106, 0.12);
+  pointer-events: none;
+}
+body.revenue-page .rv-final-inner {
+  position: relative;
+  z-index: 2;
+}
+body.revenue-page .rv-final .kicker {
+  margin: 0 0 1.75rem;
+  color: var(--rv-gold);
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+}
+body.revenue-page .rv-final .cta-row {
+  justify-content: center;
+  margin-top: 0;
+}
+
+/* ------------------------------ Breakpoints ----------------------------- */
+@media (max-width: 1180px) {
+  body.revenue-page .rv-flow-grid,
+  body.revenue-page .rv-card-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 980px) {
+  body.revenue-page .rv-ledger-grid {
+    grid-template-columns: 1fr;
+  }
+  body.revenue-page .rv-ledger-visual img {
+    min-height: 22rem;
+    max-height: 28rem;
+  }
+  body.revenue-page .rv-hero-index {
+    display: none;
+  }
+}
+
+@media (max-width: 800px) {
+  body.revenue-page nav.primary {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: flex-start;
+    gap: 0;
+    padding: 0.75rem clamp(1.25rem, 4vw, 3.5rem) 1.25rem;
+    background: rgba(11, 10, 8, 0.97);
+    border-bottom: 1px solid var(--rv-line);
+    box-shadow: var(--shadow-dropdown);
+  }
+  body.revenue-page nav.primary.open {
+    display: flex;
+    max-height: calc(100vh - 4rem);
+    overflow-y: auto;
+  }
+  body.revenue-page nav.primary a,
+  body.revenue-page nav.primary .nav-sign-in {
+    width: 100%;
+    min-height: 44px;
+    padding: 0.8rem 0;
+    border: 0;
+    border-bottom: 1px solid var(--rv-line);
+    text-align: left;
+  }
+  body.revenue-page nav.primary .nav-sign-in,
+  body.revenue-page #authSlot a {
+    padding-left: 0;
+    background: transparent;
+    color: var(--rv-gold);
+  }
+}
+
+@media (max-width: 700px) {
+  body.revenue-page .rv-hero h1 {
+    font-size: clamp(3rem, 12vw, 4.8rem);
+  }
+  body.revenue-page .rv-flow-grid,
+  body.revenue-page .rv-card-grid,
+  body.revenue-page .rv-metrics {
+    grid-template-columns: 1fr;
+  }
+  body.revenue-page .rv-log-row {
+    grid-template-columns: 4.5rem minmax(0, 1fr);
+    gap: 0.25rem 0.75rem;
+    padding: 0.8rem 0.9rem;
+  }
+  body.revenue-page .rv-log-row .ts {
+    grid-column: 1;
+    grid-row: 1;
+  }
+  body.revenue-page .rv-log-row .src {
+    grid-column: 2;
+    grid-row: 1;
+  }
+  body.revenue-page .rv-log-row .ok,
+  body.revenue-page .rv-log-row .retry {
+    grid-column: 2;
+    grid-row: 2;
+  }
+  body.revenue-page .rv-log-row .msg {
+    grid-column: 1 / -1;
+    grid-row: 3;
+  }
+}
+
+@media (max-width: 640px) {
+  body.revenue-page .rv-hero {
+    min-height: 92vh;
+    min-height: 92dvh;
+  }
+  body.revenue-page .rv-hero h1 {
+    font-size: clamp(3.2rem, 15vw, 5.2rem);
+    letter-spacing: 0.025em;
+  }
+  body.revenue-page .rv-hero .lede {
+    font-size: 0.95rem;
+  }
+  body.revenue-page .rv-ledger-visual img {
+    min-height: 18rem;
+  }
+  body.revenue-page .rv-dash-card {
+    padding: 1rem;
+  }
+  body.revenue-page .rv-bars {
+    height: 5.5rem;
+  }
+  body.revenue-page .rv-step,
+  body.revenue-page .rv-card {
+    padding: 1.6rem;
+  }
+  body.revenue-page .rv-step-num {
+    margin-bottom: 1rem;
+  }
+  body.revenue-page .rv-final::before {
+    inset: 0.65rem;
+  }
+  body.revenue-page .rv-footer {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.75rem;
+    line-height: 1.8;
+  }
+}
+
+@media (max-width: 560px) {
+  body.revenue-page .cta-row {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  body.revenue-page .cta {
+    width: 100%;
+  }
+  body.revenue-page .rv-bridge .label {
+    max-width: calc(100vw - 2rem);
+    padding: 0.8rem 1rem;
+    font-size: 0.55rem;
+    letter-spacing: 0.16em;
+  }
+}
+
+@media (max-width: 374px) {
+  body.revenue-page header.site {
+    padding: 0.75rem 0.75rem;
+  }
+  body.revenue-page .rv-hero h1 {
+    font-size: clamp(2.9rem, 16vw, 4.2rem);
+  }
+  body.revenue-page .rv-hero-inner {
+    padding-right: 0.85rem;
+    padding-left: 0.85rem;
+  }
+}
