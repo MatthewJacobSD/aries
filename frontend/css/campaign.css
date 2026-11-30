@@ -118,14 +118,14 @@
 .campaign-person {
   padding: 1rem;
   border: 1px solid var(--line);
-  background: rgba(255, 255, 255, 0.015);
+  background: rgba(var(--white-rgb), 0.015);
   transition:
     border-color 0.2s ease,
     background 0.2s ease;
 }
 .campaign-person:hover {
   border-color: var(--gold-line);
-  background: rgba(255, 255, 255, 0.025);
+  background: rgba(var(--white-rgb), 0.025);
 }
 .campaign-person-role {
   display: block;
@@ -212,7 +212,7 @@
 }
 .campaign-links a:hover {
   border-color: var(--gold-line);
-  background: rgba(255, 255, 255, 0.025);
+  background: rgba(var(--white-rgb), 0.025);
 }
 .campaign-links a span {
   font-size: 0.62rem;

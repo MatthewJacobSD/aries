@@ -45,12 +45,15 @@
 
       if (!response.ok) {
         let message = "Request failed";
+        let code = "";
         try {
           const data = await response.json();
           message = data.detail || message;
+          code = data.code || "";
         } catch {}
         const error = new Error(message);
         error.status = response.status;
+        error.code = code;
         throw error;
       }
 

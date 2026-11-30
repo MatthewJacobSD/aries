@@ -6,7 +6,7 @@ from urllib.parse import urlparse
 from datetime import datetime, timezone
 
 from fastapi import APIRouter, Depends, HTTPException, Query, Request, Response, status
-from fastapi.responses import RedirectResponse
+from fastapi.responses import JSONResponse, RedirectResponse
 from sqlalchemy import func, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
@@ -33,6 +33,7 @@ from app.auth.schemas import (
     UserResponse,
 )
 from app.auth.service import (
+    AccountDeletedError,
     authenticate_user,
     clear_session_cookie,
     create_access_token,
@@ -53,6 +54,12 @@ from app.notifications.email import send_templated_email
 logger = logging.getLogger("aries")
 
 router = APIRouter(prefix="/api/auth", tags=["auth"])
+
+
+def _allows_email(user: User) -> bool:
+    """Return whether the account has opted into account email notifications."""
+    prefs = getattr(user, "preferences", None) or {}
+    return prefs.get("email_notifications", True) is not False
 
 
 def _login_user_payload(user: User) -> dict:
@@ -102,7 +109,16 @@ async def login(
     from app.auth.rate_limit import limit_auth
     limit_auth(request, "login", body.username)
 
-    user = await authenticate_user(db, body.username, body.password)
+    try:
+        user = await authenticate_user(db, body.username, body.password)
+    except AccountDeletedError:
+        return JSONResponse(
+            status_code=status.HTTP_403_FORBIDDEN,
+            content={
+                "detail": "This account is no longer active. You can request account recovery.",
+                "code": "account_deleted",
+            },
+        )
     if user is None:
         raise HTTPException(
             status_code=status.HTTP_401_UNAUTHORIZED,
@@ -320,16 +336,19 @@ async def forgot_password(
         raw_token = await create_reset_token(db, user)
         reset_url = f"{settings.APP_URL}/reset-password.html?token={raw_token}"
 
-        if not settings.SMTP_HOST and settings.DEBUG:
-            logger.debug("Password reset URL (debug): %s", reset_url)
+        if _allows_email(user):
+            if not settings.SMTP_HOST and settings.DEBUG:
+                logger.debug("Password reset URL (debug): %s", reset_url)
 
-        # SMTP is blocking; keep the async endpoint responsive.
-        await asyncio.to_thread(
-            send_templated_email,
-            "password_reset",
-            user.email,
-            reset_url=reset_url,
-        )
+            # SMTP is blocking; keep the async endpoint responsive.
+            await asyncio.to_thread(
+                send_templated_email,
+                "password_reset",
+                user.email,
+                reset_url=reset_url,
+            )
+        else:
+            logger.info("Notification skipped: password_reset disabled user_id=%s", user.id)
 
     return {"message": "If the email exists, a reset link has been sent"}
 
@@ -428,15 +447,18 @@ async def email_change_request(
     )
     confirm_url = f"{settings.app_base_url}/confirm-email.html?token={raw}"
 
-    try:
-        await asyncio.to_thread(
-            send_templated_email,
-            "email_change",
-            body.new_email,
-            reset_url=confirm_url,
-        )
-    except Exception:
-        pass
+    if _allows_email(user):
+        try:
+            await asyncio.to_thread(
+                send_templated_email,
+                "email_change",
+                body.new_email,
+                reset_url=confirm_url,
+            )
+        except Exception:
+            pass
+    else:
+        logger.info("Notification skipped: email_change disabled user_id=%s", user.id)
 
     return {"message": "Check the new address for a confirmation link"}
 
@@ -516,15 +538,18 @@ async def account_delete_request(
 
     if raw_recovery:
         recovery_url = f"{settings.app_base_url}/recover-account.html?token={raw_recovery}"
-        try:
-            await asyncio.to_thread(
-                send_templated_email,
-                "account_deleted",
-                user.email,
-                reset_url=recovery_url,
-            )
-        except Exception:
-            pass
+        if _allows_email(user):
+            try:
+                await asyncio.to_thread(
+                    send_templated_email,
+                    "account_deleted",
+                    user.email,
+                    reset_url=recovery_url,
+                )
+            except Exception:
+                pass
+        else:
+            logger.info("Notification skipped: account_deleted disabled user_id=%s", user.id)
 
     try:
         from app.auth.tokens import deny_user_sessions
@@ -560,12 +585,15 @@ async def account_recover_request(
 
                 raw = await issue_token("account_recovery", str(user.id), __import__("datetime").timedelta(days=7))
                 recovery_url = f"{settings.app_base_url}/recover-account.html?token={raw}"
-                await asyncio.to_thread(
-                    send_templated_email,
-                    "account_recovered",
-                    user.email,
-                    reset_url=recovery_url,
-                )
+                if _allows_email(user):
+                    await asyncio.to_thread(
+                        send_templated_email,
+                        "account_recovered",
+                        user.email,
+                        reset_url=recovery_url,
+                    )
+                else:
+                    logger.info("Notification skipped: account_recovered disabled user_id=%s", user.id)
             except Exception:
                 pass
 
@@ -676,6 +704,7 @@ async def revoke_other_sessions_endpoint(
 
 DEFAULT_PREFERENCES = {
     "language": "en",
+    "theme": "dark",
     "email_notifications": True,
     "show_session_ip": True,
 }
@@ -704,6 +733,10 @@ async def update_preferences(
         if body.language not in ("en",):
             raise HTTPException(status_code=400, detail="Unsupported language")
         prefs["language"] = body.language
+    if body.theme is not None:
+        if body.theme not in ("dark", "light"):
+            raise HTTPException(status_code=400, detail="Unsupported theme")
+        prefs["theme"] = body.theme
     if body.email_notifications is not None:
         prefs["email_notifications"] = bool(body.email_notifications)
     if body.show_session_ip is not None:

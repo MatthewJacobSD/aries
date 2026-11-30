@@ -2,20 +2,20 @@
    Scoped to body.integration-page so the shared marketing stylesheet stays intact. */
 
 body.integration-page {
-  --int-bg: #0b0a08;
-  --int-bg-raised: #100f0c;
-  --int-panel: #15130f;
-  --int-line: rgba(244, 239, 230, 0.12);
-  --int-line-strong: rgba(244, 239, 230, 0.22);
-  --int-gold: #d6b36a;
-  --int-gold-bright: #f0c078;
-  --int-gold-line: rgba(214, 179, 106, 0.32);
-  --int-muted: rgba(244, 239, 230, 0.66);
-  --int-muted-strong: rgba(244, 239, 230, 0.82);
+  --int-bg: var(--surface-0);
+  --int-bg-raised: var(--surface-1);
+  --int-panel: var(--surface-3a);
+  --int-line: rgba(var(--cream-rgb), 0.12);
+  --int-line-strong: rgba(var(--cream-rgb), 0.22);
+  --int-gold: var(--gold);
+  --int-gold-bright: var(--gold-bright);
+  --int-gold-line: rgba(var(--gold-rgb), 0.32);
+  --int-muted: rgba(var(--cream-rgb), 0.66);
+  --int-muted-strong: rgba(var(--cream-rgb), 0.82);
   --int-max: 1240px;
 
   background:
-    radial-gradient(circle at 90% 3%, rgba(214, 179, 106, 0.07), transparent 30rem),
+    radial-gradient(circle at 90% 3%, rgba(var(--gold-rgb), 0.07), transparent 30rem),
     var(--int-bg);
   color: var(--cream);
   overflow-x: hidden;
@@ -45,11 +45,11 @@ body.integration-page .int-skip:focus {
 body.integration-page header.site {
   position: fixed;
   padding: 1.15rem clamp(1.25rem, 4vw, 3.5rem);
-  background: rgba(11, 10, 8, 0.62);
+  background: rgba(var(--surface-0-rgb), 0.62);
   border-bottom-color: transparent;
 }
 body.integration-page header.site.scrolled {
-  background: rgba(11, 10, 8, 0.94);
+  background: rgba(var(--surface-0-rgb), 0.94);
   border-bottom-color: var(--int-line);
 }
 body.integration-page .logo {
@@ -155,8 +155,8 @@ body.integration-page .int-hero::before {
   inset: 0;
   z-index: 1;
   background:
-    radial-gradient(circle at 72% 22%, rgba(214, 179, 106, 0.14), transparent 34%),
-    linear-gradient(90deg, rgba(11, 10, 8, 0.72), rgba(11, 10, 8, 0.08) 78%);
+    radial-gradient(circle at 72% 22%, rgba(var(--gold-rgb), 0.14), transparent 34%),
+    linear-gradient(90deg, rgba(var(--surface-0-rgb), 0.72), rgba(var(--surface-0-rgb), 0.08) 78%);
   pointer-events: none;
 }
 body.integration-page .int-hero::after {
@@ -166,9 +166,9 @@ body.integration-page .int-hero::after {
   z-index: 1;
   background: linear-gradient(
     180deg,
-    rgba(11, 10, 8, 0.36) 0%,
-    rgba(11, 10, 8, 0.14) 32%,
-    rgba(11, 10, 8, 0.95) 100%
+    rgba(var(--surface-0-rgb), 0.36) 0%,
+    rgba(var(--surface-0-rgb), 0.14) 32%,
+    rgba(var(--surface-0-rgb), 0.95) 100%
   );
   pointer-events: none;
 }
@@ -255,15 +255,15 @@ body.integration-page .int-hero-index span:first-child {
 /* ------------------------------ Hero bridge ---------------------------- */
 body.integration-page .int-bridge {
   height: clamp(8rem, 13vh, 12rem);
-  background: linear-gradient(180deg, rgba(11, 10, 8, 0.4), var(--int-bg));
+  background: linear-gradient(180deg, rgba(var(--surface-0-rgb), 0.4), var(--int-bg));
 }
 body.integration-page .int-bridge .glow {
   width: 88px;
   height: 0;
   background: radial-gradient(
     ellipse 20px 46% at 50% 50%,
-    rgba(240, 192, 120, 0.45),
-    rgba(214, 179, 106, 0.1) 45%,
+    rgba(var(--gold-bright-rgb), 0.45),
+    rgba(var(--gold-rgb), 0.1) 45%,
     transparent 72%
   );
 }
@@ -341,11 +341,11 @@ body.integration-page .int-route-card {
   position: relative;
   min-width: 0;
   padding: 2rem;
-  background: #12110e;
+  background: var(--surface-2);
   transition: background 0.35s var(--ease);
 }
 body.integration-page .int-route-card:hover {
-  background: #1a1712;
+  background: var(--surface-5);
 }
 body.integration-page .int-route-card::before {
   content: "";
@@ -427,8 +427,8 @@ body.integration-page .int-delivery-copy .int-section-head {
 body.integration-page .int-status-note {
   margin-top: 2rem;
   padding: 1.1rem 1.25rem;
-  background: rgba(216, 184, 120, 0.08);
-  border: 1px solid rgba(216, 184, 120, 0.3);
+  background: rgba(var(--warning-rgb), 0.08);
+  border: 1px solid rgba(var(--warning-rgb), 0.3);
   border-left: 2px solid var(--int-gold-bright);
   color: var(--int-muted-strong);
   font-size: 0.78rem;
@@ -458,9 +458,9 @@ body.integration-page .int-delivery-foot {
 body.integration-page .int-console {
   min-width: 0;
   padding: 1.25rem;
-  background: linear-gradient(155deg, rgba(214, 179, 106, 0.07), transparent 58%), #12110e;
+  background: linear-gradient(155deg, rgba(var(--gold-rgb), 0.07), transparent 58%), var(--surface-2);
   border: 1px solid var(--int-line);
-  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.28);
+  box-shadow: 0 24px 60px rgba(var(--black-rgb), 0.28);
 }
 body.integration-page .int-console-head,
 body.integration-page .int-console-subhead {
@@ -496,7 +496,7 @@ body.integration-page .int-console .queue {
   max-height: 18rem;
   overflow-y: auto;
   border: 1px solid var(--int-line);
-  background: rgba(11, 10, 8, 0.72);
+  background: rgba(var(--surface-0-rgb), 0.72);
 }
 body.integration-page .int-console .queue-item {
   display: grid;
@@ -545,11 +545,11 @@ body.integration-page .int-step {
   position: relative;
   min-width: 0;
   padding: 2rem 1.6rem;
-  background: #12110e;
+  background: var(--surface-2);
   transition: background 0.35s var(--ease);
 }
 body.integration-page .int-step:hover {
-  background: #1a1712;
+  background: var(--surface-5);
 }
 body.integration-page .int-step::before {
   content: "";
@@ -577,7 +577,7 @@ body.integration-page .int-trust-grid {
 body.integration-page .int-trust-card {
   min-width: 0;
   padding: 2rem;
-  background: rgba(244, 239, 230, 0.018);
+  background: rgba(var(--cream-rgb), 0.018);
   border: 1px solid var(--int-line);
   transition:
     border-color 0.3s var(--ease),
@@ -607,7 +607,7 @@ body.integration-page .int-connect-card {
   min-width: 0;
   flex-direction: column;
   padding: 2rem;
-  background: linear-gradient(160deg, rgba(214, 179, 106, 0.08), transparent 58%), #12110e;
+  background: linear-gradient(160deg, rgba(var(--gold-rgb), 0.08), transparent 58%), var(--surface-2);
   border: 1px solid var(--int-line);
   border-top: 1px solid var(--int-gold);
 }
@@ -638,15 +638,15 @@ body.integration-page .int-final {
   overflow: hidden;
   padding: clamp(5rem, 9vw, 8rem) clamp(1.25rem, 5vw, 4rem);
   background:
-    radial-gradient(circle at 50% 0%, rgba(214, 179, 106, 0.14), transparent 38rem),
-    linear-gradient(140deg, #17140e, var(--int-bg) 62%);
+    radial-gradient(circle at 50% 0%, rgba(var(--gold-rgb), 0.14), transparent 38rem),
+    linear-gradient(140deg, var(--surface-4), var(--int-bg) 62%);
   border-top: 1px solid var(--int-line);
 }
 body.integration-page .int-final::before {
   content: "";
   position: absolute;
   inset: 1.25rem;
-  border: 1px solid rgba(214, 179, 106, 0.12);
+  border: 1px solid rgba(var(--gold-rgb), 0.12);
   pointer-events: none;
 }
 body.integration-page .int-final-inner {
@@ -747,7 +747,7 @@ body.integration-page .reveal.visible {
     justify-content: flex-start;
     gap: 0;
     padding: 0.75rem clamp(1.25rem, 4vw, 3.5rem) 1.25rem;
-    background: rgba(11, 10, 8, 0.97);
+    background: rgba(var(--surface-0-rgb), 0.97);
     border-bottom: 1px solid var(--int-line);
     box-shadow: var(--shadow-dropdown);
   }

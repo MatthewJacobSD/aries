@@ -2,20 +2,20 @@
    Scoped to body.creators-page so the shared marketing stylesheet remains intact. */
 
 body.creators-page {
-  --creators-bg: #0b0a08;
-  --creators-bg-raised: #100f0c;
-  --creators-panel: #15130f;
-  --creators-line: rgba(244, 239, 230, 0.12);
-  --creators-line-strong: rgba(244, 239, 230, 0.22);
-  --creators-gold: #d6b36a;
-  --creators-gold-bright: #f0c078;
-  --creators-gold-line: rgba(214, 179, 106, 0.32);
-  --creators-muted: rgba(244, 239, 230, 0.66);
-  --creators-muted-strong: rgba(244, 239, 230, 0.82);
+  --creators-bg: var(--surface-0);
+  --creators-bg-raised: var(--surface-1);
+  --creators-panel: var(--surface-3a);
+  --creators-line: rgba(var(--cream-rgb), 0.12);
+  --creators-line-strong: rgba(var(--cream-rgb), 0.22);
+  --creators-gold: var(--gold);
+  --creators-gold-bright: var(--gold-bright);
+  --creators-gold-line: rgba(var(--gold-rgb), 0.32);
+  --creators-muted: rgba(var(--cream-rgb), 0.66);
+  --creators-muted-strong: rgba(var(--cream-rgb), 0.82);
   --creators-max: 1240px;
 
   background:
-    radial-gradient(circle at 90% 3%, rgba(214, 179, 106, 0.07), transparent 30rem),
+    radial-gradient(circle at 90% 3%, rgba(var(--gold-rgb), 0.07), transparent 30rem),
     var(--creators-bg);
   color: var(--cream);
   overflow-x: hidden;
@@ -45,11 +45,11 @@ body.creators-page .creators-skip:focus {
 body.creators-page header.site {
   position: fixed;
   padding: 1.15rem clamp(1.25rem, 4vw, 3.5rem);
-  background: rgba(11, 10, 8, 0.62);
+  background: rgba(var(--surface-0-rgb), 0.62);
   border-bottom-color: transparent;
 }
 body.creators-page header.site.scrolled {
-  background: rgba(11, 10, 8, 0.94);
+  background: rgba(var(--surface-0-rgb), 0.94);
   border-bottom-color: var(--creators-line);
 }
 body.creators-page .logo {
@@ -154,8 +154,8 @@ body.creators-page .creators-hero::before {
   inset: 0;
   z-index: 1;
   background:
-    radial-gradient(circle at 72% 22%, rgba(214, 179, 106, 0.14), transparent 34%),
-    linear-gradient(90deg, rgba(11, 10, 8, 0.72), rgba(11, 10, 8, 0.08) 78%);
+    radial-gradient(circle at 72% 22%, rgba(var(--gold-rgb), 0.14), transparent 34%),
+    linear-gradient(90deg, rgba(var(--surface-0-rgb), 0.72), rgba(var(--surface-0-rgb), 0.08) 78%);
   pointer-events: none;
 }
 body.creators-page .creators-hero::after {
@@ -165,9 +165,9 @@ body.creators-page .creators-hero::after {
   z-index: 1;
   background: linear-gradient(
     180deg,
-    rgba(11, 10, 8, 0.36) 0%,
-    rgba(11, 10, 8, 0.14) 32%,
-    rgba(11, 10, 8, 0.95) 100%
+    rgba(var(--surface-0-rgb), 0.36) 0%,
+    rgba(var(--surface-0-rgb), 0.14) 32%,
+    rgba(var(--surface-0-rgb), 0.95) 100%
   );
   pointer-events: none;
 }
@@ -253,15 +253,15 @@ body.creators-page .creators-hero-index span:nth-child(1) {
 /* ------------------------------ Hero bridge ---------------------------- */
 body.creators-page .creators-bridge {
   height: clamp(8rem, 13vh, 12rem);
-  background: linear-gradient(180deg, rgba(11, 10, 8, 0.4), var(--creators-bg));
+  background: linear-gradient(180deg, rgba(var(--surface-0-rgb), 0.4), var(--creators-bg));
 }
 body.creators-page .creators-bridge .glow {
   width: 88px;
   height: 0;
   background: radial-gradient(
     ellipse 20px 46% at 50% 50%,
-    rgba(240, 192, 120, 0.45),
-    rgba(214, 179, 106, 0.1) 45%,
+    rgba(var(--gold-bright-rgb), 0.45),
+    rgba(var(--gold-rgb), 0.1) 45%,
     transparent 72%
   );
 }
@@ -354,7 +354,7 @@ body.creators-page .creators-profile-visual {
   min-width: 0;
   margin: 0;
   padding: 0.65rem;
-  background: linear-gradient(150deg, rgba(214, 179, 106, 0.12), transparent 55%), #11100d;
+  background: linear-gradient(150deg, rgba(var(--gold-rgb), 0.12), transparent 55%), var(--surface-1b);
   border: 1px solid var(--creators-line);
 }
 body.creators-page .creators-profile-visual img {
@@ -370,7 +370,7 @@ body.creators-page .creators-profile-visual figcaption {
   bottom: 1.4rem;
   right: 1.4rem;
   padding: 0.7rem 0.9rem;
-  background: rgba(11, 10, 8, 0.88);
+  background: rgba(var(--surface-0-rgb), 0.88);
   border: 1px solid var(--creators-gold-line);
   color: var(--creators-gold);
   font-family: var(--font-mono);
@@ -392,7 +392,7 @@ body.creators-page .creators-state-item {
   grid-template-columns: 2.25rem minmax(0, 1fr);
   gap: 0.5rem;
   padding: 1.4rem;
-  background: #12110e;
+  background: var(--surface-2);
 }
 body.creators-page .creators-state-num {
   color: var(--creators-gold);
@@ -433,7 +433,7 @@ body.creators-page .creators-card-grid--three {
 body.creators-page .creators-card {
   min-width: 0;
   padding: 2rem;
-  background: rgba(244, 239, 230, 0.018);
+  background: rgba(var(--cream-rgb), 0.018);
   border: 1px solid var(--creators-line);
   transition:
     border-color 0.3s var(--ease),
@@ -466,11 +466,11 @@ body.creators-page .creators-step {
   position: relative;
   min-width: 0;
   padding: 2rem 1.6rem;
-  background: #12110e;
+  background: var(--surface-2);
   transition: background 0.35s var(--ease);
 }
 body.creators-page .creators-step:hover {
-  background: #1a1712;
+  background: var(--surface-5);
 }
 body.creators-page .creators-step::before {
   content: "";
@@ -500,12 +500,12 @@ body.creators-page .creators-privacy-card {
   min-width: 0;
   flex-direction: column;
   padding: 2rem;
-  background: linear-gradient(160deg, rgba(214, 179, 106, 0.08), transparent 58%), #12110e;
+  background: linear-gradient(160deg, rgba(var(--gold-rgb), 0.08), transparent 58%), var(--surface-2);
   border: 1px solid var(--creators-line);
   border-top: 1px solid var(--creators-gold);
 }
 body.creators-page .creators-privacy-card--muted {
-  background: #12110e;
+  background: var(--surface-2);
   border-top-color: var(--creators-line-strong);
 }
 body.creators-page .creators-privacy-card--muted .creators-privacy-label {
@@ -534,15 +534,15 @@ body.creators-page .creators-final {
   overflow: hidden;
   padding: clamp(5rem, 9vw, 8rem) clamp(1.25rem, 5vw, 4rem);
   background:
-    radial-gradient(circle at 50% 0%, rgba(214, 179, 106, 0.14), transparent 38rem),
-    linear-gradient(140deg, #17140e, var(--creators-bg) 62%);
+    radial-gradient(circle at 50% 0%, rgba(var(--gold-rgb), 0.14), transparent 38rem),
+    linear-gradient(140deg, var(--surface-4), var(--creators-bg) 62%);
   border-top: 1px solid var(--creators-line);
 }
 body.creators-page .creators-final::before {
   content: "";
   position: absolute;
   inset: 1.25rem;
-  border: 1px solid rgba(214, 179, 106, 0.12);
+  border: 1px solid rgba(var(--gold-rgb), 0.12);
   pointer-events: none;
 }
 body.creators-page .creators-final-inner {
@@ -644,7 +644,7 @@ body.creators-page .reveal.visible {
     justify-content: flex-start;
     gap: 0;
     padding: 0.75rem clamp(1.25rem, 4vw, 3.5rem) 1.25rem;
-    background: rgba(11, 10, 8, 0.97);
+    background: rgba(var(--surface-0-rgb), 0.97);
     border-bottom: 1px solid var(--creators-line);
     box-shadow: var(--shadow-dropdown);
   }

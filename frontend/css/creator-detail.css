@@ -2,26 +2,26 @@
    Scoped to body.creator-detail-page so the shared dashboard foundation stays intact. */
 
 body.creator-detail-page {
-  --cr-bg: #0b0a08;
-  --cr-panel: #12110e;
-  --cr-panel-raised: #191612;
-  --cr-line: rgba(244, 239, 230, 0.12);
-  --cr-line-strong: rgba(244, 239, 230, 0.22);
-  --cr-gold: #d6b36a;
-  --cr-gold-bright: #f0c078;
-  --cr-gold-line: rgba(214, 179, 106, 0.32);
-  --cr-muted: rgba(244, 239, 230, 0.66);
-  --cr-muted-strong: rgba(244, 239, 230, 0.84);
-  --cr-good: #7dcea0;
-  --cr-warn: #d8b878;
-  --cr-warning-border: rgba(216, 184, 120, 0.4);
-  --cr-warning-bg: rgba(216, 184, 120, 0.1);
-  --cr-danger: #e4a497;
+  --cr-bg: var(--surface-0);
+  --cr-panel: var(--surface-2);
+  --cr-panel-raised: var(--surface-3c);
+  --cr-line: rgba(var(--cream-rgb), 0.12);
+  --cr-line-strong: rgba(var(--cream-rgb), 0.22);
+  --cr-gold: var(--gold);
+  --cr-gold-bright: var(--gold-bright);
+  --cr-gold-line: rgba(var(--gold-rgb), 0.32);
+  --cr-muted: rgba(var(--cream-rgb), 0.66);
+  --cr-muted-strong: rgba(var(--cream-rgb), 0.84);
+  --cr-good: var(--good);
+  --cr-warn: var(--warning);
+  --cr-warning-border: rgba(var(--warning-rgb), 0.4);
+  --cr-warning-bg: rgba(var(--warning-rgb), 0.1);
+  --cr-danger: var(--danger-soft);
 
   min-height: 100vh;
   background:
-    radial-gradient(circle at 92% 0%, rgba(214, 179, 106, 0.075), transparent 28rem),
-    radial-gradient(circle at 0% 100%, rgba(214, 179, 106, 0.035), transparent 30rem),
+    radial-gradient(circle at 92% 0%, rgba(var(--gold-rgb), 0.075), transparent 28rem),
+    radial-gradient(circle at 0% 100%, rgba(var(--gold-rgb), 0.035), transparent 30rem),
     var(--cr-bg);
   color: var(--cream);
   overflow-x: hidden;
@@ -59,11 +59,11 @@ body.creator-detail-page .cr-skip:focus {
 /* ------------------------------ Navigation ----------------------------- */
 body.creator-detail-page header.site {
   padding: 1rem clamp(1rem, 2.4vw, 2rem);
-  background: rgba(11, 10, 8, 0.7);
+  background: rgba(var(--surface-0-rgb), 0.7);
   border-bottom-color: var(--cr-line);
 }
 body.creator-detail-page header.site.scrolled {
-  background: rgba(11, 10, 8, 0.94);
+  background: rgba(var(--surface-0-rgb), 0.94);
   border-bottom-color: var(--cr-gold-line);
 }
 body.creator-detail-page .logo {
@@ -89,16 +89,16 @@ body.creator-detail-page .cr-shell {
 body.creator-detail-page .cr-dash {
   grid-template-columns: 232px minmax(0, 1fr);
   min-height: calc(100vh - 6.25rem);
-  background: rgba(16, 15, 13, 0.96);
+  background: rgba(var(--surface-1-rgb), 0.96);
   border: 1px solid var(--cr-line);
-  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.24);
+  box-shadow: 0 24px 70px rgba(var(--black-rgb), 0.24);
 }
 body.creator-detail-page .cr-side {
   min-width: 0;
   padding: 1.4rem 1rem 1rem;
   background:
-    radial-gradient(circle at 0% 0%, rgba(214, 179, 106, 0.09), transparent 17rem),
-    #14120f;
+    radial-gradient(circle at 0% 0%, rgba(var(--gold-rgb), 0.09), transparent 17rem),
+    var(--surface-3);
   border-right: 1px solid var(--cr-line);
 }
 body.creator-detail-page .cr-side .mark {
@@ -159,11 +159,11 @@ body.creator-detail-page .cr-nav button::before {
 }
 body.creator-detail-page .cr-nav a:hover,
 body.creator-detail-page .cr-nav button:hover {
-  background: rgba(244, 239, 230, 0.04);
+  background: rgba(var(--cream-rgb), 0.04);
   color: var(--cream);
 }
 body.creator-detail-page .cr-nav button.active {
-  background: linear-gradient(90deg, rgba(214, 179, 106, 0.13), rgba(214, 179, 106, 0.02));
+  background: linear-gradient(90deg, rgba(var(--gold-rgb), 0.13), rgba(var(--gold-rgb), 0.02));
   border-color: transparent;
   border-left-color: var(--cr-gold);
   color: var(--cream);
@@ -171,7 +171,7 @@ body.creator-detail-page .cr-nav button.active {
 body.creator-detail-page .cr-nav button.active::before {
   border-color: var(--cr-gold);
   background: var(--cr-gold);
-  box-shadow: 0 0 8px rgba(214, 179, 106, 0.35);
+  box-shadow: 0 0 8px rgba(var(--gold-rgb), 0.35);
   opacity: 1;
 }
 body.creator-detail-page .cr-nav-create {
@@ -200,7 +200,7 @@ body.creator-detail-page .cr-side-status::before {
   height: 6px;
   border-radius: 50%;
   background: var(--cr-good);
-  box-shadow: 0 0 9px rgba(125, 206, 160, 0.32);
+  box-shadow: 0 0 9px rgba(var(--good-rgb), 0.32);
 }
 body.creator-detail-page .cr-side-foot small {
   display: block;
@@ -221,7 +221,7 @@ body.creator-detail-page .cr-main {
 body.creator-detail-page .cr-loading {
   min-height: 22rem;
   border: 1px solid var(--cr-line);
-  background: rgba(18, 17, 14, 0.75);
+  background: rgba(var(--surface-2-rgb), 0.75);
 }
 body.creator-detail-page .cr-loading .empty-state-icon {
   border-color: var(--cr-gold-line);
@@ -269,7 +269,7 @@ body.creator-detail-page .cr-hero {
   margin-bottom: 1.25rem;
   padding: 1.6rem 1.7rem;
   background:
-    linear-gradient(120deg, rgba(214, 179, 106, 0.09), rgba(214, 179, 106, 0.01) 55%),
+    linear-gradient(120deg, rgba(var(--gold-rgb), 0.09), rgba(var(--gold-rgb), 0.01) 55%),
     var(--cr-panel);
   border: 1px solid var(--cr-line);
   border-left: 3px solid var(--cr-gold);
@@ -282,7 +282,7 @@ body.creator-detail-page .cr-hero::after {
   right: -4rem;
   width: 14rem;
   height: 14rem;
-  border: 1px solid rgba(214, 179, 106, 0.14);
+  border: 1px solid rgba(var(--gold-rgb), 0.14);
   border-radius: 50%;
   pointer-events: none;
 }
@@ -321,7 +321,7 @@ body.creator-detail-page .cr-meta-row span {
   padding: 0.28rem 0.55rem;
   border: 1px solid var(--cr-line);
   border-radius: var(--radius-sm);
-  background: rgba(244, 239, 230, 0.035);
+  background: rgba(var(--cream-rgb), 0.035);
   color: var(--cr-muted-strong);
   font-size: 0.65rem;
   line-height: 1.4;
@@ -376,7 +376,7 @@ body.creator-detail-page .cr-badge {
   padding: 0.2rem 0.55rem;
   border: 1px solid var(--cr-line-strong);
   border-radius: var(--radius-sm);
-  background: rgba(244, 239, 230, 0.035);
+  background: rgba(var(--cream-rgb), 0.035);
   color: var(--cr-muted-strong);
   font-family: var(--font-mono);
   font-size: 0.58rem;
@@ -388,8 +388,8 @@ body.creator-detail-page .cr-badge--active,
 body.creator-detail-page .cr-badge--completed,
 body.creator-detail-page .cr-badge--paid,
 body.creator-detail-page .cr-badge--cleared {
-  border-color: rgba(125, 206, 160, 0.4);
-  background: rgba(125, 206, 160, 0.11);
+  border-color: rgba(var(--good-rgb), 0.4);
+  background: rgba(var(--good-rgb), 0.11);
   color: var(--cr-good);
 }
 body.creator-detail-page .cr-badge--review,
@@ -405,8 +405,8 @@ body.creator-detail-page .cr-badge--due {
 body.creator-detail-page .cr-badge--blocked,
 body.creator-detail-page .cr-badge--cancelled,
 body.creator-detail-page .cr-badge--overdue {
-  border-color: rgba(228, 164, 151, 0.42);
-  background: rgba(228, 164, 151, 0.1);
+  border-color: rgba(var(--danger-soft-rgb), 0.42);
+  background: rgba(var(--danger-soft-rgb), 0.1);
   color: var(--cr-danger);
 }
 
@@ -457,11 +457,11 @@ body.creator-detail-page .cr-btn--solid:hover {
   color: var(--cr-bg);
 }
 body.creator-detail-page .cr-btn--danger {
-  border-color: rgba(228, 164, 151, 0.42);
+  border-color: rgba(var(--danger-soft-rgb), 0.42);
   color: var(--cr-danger);
 }
 body.creator-detail-page .cr-btn--danger:hover {
-  background: rgba(228, 164, 151, 0.12);
+  background: rgba(var(--danger-soft-rgb), 0.12);
   border-color: var(--cr-danger);
   color: var(--cr-danger);
 }
@@ -475,9 +475,9 @@ body.creator-detail-page .cr-btn--small {
 body.creator-detail-page .cr-section {
   margin-bottom: 1.25rem;
   padding: 1.25rem 1.35rem;
-  background: rgba(18, 17, 14, 0.88);
+  background: rgba(var(--surface-2-rgb), 0.88);
   border: 1px solid var(--cr-line);
-  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.16);
+  box-shadow: 0 12px 32px rgba(var(--black-rgb), 0.16);
 }
 body.creator-detail-page .cr-section-head {
   display: flex;
@@ -517,7 +517,7 @@ body.creator-detail-page .cr-metric {
   position: relative;
   min-width: 0;
   padding: 1rem 1.05rem;
-  background: rgba(214, 179, 106, 0.03);
+  background: rgba(var(--gold-rgb), 0.03);
   border: 1px solid var(--cr-line);
   overflow: hidden;
 }
@@ -591,7 +591,7 @@ body.creator-detail-page .cr-ledger td {
   vertical-align: top;
 }
 body.creator-detail-page .cr-ledger thead th {
-  background: rgba(214, 179, 106, 0.05);
+  background: rgba(var(--gold-rgb), 0.05);
   color: var(--cr-gold);
   font-family: var(--font-mono);
   font-size: 0.55rem;
@@ -730,7 +730,7 @@ body.creator-detail-page .cr-modal {
   padding: 1.5rem;
   border-color: var(--cr-gold-line);
   background:
-    linear-gradient(140deg, rgba(214, 179, 106, 0.05), transparent 45%),
+    linear-gradient(140deg, rgba(var(--gold-rgb), 0.05), transparent 45%),
     var(--cr-panel-raised);
 }
 body.creator-detail-page .cr-modal .modal-head {
@@ -782,7 +782,7 @@ body.creator-detail-page .cr-field textarea {
   padding: 0.6rem 0.7rem;
   border: 1px solid var(--cr-line-strong);
   border-radius: var(--radius-sm);
-  background: rgba(11, 10, 8, 0.72);
+  background: rgba(var(--surface-0-rgb), 0.72);
   color: var(--cream);
   font-family: var(--font-body);
   font-size: 0.76rem;
@@ -798,7 +798,7 @@ body.creator-detail-page .cr-field textarea {
 }
 body.creator-detail-page .cr-field input::placeholder,
 body.creator-detail-page .cr-field textarea::placeholder {
-  color: rgba(244, 239, 230, 0.32);
+  color: rgba(var(--cream-rgb), 0.32);
 }
 body.creator-detail-page .cr-field input:hover,
 body.creator-detail-page .cr-field select:hover,
@@ -809,7 +809,7 @@ body.creator-detail-page .cr-field input:focus,
 body.creator-detail-page .cr-field select:focus,
 body.creator-detail-page .cr-field textarea:focus {
   border-color: var(--cr-gold);
-  background: rgba(11, 10, 8, 0.9);
+  background: rgba(var(--surface-0-rgb), 0.9);
 }
 body.creator-detail-page .cr-form-hint {
   margin-top: 0.75rem;

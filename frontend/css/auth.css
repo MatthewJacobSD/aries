@@ -67,8 +67,8 @@ body.auth-page .auth-visual-copy .logo {
   background:
     linear-gradient(
       180deg,
-      rgba(12, 11, 9, 0.18),
-      rgba(12, 11, 9, 0.84)
+      rgba(var(--ink-rgb), 0.18),
+      rgba(var(--ink-rgb), 0.84)
     );
 }
 
@@ -152,7 +152,7 @@ body.auth-page .auth-visual-copy .logo {
   gap: 0.6rem;
   min-height: 46px;
   border: 1px solid var(--line);
-  background: var(--panel-soft, #161513);
+  background: var(--panel-soft, var(--surface-1h));
   color: var(--cream);
   font-size: 0.82rem;
   transition:
@@ -162,7 +162,7 @@ body.auth-page .auth-visual-copy .logo {
 
 .social:hover {
   border-color: var(--gold-line);
-  background: rgba(214, 179, 106, 0.05);
+  background: rgba(var(--gold-rgb), 0.05);
 }
 
 .social:focus-visible {
@@ -225,12 +225,12 @@ body.auth-page .auth-visual-copy .logo {
 }
 
 .field input::placeholder {
-  color: rgba(244, 239, 230, 0.35);
+  color: rgba(var(--cream-rgb), 0.35);
 }
 
 .field input:hover,
 .field select:hover {
-  border-color: rgba(244, 239, 230, 0.2);
+  border-color: rgba(var(--cream-rgb), 0.2);
 }
 
 .field input:focus,
@@ -240,7 +240,7 @@ body.auth-page .auth-visual-copy .logo {
 
 .field input:focus-visible,
 .field select:focus-visible {
-  outline: 2px solid rgba(214, 179, 106, 0.2);
+  outline: 2px solid rgba(var(--gold-rgb), 0.2);
   outline-offset: 1px;
 }
 
@@ -289,7 +289,7 @@ body.auth-page .auth-visual-copy .logo {
 
 .btn.ghost:hover {
   border-color: var(--gold-line);
-  background: rgba(214, 179, 106, 0.06);
+  background: rgba(var(--gold-rgb), 0.06);
 }
 
 /**------------------------[Auth notes and alerts]--------------------**/
@@ -320,14 +320,14 @@ body.auth-page .auth-visual-copy .logo {
 
 .alert.ok {
   color: var(--good);
-  border-color: rgba(125, 206, 160, 0.3);
-  background: rgba(125, 206, 160, 0.04);
+  border-color: rgba(var(--good-rgb), 0.3);
+  background: rgba(var(--good-rgb), 0.04);
 }
 
 .alert.err {
-  color: var(--bad);
-  border-color: rgba(217, 137, 122, 0.35);
-  background: rgba(217, 137, 122, 0.04);
+  color: var(--danger);
+  border-color: rgba(var(--danger-rgb), 0.35);
+  background: rgba(var(--danger-rgb), 0.04);
 }
 
 /**------------------------[Onboarding]--------------------**/
@@ -340,7 +340,7 @@ body.auth-page .auth-visual-copy .logo {
   background:
     radial-gradient(
       circle at 20% 0%,
-      rgba(214, 179, 106, 0.12),
+      rgba(var(--gold-rgb), 0.12),
       transparent 32%
     ),
     var(--ink);
@@ -378,7 +378,7 @@ body.auth-page .auth-visual-copy .logo {
   width: 100%;
   padding: 0.9rem 1rem;
   border: 1px solid var(--line);
-  background: #161513;
+  background: var(--surface-1h);
   color: var(--cream);
   text-align: left;
   transition:
@@ -387,7 +387,7 @@ body.auth-page .auth-visual-copy .logo {
 }
 
 .choice:hover {
-  border-color: rgba(214, 179, 106, 0.2);
+  border-color: rgba(var(--gold-rgb), 0.2);
 }
 
 .choice:focus-visible {
@@ -404,7 +404,7 @@ body.auth-page .auth-visual-copy .logo {
 
 .choice.on {
   border-color: var(--gold-line);
-  background: rgba(214, 179, 106, 0.08);
+  background: rgba(var(--gold-rgb), 0.08);
 }
 
 .actions {

@@ -2,21 +2,21 @@
    Scoped to body.confirm-email-page so the shared auth foundation stays intact. */
 
 body.confirm-email-page {
-  --confirm-bg: #0b0a08;
-  --confirm-panel-bg: #12110e;
-  --confirm-line: rgba(244, 239, 230, 0.12);
-  --confirm-line-strong: rgba(244, 239, 230, 0.22);
-  --confirm-gold: #d6b36a;
-  --confirm-gold-bright: #f0c078;
-  --confirm-gold-line: rgba(214, 179, 106, 0.32);
-  --confirm-muted: rgba(244, 239, 230, 0.66);
-  --confirm-muted-strong: rgba(244, 239, 230, 0.82);
-  --confirm-good: #7dcea0;
-  --confirm-bad: #d9897a;
+  --confirm-bg: var(--surface-0);
+  --confirm-panel-bg: var(--surface-2);
+  --confirm-line: rgba(var(--cream-rgb), 0.12);
+  --confirm-line-strong: rgba(var(--cream-rgb), 0.22);
+  --confirm-gold: var(--gold);
+  --confirm-gold-bright: var(--gold-bright);
+  --confirm-gold-line: rgba(var(--gold-rgb), 0.32);
+  --confirm-muted: rgba(var(--cream-rgb), 0.66);
+  --confirm-muted-strong: rgba(var(--cream-rgb), 0.82);
+  --confirm-good: var(--good);
+  --confirm-bad: var(--danger);
 
   min-height: 100vh;
   background:
-    radial-gradient(circle at 92% 0%, rgba(214, 179, 106, 0.07), transparent 30rem),
+    radial-gradient(circle at 92% 0%, rgba(var(--gold-rgb), 0.07), transparent 30rem),
     var(--confirm-bg);
   color: var(--cream);
   overflow-x: hidden;
@@ -48,7 +48,7 @@ body.confirm-email-page header.site {
   z-index: 30;
   width: 100%;
   padding: 1.15rem clamp(1.25rem, 4vw, 3.5rem);
-  background: rgba(11, 10, 8, 0.88);
+  background: rgba(var(--surface-0-rgb), 0.88);
   border-bottom-color: var(--confirm-line);
 }
 body.confirm-email-page .logo {
@@ -124,8 +124,8 @@ body.confirm-email-page .confirm-visual::before {
   inset: 0;
   z-index: 1;
   background:
-    radial-gradient(circle at 72% 20%, rgba(214, 179, 106, 0.14), transparent 34%),
-    linear-gradient(90deg, rgba(11, 10, 8, 0.7), rgba(11, 10, 8, 0.08) 78%);
+    radial-gradient(circle at 72% 20%, rgba(var(--gold-rgb), 0.14), transparent 34%),
+    linear-gradient(90deg, rgba(var(--surface-0-rgb), 0.7), rgba(var(--surface-0-rgb), 0.08) 78%);
   pointer-events: none;
 }
 body.confirm-email-page .confirm-visual::after {
@@ -135,9 +135,9 @@ body.confirm-email-page .confirm-visual::after {
   z-index: 1;
   background: linear-gradient(
     180deg,
-    rgba(11, 10, 8, 0.32) 0%,
-    rgba(11, 10, 8, 0.12) 32%,
-    rgba(11, 10, 8, 0.94) 100%
+    rgba(var(--surface-0-rgb), 0.32) 0%,
+    rgba(var(--surface-0-rgb), 0.12) 32%,
+    rgba(var(--surface-0-rgb), 0.94) 100%
   );
   pointer-events: none;
 }
@@ -208,7 +208,7 @@ body.confirm-email-page .confirm-panel {
   justify-content: center;
   padding: clamp(3rem, 7vh, 5.5rem) clamp(1.25rem, 5vw, 4rem);
   background:
-    radial-gradient(circle at 100% 0%, rgba(214, 179, 106, 0.05), transparent 24rem),
+    radial-gradient(circle at 100% 0%, rgba(var(--gold-rgb), 0.05), transparent 24rem),
     var(--confirm-panel-bg);
   border-left: 1px solid var(--confirm-line);
 }
@@ -274,14 +274,14 @@ body.confirm-email-page .confirm-field input {
   min-height: 52px;
   padding: 0.85rem 1rem;
   border: 1px solid var(--confirm-line-strong);
-  background: rgba(11, 10, 8, 0.72);
+  background: rgba(var(--surface-0-rgb), 0.72);
   color: var(--cream);
   font-family: var(--font-mono);
   font-size: 0.86rem;
   letter-spacing: 0.04em;
 }
 body.confirm-email-page .confirm-field input:hover {
-  border-color: rgba(244, 239, 230, 0.32);
+  border-color: rgba(var(--cream-rgb), 0.32);
 }
 body.confirm-email-page .confirm-field input:focus {
   border-color: var(--confirm-gold);
@@ -333,15 +333,15 @@ body.confirm-email-page .alert {
   line-height: 1.55;
 }
 body.confirm-email-page .alert.show.ok {
-  border-color: rgba(125, 206, 160, 0.34);
+  border-color: rgba(var(--good-rgb), 0.34);
   border-left-color: var(--confirm-good);
-  background: rgba(125, 206, 160, 0.06);
+  background: rgba(var(--good-rgb), 0.06);
   color: var(--confirm-good);
 }
 body.confirm-email-page .alert.show.err {
-  border-color: rgba(217, 137, 122, 0.34);
+  border-color: rgba(var(--danger-rgb), 0.34);
   border-left-color: var(--confirm-bad);
-  background: rgba(217, 137, 122, 0.06);
+  background: rgba(var(--danger-rgb), 0.06);
   color: var(--confirm-bad);
 }
 
@@ -410,7 +410,7 @@ body.confirm-email-page .confirm-note {
     justify-content: flex-start;
     gap: 0;
     padding: 0.75rem clamp(1.25rem, 4vw, 3.5rem) 1.25rem;
-    background: rgba(11, 10, 8, 0.97);
+    background: rgba(var(--surface-0-rgb), 0.97);
     border-bottom: 1px solid var(--confirm-line);
     box-shadow: var(--shadow-dropdown);
   }

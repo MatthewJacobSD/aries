@@ -120,6 +120,14 @@
           window.location.replace(targetAfterAuth(result.user));
         }, 700);
       } catch (err) {
+        if (err && err.code === "account_deleted") {
+          const notice = document.getElementById("recoveryNotice");
+          const link = document.getElementById("recoveryLink");
+          if (notice && link) {
+            link.href = `recover-account.html?email=${encodeURIComponent(email)}`;
+            notice.hidden = false;
+          }
+        }
         announceAuthError("Sign-in failed", err.message || "Check your email and password.");
       } finally {
         delete loginForm.dataset.busy;

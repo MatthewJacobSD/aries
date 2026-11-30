@@ -23,24 +23,24 @@
     banner.setAttribute("aria-label", "Cookie consent");
     banner.style.cssText =
       "position:fixed;bottom:0;left:0;right:0;z-index:9999;" +
-      "background:#141311;border-top:1px solid rgba(244,239,230,0.12);" +
+      "background:var(--panel);border-top:1px solid rgba(var(--cream-rgb),0.12);" +
       "padding:1rem 1.5rem;display:flex;flex-wrap:wrap;align-items:center;" +
       "justify-content:space-between;gap:1rem;font-family:Inter,sans-serif;" +
-      "font-size:0.78rem;color:rgba(244,239,230,0.85);";
+      "font-size:0.78rem;color:rgba(var(--cream-rgb),0.85);";
 
     banner.innerHTML =
       '<div style="flex:1;min-width:200px;">' +
       "Aries uses only essential cookies for authentication. " +
       'No analytics or tracking cookies are used. ' +
-      '<a href="cookies.html" style="color:#d6b36a;">Cookie Policy</a>' +
+      '<a href="cookies.html" style="color:var(--gold);">Cookie Policy</a>' +
       "</div>" +
       '<div style="display:flex;gap:0.5rem;flex-shrink:0;">' +
-      '<button id="cookie-accept" style="background:#d6b36a;color:#0c0b09;border:none;' +
+      '<button id="cookie-accept" style="background:var(--gold);color:var(--ink);border:none;' +
       'padding:0.5rem 1rem;cursor:pointer;font-size:0.72rem;font-weight:600;">' +
       "Accept" +
       "</button>" +
-      '<button id="cookie-reject" style="background:transparent;color:rgba(244,239,230,0.62);' +
-      'border:1px solid rgba(244,239,230,0.12);padding:0.5rem 1rem;cursor:pointer;' +
+      '<button id="cookie-reject" style="background:transparent;color:rgba(var(--cream-rgb),0.62);' +
+      'border:1px solid rgba(var(--cream-rgb),0.12);padding:0.5rem 1rem;cursor:pointer;' +
       'font-size:0.72rem;">' +
       "Reject non-essential" +
       "</button>" +

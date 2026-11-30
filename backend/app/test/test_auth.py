@@ -84,6 +84,45 @@ class TestLogin:
         })
         assert r.status_code == 401
 
+    async def test_login_deleted_account_with_correct_password_offers_recovery(self, client):
+        await client.post("/api/auth/register", json={
+            "email": "deleted@test.com",
+            "password": "Test1234",
+            "full_name": "Deleted User",
+        })
+        await client.post("/api/auth/login", json={
+            "username": "deleted@test.com",
+            "password": "Test1234",
+        })
+        deleted = await client.delete("/api/auth/me")
+        assert deleted.status_code == 204
+
+        r = await client.post("/api/auth/login", json={
+            "username": "deleted@test.com",
+            "password": "Test1234",
+        })
+        assert r.status_code == 403
+        assert r.json()["code"] == "account_deleted"
+
+    async def test_login_deleted_account_with_wrong_password_is_generic(self, client):
+        await client.post("/api/auth/register", json={
+            "email": "deleted2@test.com",
+            "password": "Test1234",
+            "full_name": "Deleted User",
+        })
+        await client.post("/api/auth/login", json={
+            "username": "deleted2@test.com",
+            "password": "Test1234",
+        })
+        await client.delete("/api/auth/me")
+
+        r = await client.post("/api/auth/login", json={
+            "username": "deleted2@test.com",
+            "password": "WrongPassword",
+        })
+        assert r.status_code == 401
+        assert r.json()["detail"] == "Invalid email or password"
+
 
 class TestMe:
     async def test_me_authenticated(self, admin_client):
@@ -125,6 +164,29 @@ class TestOnboarding:
             "team": "small",
         })
         assert r.status_code == 422
+
+
+class TestPreferences:
+    async def test_preferences_persist_theme_and_toggles(self, admin_client):
+        r = await admin_client.put("/api/auth/preferences", json={
+            "theme": "light",
+            "email_notifications": False,
+            "show_session_ip": False,
+        })
+        assert r.status_code == 200
+        assert r.json()["theme"] == "light"
+        assert r.json()["email_notifications"] is False
+        assert r.json()["show_session_ip"] is False
+
+        saved = await admin_client.get("/api/auth/preferences")
+        assert saved.json()["theme"] == "light"
+        assert saved.json()["email_notifications"] is False
+        assert saved.json()["show_session_ip"] is False
+
+    async def test_preferences_reject_unknown_theme(self, admin_client):
+        r = await admin_client.put("/api/auth/preferences", json={"theme": "solarized"})
+        assert r.status_code == 400
+        assert "theme" in r.json()["detail"].lower()
 
 
 class TestRoleEscalation:

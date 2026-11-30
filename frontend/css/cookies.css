@@ -2,20 +2,20 @@
    Scoped to body.cookies-page so the shared marketing styles stay untouched. */
 
 body.cookies-page {
-  --cookies-bg: #0b0a08;
-  --cookies-bg-raised: #100f0c;
-  --cookies-panel: #15130f;
-  --cookies-line: rgba(244, 239, 230, 0.12);
-  --cookies-line-strong: rgba(244, 239, 230, 0.22);
-  --cookies-gold: #d6b36a;
-  --cookies-gold-bright: #f0c078;
-  --cookies-gold-line: rgba(214, 179, 106, 0.32);
-  --cookies-muted: rgba(244, 239, 230, 0.66);
-  --cookies-muted-strong: rgba(244, 239, 230, 0.82);
+  --cookies-bg: var(--surface-0);
+  --cookies-bg-raised: var(--surface-1);
+  --cookies-panel: var(--surface-3a);
+  --cookies-line: rgba(var(--cream-rgb), 0.12);
+  --cookies-line-strong: rgba(var(--cream-rgb), 0.22);
+  --cookies-gold: var(--gold);
+  --cookies-gold-bright: var(--gold-bright);
+  --cookies-gold-line: rgba(var(--gold-rgb), 0.32);
+  --cookies-muted: rgba(var(--cream-rgb), 0.66);
+  --cookies-muted-strong: rgba(var(--cream-rgb), 0.82);
   --cookies-max: 1180px;
 
   background:
-    radial-gradient(circle at 94% 2%, rgba(214, 179, 106, 0.07), transparent 30rem),
+    radial-gradient(circle at 94% 2%, rgba(var(--gold-rgb), 0.07), transparent 30rem),
     var(--cookies-bg);
   color: var(--cream);
   overflow-x: hidden;
@@ -45,11 +45,11 @@ body.cookies-page .cookies-skip:focus {
 body.cookies-page header.site {
   position: fixed;
   padding: 1.15rem clamp(1.25rem, 4vw, 3.5rem);
-  background: rgba(11, 10, 8, 0.68);
+  background: rgba(var(--surface-0-rgb), 0.68);
   border-bottom-color: transparent;
 }
 body.cookies-page header.site.scrolled {
-  background: rgba(11, 10, 8, 0.94);
+  background: rgba(var(--surface-0-rgb), 0.94);
   border-bottom-color: var(--cookies-line);
 }
 body.cookies-page .logo {
@@ -131,8 +131,8 @@ body.cookies-page .cookies-hero {
   overflow: hidden;
   padding: clamp(8rem, 17vh, 12rem) clamp(1.25rem, 5vw, 4rem) clamp(4.5rem, 8vw, 7rem);
   background:
-    radial-gradient(circle at 18% 22%, rgba(214, 179, 106, 0.12), transparent 32rem),
-    linear-gradient(135deg, #15130f, var(--cookies-bg) 62%);
+    radial-gradient(circle at 18% 22%, rgba(var(--gold-rgb), 0.12), transparent 32rem),
+    linear-gradient(135deg, var(--surface-3a), var(--cookies-bg) 62%);
   border-bottom: 1px solid var(--cookies-line);
 }
 body.cookies-page .cookies-hero::before {
@@ -140,8 +140,8 @@ body.cookies-page .cookies-hero::before {
   position: absolute;
   inset: 0;
   background-image:
-    linear-gradient(rgba(214, 179, 106, 0.05) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(214, 179, 106, 0.05) 1px, transparent 1px);
+    linear-gradient(rgba(var(--gold-rgb), 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(var(--gold-rgb), 0.05) 1px, transparent 1px);
   background-size: 72px 72px;
   mask-image: linear-gradient(90deg, black, transparent 78%);
   pointer-events: none;
@@ -153,7 +153,7 @@ body.cookies-page .cookies-hero::after {
   top: 20%;
   width: 28rem;
   height: 28rem;
-  border: 1px solid rgba(214, 179, 106, 0.14);
+  border: 1px solid rgba(var(--gold-rgb), 0.14);
   border-radius: 50%;
   pointer-events: none;
 }
@@ -223,7 +223,7 @@ body.cookies-page .cookies-summary-grid {
 body.cookies-page .cookies-summary-card {
   min-width: 0;
   padding: 1.75rem;
-  background: #12110e;
+  background: var(--surface-2);
 }
 body.cookies-page .cookies-summary-label {
   display: block;
@@ -366,7 +366,7 @@ body.cookies-page .cookies-block a:hover {
 }
 body.cookies-page .cookies-block code {
   padding: 0.12rem 0.35rem;
-  background: rgba(214, 179, 106, 0.08);
+  background: rgba(var(--gold-rgb), 0.08);
   border: 1px solid var(--cookies-gold-line);
   color: var(--cookies-gold-bright);
   font-family: var(--font-mono);
@@ -421,7 +421,7 @@ body.cookies-page .cookies-table {
   width: 100%;
   min-width: 640px;
   border-collapse: collapse;
-  background: #12110e;
+  background: var(--surface-2);
   font-size: 0.76rem;
   line-height: 1.55;
 }
@@ -442,7 +442,7 @@ body.cookies-page .cookies-table tbody tr:last-child td {
 }
 body.cookies-page .cookies-table th {
   color: var(--cookies-gold);
-  background: rgba(214, 179, 106, 0.05);
+  background: rgba(var(--gold-rgb), 0.05);
   font-family: var(--font-mono);
   font-size: 0.56rem;
   font-weight: 500;
@@ -471,15 +471,15 @@ body.cookies-page .cookies-final {
   overflow: hidden;
   padding: clamp(4.5rem, 8vw, 7rem) clamp(1.25rem, 5vw, 4rem);
   background:
-    radial-gradient(circle at 50% 0%, rgba(214, 179, 106, 0.14), transparent 36rem),
-    linear-gradient(140deg, #17140e, var(--cookies-bg) 64%);
+    radial-gradient(circle at 50% 0%, rgba(var(--gold-rgb), 0.14), transparent 36rem),
+    linear-gradient(140deg, var(--surface-4), var(--cookies-bg) 64%);
   border-top: 1px solid var(--cookies-line);
 }
 body.cookies-page .cookies-final::before {
   content: "";
   position: absolute;
   inset: 1.25rem;
-  border: 1px solid rgba(214, 179, 106, 0.12);
+  border: 1px solid rgba(var(--gold-rgb), 0.12);
   pointer-events: none;
 }
 body.cookies-page .cookies-final-inner {
@@ -589,7 +589,7 @@ body.cookies-page .reveal.visible {
     justify-content: flex-start;
     gap: 0;
     padding: 0.75rem clamp(1.25rem, 4vw, 3.5rem) 1.25rem;
-    background: rgba(11, 10, 8, 0.97);
+    background: rgba(var(--surface-0-rgb), 0.97);
     border-bottom: 1px solid var(--cookies-line);
     box-shadow: var(--shadow-dropdown);
   }

@@ -2,21 +2,21 @@
    Scoped to body.recover-account-page so the shared auth foundation stays intact. */
 
 body.recover-account-page {
-  --rc-bg: #0b0a08;
-  --rc-panel-bg: #12110e;
-  --rc-line: rgba(244, 239, 230, 0.12);
-  --rc-line-strong: rgba(244, 239, 230, 0.22);
-  --rc-gold: #d6b36a;
-  --rc-gold-bright: #f0c078;
-  --rc-gold-line: rgba(214, 179, 106, 0.32);
-  --rc-muted: rgba(244, 239, 230, 0.66);
-  --rc-muted-strong: rgba(244, 239, 230, 0.82);
-  --rc-good: #7dcea0;
-  --rc-bad: #d9897a;
+  --rc-bg: var(--surface-0);
+  --rc-panel-bg: var(--surface-2);
+  --rc-line: rgba(var(--cream-rgb), 0.12);
+  --rc-line-strong: rgba(var(--cream-rgb), 0.22);
+  --rc-gold: var(--gold);
+  --rc-gold-bright: var(--gold-bright);
+  --rc-gold-line: rgba(var(--gold-rgb), 0.32);
+  --rc-muted: rgba(var(--cream-rgb), 0.66);
+  --rc-muted-strong: rgba(var(--cream-rgb), 0.82);
+  --rc-good: var(--good);
+  --rc-bad: var(--danger);
 
   min-height: 100vh;
   background:
-    radial-gradient(circle at 92% 0%, rgba(214, 179, 106, 0.07), transparent 30rem),
+    radial-gradient(circle at 92% 0%, rgba(var(--gold-rgb), 0.07), transparent 30rem),
     var(--rc-bg);
   color: var(--cream);
   overflow-x: hidden;
@@ -48,7 +48,7 @@ body.recover-account-page header.site {
   z-index: 30;
   width: 100%;
   padding: 1.15rem clamp(1.25rem, 4vw, 3.5rem);
-  background: rgba(11, 10, 8, 0.88);
+  background: rgba(var(--surface-0-rgb), 0.88);
   border-bottom-color: var(--rc-line);
 }
 body.recover-account-page .logo {
@@ -125,8 +125,8 @@ body.recover-account-page .rc-visual::before {
   inset: 0;
   z-index: 1;
   background:
-    radial-gradient(circle at 72% 20%, rgba(214, 179, 106, 0.14), transparent 34%),
-    linear-gradient(90deg, rgba(11, 10, 8, 0.7), rgba(11, 10, 8, 0.08) 78%);
+    radial-gradient(circle at 72% 20%, rgba(var(--gold-rgb), 0.14), transparent 34%),
+    linear-gradient(90deg, rgba(var(--surface-0-rgb), 0.7), rgba(var(--surface-0-rgb), 0.08) 78%);
   pointer-events: none;
 }
 body.recover-account-page .rc-visual::after {
@@ -136,9 +136,9 @@ body.recover-account-page .rc-visual::after {
   z-index: 1;
   background: linear-gradient(
     180deg,
-    rgba(11, 10, 8, 0.32) 0%,
-    rgba(11, 10, 8, 0.12) 32%,
-    rgba(11, 10, 8, 0.94) 100%
+    rgba(var(--surface-0-rgb), 0.32) 0%,
+    rgba(var(--surface-0-rgb), 0.12) 32%,
+    rgba(var(--surface-0-rgb), 0.94) 100%
   );
   pointer-events: none;
 }
@@ -209,7 +209,7 @@ body.recover-account-page .rc-panel {
   justify-content: center;
   padding: clamp(3rem, 7vh, 5.5rem) clamp(1.25rem, 5vw, 4rem);
   background:
-    radial-gradient(circle at 100% 0%, rgba(214, 179, 106, 0.05), transparent 24rem),
+    radial-gradient(circle at 100% 0%, rgba(var(--gold-rgb), 0.05), transparent 24rem),
     var(--rc-panel-bg);
   border-left: 1px solid var(--rc-line);
 }
@@ -277,17 +277,17 @@ body.recover-account-page .rc-field input {
   padding: 0.85rem 1rem;
   border: 1px solid var(--rc-line-strong);
   outline: none;
-  background: rgba(11, 10, 8, 0.72);
+  background: rgba(var(--surface-0-rgb), 0.72);
   color: var(--cream);
   font-family: var(--font-mono);
   font-size: 0.86rem;
   letter-spacing: 0.04em;
 }
 body.recover-account-page .rc-field input::placeholder {
-  color: rgba(244, 239, 230, 0.35);
+  color: rgba(var(--cream-rgb), 0.35);
 }
 body.recover-account-page .rc-field input:hover {
-  border-color: rgba(244, 239, 230, 0.32);
+  border-color: rgba(var(--cream-rgb), 0.32);
 }
 body.recover-account-page .rc-field input:focus {
   border-color: var(--rc-gold);
@@ -341,15 +341,15 @@ body.recover-account-page .alert {
   line-height: 1.55;
 }
 body.recover-account-page .alert.show.ok {
-  border-color: rgba(125, 206, 160, 0.34);
+  border-color: rgba(var(--good-rgb), 0.34);
   border-left-color: var(--rc-good);
-  background: rgba(125, 206, 160, 0.06);
+  background: rgba(var(--good-rgb), 0.06);
   color: var(--rc-good);
 }
 body.recover-account-page .alert.show.err {
-  border-color: rgba(217, 137, 122, 0.34);
+  border-color: rgba(var(--danger-rgb), 0.34);
   border-left-color: var(--rc-bad);
-  background: rgba(217, 137, 122, 0.06);
+  background: rgba(var(--danger-rgb), 0.06);
   color: var(--rc-bad);
 }
 
@@ -408,7 +408,7 @@ body.recover-account-page .rc-window {
   margin: 1.25rem 0 0;
   padding: 0.75rem 0.9rem;
   border: 1px solid var(--rc-gold-line);
-  background: rgba(214, 179, 106, 0.05);
+  background: rgba(var(--gold-rgb), 0.05);
   color: var(--rc-muted);
   font-size: 0.7rem;
   font-weight: 300;
@@ -447,7 +447,7 @@ body.recover-account-page .rc-window {
     justify-content: flex-start;
     gap: 0;
     padding: 0.75rem clamp(1.25rem, 4vw, 3.5rem) 1.25rem;
-    background: rgba(11, 10, 8, 0.97);
+    background: rgba(var(--surface-0-rgb), 0.97);
     border-bottom: 1px solid var(--rc-line);
     box-shadow: var(--shadow-dropdown);
   }

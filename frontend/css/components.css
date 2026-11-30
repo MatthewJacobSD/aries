@@ -6,7 +6,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  background: rgba(12, 11, 9, 0.75);
+  background: rgba(var(--ink-rgb), 0.75);
   backdrop-filter: blur(4px);
   opacity: 0;
   transition: opacity var(--transition-fast);
@@ -43,8 +43,8 @@
 }
 
 .btn-danger {
-  border-color: rgba(217, 137, 122, 0.6);
-  color: #e4a497;
+  border-color: rgba(var(--danger-rgb), 0.6);
+  color: var(--danger-soft);
 }
 
 .modal-head {
@@ -234,7 +234,7 @@
 }
 
 .aries-toast.toast-err h3 {
-  color: var(--bad, #d9897a);
+  color: var(--bad, var(--danger));
 }
 /* ------------------------[Responsive: TV / Large (>1921px)]------------------------ */
 @media (min-width: 1921px) {

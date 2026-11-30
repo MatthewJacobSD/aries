@@ -2,21 +2,21 @@
    Scoped to body.onboarding-page so the shared auth foundation stays intact. */
 
 body.onboarding-page {
-  --ob-bg: #0b0a08;
-  --ob-panel-bg: #12110e;
-  --ob-line: rgba(244, 239, 230, 0.12);
-  --ob-line-strong: rgba(244, 239, 230, 0.22);
-  --ob-gold: #d6b36a;
-  --ob-gold-bright: #f0c078;
-  --ob-gold-line: rgba(214, 179, 106, 0.32);
-  --ob-muted: rgba(244, 239, 230, 0.66);
-  --ob-muted-strong: rgba(244, 239, 230, 0.86);
-  --ob-good: #7dcea0;
-  --ob-bad: #d9897a;
+  --ob-bg: var(--surface-0);
+  --ob-panel-bg: var(--surface-2);
+  --ob-line: rgba(var(--cream-rgb), 0.12);
+  --ob-line-strong: rgba(var(--cream-rgb), 0.22);
+  --ob-gold: var(--gold);
+  --ob-gold-bright: var(--gold-bright);
+  --ob-gold-line: rgba(var(--gold-rgb), 0.32);
+  --ob-muted: rgba(var(--cream-rgb), 0.66);
+  --ob-muted-strong: rgba(var(--cream-rgb), 0.86);
+  --ob-good: var(--good);
+  --ob-bad: var(--danger);
 
   min-height: 100vh;
   background:
-    radial-gradient(circle at 88% 8%, rgba(214, 179, 106, 0.07), transparent 28rem),
+    radial-gradient(circle at 88% 8%, rgba(var(--gold-rgb), 0.07), transparent 28rem),
     var(--ob-bg);
   color: var(--cream);
   overflow-x: hidden;
@@ -57,11 +57,11 @@ body.onboarding-page header.site {
   z-index: 30;
   width: 100%;
   padding: 1.15rem clamp(1.25rem, 4vw, 3.5rem);
-  background: rgba(11, 10, 8, 0.88);
+  background: rgba(var(--surface-0-rgb), 0.88);
   border-bottom-color: var(--ob-line);
 }
 body.onboarding-page header.site.scrolled {
-  background: rgba(11, 10, 8, 0.96);
+  background: rgba(var(--surface-0-rgb), 0.96);
   border-bottom-color: var(--ob-gold-line);
 }
 body.onboarding-page .logo {
@@ -145,8 +145,8 @@ body.onboarding-page .ob-aside::after {
   inset: 0;
   z-index: 1;
   background:
-    radial-gradient(circle at 72% 20%, rgba(214, 179, 106, 0.18), transparent 32%),
-    linear-gradient(180deg, rgba(11, 10, 8, 0.32) 0%, rgba(11, 10, 8, 0.94) 100%);
+    radial-gradient(circle at 72% 20%, rgba(var(--gold-rgb), 0.18), transparent 32%),
+    linear-gradient(180deg, rgba(var(--surface-0-rgb), 0.32) 0%, rgba(var(--surface-0-rgb), 0.94) 100%);
   pointer-events: none;
 }
 body.onboarding-page .ob-aside-content {
@@ -211,7 +211,7 @@ body.onboarding-page .ob-aside-steps li {
 }
 body.onboarding-page .ob-aside-steps li span {
   margin-right: 0.45rem;
-  color: rgba(244, 239, 230, 0.35);
+  color: rgba(var(--cream-rgb), 0.35);
 }
 body.onboarding-page .ob-aside-steps li.on,
 body.onboarding-page .ob-aside-steps li.on span {
@@ -235,7 +235,7 @@ body.onboarding-page .ob-card {
   justify-content: center;
   padding: clamp(2.5rem, 6vh, 4.5rem) clamp(1.25rem, 5vw, 4rem);
   background:
-    radial-gradient(circle at 100% 0%, rgba(214, 179, 106, 0.055), transparent 22rem),
+    radial-gradient(circle at 100% 0%, rgba(var(--gold-rgb), 0.055), transparent 22rem),
     var(--ob-panel-bg);
   border-left: 1px solid var(--ob-line);
 }
@@ -286,7 +286,7 @@ body.onboarding-page .ob-notice {
   margin-bottom: 1.25rem;
   padding: 0.8rem 0.9rem;
   border: 1px solid var(--ob-gold-line);
-  background: rgba(214, 179, 106, 0.06);
+  background: rgba(var(--gold-rgb), 0.06);
 }
 body.onboarding-page .ob-notice strong {
   color: var(--ob-gold-bright);
@@ -308,7 +308,7 @@ body.onboarding-page .alert {
   padding: 0.85rem 1rem;
   border: 1px solid var(--ob-bad);
   border-left-width: 2px;
-  background: rgba(217, 137, 122, 0.08);
+  background: rgba(var(--danger-rgb), 0.08);
   color: var(--cream);
   font-size: 0.78rem;
   line-height: 1.55;
@@ -318,7 +318,7 @@ body.onboarding-page .alert[hidden] {
 }
 body.onboarding-page .alert.ok {
   border-color: var(--ob-good);
-  background: rgba(125, 206, 160, 0.08);
+  background: rgba(var(--good-rgb), 0.08);
 }
 
 /* ------------------------------- Progress ------------------------------ */
@@ -342,7 +342,7 @@ body.onboarding-page .progress-item span {
   display: block;
   margin-top: 0.5rem;
   overflow: hidden;
-  color: rgba(244, 239, 230, 0.38);
+  color: rgba(var(--cream-rgb), 0.38);
   font-family: var(--font-mono);
   font-size: 0.5rem;
   letter-spacing: 0.1em;
@@ -415,7 +415,7 @@ body.onboarding-page .choice {
   justify-content: center;
   padding: 0.9rem 2.5rem 0.9rem 1rem;
   border: 1px solid var(--ob-line);
-  background: rgba(255, 255, 255, 0.012);
+  background: rgba(var(--white-rgb), 0.012);
   color: var(--cream);
   cursor: pointer;
   text-align: left;
@@ -426,7 +426,7 @@ body.onboarding-page .choice {
 }
 body.onboarding-page .choice:hover {
   border-color: var(--ob-gold-line);
-  background: rgba(214, 179, 106, 0.045);
+  background: rgba(var(--gold-rgb), 0.045);
   transform: translateY(-1px);
 }
 body.onboarding-page .choice-label {
@@ -461,7 +461,7 @@ body.onboarding-page .choice::after {
 body.onboarding-page .choice[aria-pressed="true"],
 body.onboarding-page .choice.on {
   border-color: var(--ob-gold);
-  background: rgba(214, 179, 106, 0.08);
+  background: rgba(var(--gold-rgb), 0.08);
 }
 body.onboarding-page .choice[aria-pressed="true"]::after,
 body.onboarding-page .choice.on::after {
@@ -489,7 +489,7 @@ body.onboarding-page .field input {
   padding: 0.85rem 1rem;
   border: 1px solid var(--ob-line);
   border-radius: 0;
-  background: rgba(255, 255, 255, 0.02);
+  background: rgba(var(--white-rgb), 0.02);
   color: var(--cream);
   font-family: var(--font-sans, "Inter", sans-serif);
   font-size: 0.92rem;
@@ -498,14 +498,14 @@ body.onboarding-page .field input {
     background 0.18s var(--ease);
 }
 body.onboarding-page .field input::placeholder {
-  color: rgba(244, 239, 230, 0.32);
+  color: rgba(var(--cream-rgb), 0.32);
 }
 body.onboarding-page .field input:hover {
   border-color: var(--ob-gold-line);
 }
 body.onboarding-page .field input:focus {
   border-color: var(--ob-gold);
-  background: rgba(214, 179, 106, 0.04);
+  background: rgba(var(--gold-rgb), 0.04);
   outline: none;
 }
 body.onboarding-page .field-hint {
@@ -553,7 +553,7 @@ body.onboarding-page .actions .btn.ghost {
 }
 body.onboarding-page .actions .btn.ghost:hover:not(:disabled) {
   border-color: var(--ob-gold-line);
-  background: rgba(214, 179, 106, 0.05);
+  background: rgba(var(--gold-rgb), 0.05);
   color: var(--cream);
 }
 body.onboarding-page .actions .btn:disabled {
@@ -562,7 +562,7 @@ body.onboarding-page .actions .btn:disabled {
 }
 body.onboarding-page .ob-footnote {
   margin: 1rem 0 0;
-  color: rgba(244, 239, 230, 0.42);
+  color: rgba(var(--cream-rgb), 0.42);
   font-size: 0.66rem;
   font-weight: 300;
   line-height: 1.6;
@@ -600,7 +600,7 @@ body.onboarding-page .ob-footnote {
     justify-content: flex-start;
     gap: 0;
     padding: 0.75rem clamp(1.25rem, 4vw, 3.5rem) 1.25rem;
-    background: rgba(11, 10, 8, 0.97);
+    background: rgba(var(--surface-0-rgb), 0.97);
     border-bottom: 1px solid var(--ob-line);
     box-shadow: var(--shadow-dropdown);
   }

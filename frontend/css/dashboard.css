@@ -6,7 +6,7 @@ body.app {
 }
 
 body.app header.site {
-  background: rgba(12, 11, 9, 0.9);
+  background: rgba(var(--ink-rgb), 0.9);
   border-bottom-color: var(--line);
 }
 
@@ -116,13 +116,13 @@ body.auth-checking > .workspace-assistant {
 
 .app-shell .dash-nav button:hover {
   color: var(--cream);
-  background: rgba(255, 255, 255, 0.025);
+  background: rgba(var(--white-rgb), 0.025);
 }
 
 .app-shell .dash-nav button.active {
   color: var(--cream);
-  background: rgba(214, 179, 106, 0.08);
-  border-color: rgba(214, 179, 106, 0.18);
+  background: rgba(var(--gold-rgb), 0.08);
+  border-color: rgba(var(--gold-rgb), 0.18);
 }
 
 /**------------------------[Dashboard header]--------------------**/
@@ -198,8 +198,8 @@ body.auth-checking > .workspace-assistant {
 }
 
 .queue-item:hover {
-  border-color: rgba(214, 179, 106, 0.28);
-  background: rgba(255, 255, 255, 0.018);
+  border-color: rgba(var(--gold-rgb), 0.28);
+  background: rgba(var(--white-rgb), 0.018);
 }
 
 /* Capped stagger on the first few rows only. */
@@ -303,8 +303,8 @@ body.auth-checking > .workspace-assistant {
 }
 
 .task-filter-btn.active {
-  border-color: rgba(214, 179, 106, 0.3);
-  background: rgba(214, 179, 106, 0.12);
+  border-color: rgba(var(--gold-rgb), 0.3);
+  background: rgba(var(--gold-rgb), 0.12);
   color: var(--gold);
 }
 
@@ -2719,7 +2719,7 @@ body.app[data-desk="demo"] .empty-state {
     position: absolute;
     inset: 0;
     z-index: 71;
-    background: rgba(0, 0, 0, 0.42);
+    background: rgba(var(--black-rgb), 0.42);
     pointer-events: auto;
   }
 }
@@ -2817,7 +2817,7 @@ body.app[data-desk="demo"] .empty-state {
 }
 
 .support-quick .support-escalate {
-  border-color: rgba(214, 179, 106, 0.45);
+  border-color: rgba(var(--gold-rgb), 0.45);
   color: var(--gold);
 }
 
@@ -2937,7 +2937,7 @@ body.app[data-desk="demo"] .empty-state {
     padding: 0.45rem 0.75rem;
     border: 1px solid var(--line);
     border-radius: var(--radius-sm);
-    background: rgba(214, 179, 106, 0.08);
+    background: rgba(var(--gold-rgb), 0.08);
     color: var(--gold);
     font-size: var(--fs-badge);
     letter-spacing: 0.08em;
@@ -3131,7 +3131,7 @@ body.app[data-desk="demo"] .empty-state {
     position: fixed;
     inset: 0;
     z-index: 99;
-    background: rgba(0, 0, 0, 0.5);
+    background: rgba(var(--black-rgb), 0.5);
     opacity: 0;
     visibility: hidden;
     transition: opacity var(--transition-fast);

@@ -2,26 +2,26 @@
    Scoped to body.job-detail-page so the shared dashboard foundation stays intact. */
 
 body.job-detail-page {
-  --jb-bg: #0b0a08;
-  --jb-panel: #12110e;
-  --jb-panel-raised: #191612;
-  --jb-line: rgba(244, 239, 230, 0.12);
-  --jb-line-strong: rgba(244, 239, 230, 0.22);
-  --jb-gold: #d6b36a;
-  --jb-gold-bright: #f0c078;
-  --jb-gold-line: rgba(214, 179, 106, 0.32);
-  --jb-muted: rgba(244, 239, 230, 0.66);
-  --jb-strong: rgba(244, 239, 230, 0.86);
-  --jb-good: #7dcea0;
-  --jb-warn: #d8b878;
-  --jb-danger: #e4a497;
-  --jb-warning-border: rgba(216, 184, 120, 0.4);
-  --jb-warning-bg: rgba(216, 184, 120, 0.1);
+  --jb-bg: var(--surface-0);
+  --jb-panel: var(--surface-2);
+  --jb-panel-raised: var(--surface-3c);
+  --jb-line: rgba(var(--cream-rgb), 0.12);
+  --jb-line-strong: rgba(var(--cream-rgb), 0.22);
+  --jb-gold: var(--gold);
+  --jb-gold-bright: var(--gold-bright);
+  --jb-gold-line: rgba(var(--gold-rgb), 0.32);
+  --jb-muted: rgba(var(--cream-rgb), 0.66);
+  --jb-strong: rgba(var(--cream-rgb), 0.86);
+  --jb-good: var(--good);
+  --jb-warn: var(--warning);
+  --jb-danger: var(--danger-soft);
+  --jb-warning-border: rgba(var(--warning-rgb), 0.4);
+  --jb-warning-bg: rgba(var(--warning-rgb), 0.1);
 
   min-height: 100vh;
   background:
-    radial-gradient(circle at 92% -8%, rgba(214, 179, 106, 0.085), transparent 30rem),
-    radial-gradient(circle at -8% 100%, rgba(125, 206, 160, 0.035), transparent 32rem),
+    radial-gradient(circle at 92% -8%, rgba(var(--gold-rgb), 0.085), transparent 30rem),
+    radial-gradient(circle at -8% 100%, rgba(var(--good-rgb), 0.035), transparent 32rem),
     var(--jb-bg);
   color: var(--cream);
   overflow-x: hidden;
@@ -59,11 +59,11 @@ body.job-detail-page .jb-skip:focus {
 /* ------------------------------ Navigation ----------------------------- */
 body.job-detail-page header.site {
   padding: 1rem clamp(1rem, 2.4vw, 2rem);
-  background: rgba(11, 10, 8, 0.72);
+  background: rgba(var(--surface-0-rgb), 0.72);
   border-bottom-color: var(--jb-line);
 }
 body.job-detail-page header.site.scrolled {
-  background: rgba(11, 10, 8, 0.94);
+  background: rgba(var(--surface-0-rgb), 0.94);
   border-bottom-color: var(--jb-gold-line);
 }
 body.job-detail-page .logo {
@@ -87,16 +87,16 @@ body.job-detail-page .jb-shell {
 body.job-detail-page .dash.jb-dash {
   grid-template-columns: 232px minmax(0, 1fr);
   min-height: calc(100vh - 6.25rem);
-  background: rgba(16, 15, 13, 0.96);
+  background: rgba(var(--surface-1-rgb), 0.96);
   border: 1px solid var(--jb-line);
-  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.24);
+  box-shadow: 0 24px 70px rgba(var(--black-rgb), 0.24);
 }
 body.job-detail-page .jb-side {
   min-width: 0;
   padding: 1.4rem 1rem 1rem;
   background:
-    radial-gradient(circle at 0% 0%, rgba(214, 179, 106, 0.09), transparent 17rem),
-    #14120f;
+    radial-gradient(circle at 0% 0%, rgba(var(--gold-rgb), 0.09), transparent 17rem),
+    var(--surface-3);
   border-right: 1px solid var(--jb-line);
 }
 body.job-detail-page .jb-side .mark {
@@ -156,18 +156,18 @@ body.job-detail-page .jb-nav button::before {
 }
 body.job-detail-page .jb-nav a:hover,
 body.job-detail-page .jb-nav button:hover {
-  background: rgba(244, 239, 230, 0.04);
+  background: rgba(var(--cream-rgb), 0.04);
   color: var(--cream);
 }
 body.job-detail-page .jb-nav button.active {
-  background: linear-gradient(90deg, rgba(214, 179, 106, 0.13), rgba(214, 179, 106, 0.02));
+  background: linear-gradient(90deg, rgba(var(--gold-rgb), 0.13), rgba(var(--gold-rgb), 0.02));
   border-left-color: var(--jb-gold);
   color: var(--cream);
 }
 body.job-detail-page .jb-nav button.active::before {
   border-color: var(--jb-gold);
   background: var(--jb-gold);
-  box-shadow: 0 0 8px rgba(214, 179, 106, 0.35);
+  box-shadow: 0 0 8px rgba(var(--gold-rgb), 0.35);
   opacity: 1;
 }
 body.job-detail-page .jb-side-foot {
@@ -191,13 +191,13 @@ body.job-detail-page .jb-side-status::before {
   height: 6px;
   border-radius: 50%;
   background: currentColor;
-  box-shadow: 0 0 0 3px rgba(125, 206, 160, 0.14);
+  box-shadow: 0 0 0 3px rgba(var(--good-rgb), 0.14);
 }
 body.job-detail-page .jb-side-status--restricted {
   color: var(--jb-warn);
 }
 body.job-detail-page .jb-side-status--restricted::before {
-  box-shadow: 0 0 0 3px rgba(216, 184, 120, 0.12);
+  box-shadow: 0 0 0 3px rgba(var(--warning-rgb), 0.12);
 }
 body.job-detail-page .jb-side-foot small {
   display: block;
@@ -238,8 +238,8 @@ body.job-detail-page .jb-loading {
   padding: 3.5rem 1.5rem;
   border-color: var(--jb-line-strong);
   background:
-    radial-gradient(circle at 50% 0%, rgba(214, 179, 106, 0.07), transparent 62%),
-    rgba(18, 17, 14, 0.86);
+    radial-gradient(circle at 50% 0%, rgba(var(--gold-rgb), 0.07), transparent 62%),
+    rgba(var(--surface-2-rgb), 0.86);
   text-align: center;
 }
 body.job-detail-page .jb-loading h3 {
@@ -263,7 +263,7 @@ body.job-detail-page .empty-state-icon {
   place-items: center;
   border: 1px solid var(--jb-gold-line);
   border-radius: 50%;
-  background: rgba(214, 179, 106, 0.06);
+  background: rgba(var(--gold-rgb), 0.06);
   color: var(--jb-gold);
 }
 body.job-detail-page .empty-state-icon svg {
@@ -293,7 +293,7 @@ body.job-detail-page .jb-hero {
   margin-bottom: 1rem;
   padding: 1.6rem clamp(1.2rem, 2.4vw, 2rem);
   background:
-    linear-gradient(120deg, rgba(214, 179, 106, 0.09), rgba(214, 179, 106, 0.01) 55%),
+    linear-gradient(120deg, rgba(var(--gold-rgb), 0.09), rgba(var(--gold-rgb), 0.01) 55%),
     var(--jb-panel);
   border: 1px solid var(--jb-line);
   border-left: 3px solid var(--jb-gold);
@@ -335,7 +335,7 @@ body.job-detail-page .jb-meta-chip {
   min-width: 0;
   padding: 0.45rem 0.6rem;
   border: 1px solid var(--jb-line);
-  background: rgba(244, 239, 230, 0.025);
+  background: rgba(var(--cream-rgb), 0.025);
   font-family: var(--font-mono);
   font-size: 0.56rem;
   letter-spacing: 0.05em;
@@ -382,7 +382,7 @@ body.job-detail-page .jb-status {
   padding: 0.34rem 0.55rem;
   border: 1px solid var(--jb-line-strong);
   border-radius: var(--radius-sm);
-  background: rgba(244, 239, 230, 0.04);
+  background: rgba(var(--cream-rgb), 0.04);
   color: var(--jb-strong);
   font-family: var(--font-mono);
   font-size: 0.56rem;
@@ -397,19 +397,19 @@ body.job-detail-page .jb-status::before {
   flex: 0 0 6px;
   border-radius: 50%;
   background: currentColor;
-  box-shadow: 0 0 0 3px rgba(244, 239, 230, 0.08);
+  box-shadow: 0 0 0 3px rgba(var(--cream-rgb), 0.08);
 }
 body.job-detail-page .jb-status--live {
-  border-color: rgba(125, 206, 160, 0.32);
-  background: rgba(125, 206, 160, 0.07);
+  border-color: rgba(var(--good-rgb), 0.32);
+  background: rgba(var(--good-rgb), 0.07);
   color: var(--jb-good);
 }
 body.job-detail-page .jb-status--live::before {
-  box-shadow: 0 0 0 3px rgba(125, 206, 160, 0.14);
+  box-shadow: 0 0 0 3px rgba(var(--good-rgb), 0.14);
 }
 body.job-detail-page .jb-status--idle {
   border-color: var(--jb-gold-line);
-  background: rgba(214, 179, 106, 0.07);
+  background: rgba(var(--gold-rgb), 0.07);
   color: var(--jb-gold);
 }
 body.job-detail-page .jb-status--warn,
@@ -431,7 +431,7 @@ body.job-detail-page .jb-btn {
   padding: 0.5rem 0.75rem;
   border: 1px solid var(--jb-line-strong);
   border-radius: var(--radius-sm);
-  background: rgba(244, 239, 230, 0.035);
+  background: rgba(var(--cream-rgb), 0.035);
   color: var(--jb-strong);
   font-family: var(--font-body);
   font-size: 0.65rem;
@@ -445,7 +445,7 @@ body.job-detail-page .jb-btn {
 }
 body.job-detail-page .jb-btn:hover:not(:disabled) {
   border-color: var(--jb-gold-line);
-  background: rgba(214, 179, 106, 0.08);
+  background: rgba(var(--gold-rgb), 0.08);
   color: var(--cream);
 }
 body.job-detail-page .jb-btn--solid {
@@ -460,12 +460,12 @@ body.job-detail-page .jb-btn--solid:hover:not(:disabled) {
   color: var(--jb-bg);
 }
 body.job-detail-page .jb-btn--danger {
-  border-color: rgba(228, 164, 151, 0.45);
+  border-color: rgba(var(--danger-soft-rgb), 0.45);
   color: var(--jb-danger);
 }
 body.job-detail-page .jb-btn--danger:hover:not(:disabled) {
   border-color: var(--jb-danger);
-  background: rgba(228, 164, 151, 0.1);
+  background: rgba(var(--danger-soft-rgb), 0.1);
   color: var(--jb-danger);
 }
 body.job-detail-page .jb-btn[aria-busy="true"] {
@@ -487,9 +487,9 @@ body.job-detail-page .jb-permission-note {
 body.job-detail-page .jb-section {
   min-width: 0;
   padding: 1.25rem 1.35rem;
-  background: rgba(18, 17, 14, 0.9);
+  background: rgba(var(--surface-2-rgb), 0.9);
   border: 1px solid var(--jb-line);
-  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.16);
+  box-shadow: 0 12px 32px rgba(var(--black-rgb), 0.16);
 }
 body.job-detail-page .jb-overview {
   margin-bottom: 1rem;
@@ -542,7 +542,7 @@ body.job-detail-page .metric {
   border: 1px solid var(--jb-line);
   border-radius: var(--radius-sm);
   background:
-    linear-gradient(145deg, rgba(214, 179, 106, 0.05), transparent 70%),
+    linear-gradient(145deg, rgba(var(--gold-rgb), 0.05), transparent 70%),
     var(--jb-panel-raised);
 }
 body.job-detail-page .metric::after {
@@ -579,12 +579,12 @@ body.job-detail-page .jb-table-wrap {
 body.job-detail-page table.ledger {
   width: 100%;
   border-collapse: collapse;
-  background: rgba(11, 10, 8, 0.3);
+  background: rgba(var(--surface-0-rgb), 0.3);
 }
 body.job-detail-page table.ledger th {
   padding: 0.7rem 0.85rem !important;
   border-bottom: 1px solid var(--jb-line-strong);
-  background: rgba(214, 179, 106, 0.055);
+  background: rgba(var(--gold-rgb), 0.055);
   color: var(--jb-gold) !important;
   font-family: var(--font-mono);
   font-size: 0.52rem;
@@ -607,7 +607,7 @@ body.job-detail-page table.ledger tbody tr:last-child td {
   border-bottom: 0;
 }
 body.job-detail-page table.ledger tbody tr:hover td {
-  background: rgba(214, 179, 106, 0.035);
+  background: rgba(var(--gold-rgb), 0.035);
 }
 body.job-detail-page table.ledger th[scope="row"] {
   width: 34%;
@@ -642,7 +642,7 @@ body.job-detail-page .jb-empty-item {
   border: 1px solid var(--jb-line);
   border-left: 2px solid var(--jb-gold-line);
   border-radius: var(--radius-sm);
-  background: rgba(244, 239, 230, 0.025);
+  background: rgba(var(--cream-rgb), 0.025);
 }
 body.job-detail-page .queue-item b,
 body.job-detail-page .jb-empty-item b {

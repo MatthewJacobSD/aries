@@ -2,20 +2,20 @@
    Scoped to body.tasks-page so the shared marketing stylesheet remains intact. */
 
 body.tasks-page {
-  --tk-bg: #0b0a08;
-  --tk-bg-raised: #100f0c;
-  --tk-panel: #15130f;
-  --tk-line: rgba(244, 239, 230, 0.12);
-  --tk-line-strong: rgba(244, 239, 230, 0.22);
-  --tk-gold: #d6b36a;
-  --tk-gold-bright: #f0c078;
-  --tk-gold-line: rgba(214, 179, 106, 0.32);
-  --tk-muted: rgba(244, 239, 230, 0.66);
-  --tk-muted-strong: rgba(244, 239, 230, 0.82);
+  --tk-bg: var(--surface-0);
+  --tk-bg-raised: var(--surface-1);
+  --tk-panel: var(--surface-3a);
+  --tk-line: rgba(var(--cream-rgb), 0.12);
+  --tk-line-strong: rgba(var(--cream-rgb), 0.22);
+  --tk-gold: var(--gold);
+  --tk-gold-bright: var(--gold-bright);
+  --tk-gold-line: rgba(var(--gold-rgb), 0.32);
+  --tk-muted: rgba(var(--cream-rgb), 0.66);
+  --tk-muted-strong: rgba(var(--cream-rgb), 0.82);
   --tk-max: 1240px;
 
   background:
-    radial-gradient(circle at 90% 3%, rgba(214, 179, 106, 0.07), transparent 30rem),
+    radial-gradient(circle at 90% 3%, rgba(var(--gold-rgb), 0.07), transparent 30rem),
     var(--tk-bg);
   color: var(--cream);
   overflow-x: hidden;
@@ -45,11 +45,11 @@ body.tasks-page .tk-skip:focus {
 body.tasks-page header.site {
   position: fixed;
   padding: 1.15rem clamp(1.25rem, 4vw, 3.5rem);
-  background: rgba(11, 10, 8, 0.62);
+  background: rgba(var(--surface-0-rgb), 0.62);
   border-bottom-color: transparent;
 }
 body.tasks-page header.site.scrolled {
-  background: rgba(11, 10, 8, 0.94);
+  background: rgba(var(--surface-0-rgb), 0.94);
   border-bottom-color: var(--tk-line);
 }
 body.tasks-page .logo {
@@ -154,8 +154,8 @@ body.tasks-page .tk-hero::before {
   inset: 0;
   z-index: 1;
   background:
-    radial-gradient(circle at 72% 22%, rgba(214, 179, 106, 0.14), transparent 34%),
-    linear-gradient(90deg, rgba(11, 10, 8, 0.7), rgba(11, 10, 8, 0.08) 78%);
+    radial-gradient(circle at 72% 22%, rgba(var(--gold-rgb), 0.14), transparent 34%),
+    linear-gradient(90deg, rgba(var(--surface-0-rgb), 0.7), rgba(var(--surface-0-rgb), 0.08) 78%);
   pointer-events: none;
 }
 body.tasks-page .tk-hero::after {
@@ -165,9 +165,9 @@ body.tasks-page .tk-hero::after {
   z-index: 1;
   background: linear-gradient(
     180deg,
-    rgba(11, 10, 8, 0.34) 0%,
-    rgba(11, 10, 8, 0.12) 32%,
-    rgba(11, 10, 8, 0.95) 100%
+    rgba(var(--surface-0-rgb), 0.34) 0%,
+    rgba(var(--surface-0-rgb), 0.12) 32%,
+    rgba(var(--surface-0-rgb), 0.95) 100%
   );
   pointer-events: none;
 }
@@ -253,15 +253,15 @@ body.tasks-page .tk-hero-index span:nth-child(1) {
 /* ------------------------------ Hero bridge ---------------------------- */
 body.tasks-page .tk-bridge {
   height: clamp(8rem, 13vh, 12rem);
-  background: linear-gradient(180deg, rgba(11, 10, 8, 0.4), var(--tk-bg));
+  background: linear-gradient(180deg, rgba(var(--surface-0-rgb), 0.4), var(--tk-bg));
 }
 body.tasks-page .tk-bridge .glow {
   width: 88px;
   height: 0;
   background: radial-gradient(
     ellipse 20px 46% at 50% 50%,
-    rgba(240, 192, 120, 0.45),
-    rgba(214, 179, 106, 0.1) 45%,
+    rgba(var(--gold-bright-rgb), 0.45),
+    rgba(var(--gold-rgb), 0.1) 45%,
     transparent 72%
   );
 }
@@ -353,11 +353,11 @@ body.tasks-page .tk-step {
   position: relative;
   min-width: 0;
   padding: 2rem 1.6rem;
-  background: #12110e;
+  background: var(--surface-2);
   transition: background 0.35s var(--ease);
 }
 body.tasks-page .tk-step:hover {
-  background: #1a1712;
+  background: var(--surface-5);
 }
 body.tasks-page .tk-step::before {
   content: "";
@@ -401,7 +401,7 @@ body.tasks-page .tk-card-grid {
 body.tasks-page .tk-card {
   min-width: 0;
   padding: 2rem;
-  background: rgba(244, 239, 230, 0.018);
+  background: rgba(var(--cream-rgb), 0.018);
   border: 1px solid var(--tk-line);
   transition:
     border-color 0.3s var(--ease),
@@ -418,15 +418,15 @@ body.tasks-page .tk-final {
   overflow: hidden;
   padding: clamp(5rem, 9vw, 8rem) clamp(1.25rem, 5vw, 4rem);
   background:
-    radial-gradient(circle at 50% 0%, rgba(214, 179, 106, 0.14), transparent 38rem),
-    linear-gradient(140deg, #17140e, var(--tk-bg) 62%);
+    radial-gradient(circle at 50% 0%, rgba(var(--gold-rgb), 0.14), transparent 38rem),
+    linear-gradient(140deg, var(--surface-4), var(--tk-bg) 62%);
   border-top: 1px solid var(--tk-line);
 }
 body.tasks-page .tk-final::before {
   content: "";
   position: absolute;
   inset: 1.25rem;
-  border: 1px solid rgba(214, 179, 106, 0.12);
+  border: 1px solid rgba(var(--gold-rgb), 0.12);
   pointer-events: none;
 }
 body.tasks-page .tk-final-inner {
@@ -499,7 +499,7 @@ body.tasks-page .reveal.visible {
 body.tasks-page .tk-queue-panel {
   position: relative;
   padding: clamp(1.5rem, 4vw, 2.75rem);
-  background: linear-gradient(150deg, rgba(214, 179, 106, 0.06), transparent 58%), #11100d;
+  background: linear-gradient(150deg, rgba(var(--gold-rgb), 0.06), transparent 58%), var(--surface-1b);
   border: 1px solid var(--tk-line);
 }
 body.tasks-page .tk-queue-panel::before {
@@ -553,7 +553,7 @@ body.tasks-page .task-queue > div {
     justify-content: flex-start;
     gap: 0;
     padding: 0.75rem clamp(1.25rem, 4vw, 3.5rem) 1.25rem;
-    background: rgba(11, 10, 8, 0.97);
+    background: rgba(var(--surface-0-rgb), 0.97);
     border-bottom: 1px solid var(--tk-line);
     box-shadow: var(--shadow-dropdown);
   }

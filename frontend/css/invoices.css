@@ -2,17 +2,17 @@
    Scoped to body.invoices-page so the shared dashboard foundation stays intact. */
 
 body.invoices-page {
-  --inv-bg: #0b0a08;
-  --inv-panel: #12110e;
-  --inv-panel-raised: #17140f;
-  --inv-line: rgba(244, 239, 230, 0.12);
-  --inv-line-strong: rgba(244, 239, 230, 0.22);
-  --inv-gold: #d6b36a;
-  --inv-gold-bright: #f0c078;
-  --inv-gold-line: rgba(214, 179, 106, 0.32);
-  --inv-muted: rgba(244, 239, 230, 0.66);
-  --inv-muted-strong: rgba(244, 239, 230, 0.82);
-  --inv-good: #7dcea0;
+  --inv-bg: var(--surface-0);
+  --inv-panel: var(--surface-2);
+  --inv-panel-raised: var(--surface-4a);
+  --inv-line: rgba(var(--cream-rgb), 0.12);
+  --inv-line-strong: rgba(var(--cream-rgb), 0.22);
+  --inv-gold: var(--gold);
+  --inv-gold-bright: var(--gold-bright);
+  --inv-gold-line: rgba(var(--gold-rgb), 0.32);
+  --inv-muted: rgba(var(--cream-rgb), 0.66);
+  --inv-muted-strong: rgba(var(--cream-rgb), 0.82);
+  --inv-good: var(--good);
 
   min-height: 100vh;
   background: var(--inv-bg);
@@ -48,16 +48,16 @@ body.invoices-page .inv-shell {
 body.invoices-page .inv-shell .inv-dash {
   grid-template-columns: 232px minmax(0, 1fr);
   min-height: calc(100vh - 6.25rem);
-  background: #100f0d;
+  background: var(--surface-1a);
   border: 1px solid var(--inv-line);
-  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.24);
+  box-shadow: 0 24px 70px rgba(var(--black-rgb), 0.24);
 }
 body.invoices-page .inv-shell .inv-side {
   min-width: 0;
   padding: 1.4rem 1rem 1rem;
   background:
-    radial-gradient(circle at 0% 0%, rgba(214, 179, 106, 0.08), transparent 18rem),
-    #14120f;
+    radial-gradient(circle at 0% 0%, rgba(var(--gold-rgb), 0.08), transparent 18rem),
+    var(--surface-3);
   border-right: 1px solid var(--inv-line);
 }
 body.invoices-page .inv-side .mark {
@@ -118,11 +118,11 @@ body.invoices-page .inv-nav button::before {
 }
 body.invoices-page .inv-shell .inv-side .inv-nav a:hover,
 body.invoices-page .inv-shell .inv-side .inv-nav button:hover {
-  background: rgba(244, 239, 230, 0.04);
+  background: rgba(var(--cream-rgb), 0.04);
   color: var(--cream);
 }
 body.invoices-page .inv-shell .inv-side .inv-nav button.active {
-  background: linear-gradient(90deg, rgba(214, 179, 106, 0.12), rgba(214, 179, 106, 0.02));
+  background: linear-gradient(90deg, rgba(var(--gold-rgb), 0.12), rgba(var(--gold-rgb), 0.02));
   border-color: transparent;
   border-left-color: var(--inv-gold);
   color: var(--cream);
@@ -130,7 +130,7 @@ body.invoices-page .inv-shell .inv-side .inv-nav button.active {
 body.invoices-page .inv-nav button.active::before {
   border-color: var(--inv-gold);
   background: var(--inv-gold);
-  box-shadow: 0 0 8px rgba(214, 179, 106, 0.35);
+  box-shadow: 0 0 8px rgba(var(--gold-rgb), 0.35);
   opacity: 1;
 }
 body.invoices-page .inv-side-foot {
@@ -146,10 +146,10 @@ body.invoices-page .inv-side-foot .side-status {
 }
 body.invoices-page .inv-side-foot .side-status::before {
   background: var(--inv-good);
-  box-shadow: 0 0 9px rgba(125, 206, 160, 0.3);
+  box-shadow: 0 0 9px rgba(var(--good-rgb), 0.3);
 }
 body.invoices-page .inv-side-foot small {
-  color: rgba(244, 239, 230, 0.38);
+  color: rgba(var(--cream-rgb), 0.38);
   font-family: var(--font-mono);
   font-size: 0.54rem;
 }
@@ -159,7 +159,7 @@ body.invoices-page .inv-shell .inv-main {
   min-width: 0;
   padding: clamp(1.25rem, 3vw, 2rem);
   background:
-    radial-gradient(circle at 92% 0%, rgba(214, 179, 106, 0.07), transparent 28rem),
+    radial-gradient(circle at 92% 0%, rgba(var(--gold-rgb), 0.07), transparent 28rem),
     var(--inv-bg);
 }
 body.invoices-page .inv-top {
@@ -233,7 +233,7 @@ body.invoices-page .modal-close:focus-visible {
 body.invoices-page .inv-guide {
   margin-bottom: 1.5rem;
   padding: 1.25rem;
-  background: linear-gradient(150deg, rgba(214, 179, 106, 0.06), transparent 62%), var(--inv-panel);
+  background: linear-gradient(150deg, rgba(var(--gold-rgb), 0.06), transparent 62%), var(--inv-panel);
   border: 1px solid var(--inv-line);
   border-left: 2px solid var(--inv-gold);
 }
@@ -292,7 +292,7 @@ body.invoices-page .inv-guide-item p {
 /* ------------------------------- Ledger -------------------------------- */
 body.invoices-page .inv-ledger-card {
   padding: 1.25rem;
-  background: rgba(244, 239, 230, 0.016);
+  background: rgba(var(--cream-rgb), 0.016);
   border: 1px solid var(--inv-line);
 }
 body.invoices-page .inv-ledger-head {
@@ -354,17 +354,17 @@ body.invoices-page .inv-toolbar select {
   border: 1px solid var(--inv-line-strong);
   border-radius: 0;
   outline: none;
-  background: rgba(11, 10, 8, 0.72);
+  background: rgba(var(--surface-0-rgb), 0.72);
   color: var(--cream);
   font-family: var(--font-body);
   font-size: 0.76rem;
 }
 body.invoices-page .inv-toolbar input::placeholder {
-  color: rgba(244, 239, 230, 0.35);
+  color: rgba(var(--cream-rgb), 0.35);
 }
 body.invoices-page .inv-toolbar input:hover,
 body.invoices-page .inv-toolbar select:hover {
-  border-color: rgba(244, 239, 230, 0.34);
+  border-color: rgba(var(--cream-rgb), 0.34);
 }
 body.invoices-page .inv-toolbar input:focus,
 body.invoices-page .inv-toolbar select:focus {
@@ -373,7 +373,7 @@ body.invoices-page .inv-toolbar select:focus {
 body.invoices-page .inv-no-results {
   padding: 0.85rem 1rem;
   margin-bottom: 1rem;
-  background: rgba(214, 179, 106, 0.07);
+  background: rgba(var(--gold-rgb), 0.07);
   border: 1px solid var(--inv-gold-line);
   color: var(--inv-gold-bright);
   font-size: 0.75rem;
@@ -413,7 +413,7 @@ body.invoices-page .inv-ledger td {
   white-space: nowrap;
 }
 body.invoices-page .inv-ledger tbody tr:hover {
-  background: rgba(214, 179, 106, 0.035);
+  background: rgba(var(--gold-rgb), 0.035);
 }
 body.invoices-page .inv-ledger td:first-child,
 body.invoices-page .inv-ledger td:nth-child(2) {
@@ -430,7 +430,7 @@ body.invoices-page .inv-ledger .badge {
   display: inline-block;
   padding: 0.3rem 0.5rem;
   border: 1px solid var(--inv-gold-line);
-  background: rgba(214, 179, 106, 0.06);
+  background: rgba(var(--gold-rgb), 0.06);
   color: var(--inv-gold-bright);
   font-family: var(--font-mono);
   font-size: 0.55rem;
@@ -525,7 +525,7 @@ body.invoices-page .inv-modal-overlay {
   align-items: center;
   justify-content: center;
   padding: 1rem;
-  background: rgba(6, 6, 5, 0.82);
+  background: rgba(var(--surface-black-rgb), 0.82);
   backdrop-filter: blur(6px);
 }
 body.invoices-page .inv-modal {
@@ -534,7 +534,7 @@ body.invoices-page .inv-modal {
   overflow-y: auto;
   background: var(--inv-panel);
   border: 1px solid var(--inv-gold-line);
-  box-shadow: 0 30px 90px rgba(0, 0, 0, 0.55);
+  box-shadow: 0 30px 90px rgba(var(--black-rgb), 0.55);
 }
 body.invoices-page .inv-modal-head {
   display: flex;
@@ -606,13 +606,13 @@ body.invoices-page .inv-form input {
   border: 1px solid var(--inv-line-strong);
   border-radius: 0;
   outline: none;
-  background: rgba(11, 10, 8, 0.72);
+  background: rgba(var(--surface-0-rgb), 0.72);
   color: var(--cream);
   font-family: var(--font-mono);
   font-size: 0.8rem;
 }
 body.invoices-page .inv-form input:hover {
-  border-color: rgba(244, 239, 230, 0.34);
+  border-color: rgba(var(--cream-rgb), 0.34);
 }
 body.invoices-page .inv-form input:focus {
   border-color: var(--inv-gold);
@@ -647,7 +647,7 @@ body.invoices-page .inv-spin {
   display: grid;
   place-items: center;
   border: 0;
-  background: rgba(11, 10, 8, 0.72);
+  background: rgba(var(--surface-0-rgb), 0.72);
   color: var(--inv-gold);
   cursor: pointer;
   transition:
@@ -691,7 +691,7 @@ body.invoices-page .inv-date-trigger {
   place-items: center;
   border: 0;
   border-left: 1px solid var(--inv-line-strong);
-  background: rgba(11, 10, 8, 0.72);
+  background: rgba(var(--surface-0-rgb), 0.72);
   color: var(--inv-gold);
   cursor: pointer;
   transition:
@@ -720,7 +720,7 @@ body.invoices-page .inv-date-picker {
   padding: 0.9rem;
   background: var(--inv-panel-raised);
   border: 1px solid var(--inv-gold-line);
-  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.55);
+  box-shadow: 0 24px 70px rgba(var(--black-rgb), 0.55);
   color: var(--cream);
   font-family: var(--font-body);
 }
@@ -785,11 +785,11 @@ body.invoices-page .inv-day {
     color 0.2s var(--ease);
 }
 body.invoices-page .inv-day:hover {
-  background: rgba(214, 179, 106, 0.12);
+  background: rgba(var(--gold-rgb), 0.12);
   border-color: var(--inv-gold-line);
 }
 body.invoices-page .inv-day.muted {
-  color: rgba(244, 239, 230, 0.3);
+  color: rgba(var(--cream-rgb), 0.3);
 }
 body.invoices-page .inv-day.today {
   border-color: var(--inv-gold-line);
@@ -908,7 +908,7 @@ body.invoices-page .inv-form-submit:disabled {
     justify-content: flex-start;
     gap: 0;
     padding: 0.75rem clamp(1.25rem, 4vw, 3.5rem) 1.25rem;
-    background: rgba(11, 10, 8, 0.97);
+    background: rgba(var(--surface-0-rgb), 0.97);
     border-bottom: 1px solid var(--inv-line);
     box-shadow: var(--shadow-dropdown);
   }

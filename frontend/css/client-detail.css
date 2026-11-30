@@ -2,26 +2,26 @@
    Scoped to body.client-detail-page so the shared dashboard foundation stays intact. */
 
 body.client-detail-page {
-  --cl-bg: #0b0a08;
-  --cl-panel: #12110e;
-  --cl-panel-raised: #191612;
-  --cl-line: rgba(244, 239, 230, 0.12);
-  --cl-line-strong: rgba(244, 239, 230, 0.22);
-  --cl-gold: #d6b36a;
-  --cl-gold-bright: #f0c078;
-  --cl-gold-line: rgba(214, 179, 106, 0.32);
-  --cl-muted: rgba(244, 239, 230, 0.66);
-  --cl-muted-strong: rgba(244, 239, 230, 0.84);
-  --cl-good: #7dcea0;
-  --cl-warn: #d8b878;
-  --cl-warning-border: rgba(216, 184, 120, 0.4);
-  --cl-warning-bg: rgba(216, 184, 120, 0.1);
-  --cl-danger: #e4a497;
+  --cl-bg: var(--surface-0);
+  --cl-panel: var(--surface-2);
+  --cl-panel-raised: var(--surface-3c);
+  --cl-line: rgba(var(--cream-rgb), 0.12);
+  --cl-line-strong: rgba(var(--cream-rgb), 0.22);
+  --cl-gold: var(--gold);
+  --cl-gold-bright: var(--gold-bright);
+  --cl-gold-line: rgba(var(--gold-rgb), 0.32);
+  --cl-muted: rgba(var(--cream-rgb), 0.66);
+  --cl-muted-strong: rgba(var(--cream-rgb), 0.84);
+  --cl-good: var(--good);
+  --cl-warn: var(--warning);
+  --cl-warning-border: rgba(var(--warning-rgb), 0.4);
+  --cl-warning-bg: rgba(var(--warning-rgb), 0.1);
+  --cl-danger: var(--danger-soft);
 
   min-height: 100vh;
   background:
-    radial-gradient(circle at 92% 0%, rgba(214, 179, 106, 0.075), transparent 28rem),
-    radial-gradient(circle at 0% 100%, rgba(214, 179, 106, 0.035), transparent 30rem),
+    radial-gradient(circle at 92% 0%, rgba(var(--gold-rgb), 0.075), transparent 28rem),
+    radial-gradient(circle at 0% 100%, rgba(var(--gold-rgb), 0.035), transparent 30rem),
     var(--cl-bg);
   color: var(--cream);
   overflow-x: hidden;
@@ -59,11 +59,11 @@ body.client-detail-page .cl-skip:focus {
 /* ------------------------------ Navigation ----------------------------- */
 body.client-detail-page header.site {
   padding: 1rem clamp(1rem, 2.4vw, 2rem);
-  background: rgba(11, 10, 8, 0.7);
+  background: rgba(var(--surface-0-rgb), 0.7);
   border-bottom-color: var(--cl-line);
 }
 body.client-detail-page header.site.scrolled {
-  background: rgba(11, 10, 8, 0.94);
+  background: rgba(var(--surface-0-rgb), 0.94);
   border-bottom-color: var(--cl-gold-line);
 }
 body.client-detail-page .logo {
@@ -89,16 +89,16 @@ body.client-detail-page .cl-shell {
 body.client-detail-page .cl-dash {
   grid-template-columns: 232px minmax(0, 1fr);
   min-height: calc(100vh - 6.25rem);
-  background: rgba(16, 15, 13, 0.96);
+  background: rgba(var(--surface-1-rgb), 0.96);
   border: 1px solid var(--cl-line);
-  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.24);
+  box-shadow: 0 24px 70px rgba(var(--black-rgb), 0.24);
 }
 body.client-detail-page .cl-side {
   min-width: 0;
   padding: 1.4rem 1rem 1rem;
   background:
-    radial-gradient(circle at 0% 0%, rgba(214, 179, 106, 0.09), transparent 17rem),
-    #14120f;
+    radial-gradient(circle at 0% 0%, rgba(var(--gold-rgb), 0.09), transparent 17rem),
+    var(--surface-3);
   border-right: 1px solid var(--cl-line);
 }
 body.client-detail-page .cl-side .mark {
@@ -159,11 +159,11 @@ body.client-detail-page .cl-nav button::before {
 }
 body.client-detail-page .cl-nav a:hover,
 body.client-detail-page .cl-nav button:hover {
-  background: rgba(244, 239, 230, 0.04);
+  background: rgba(var(--cream-rgb), 0.04);
   color: var(--cream);
 }
 body.client-detail-page .cl-nav button.active {
-  background: linear-gradient(90deg, rgba(214, 179, 106, 0.13), rgba(214, 179, 106, 0.02));
+  background: linear-gradient(90deg, rgba(var(--gold-rgb), 0.13), rgba(var(--gold-rgb), 0.02));
   border-color: transparent;
   border-left-color: var(--cl-gold);
   color: var(--cream);
@@ -171,7 +171,7 @@ body.client-detail-page .cl-nav button.active {
 body.client-detail-page .cl-nav button.active::before {
   border-color: var(--cl-gold);
   background: var(--cl-gold);
-  box-shadow: 0 0 8px rgba(214, 179, 106, 0.35);
+  box-shadow: 0 0 8px rgba(var(--gold-rgb), 0.35);
   opacity: 1;
 }
 body.client-detail-page .cl-nav-create {
@@ -200,7 +200,7 @@ body.client-detail-page .cl-side-status::before {
   height: 6px;
   border-radius: 50%;
   background: var(--cl-good);
-  box-shadow: 0 0 9px rgba(125, 206, 160, 0.32);
+  box-shadow: 0 0 9px rgba(var(--good-rgb), 0.32);
 }
 body.client-detail-page .cl-side-foot small {
   display: block;
@@ -221,7 +221,7 @@ body.client-detail-page .cl-main {
 body.client-detail-page .cl-loading {
   min-height: 22rem;
   border: 1px solid var(--cl-line);
-  background: rgba(18, 17, 14, 0.75);
+  background: rgba(var(--surface-2-rgb), 0.75);
 }
 body.client-detail-page .cl-loading .empty-state-icon {
   border-color: var(--cl-gold-line);
@@ -269,7 +269,7 @@ body.client-detail-page .cl-hero {
   margin-bottom: 1.25rem;
   padding: 1.6rem 1.7rem;
   background:
-    linear-gradient(120deg, rgba(214, 179, 106, 0.09), rgba(214, 179, 106, 0.01) 55%),
+    linear-gradient(120deg, rgba(var(--gold-rgb), 0.09), rgba(var(--gold-rgb), 0.01) 55%),
     var(--cl-panel);
   border: 1px solid var(--cl-line);
   border-left: 3px solid var(--cl-gold);
@@ -282,7 +282,7 @@ body.client-detail-page .cl-hero::after {
   right: -4rem;
   width: 14rem;
   height: 14rem;
-  border: 1px solid rgba(214, 179, 106, 0.14);
+  border: 1px solid rgba(var(--gold-rgb), 0.14);
   border-radius: 50%;
   pointer-events: none;
 }
@@ -354,7 +354,7 @@ body.client-detail-page .cl-badge {
   padding: 0.2rem 0.55rem;
   border: 1px solid var(--cl-line-strong);
   border-radius: var(--radius-sm);
-  background: rgba(244, 239, 230, 0.035);
+  background: rgba(var(--cream-rgb), 0.035);
   color: var(--cl-muted-strong);
   font-family: var(--font-mono);
   font-size: 0.58rem;
@@ -366,8 +366,8 @@ body.client-detail-page .cl-badge--active,
 body.client-detail-page .cl-badge--completed,
 body.client-detail-page .cl-badge--paid,
 body.client-detail-page .cl-badge--cleared {
-  border-color: rgba(125, 206, 160, 0.4);
-  background: rgba(125, 206, 160, 0.11);
+  border-color: rgba(var(--good-rgb), 0.4);
+  background: rgba(var(--good-rgb), 0.11);
   color: var(--cl-good);
 }
 body.client-detail-page .cl-badge--review,
@@ -383,8 +383,8 @@ body.client-detail-page .cl-badge--due {
 body.client-detail-page .cl-badge--blocked,
 body.client-detail-page .cl-badge--cancelled,
 body.client-detail-page .cl-badge--overdue {
-  border-color: rgba(228, 164, 151, 0.42);
-  background: rgba(228, 164, 151, 0.1);
+  border-color: rgba(var(--danger-soft-rgb), 0.42);
+  background: rgba(var(--danger-soft-rgb), 0.1);
   color: var(--cl-danger);
 }
 
@@ -435,11 +435,11 @@ body.client-detail-page .cl-btn--solid:hover {
   color: var(--cl-bg);
 }
 body.client-detail-page .cl-btn--danger {
-  border-color: rgba(228, 164, 151, 0.42);
+  border-color: rgba(var(--danger-soft-rgb), 0.42);
   color: var(--cl-danger);
 }
 body.client-detail-page .cl-btn--danger:hover {
-  background: rgba(228, 164, 151, 0.12);
+  background: rgba(var(--danger-soft-rgb), 0.12);
   border-color: var(--cl-danger);
   color: var(--cl-danger);
 }
@@ -453,9 +453,9 @@ body.client-detail-page .cl-btn--small {
 body.client-detail-page .cl-section {
   margin-bottom: 1.25rem;
   padding: 1.25rem 1.35rem;
-  background: rgba(18, 17, 14, 0.88);
+  background: rgba(var(--surface-2-rgb), 0.88);
   border: 1px solid var(--cl-line);
-  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.16);
+  box-shadow: 0 12px 32px rgba(var(--black-rgb), 0.16);
 }
 body.client-detail-page .cl-section-head {
   display: flex;
@@ -495,7 +495,7 @@ body.client-detail-page .cl-metric {
   position: relative;
   min-width: 0;
   padding: 1rem 1.05rem;
-  background: rgba(214, 179, 106, 0.03);
+  background: rgba(var(--gold-rgb), 0.03);
   border: 1px solid var(--cl-line);
   overflow: hidden;
 }
@@ -569,7 +569,7 @@ body.client-detail-page .cl-ledger td {
   vertical-align: top;
 }
 body.client-detail-page .cl-ledger thead th {
-  background: rgba(214, 179, 106, 0.05);
+  background: rgba(var(--gold-rgb), 0.05);
   color: var(--cl-gold);
   font-family: var(--font-mono);
   font-size: 0.55rem;
@@ -708,7 +708,7 @@ body.client-detail-page .cl-modal {
   padding: 1.5rem;
   border-color: var(--cl-gold-line);
   background:
-    linear-gradient(140deg, rgba(214, 179, 106, 0.05), transparent 45%),
+    linear-gradient(140deg, rgba(var(--gold-rgb), 0.05), transparent 45%),
     var(--cl-panel-raised);
 }
 body.client-detail-page .cl-modal .modal-head {
@@ -760,7 +760,7 @@ body.client-detail-page .cl-field textarea {
   padding: 0.6rem 0.7rem;
   border: 1px solid var(--cl-line-strong);
   border-radius: var(--radius-sm);
-  background: rgba(11, 10, 8, 0.72);
+  background: rgba(var(--surface-0-rgb), 0.72);
   color: var(--cream);
   font-family: var(--font-body);
   font-size: 0.76rem;
@@ -776,7 +776,7 @@ body.client-detail-page .cl-field textarea {
 }
 body.client-detail-page .cl-field input::placeholder,
 body.client-detail-page .cl-field textarea::placeholder {
-  color: rgba(244, 239, 230, 0.32);
+  color: rgba(var(--cream-rgb), 0.32);
 }
 body.client-detail-page .cl-field input:hover,
 body.client-detail-page .cl-field select:hover,
@@ -787,7 +787,7 @@ body.client-detail-page .cl-field input:focus,
 body.client-detail-page .cl-field select:focus,
 body.client-detail-page .cl-field textarea:focus {
   border-color: var(--cl-gold);
-  background: rgba(11, 10, 8, 0.9);
+  background: rgba(var(--surface-0-rgb), 0.9);
 }
 body.client-detail-page .cl-form-hint {
   margin-top: 0.75rem;

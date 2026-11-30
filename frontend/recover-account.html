@@ -2,6 +2,7 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
+    <script src="js/theme.js"></script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Recover account — Aries</title>
     <meta
@@ -116,8 +117,12 @@
         const alertBox = document.getElementById("authAlert");
         const params = new URLSearchParams(window.location.search);
         const token = params.get("token");
+        const emailParam = params.get("email");
         const requestForm = document.getElementById("requestForm");
         const confirmForm = document.getElementById("confirmForm");
+        if (!token && emailParam) {
+          document.getElementById("email").value = emailParam;
+        }
         if (token) {
           document.getElementById("heading").textContent = "Restore account";
           document.getElementById("lede").textContent = "Confirm to restore your account.";

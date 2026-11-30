@@ -2,22 +2,22 @@
    Scoped to body.profile-page so the shared dashboard foundation stays intact. */
 
 body.profile-page {
-  --pf-bg: #0b0a08;
-  --pf-panel: #12110e;
-  --pf-panel-raised: #17140f;
-  --pf-line: rgba(244, 239, 230, 0.12);
-  --pf-line-strong: rgba(244, 239, 230, 0.22);
-  --pf-gold: #d6b36a;
-  --pf-gold-bright: #f0c078;
-  --pf-gold-line: rgba(214, 179, 106, 0.32);
-  --pf-muted: rgba(244, 239, 230, 0.66);
-  --pf-muted-strong: rgba(244, 239, 230, 0.84);
-  --pf-good: #7dcea0;
+  --pf-bg: var(--surface-0);
+  --pf-panel: var(--surface-2);
+  --pf-panel-raised: var(--surface-4a);
+  --pf-line: rgba(var(--cream-rgb), 0.12);
+  --pf-line-strong: rgba(var(--cream-rgb), 0.22);
+  --pf-gold: var(--gold);
+  --pf-gold-bright: var(--gold-bright);
+  --pf-gold-line: rgba(var(--gold-rgb), 0.32);
+  --pf-muted: rgba(var(--cream-rgb), 0.66);
+  --pf-muted-strong: rgba(var(--cream-rgb), 0.84);
+  --pf-good: var(--good);
 
   min-height: 100vh;
   background:
-    radial-gradient(circle at 94% 0%, rgba(214, 179, 106, 0.075), transparent 30rem),
-    radial-gradient(circle at 0% 100%, rgba(125, 206, 160, 0.03), transparent 32rem),
+    radial-gradient(circle at 94% 0%, rgba(var(--gold-rgb), 0.075), transparent 30rem),
+    radial-gradient(circle at 0% 100%, rgba(var(--good-rgb), 0.03), transparent 32rem),
     var(--pf-bg);
   color: var(--cream);
   overflow-x: hidden;
@@ -55,11 +55,11 @@ body.profile-page .pf-skip:focus {
 /* ------------------------------ Navigation ----------------------------- */
 body.profile-page header.site {
   padding: 1rem clamp(1rem, 2.4vw, 2rem);
-  background: rgba(11, 10, 8, 0.7);
+  background: rgba(var(--surface-0-rgb), 0.7);
   border-bottom-color: var(--pf-line);
 }
 body.profile-page header.site.scrolled {
-  background: rgba(11, 10, 8, 0.94);
+  background: rgba(var(--surface-0-rgb), 0.94);
   border-bottom-color: var(--pf-gold-line);
 }
 body.profile-page .logo {
@@ -85,16 +85,16 @@ body.profile-page .pf-shell {
 body.profile-page .app-shell .dash.pf-dash {
   grid-template-columns: 232px minmax(0, 1fr);
   min-height: calc(100vh - 6.25rem);
-  background: rgba(16, 15, 13, 0.96);
+  background: rgba(var(--surface-1-rgb), 0.96);
   border: 1px solid var(--pf-line);
-  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.24);
+  box-shadow: 0 24px 70px rgba(var(--black-rgb), 0.24);
 }
 body.profile-page .pf-side {
   min-width: 0;
   padding: 1.4rem 1rem 1rem;
   background:
-    radial-gradient(circle at 0% 0%, rgba(214, 179, 106, 0.09), transparent 17rem),
-    #14120f;
+    radial-gradient(circle at 0% 0%, rgba(var(--gold-rgb), 0.09), transparent 17rem),
+    var(--surface-3);
   border-right: 1px solid var(--pf-line);
 }
 body.profile-page .pf-side .mark {
@@ -143,11 +143,11 @@ body.profile-page .pf-side .dash-nav a::before {
   opacity: 0.55;
 }
 body.profile-page .pf-side .dash-nav a:hover {
-  background: rgba(244, 239, 230, 0.04);
+  background: rgba(var(--cream-rgb), 0.04);
   color: var(--cream);
 }
 body.profile-page .pf-side .dash-nav a.active {
-  background: linear-gradient(90deg, rgba(214, 179, 106, 0.13), rgba(214, 179, 106, 0.02));
+  background: linear-gradient(90deg, rgba(var(--gold-rgb), 0.13), rgba(var(--gold-rgb), 0.02));
   border-color: transparent;
   border-left-color: var(--pf-gold);
   color: var(--cream);
@@ -155,7 +155,7 @@ body.profile-page .pf-side .dash-nav a.active {
 body.profile-page .pf-side .dash-nav a.active::before {
   border-color: var(--pf-gold);
   background: var(--pf-gold);
-  box-shadow: 0 0 8px rgba(214, 179, 106, 0.35);
+  box-shadow: 0 0 8px rgba(var(--gold-rgb), 0.35);
   opacity: 1;
 }
 body.profile-page .pf-side .dash-side-close {
@@ -207,7 +207,7 @@ body.profile-page .pf-session {
   padding: 0.35rem 0.6rem;
   border: 1px solid var(--pf-gold-line);
   border-radius: var(--radius-sm);
-  background: rgba(214, 179, 106, 0.06);
+  background: rgba(var(--gold-rgb), 0.06);
   color: var(--pf-gold);
   font-family: var(--font-mono);
   font-size: 0.56rem;
@@ -227,7 +227,7 @@ body.profile-page .pf-account {
   margin-bottom: 1.35rem;
   padding: 1.5rem 1.6rem;
   background:
-    linear-gradient(120deg, rgba(214, 179, 106, 0.09), rgba(214, 179, 106, 0.01) 55%),
+    linear-gradient(120deg, rgba(var(--gold-rgb), 0.09), rgba(var(--gold-rgb), 0.01) 55%),
     var(--pf-panel);
   border: 1px solid var(--pf-line);
   border-left: 3px solid var(--pf-gold);
@@ -275,7 +275,7 @@ body.profile-page .pf-link {
   padding: 0.6rem 0.75rem;
   border: 1px solid var(--pf-line);
   border-radius: var(--radius-sm);
-  background: rgba(244, 239, 230, 0.025);
+  background: rgba(var(--cream-rgb), 0.025);
   color: var(--pf-muted-strong);
   font-size: 0.68rem;
   text-decoration: none;
@@ -291,7 +291,7 @@ body.profile-page .pf-link::after {
 }
 body.profile-page .pf-link:hover {
   border-color: var(--pf-gold-line);
-  background: rgba(214, 179, 106, 0.06);
+  background: rgba(var(--gold-rgb), 0.06);
   color: var(--cream);
 }
 body.profile-page .pf-link.primary {
@@ -349,9 +349,9 @@ body.profile-page .pf-guide-card {
   gap: 0.9rem;
   min-width: 0;
   padding: 1.25rem;
-  background: rgba(18, 17, 14, 0.88);
+  background: rgba(var(--surface-2-rgb), 0.88);
   border: 1px solid var(--pf-line);
-  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.16);
+  box-shadow: 0 12px 32px rgba(var(--black-rgb), 0.16);
 }
 body.profile-page .pf-guide-card::before {
   content: "";
@@ -378,7 +378,7 @@ body.profile-page .pf-avatar {
   place-items: center;
   border: 1px solid var(--pf-gold-line);
   border-radius: var(--radius-sm);
-  background: rgba(214, 179, 106, 0.07);
+  background: rgba(var(--gold-rgb), 0.07);
   color: var(--pf-gold);
   font-family: var(--font-mono);
   font-size: 0.7rem;
@@ -421,7 +421,7 @@ body.profile-page .pf-badge {
   padding: 0.3rem 0.5rem;
   border: 1px solid var(--pf-gold-line);
   border-radius: var(--radius-sm);
-  background: rgba(214, 179, 106, 0.06);
+  background: rgba(var(--gold-rgb), 0.06);
   color: var(--pf-gold-bright);
   font-family: var(--font-mono);
   font-size: 0.55rem;
@@ -461,7 +461,7 @@ body.profile-page .pf-support {
   align-items: center;
   margin-top: 1.35rem;
   padding: 1.25rem 1.35rem;
-  background: #12110e;
+  background: var(--surface-2);
   border: 1px solid var(--pf-line);
   border-left: 3px solid var(--pf-gold);
 }
@@ -470,9 +470,9 @@ body.profile-page .pf-support-mark {
   height: 3rem;
   display: grid;
   place-items: center;
-  border: 1px solid rgba(125, 206, 160, 0.34);
+  border: 1px solid rgba(var(--good-rgb), 0.34);
   border-radius: var(--radius-sm);
-  background: rgba(125, 206, 160, 0.08);
+  background: rgba(var(--good-rgb), 0.08);
   color: var(--pf-good);
   font-family: var(--font-mono);
   font-size: 1.1rem;

@@ -2,26 +2,26 @@
    Scoped to body.desk-page so the shared dashboard foundation stays intact. */
 
 body.desk-page {
-  --dk-bg: #0b0a08;
-  --dk-panel: #12110e;
-  --dk-panel-raised: #191612;
-  --dk-line: rgba(244, 239, 230, 0.12);
-  --dk-line-strong: rgba(244, 239, 230, 0.22);
-  --dk-gold: #d6b36a;
-  --dk-gold-bright: #f0c078;
-  --dk-gold-line: rgba(214, 179, 106, 0.32);
-  --dk-muted: rgba(244, 239, 230, 0.66);
-  --dk-muted-strong: rgba(244, 239, 230, 0.84);
-  --dk-good: #7dcea0;
-  --dk-warn: #d8b878;
-  --dk-warning-border: rgba(216, 184, 120, 0.4);
-  --dk-warning-bg: rgba(216, 184, 120, 0.1);
-  --dk-danger: #e4a497;
+  --dk-bg: var(--surface-0);
+  --dk-panel: var(--surface-2);
+  --dk-panel-raised: var(--surface-3c);
+  --dk-line: rgba(var(--cream-rgb), 0.12);
+  --dk-line-strong: rgba(var(--cream-rgb), 0.22);
+  --dk-gold: var(--gold);
+  --dk-gold-bright: var(--gold-bright);
+  --dk-gold-line: rgba(var(--gold-rgb), 0.32);
+  --dk-muted: rgba(var(--cream-rgb), 0.66);
+  --dk-muted-strong: rgba(var(--cream-rgb), 0.84);
+  --dk-good: var(--good);
+  --dk-warn: var(--warning);
+  --dk-warning-border: rgba(var(--warning-rgb), 0.4);
+  --dk-warning-bg: rgba(var(--warning-rgb), 0.1);
+  --dk-danger: var(--danger-soft);
 
   min-height: 100vh;
   background:
-    radial-gradient(circle at 94% 0%, rgba(214, 179, 106, 0.075), transparent 30rem),
-    radial-gradient(circle at 0% 100%, rgba(125, 206, 160, 0.035), transparent 32rem),
+    radial-gradient(circle at 94% 0%, rgba(var(--gold-rgb), 0.075), transparent 30rem),
+    radial-gradient(circle at 0% 100%, rgba(var(--good-rgb), 0.035), transparent 32rem),
     var(--dk-bg);
   color: var(--cream);
   overflow-x: hidden;
@@ -59,11 +59,11 @@ body.desk-page .dk-skip:focus {
 /* ------------------------------ Navigation ----------------------------- */
 body.desk-page header.site {
   padding: 1rem clamp(1rem, 2.4vw, 2rem);
-  background: rgba(11, 10, 8, 0.7);
+  background: rgba(var(--surface-0-rgb), 0.7);
   border-bottom-color: var(--dk-line);
 }
 body.desk-page header.site.scrolled {
-  background: rgba(11, 10, 8, 0.94);
+  background: rgba(var(--surface-0-rgb), 0.94);
   border-bottom-color: var(--dk-gold-line);
 }
 body.desk-page .logo {
@@ -89,16 +89,16 @@ body.desk-page .dk-shell {
 body.desk-page .app-shell .dash.dk-dash {
   grid-template-columns: 232px minmax(0, 1fr);
   min-height: calc(100vh - 6.25rem);
-  background: rgba(16, 15, 13, 0.96);
+  background: rgba(var(--surface-1-rgb), 0.96);
   border: 1px solid var(--dk-line);
-  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.24);
+  box-shadow: 0 24px 70px rgba(var(--black-rgb), 0.24);
 }
 body.desk-page .dk-side {
   min-width: 0;
   padding: 1.4rem 1rem 1rem;
   background:
-    radial-gradient(circle at 0% 0%, rgba(214, 179, 106, 0.09), transparent 17rem),
-    #14120f;
+    radial-gradient(circle at 0% 0%, rgba(var(--gold-rgb), 0.09), transparent 17rem),
+    var(--surface-3);
   border-right: 1px solid var(--dk-line);
 }
 body.desk-page .dk-side .mark {
@@ -147,11 +147,11 @@ body.desk-page .dk-side .dash-nav a::before {
   opacity: 0.55;
 }
 body.desk-page .dk-side .dash-nav a:hover {
-  background: rgba(244, 239, 230, 0.04);
+  background: rgba(var(--cream-rgb), 0.04);
   color: var(--cream);
 }
 body.desk-page .dk-side .dash-nav a.active {
-  background: linear-gradient(90deg, rgba(214, 179, 106, 0.13), rgba(214, 179, 106, 0.02));
+  background: linear-gradient(90deg, rgba(var(--gold-rgb), 0.13), rgba(var(--gold-rgb), 0.02));
   border-color: transparent;
   border-left-color: var(--dk-gold);
   color: var(--cream);
@@ -159,7 +159,7 @@ body.desk-page .dk-side .dash-nav a.active {
 body.desk-page .dk-side .dash-nav a.active::before {
   border-color: var(--dk-gold);
   background: var(--dk-gold);
-  box-shadow: 0 0 8px rgba(214, 179, 106, 0.35);
+  box-shadow: 0 0 8px rgba(var(--gold-rgb), 0.35);
   opacity: 1;
 }
 /* ------------------------------- Main area ----------------------------- */
@@ -205,7 +205,7 @@ body.desk-page .dk-session {
   padding: 0.35rem 0.6rem;
   border: 1px solid var(--dk-gold-line);
   border-radius: var(--radius-sm);
-  background: rgba(214, 179, 106, 0.06);
+  background: rgba(var(--gold-rgb), 0.06);
   color: var(--dk-gold);
   font-family: var(--font-mono);
   font-size: 0.56rem;
@@ -225,7 +225,7 @@ body.desk-page .dk-intro {
   margin-bottom: 1.35rem;
   padding: 1.5rem 1.6rem;
   background:
-    linear-gradient(120deg, rgba(214, 179, 106, 0.09), rgba(214, 179, 106, 0.01) 55%),
+    linear-gradient(120deg, rgba(var(--gold-rgb), 0.09), rgba(var(--gold-rgb), 0.01) 55%),
     var(--dk-panel);
   border: 1px solid var(--dk-line);
   border-left: 3px solid var(--dk-gold);
@@ -265,7 +265,7 @@ body.desk-page .dk-chip {
   padding: 0.3rem 0.55rem;
   border: 1px solid var(--dk-line);
   border-radius: var(--radius-sm);
-  background: rgba(244, 239, 230, 0.035);
+  background: rgba(var(--cream-rgb), 0.035);
   color: var(--dk-muted-strong);
   font-family: var(--font-mono);
   font-size: 0.55rem;
@@ -283,9 +283,9 @@ body.desk-page .dk-grid {
 body.desk-page .dk-card {
   min-width: 0;
   padding: 1.25rem 1.35rem;
-  background: rgba(18, 17, 14, 0.88);
+  background: rgba(var(--surface-2-rgb), 0.88);
   border: 1px solid var(--dk-line);
-  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.16);
+  box-shadow: 0 12px 32px rgba(var(--black-rgb), 0.16);
 }
 body.desk-page .dk-card-head {
   display: flex;
@@ -338,7 +338,7 @@ body.desk-page .dk-steps li::before {
   height: 1.85rem;
   border: 1px solid var(--dk-gold-line);
   border-radius: var(--radius-sm);
-  background: rgba(214, 179, 106, 0.06);
+  background: rgba(var(--gold-rgb), 0.06);
   color: var(--dk-gold);
   font-family: var(--font-mono);
   font-size: 0.55rem;
@@ -400,7 +400,7 @@ body.desk-page .dk-link::after {
 }
 body.desk-page .dk-link:hover {
   border-color: var(--dk-gold-line);
-  background: rgba(214, 179, 106, 0.05);
+  background: rgba(var(--gold-rgb), 0.05);
   color: var(--cream);
 }
 
@@ -410,9 +410,9 @@ body.desk-page .dk-conversation {
 }
 body.desk-page .dk-status {
   padding: 0.3rem 0.55rem;
-  border: 1px solid rgba(125, 206, 160, 0.34);
+  border: 1px solid rgba(var(--good-rgb), 0.34);
   border-radius: var(--radius-sm);
-  background: rgba(125, 206, 160, 0.08);
+  background: rgba(var(--good-rgb), 0.08);
   color: var(--dk-good);
   font-family: var(--font-mono);
   font-size: 0.54rem;
@@ -433,9 +433,9 @@ body.desk-page .dk-conversation #deskSupport.support-panel {
   border: 1px solid var(--dk-line-strong);
   border-radius: var(--radius-sm);
   background:
-    linear-gradient(150deg, rgba(214, 179, 106, 0.045), transparent 45%),
+    linear-gradient(150deg, rgba(var(--gold-rgb), 0.045), transparent 45%),
     var(--dk-panel-raised);
-  box-shadow: inset 0 1px 0 rgba(244, 239, 230, 0.03);
+  box-shadow: inset 0 1px 0 rgba(var(--cream-rgb), 0.03);
 }
 body.desk-page .dk-conversation #deskSupport > * {
   min-width: 0;
@@ -451,7 +451,7 @@ body.desk-page .dk-conversation #deskSupport .support-head .live-dot {
 }
 body.desk-page .dk-conversation #deskSupport .support-head .live-dot::before {
   background: var(--dk-gold);
-  box-shadow: 0 0 0 4px rgba(214, 179, 106, 0.12);
+  box-shadow: 0 0 0 4px rgba(var(--gold-rgb), 0.12);
   animation: none;
 }
 body.desk-page .dk-conversation #deskSupport .support-title strong {
@@ -480,9 +480,9 @@ body.desk-page .dk-conversation #deskSupport .support-log {
   padding: 0.4rem 0.45rem;
   border: 1px solid var(--dk-line);
   border-radius: var(--radius-sm);
-  background: rgba(11, 10, 8, 0.42);
+  background: rgba(var(--surface-0-rgb), 0.42);
   scrollbar-width: thin;
-  scrollbar-color: rgba(244, 239, 230, 0.16) transparent;
+  scrollbar-color: rgba(var(--cream-rgb), 0.16) transparent;
 }
 body.desk-page .dk-conversation #deskSupport .support-log .bubble {
   max-width: 88%;
@@ -495,11 +495,11 @@ body.desk-page .dk-conversation #deskSupport .support-log .bubble {
 }
 body.desk-page .dk-conversation #deskSupport .support-log .bubble.in {
   border-color: var(--dk-line);
-  background: rgba(244, 239, 230, 0.045);
+  background: rgba(var(--cream-rgb), 0.045);
 }
 body.desk-page .dk-conversation #deskSupport .support-log .bubble.out {
   border-color: var(--dk-gold-line);
-  background: rgba(214, 179, 106, 0.12);
+  background: rgba(var(--gold-rgb), 0.12);
   color: var(--cream);
 }
 body.desk-page .dk-conversation #deskSupport .bubble-author {
@@ -521,7 +521,7 @@ body.desk-page .dk-conversation #deskSupport .support-quick {
   overflow-x: auto;
   padding-bottom: 0.2rem;
   scrollbar-width: thin;
-  scrollbar-color: rgba(244, 239, 230, 0.16) transparent;
+  scrollbar-color: rgba(var(--cream-rgb), 0.16) transparent;
 }
 body.desk-page .dk-conversation #deskSupport .support-quick button {
   flex: 0 0 auto;
@@ -529,7 +529,7 @@ body.desk-page .dk-conversation #deskSupport .support-quick button {
   padding: 0 0.65rem;
   border: 1px solid var(--dk-line);
   border-radius: var(--radius-sm);
-  background: rgba(244, 239, 230, 0.035);
+  background: rgba(var(--cream-rgb), 0.035);
   color: var(--dk-muted-strong);
   font-family: var(--font-body);
   font-size: 0.62rem;
@@ -542,7 +542,7 @@ body.desk-page .dk-conversation #deskSupport .support-quick button {
 }
 body.desk-page .dk-conversation #deskSupport .support-quick button:hover {
   border-color: var(--dk-gold-line);
-  background: rgba(214, 179, 106, 0.07);
+  background: rgba(var(--gold-rgb), 0.07);
   color: var(--cream);
 }
 body.desk-page .dk-conversation #deskSupport .support-quick .support-escalate {
@@ -579,7 +579,7 @@ body.desk-page .dk-conversation #deskSupport .support-escalation .cta {
   padding: 0.4rem 0.65rem;
   border: 1px solid var(--dk-gold-line);
   border-radius: var(--radius-sm);
-  background: rgba(214, 179, 106, 0.1);
+  background: rgba(var(--gold-rgb), 0.1);
   color: var(--dk-gold);
   font-size: 0.62rem;
   text-decoration: none;
@@ -599,14 +599,14 @@ body.desk-page .dk-conversation #deskSupport .support-composer input {
   padding: 0.55rem 0.7rem;
   border: 1px solid var(--dk-line-strong);
   border-radius: var(--radius-sm);
-  background: rgba(11, 10, 8, 0.72);
+  background: rgba(var(--surface-0-rgb), 0.72);
   color: var(--cream);
   font-family: var(--font-body);
   font-size: 0.72rem;
   color-scheme: dark;
 }
 body.desk-page .dk-conversation #deskSupport .support-composer input::placeholder {
-  color: rgba(244, 239, 230, 0.32);
+  color: rgba(var(--cream-rgb), 0.32);
 }
 body.desk-page .dk-conversation #deskSupport .support-composer input:focus {
   border-color: var(--dk-gold);

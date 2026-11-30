@@ -2,20 +2,20 @@
    Scoped to body.about-page so the shared marketing stylesheet remains intact. */
 
 body.about-page {
-  --about-bg: #0b0a08;
-  --about-bg-raised: #100f0c;
-  --about-panel: #15130f;
-  --about-line: rgba(244, 239, 230, 0.12);
-  --about-line-strong: rgba(244, 239, 230, 0.22);
-  --about-gold: #d6b36a;
-  --about-gold-bright: #f0c078;
-  --about-gold-line: rgba(214, 179, 106, 0.32);
-  --about-muted: rgba(244, 239, 230, 0.66);
-  --about-muted-strong: rgba(244, 239, 230, 0.82);
+  --about-bg: var(--surface-0);
+  --about-bg-raised: var(--surface-1);
+  --about-panel: var(--surface-3a);
+  --about-line: rgba(var(--cream-rgb), 0.12);
+  --about-line-strong: rgba(var(--cream-rgb), 0.22);
+  --about-gold: var(--gold);
+  --about-gold-bright: var(--gold-bright);
+  --about-gold-line: rgba(var(--gold-rgb), 0.32);
+  --about-muted: rgba(var(--cream-rgb), 0.66);
+  --about-muted-strong: rgba(var(--cream-rgb), 0.82);
   --about-max: 1240px;
 
   background:
-    radial-gradient(circle at 88% 4%, rgba(214, 179, 106, 0.06), transparent 30rem),
+    radial-gradient(circle at 88% 4%, rgba(var(--gold-rgb), 0.06), transparent 30rem),
     var(--about-bg);
   color: var(--cream);
   overflow-x: hidden;
@@ -45,11 +45,11 @@ body.about-page .about-skip:focus {
 body.about-page header.site {
   position: fixed;
   padding: 1.15rem clamp(1.25rem, 4vw, 3.5rem);
-  background: rgba(11, 10, 8, 0.58);
+  background: rgba(var(--surface-0-rgb), 0.58);
   border-bottom-color: transparent;
 }
 body.about-page header.site.scrolled {
-  background: rgba(11, 10, 8, 0.92);
+  background: rgba(var(--surface-0-rgb), 0.92);
   border-bottom-color: var(--about-line);
 }
 body.about-page .logo {
@@ -147,8 +147,8 @@ body.about-page .about-hero::before {
   inset: 0;
   z-index: 1;
   background:
-    radial-gradient(circle at 72% 24%, rgba(214, 179, 106, 0.14), transparent 34%),
-    linear-gradient(90deg, rgba(11, 10, 8, 0.66), rgba(11, 10, 8, 0.08) 76%);
+    radial-gradient(circle at 72% 24%, rgba(var(--gold-rgb), 0.14), transparent 34%),
+    linear-gradient(90deg, rgba(var(--surface-0-rgb), 0.66), rgba(var(--surface-0-rgb), 0.08) 76%);
   pointer-events: none;
 }
 body.about-page .about-hero::after {
@@ -158,9 +158,9 @@ body.about-page .about-hero::after {
   z-index: 1;
   background: linear-gradient(
     180deg,
-    rgba(11, 10, 8, 0.3) 0%,
-    rgba(11, 10, 8, 0.14) 32%,
-    rgba(11, 10, 8, 0.94) 100%
+    rgba(var(--surface-0-rgb), 0.3) 0%,
+    rgba(var(--surface-0-rgb), 0.14) 32%,
+    rgba(var(--surface-0-rgb), 0.94) 100%
   );
   pointer-events: none;
 }
@@ -237,15 +237,15 @@ body.about-page .about-hero-index span:nth-child(1) {
 /* ------------------------------ Hero bridge ---------------------------- */
 body.about-page .about-bridge {
   height: clamp(8rem, 13vh, 12rem);
-  background: linear-gradient(180deg, rgba(11, 10, 8, 0.4), var(--about-bg));
+  background: linear-gradient(180deg, rgba(var(--surface-0-rgb), 0.4), var(--about-bg));
 }
 body.about-page .about-bridge .glow {
   width: 88px;
   height: 0;
   background: radial-gradient(
     ellipse 20px 46% at 50% 50%,
-    rgba(240, 192, 120, 0.45),
-    rgba(214, 179, 106, 0.1) 45%,
+    rgba(var(--gold-bright-rgb), 0.45),
+    rgba(var(--gold-rgb), 0.1) 45%,
     transparent 72%
   );
 }
@@ -334,7 +334,7 @@ body.about-page .about-story-visual {
   min-width: 0;
   margin: 0;
   padding: 0.65rem;
-  background: linear-gradient(150deg, rgba(214, 179, 106, 0.12), transparent 55%), #11100d;
+  background: linear-gradient(150deg, rgba(var(--gold-rgb), 0.12), transparent 55%), var(--surface-1b);
   border: 1px solid var(--about-line);
 }
 body.about-page .about-story-visual img {
@@ -350,7 +350,7 @@ body.about-page .about-story-visual figcaption {
   bottom: 1.4rem;
   right: 1.4rem;
   padding: 0.7rem 0.9rem;
-  background: rgba(11, 10, 8, 0.88);
+  background: rgba(var(--surface-0-rgb), 0.88);
   border: 1px solid var(--about-gold-line);
   color: var(--about-gold);
   font-family: var(--font-mono);
@@ -368,11 +368,11 @@ body.about-page .about-contrast {
 body.about-page .about-contrast-card {
   min-width: 0;
   padding: clamp(1.5rem, 3vw, 2.25rem);
-  background: #12110e;
+  background: var(--surface-2);
   border-left: 1px solid transparent;
 }
 body.about-page .about-contrast-card--gold {
-  background: linear-gradient(150deg, rgba(214, 179, 106, 0.08), transparent 62%), #15130f;
+  background: linear-gradient(150deg, rgba(var(--gold-rgb), 0.08), transparent 62%), var(--surface-3a);
   border-left-color: var(--about-gold);
 }
 body.about-page .about-contrast-card h3 {
@@ -424,11 +424,11 @@ body.about-page .about-principle {
   position: relative;
   min-width: 0;
   padding: 2rem 1.6rem;
-  background: #12110e;
+  background: var(--surface-2);
   transition: background 0.35s var(--ease);
 }
 body.about-page .about-principle:hover {
-  background: #1a1712;
+  background: var(--surface-5);
 }
 body.about-page .about-principle::before {
   content: "";
@@ -473,7 +473,7 @@ body.about-page .about-stack-grid {
 body.about-page .about-stack-card {
   min-width: 0;
   padding: 1.9rem;
-  background: rgba(244, 239, 230, 0.018);
+  background: rgba(var(--cream-rgb), 0.018);
   border: 1px solid var(--about-line);
   transition:
     border-color 0.3s var(--ease),
@@ -508,7 +508,7 @@ body.about-page .about-direction-card {
   min-width: 0;
   flex-direction: column;
   padding: 1.75rem;
-  background: linear-gradient(160deg, rgba(214, 179, 106, 0.06), transparent 58%), #11100d;
+  background: linear-gradient(160deg, rgba(var(--gold-rgb), 0.06), transparent 58%), var(--surface-1b);
   border: 1px solid var(--about-line);
 }
 
@@ -539,7 +539,7 @@ body.about-page .about-people-grid {
 body.about-page .about-people-card {
   min-width: 0;
   padding: 1.75rem;
-  background: #12110e;
+  background: var(--surface-2);
   border-top: 1px solid var(--about-gold-line);
 }
 body.about-page .about-role-label {
@@ -558,8 +558,8 @@ body.about-page .about-final {
   overflow: hidden;
   padding: clamp(5rem, 9vw, 8rem) clamp(1.25rem, 5vw, 4rem);
   background:
-    radial-gradient(circle at 50% 0%, rgba(214, 179, 106, 0.14), transparent 38rem),
-    linear-gradient(140deg, #17140e, var(--about-bg) 62%);
+    radial-gradient(circle at 50% 0%, rgba(var(--gold-rgb), 0.14), transparent 38rem),
+    linear-gradient(140deg, var(--surface-4), var(--about-bg) 62%);
   border-top: 1px solid var(--about-line);
   scroll-margin-top: 5rem;
 }
@@ -567,7 +567,7 @@ body.about-page .about-final::before {
   content: "";
   position: absolute;
   inset: 1.25rem;
-  border: 1px solid rgba(214, 179, 106, 0.12);
+  border: 1px solid rgba(var(--gold-rgb), 0.12);
   pointer-events: none;
 }
 body.about-page .about-final-inner {
@@ -672,7 +672,7 @@ body.about-page .reveal.visible {
     justify-content: flex-start;
     gap: 0;
     padding: 0.75rem clamp(1.25rem, 4vw, 3.5rem) 1.25rem;
-    background: rgba(11, 10, 8, 0.97);
+    background: rgba(var(--surface-0-rgb), 0.97);
     border-bottom: 1px solid var(--about-line);
     box-shadow: var(--shadow-dropdown);
   }

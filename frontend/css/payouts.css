@@ -2,17 +2,17 @@
    Scoped to body.payouts-page so the shared dashboard foundation stays intact. */
 
 body.payouts-page {
-  --po-bg: #0b0a08;
-  --po-panel: #12110e;
-  --po-panel-raised: #17140f;
-  --po-line: rgba(244, 239, 230, 0.12);
-  --po-line-strong: rgba(244, 239, 230, 0.22);
-  --po-gold: #d6b36a;
-  --po-gold-bright: #f0c078;
-  --po-gold-line: rgba(214, 179, 106, 0.32);
-  --po-muted: rgba(244, 239, 230, 0.66);
-  --po-muted-strong: rgba(244, 239, 230, 0.82);
-  --po-good: #7dcea0;
+  --po-bg: var(--surface-0);
+  --po-panel: var(--surface-2);
+  --po-panel-raised: var(--surface-4a);
+  --po-line: rgba(var(--cream-rgb), 0.12);
+  --po-line-strong: rgba(var(--cream-rgb), 0.22);
+  --po-gold: var(--gold);
+  --po-gold-bright: var(--gold-bright);
+  --po-gold-line: rgba(var(--gold-rgb), 0.32);
+  --po-muted: rgba(var(--cream-rgb), 0.66);
+  --po-muted-strong: rgba(var(--cream-rgb), 0.82);
+  --po-good: var(--good);
 
   min-height: 100vh;
   background: var(--po-bg);
@@ -48,16 +48,16 @@ body.payouts-page .po-shell {
 body.payouts-page .po-shell .po-dash {
   grid-template-columns: 232px minmax(0, 1fr);
   min-height: calc(100vh - 6.25rem);
-  background: #100f0d;
+  background: var(--surface-1a);
   border: 1px solid var(--po-line);
-  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.24);
+  box-shadow: 0 24px 70px rgba(var(--black-rgb), 0.24);
 }
 body.payouts-page .po-shell .po-side {
   min-width: 0;
   padding: 1.4rem 1rem 1rem;
   background:
-    radial-gradient(circle at 0% 0%, rgba(214, 179, 106, 0.08), transparent 18rem),
-    #14120f;
+    radial-gradient(circle at 0% 0%, rgba(var(--gold-rgb), 0.08), transparent 18rem),
+    var(--surface-3);
   border-right: 1px solid var(--po-line);
 }
 body.payouts-page .po-side .mark {
@@ -118,11 +118,11 @@ body.payouts-page .po-nav button::before {
 }
 body.payouts-page .po-shell .po-side .po-nav a:hover,
 body.payouts-page .po-shell .po-side .po-nav button:hover {
-  background: rgba(244, 239, 230, 0.04);
+  background: rgba(var(--cream-rgb), 0.04);
   color: var(--cream);
 }
 body.payouts-page .po-shell .po-side .po-nav button.active {
-  background: linear-gradient(90deg, rgba(214, 179, 106, 0.12), rgba(214, 179, 106, 0.02));
+  background: linear-gradient(90deg, rgba(var(--gold-rgb), 0.12), rgba(var(--gold-rgb), 0.02));
   border-color: transparent;
   border-left-color: var(--po-gold);
   color: var(--cream);
@@ -130,7 +130,7 @@ body.payouts-page .po-shell .po-side .po-nav button.active {
 body.payouts-page .po-nav button.active::before {
   border-color: var(--po-gold);
   background: var(--po-gold);
-  box-shadow: 0 0 8px rgba(214, 179, 106, 0.35);
+  box-shadow: 0 0 8px rgba(var(--gold-rgb), 0.35);
   opacity: 1;
 }
 body.payouts-page .po-side-foot {
@@ -146,10 +146,10 @@ body.payouts-page .po-side-foot .side-status {
 }
 body.payouts-page .po-side-foot .side-status::before {
   background: var(--po-good);
-  box-shadow: 0 0 9px rgba(125, 206, 160, 0.3);
+  box-shadow: 0 0 9px rgba(var(--good-rgb), 0.3);
 }
 body.payouts-page .po-side-foot small {
-  color: rgba(244, 239, 230, 0.38);
+  color: rgba(var(--cream-rgb), 0.38);
   font-family: var(--font-mono);
   font-size: 0.54rem;
 }
@@ -159,7 +159,7 @@ body.payouts-page .po-shell .po-main {
   min-width: 0;
   padding: clamp(1.25rem, 3vw, 2rem);
   background:
-    radial-gradient(circle at 92% 0%, rgba(214, 179, 106, 0.07), transparent 28rem),
+    radial-gradient(circle at 92% 0%, rgba(var(--gold-rgb), 0.07), transparent 28rem),
     var(--po-bg);
 }
 body.payouts-page .po-top {
@@ -229,7 +229,7 @@ body.payouts-page .modal-close:focus-visible {
 body.payouts-page .po-guide {
   margin-bottom: 1.5rem;
   padding: 1.25rem;
-  background: linear-gradient(150deg, rgba(214, 179, 106, 0.06), transparent 62%), var(--po-panel);
+  background: linear-gradient(150deg, rgba(var(--gold-rgb), 0.06), transparent 62%), var(--po-panel);
   border: 1px solid var(--po-line);
   border-left: 2px solid var(--po-gold);
 }
@@ -288,7 +288,7 @@ body.payouts-page .po-guide-item p {
 /* ------------------------------- Ledger -------------------------------- */
 body.payouts-page .po-ledger-card {
   padding: 1.25rem;
-  background: rgba(244, 239, 230, 0.016);
+  background: rgba(var(--cream-rgb), 0.016);
   border: 1px solid var(--po-line);
 }
 body.payouts-page .po-ledger-head {
@@ -350,17 +350,17 @@ body.payouts-page .po-toolbar select {
   border: 1px solid var(--po-line-strong);
   border-radius: 0;
   outline: none;
-  background: rgba(11, 10, 8, 0.72);
+  background: rgba(var(--surface-0-rgb), 0.72);
   color: var(--cream);
   font-family: var(--font-body);
   font-size: 0.76rem;
 }
 body.payouts-page .po-toolbar input::placeholder {
-  color: rgba(244, 239, 230, 0.35);
+  color: rgba(var(--cream-rgb), 0.35);
 }
 body.payouts-page .po-toolbar input:hover,
 body.payouts-page .po-toolbar select:hover {
-  border-color: rgba(244, 239, 230, 0.34);
+  border-color: rgba(var(--cream-rgb), 0.34);
 }
 body.payouts-page .po-toolbar input:focus,
 body.payouts-page .po-toolbar select:focus {
@@ -369,7 +369,7 @@ body.payouts-page .po-toolbar select:focus {
 body.payouts-page .po-no-results {
   padding: 0.85rem 1rem;
   margin-bottom: 1rem;
-  background: rgba(214, 179, 106, 0.07);
+  background: rgba(var(--gold-rgb), 0.07);
   border: 1px solid var(--po-gold-line);
   color: var(--po-gold-bright);
   font-size: 0.75rem;
@@ -409,7 +409,7 @@ body.payouts-page .po-ledger td {
   white-space: nowrap;
 }
 body.payouts-page .po-ledger tbody tr:hover {
-  background: rgba(214, 179, 106, 0.035);
+  background: rgba(var(--gold-rgb), 0.035);
 }
 body.payouts-page .po-ledger td:first-child,
 body.payouts-page .po-ledger td:nth-child(2) {
@@ -438,7 +438,7 @@ body.payouts-page .po-ledger .badge {
   display: inline-block;
   padding: 0.3rem 0.5rem;
   border: 1px solid var(--po-gold-line);
-  background: rgba(214, 179, 106, 0.06);
+  background: rgba(var(--gold-rgb), 0.06);
   color: var(--po-gold-bright);
   font-family: var(--font-mono);
   font-size: 0.55rem;
@@ -448,14 +448,14 @@ body.payouts-page .po-ledger .badge {
 }
 body.payouts-page .po-ledger .badge[data-state="paid"],
 body.payouts-page .po-ledger .badge[data-state="cleared"] {
-  border-color: rgba(125, 206, 160, 0.34);
-  background: rgba(125, 206, 160, 0.08);
+  border-color: rgba(var(--good-rgb), 0.34);
+  background: rgba(var(--good-rgb), 0.08);
   color: var(--po-good);
 }
 body.payouts-page .po-ledger .badge[data-state="cancelled"] {
-  border-color: rgba(217, 143, 143, 0.34);
-  background: rgba(217, 143, 143, 0.08);
-  color: #d98f8f;
+  border-color: rgba(var(--danger-alt2-rgb), 0.34);
+  background: rgba(var(--danger-alt2-rgb), 0.08);
+  color: var(--danger-alt);
 }
 body.payouts-page .po-pager {
   display: flex;
@@ -544,7 +544,7 @@ body.payouts-page .po-modal-overlay {
   align-items: center;
   justify-content: center;
   padding: 1rem;
-  background: rgba(6, 6, 5, 0.82);
+  background: rgba(var(--surface-black-rgb), 0.82);
   backdrop-filter: blur(6px);
 }
 body.payouts-page .po-modal {
@@ -553,7 +553,7 @@ body.payouts-page .po-modal {
   overflow-y: auto;
   background: var(--po-panel);
   border: 1px solid var(--po-gold-line);
-  box-shadow: 0 30px 90px rgba(0, 0, 0, 0.55);
+  box-shadow: 0 30px 90px rgba(var(--black-rgb), 0.55);
 }
 body.payouts-page .po-modal-head {
   display: flex;
@@ -625,13 +625,13 @@ body.payouts-page .po-form input {
   border: 1px solid var(--po-line-strong);
   border-radius: 0;
   outline: none;
-  background: rgba(11, 10, 8, 0.72);
+  background: rgba(var(--surface-0-rgb), 0.72);
   color: var(--cream);
   font-family: var(--font-mono);
   font-size: 0.8rem;
 }
 body.payouts-page .po-form input:hover {
-  border-color: rgba(244, 239, 230, 0.34);
+  border-color: rgba(var(--cream-rgb), 0.34);
 }
 body.payouts-page .po-form input:focus {
   border-color: var(--po-gold);
@@ -666,7 +666,7 @@ body.payouts-page .po-spin {
   display: grid;
   place-items: center;
   border: 0;
-  background: rgba(11, 10, 8, 0.72);
+  background: rgba(var(--surface-0-rgb), 0.72);
   color: var(--po-gold);
   cursor: pointer;
   transition:
@@ -780,7 +780,7 @@ body.payouts-page .po-form-submit:disabled {
     justify-content: flex-start;
     gap: 0;
     padding: 0.75rem clamp(1.25rem, 4vw, 3.5rem) 1.25rem;
-    background: rgba(11, 10, 8, 0.97);
+    background: rgba(var(--surface-0-rgb), 0.97);
     border-bottom: 1px solid var(--po-line);
     box-shadow: var(--shadow-dropdown);
   }

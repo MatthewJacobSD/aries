@@ -2,20 +2,20 @@
    Scoped to body.terms-page so shared marketing styles stay untouched. */
 
 body.terms-page {
-  --tm-bg: #0b0a08;
-  --tm-bg-raised: #100f0c;
-  --tm-panel: #15130f;
-  --tm-line: rgba(244, 239, 230, 0.12);
-  --tm-line-strong: rgba(244, 239, 230, 0.22);
-  --tm-gold: #d6b36a;
-  --tm-gold-bright: #f0c078;
-  --tm-gold-line: rgba(214, 179, 106, 0.32);
-  --tm-muted: rgba(244, 239, 230, 0.66);
-  --tm-muted-strong: rgba(244, 239, 230, 0.82);
+  --tm-bg: var(--surface-0);
+  --tm-bg-raised: var(--surface-1);
+  --tm-panel: var(--surface-3a);
+  --tm-line: rgba(var(--cream-rgb), 0.12);
+  --tm-line-strong: rgba(var(--cream-rgb), 0.22);
+  --tm-gold: var(--gold);
+  --tm-gold-bright: var(--gold-bright);
+  --tm-gold-line: rgba(var(--gold-rgb), 0.32);
+  --tm-muted: rgba(var(--cream-rgb), 0.66);
+  --tm-muted-strong: rgba(var(--cream-rgb), 0.82);
   --tm-max: 1180px;
 
   background:
-    radial-gradient(circle at 94% 2%, rgba(214, 179, 106, 0.07), transparent 30rem),
+    radial-gradient(circle at 94% 2%, rgba(var(--gold-rgb), 0.07), transparent 30rem),
     var(--tm-bg);
   color: var(--cream);
   overflow-x: hidden;
@@ -45,11 +45,11 @@ body.terms-page .tm-skip:focus {
 body.terms-page header.site {
   position: fixed;
   padding: 1.15rem clamp(1.25rem, 4vw, 3.5rem);
-  background: rgba(11, 10, 8, 0.68);
+  background: rgba(var(--surface-0-rgb), 0.68);
   border-bottom-color: transparent;
 }
 body.terms-page header.site.scrolled {
-  background: rgba(11, 10, 8, 0.94);
+  background: rgba(var(--surface-0-rgb), 0.94);
   border-bottom-color: var(--tm-line);
 }
 body.terms-page .logo {
@@ -130,8 +130,8 @@ body.terms-page .tm-hero {
   overflow: hidden;
   padding: clamp(8rem, 17vh, 12rem) clamp(1.25rem, 5vw, 4rem) clamp(4.5rem, 8vw, 7rem);
   background:
-    radial-gradient(circle at 18% 22%, rgba(214, 179, 106, 0.12), transparent 32rem),
-    linear-gradient(135deg, #15130f, var(--tm-bg) 62%);
+    radial-gradient(circle at 18% 22%, rgba(var(--gold-rgb), 0.12), transparent 32rem),
+    linear-gradient(135deg, var(--surface-3a), var(--tm-bg) 62%);
   border-bottom: 1px solid var(--tm-line);
 }
 body.terms-page .tm-hero::before {
@@ -139,8 +139,8 @@ body.terms-page .tm-hero::before {
   position: absolute;
   inset: 0;
   background-image:
-    linear-gradient(rgba(214, 179, 106, 0.05) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(214, 179, 106, 0.05) 1px, transparent 1px);
+    linear-gradient(rgba(var(--gold-rgb), 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(var(--gold-rgb), 0.05) 1px, transparent 1px);
   background-size: 72px 72px;
   mask-image: linear-gradient(90deg, black, transparent 78%);
   pointer-events: none;
@@ -152,7 +152,7 @@ body.terms-page .tm-hero::after {
   top: 20%;
   width: 28rem;
   height: 28rem;
-  border: 1px solid rgba(214, 179, 106, 0.14);
+  border: 1px solid rgba(var(--gold-rgb), 0.14);
   border-radius: 50%;
   pointer-events: none;
 }
@@ -223,7 +223,7 @@ body.terms-page .tm-summary-grid {
 body.terms-page .tm-summary-card {
   min-width: 0;
   padding: 1.75rem;
-  background: #12110e;
+  background: var(--surface-2);
 }
 body.terms-page .tm-summary-label {
   display: block;
@@ -370,7 +370,7 @@ body.terms-page .tm-block a:hover {
 }
 body.terms-page .tm-block code {
   padding: 0.12rem 0.35rem;
-  background: rgba(214, 179, 106, 0.08);
+  background: rgba(var(--gold-rgb), 0.08);
   border: 1px solid var(--tm-gold-line);
   color: var(--tm-gold-bright);
   font-family: var(--font-mono);
@@ -421,7 +421,7 @@ body.terms-page .tm-note {
   max-width: 46rem;
   margin-top: 1.5rem;
   padding: 1.1rem 1.35rem;
-  background: #12110e;
+  background: var(--surface-2);
   border: 1px solid var(--tm-line);
   border-left: 1px solid var(--tm-gold);
 }
@@ -439,15 +439,15 @@ body.terms-page .tm-final {
   overflow: hidden;
   padding: clamp(4.5rem, 8vw, 7rem) clamp(1.25rem, 5vw, 4rem);
   background:
-    radial-gradient(circle at 50% 0%, rgba(214, 179, 106, 0.14), transparent 36rem),
-    linear-gradient(140deg, #17140e, var(--tm-bg) 64%);
+    radial-gradient(circle at 50% 0%, rgba(var(--gold-rgb), 0.14), transparent 36rem),
+    linear-gradient(140deg, var(--surface-4), var(--tm-bg) 64%);
   border-top: 1px solid var(--tm-line);
 }
 body.terms-page .tm-final::before {
   content: "";
   position: absolute;
   inset: 1.25rem;
-  border: 1px solid rgba(214, 179, 106, 0.12);
+  border: 1px solid rgba(var(--gold-rgb), 0.12);
   pointer-events: none;
 }
 body.terms-page .tm-final-inner {
@@ -557,7 +557,7 @@ body.terms-page .reveal.visible {
     justify-content: flex-start;
     gap: 0;
     padding: 0.75rem clamp(1.25rem, 4vw, 3.5rem) 1.25rem;
-    background: rgba(11, 10, 8, 0.97);
+    background: rgba(var(--surface-0-rgb), 0.97);
     border-bottom: 1px solid var(--tm-line);
     box-shadow: var(--shadow-dropdown);
   }

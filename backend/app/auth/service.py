@@ -19,6 +19,10 @@ pwd_context = CryptContext(schemes=["bcrypt"], deprecated="auto")
 ALGORITHM = "HS256"
 
 
+class AccountDeletedError(Exception):
+    """A deleted account submitted the correct password at sign-in."""
+
+
 def hash_password(password: str) -> str:
     return pwd_context.hash(password)
 
@@ -89,6 +93,8 @@ async def authenticate_user(db: AsyncSession, email: str, password: str) -> User
     if user is None:
         return None
     if getattr(user, "deleted_at", None) is not None:
+        if verify_password(password, user.hashed_password):
+            raise AccountDeletedError()
         return None
     if not verify_password(password, user.hashed_password):
         return None

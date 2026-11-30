@@ -2,6 +2,7 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
+    <script src="js/theme.js"></script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Settings — Aries</title>
     <meta
@@ -220,8 +221,11 @@
                 <div class="stg-form">
                   <div class="stg-field">
                     <label for="themePref">Theme</label>
-                    <input id="themePref" type="text" value="Dark" readonly />
-                    <p class="stg-hint">Theme is fixed to dark for now.</p>
+                    <select id="themePref">
+                      <option value="dark">Dark</option>
+                      <option value="light">Light</option>
+                    </select>
+                    <p class="stg-hint">Choose the appearance used across the workspace.</p>
                   </div>
                   <div class="stg-field">
                     <label for="languagePref">Language</label>
@@ -309,7 +313,6 @@
                   <a class="stg-link" href="forgot-password.html"><span><strong>Forgot password</strong><small>Request a reset link</small></span></a>
                   <a class="stg-link" href="reset-password.html"><span><strong>Reset password</strong><small>Complete a reset token</small></span></a>
                   <a class="stg-link" href="#sessions-heading"><span><strong>Active sessions</strong><small>Review and revoke devices</small></span></a>
-                  <a class="stg-link" href="recover-account.html"><span><strong>Recover account</strong><small>Restore within 30 days</small></span></a>
                 </nav>
               </section>
 
@@ -343,6 +346,14 @@
           el.className = `alert show ${type}`;
           el.textContent = text;
         };
+
+        const escapeHtml = (value) => String(value ?? "").replace(/[&<>"']/g, (char) => ({
+          "&": "&amp;",
+          "<": "&lt;",
+          ">": "&gt;",
+          '"': "&quot;",
+          "'": "&#039;",
+        })[char]);
 
         const loadProfile = async () => {
           const user = await api("/api/auth/me");
@@ -436,9 +447,9 @@
           if (/[0-9]/.test(v)) score++;
           if (/[^A-Za-z0-9]/.test(v)) score++;
           const labels = ["Too weak", "Weak", "Fair", "Good", "Strong"];
-          const colors = ["#e55", "#e55", "#d8b878", "#7bc96f", "#7bc96f"];
+          const colors = ["var(--danger-bright)", "var(--danger-bright)", "var(--warning)", "var(--good)", "var(--good)"];
           strengthEl.textContent = v ? (labels[score - 1] || "Too weak") : "";
-          strengthEl.style.color = v ? (colors[score - 1] || "#e55") : "rgba(244,239,230,0.5)";
+          strengthEl.style.color = v ? (colors[score - 1] || "var(--danger-bright)") : "rgba(var(--cream-rgb),0.5)";
         });
 
         document.getElementById("passwordForm").addEventListener("submit", async (e) => {
@@ -483,6 +494,9 @@
         const loadPrefs = async () => {
           const data = await api("/api/auth/preferences");
           if (!data) return;
+          const theme = data.theme || "dark";
+          document.getElementById("themePref").value = theme;
+          window.AriesTheme.apply(theme);
           document.getElementById("languagePref").value = data.language || "en";
           document.getElementById("emailNotifPref").checked = data.email_notifications !== false;
           document.getElementById("showIpPref").checked = data.show_session_ip !== false;
@@ -490,9 +504,14 @@
           document.getElementById("prefsStatus").textContent = "Loaded";
         };
 
+        document.getElementById("themePref").addEventListener("change", (event) => {
+          window.AriesTheme.apply(event.target.value);
+        });
+
         document.getElementById("savePrefsBtn").addEventListener("click", async () => {
           const alertBox = document.getElementById("prefsAlert");
           const body = {
+            theme: document.getElementById("themePref").value,
             language: document.getElementById("languagePref").value,
             email_notifications: document.getElementById("emailNotifPref").checked,
             show_session_ip: document.getElementById("showIpPref").checked,
@@ -505,6 +524,7 @@
             if (result) {
               showAlert(alertBox, "ok", "Preferences saved.");
               showToast("ok", "Preferences saved", "Your preferences were updated.");
+              if (result.theme) {window.AriesTheme.apply(result.theme);}
               document.getElementById("showIpToggle").checked = result.show_session_ip !== false;
               loadSessions();
             } else {
@@ -516,8 +536,6 @@
             if (submit) {submit.disabled = false; submit.removeAttribute("aria-busy"); submit.textContent = originalText;}
           }
         });
-
-        loadPrefs();
 
         const loadLinkedProviders = async () => {
           const data = await api("/api/auth/oauth/links");
@@ -602,20 +620,23 @@
           const list = document.getElementById("sessionsList");
           const status = document.getElementById("sessionsStatus");
           if (!data || !Array.isArray(data.sessions)) {
-            list.innerHTML = '<p style="font-size:0.78rem;color:rgba(244,239,230,0.6);">No session data available.</p>';
+            list.innerHTML = '<p class="stg-session-empty">No session data available.</p>';
             return;
           }
           const showIp = document.getElementById("showIpToggle").checked;
           status.textContent = `${data.sessions.length} session${data.sessions.length === 1 ? "" : "s"}`;
           list.innerHTML = data.sessions.map((s) => {
             const created = s.created_at ? new Date(s.created_at).toLocaleString() : "—";
-            const ipLine = (showIp && s.ip) ? `<span style="font-size:0.7rem;color:rgba(244,239,230,0.45);margin-left:0.5rem;">${s.ip}</span>` : "";
-            const badge = s.current ? '<span class="settings-status" style="color:#7bc96f;">This device</span>' : "";
-            const revokeBtn = s.current ? "" : `<button class="cta" type="button" data-revoke-session="${s.jti}" style="padding:0.3rem 0.6rem;font-size:0.6rem;">Sign out</button>`;
-            return `<div style="display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:0.5rem 0;border-bottom:1px solid rgba(244,239,230,0.08);">
+            const ipLine = (showIp && s.ip)
+              ? `<span class="stg-session-ip">${escapeHtml(s.ip)}</span>`
+              : "";
+            const badge = s.current ? '<span class="settings-status">This device</span>' : "";
+            const jti = escapeHtml(s.jti);
+            const revokeBtn = s.current ? "" : `<button class="cta" type="button" data-revoke-session="${jti}">Sign out</button>`;
+            return `<div class="stg-session-row">
               <div>
-                <div style="font-size:0.82rem;">${s.label || "Unknown device"} ${badge}</div>
-                <div style="font-size:0.7rem;color:rgba(244,239,230,0.45);">Created ${created}${ipLine}</div>
+                <div class="stg-session-label">${escapeHtml(s.label || "Unknown device")} ${badge}</div>
+                <div class="stg-session-meta">Created ${escapeHtml(created)}${ipLine}</div>
               </div>
               ${revokeBtn}
             </div>`;
@@ -646,7 +667,7 @@
           } catch { showToast("err", "Failed", "Network error."); }
         });
 
-        loadSessions();
+        loadPrefs().then(loadSessions);
 
         document.getElementById("signOutBtn").addEventListener("click", () => {
           window.AriesSession.signOut();

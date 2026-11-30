@@ -2,26 +2,26 @@
    Scoped to body.device-detail-page so the shared dashboard foundation stays intact. */
 
 body.device-detail-page {
-  --dv-bg: #0b0a08;
-  --dv-panel: #12110e;
-  --dv-panel-raised: #191612;
-  --dv-line: rgba(244, 239, 230, 0.12);
-  --dv-line-strong: rgba(244, 239, 230, 0.22);
-  --dv-gold: #d6b36a;
-  --dv-gold-bright: #f0c078;
-  --dv-gold-line: rgba(214, 179, 106, 0.32);
-  --dv-muted: rgba(244, 239, 230, 0.66);
-  --dv-muted-strong: rgba(244, 239, 230, 0.84);
-  --dv-good: #7dcea0;
-  --dv-warn: #d8b878;
-  --dv-warning-border: rgba(216, 184, 120, 0.4);
-  --dv-warning-bg: rgba(216, 184, 120, 0.1);
-  --dv-danger: #e4a497;
+  --dv-bg: var(--surface-0);
+  --dv-panel: var(--surface-2);
+  --dv-panel-raised: var(--surface-3c);
+  --dv-line: rgba(var(--cream-rgb), 0.12);
+  --dv-line-strong: rgba(var(--cream-rgb), 0.22);
+  --dv-gold: var(--gold);
+  --dv-gold-bright: var(--gold-bright);
+  --dv-gold-line: rgba(var(--gold-rgb), 0.32);
+  --dv-muted: rgba(var(--cream-rgb), 0.66);
+  --dv-muted-strong: rgba(var(--cream-rgb), 0.84);
+  --dv-good: var(--good);
+  --dv-warn: var(--warning);
+  --dv-warning-border: rgba(var(--warning-rgb), 0.4);
+  --dv-warning-bg: rgba(var(--warning-rgb), 0.1);
+  --dv-danger: var(--danger-soft);
 
   min-height: 100vh;
   background:
-    radial-gradient(circle at 92% 0%, rgba(214, 179, 106, 0.075), transparent 28rem),
-    radial-gradient(circle at 0% 100%, rgba(214, 179, 106, 0.035), transparent 30rem),
+    radial-gradient(circle at 92% 0%, rgba(var(--gold-rgb), 0.075), transparent 28rem),
+    radial-gradient(circle at 0% 100%, rgba(var(--gold-rgb), 0.035), transparent 30rem),
     var(--dv-bg);
   color: var(--cream);
   overflow-x: hidden;
@@ -59,11 +59,11 @@ body.device-detail-page .dv-skip:focus {
 /* ------------------------------ Navigation ----------------------------- */
 body.device-detail-page header.site {
   padding: 1rem clamp(1rem, 2.4vw, 2rem);
-  background: rgba(11, 10, 8, 0.7);
+  background: rgba(var(--surface-0-rgb), 0.7);
   border-bottom-color: var(--dv-line);
 }
 body.device-detail-page header.site.scrolled {
-  background: rgba(11, 10, 8, 0.94);
+  background: rgba(var(--surface-0-rgb), 0.94);
   border-bottom-color: var(--dv-gold-line);
 }
 body.device-detail-page .logo {
@@ -89,16 +89,16 @@ body.device-detail-page .dv-shell {
 body.device-detail-page .dv-dash {
   grid-template-columns: 232px minmax(0, 1fr);
   min-height: calc(100vh - 6.25rem);
-  background: rgba(16, 15, 13, 0.96);
+  background: rgba(var(--surface-1-rgb), 0.96);
   border: 1px solid var(--dv-line);
-  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.24);
+  box-shadow: 0 24px 70px rgba(var(--black-rgb), 0.24);
 }
 body.device-detail-page .dv-side {
   min-width: 0;
   padding: 1.4rem 1rem 1rem;
   background:
-    radial-gradient(circle at 0% 0%, rgba(214, 179, 106, 0.09), transparent 17rem),
-    #14120f;
+    radial-gradient(circle at 0% 0%, rgba(var(--gold-rgb), 0.09), transparent 17rem),
+    var(--surface-3);
   border-right: 1px solid var(--dv-line);
 }
 body.device-detail-page .dv-side .mark {
@@ -159,11 +159,11 @@ body.device-detail-page .dv-nav button::before {
 }
 body.device-detail-page .dv-nav a:hover,
 body.device-detail-page .dv-nav button:hover {
-  background: rgba(244, 239, 230, 0.04);
+  background: rgba(var(--cream-rgb), 0.04);
   color: var(--cream);
 }
 body.device-detail-page .dv-nav button.active {
-  background: linear-gradient(90deg, rgba(214, 179, 106, 0.13), rgba(214, 179, 106, 0.02));
+  background: linear-gradient(90deg, rgba(var(--gold-rgb), 0.13), rgba(var(--gold-rgb), 0.02));
   border-color: transparent;
   border-left-color: var(--dv-gold);
   color: var(--cream);
@@ -171,7 +171,7 @@ body.device-detail-page .dv-nav button.active {
 body.device-detail-page .dv-nav button.active::before {
   border-color: var(--dv-gold);
   background: var(--dv-gold);
-  box-shadow: 0 0 8px rgba(214, 179, 106, 0.35);
+  box-shadow: 0 0 8px rgba(var(--gold-rgb), 0.35);
   opacity: 1;
 }
 body.device-detail-page .dv-nav-create {
@@ -200,11 +200,11 @@ body.device-detail-page .dv-side-status::before {
   height: 6px;
   border-radius: 50%;
   background: var(--dv-good);
-  box-shadow: 0 0 9px rgba(125, 206, 160, 0.32);
+  box-shadow: 0 0 9px rgba(var(--good-rgb), 0.32);
 }
 body.device-detail-page .dv-side-status--restricted::before {
   background: var(--dv-danger);
-  box-shadow: 0 0 9px rgba(228, 164, 151, 0.32);
+  box-shadow: 0 0 9px rgba(var(--danger-soft-rgb), 0.32);
 }
 body.device-detail-page .dv-side-foot small {
   display: block;
@@ -225,7 +225,7 @@ body.device-detail-page .dv-main {
 body.device-detail-page .dv-loading {
   min-height: 22rem;
   border: 1px solid var(--dv-line);
-  background: rgba(18, 17, 14, 0.75);
+  background: rgba(var(--surface-2-rgb), 0.75);
 }
 body.device-detail-page .dv-loading .empty-state-icon {
   border-color: var(--dv-gold-line);
@@ -273,7 +273,7 @@ body.device-detail-page .dv-hero {
   margin-bottom: 1.25rem;
   padding: 1.6rem 1.7rem;
   background:
-    linear-gradient(120deg, rgba(214, 179, 106, 0.09), rgba(214, 179, 106, 0.01) 55%),
+    linear-gradient(120deg, rgba(var(--gold-rgb), 0.09), rgba(var(--gold-rgb), 0.01) 55%),
     var(--dv-panel);
   border: 1px solid var(--dv-line);
   border-left: 3px solid var(--dv-gold);
@@ -286,7 +286,7 @@ body.device-detail-page .dv-hero::after {
   right: -4rem;
   width: 14rem;
   height: 14rem;
-  border: 1px solid rgba(214, 179, 106, 0.14);
+  border: 1px solid rgba(var(--gold-rgb), 0.14);
   border-radius: 50%;
   pointer-events: none;
 }
@@ -325,7 +325,7 @@ body.device-detail-page .dv-meta-row span {
   padding: 0.28rem 0.55rem;
   border: 1px solid var(--dv-line);
   border-radius: var(--radius-sm);
-  background: rgba(244, 239, 230, 0.035);
+  background: rgba(var(--cream-rgb), 0.035);
   color: var(--dv-muted-strong);
   font-size: 0.65rem;
   line-height: 1.4;
@@ -380,7 +380,7 @@ body.device-detail-page .dv-badge {
   padding: 0.2rem 0.55rem;
   border: 1px solid var(--dv-line-strong);
   border-radius: var(--radius-sm);
-  background: rgba(244, 239, 230, 0.035);
+  background: rgba(var(--cream-rgb), 0.035);
   color: var(--dv-muted-strong);
   font-family: var(--font-mono);
   font-size: 0.58rem;
@@ -393,8 +393,8 @@ body.device-detail-page .dv-badge--online,
 body.device-detail-page .dv-badge--completed,
 body.device-detail-page .dv-badge--paid,
 body.device-detail-page .dv-badge--cleared {
-  border-color: rgba(125, 206, 160, 0.4);
-  background: rgba(125, 206, 160, 0.11);
+  border-color: rgba(var(--good-rgb), 0.4);
+  background: rgba(var(--good-rgb), 0.11);
   color: var(--dv-good);
 }
 body.device-detail-page .dv-badge--review,
@@ -413,8 +413,8 @@ body.device-detail-page .dv-badge--offline,
 body.device-detail-page .dv-badge--retired,
 body.device-detail-page .dv-badge--cancelled,
 body.device-detail-page .dv-badge--overdue {
-  border-color: rgba(228, 164, 151, 0.42);
-  background: rgba(228, 164, 151, 0.1);
+  border-color: rgba(var(--danger-soft-rgb), 0.42);
+  background: rgba(var(--danger-soft-rgb), 0.1);
   color: var(--dv-danger);
 }
 
@@ -465,11 +465,11 @@ body.device-detail-page .dv-btn--solid:hover {
   color: var(--dv-bg);
 }
 body.device-detail-page .dv-btn--danger {
-  border-color: rgba(228, 164, 151, 0.42);
+  border-color: rgba(var(--danger-soft-rgb), 0.42);
   color: var(--dv-danger);
 }
 body.device-detail-page .dv-btn--danger:hover {
-  background: rgba(228, 164, 151, 0.12);
+  background: rgba(var(--danger-soft-rgb), 0.12);
   border-color: var(--dv-danger);
   color: var(--dv-danger);
 }
@@ -483,9 +483,9 @@ body.device-detail-page .dv-btn--small {
 body.device-detail-page .dv-section {
   margin-bottom: 1.25rem;
   padding: 1.25rem 1.35rem;
-  background: rgba(18, 17, 14, 0.88);
+  background: rgba(var(--surface-2-rgb), 0.88);
   border: 1px solid var(--dv-line);
-  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.16);
+  box-shadow: 0 12px 32px rgba(var(--black-rgb), 0.16);
 }
 body.device-detail-page .dv-section-head {
   display: flex;
@@ -525,7 +525,7 @@ body.device-detail-page .dv-metric {
   position: relative;
   min-width: 0;
   padding: 1rem 1.05rem;
-  background: rgba(214, 179, 106, 0.03);
+  background: rgba(var(--gold-rgb), 0.03);
   border: 1px solid var(--dv-line);
   overflow: hidden;
 }
@@ -599,7 +599,7 @@ body.device-detail-page .dv-ledger td {
   vertical-align: top;
 }
 body.device-detail-page .dv-ledger thead th {
-  background: rgba(214, 179, 106, 0.05);
+  background: rgba(var(--gold-rgb), 0.05);
   color: var(--dv-gold);
   font-family: var(--font-mono);
   font-size: 0.55rem;
@@ -738,7 +738,7 @@ body.device-detail-page .dv-modal {
   padding: 1.5rem;
   border-color: var(--dv-gold-line);
   background:
-    linear-gradient(140deg, rgba(214, 179, 106, 0.05), transparent 45%),
+    linear-gradient(140deg, rgba(var(--gold-rgb), 0.05), transparent 45%),
     var(--dv-panel-raised);
 }
 body.device-detail-page .dv-modal .modal-head {
@@ -790,7 +790,7 @@ body.device-detail-page .dv-field textarea {
   padding: 0.6rem 0.7rem;
   border: 1px solid var(--dv-line-strong);
   border-radius: var(--radius-sm);
-  background: rgba(11, 10, 8, 0.72);
+  background: rgba(var(--surface-0-rgb), 0.72);
   color: var(--cream);
   font-family: var(--font-body);
   font-size: 0.76rem;
@@ -806,7 +806,7 @@ body.device-detail-page .dv-field textarea {
 }
 body.device-detail-page .dv-field input::placeholder,
 body.device-detail-page .dv-field textarea::placeholder {
-  color: rgba(244, 239, 230, 0.32);
+  color: rgba(var(--cream-rgb), 0.32);
 }
 body.device-detail-page .dv-field input:hover,
 body.device-detail-page .dv-field select:hover,
@@ -817,7 +817,7 @@ body.device-detail-page .dv-field input:focus,
 body.device-detail-page .dv-field select:focus,
 body.device-detail-page .dv-field textarea:focus {
   border-color: var(--dv-gold);
-  background: rgba(11, 10, 8, 0.9);
+  background: rgba(var(--surface-0-rgb), 0.9);
 }
 body.device-detail-page .dv-form-hint {
   margin-top: 0.75rem;
@@ -836,7 +836,7 @@ body.device-detail-page .dv-token-panel {
   margin-top: 1.1rem;
   padding: 1rem;
   border: 1px solid var(--dv-gold-line);
-  background: rgba(214, 179, 106, 0.06);
+  background: rgba(var(--gold-rgb), 0.06);
 }
 body.device-detail-page .dv-token-summary {
   margin: 0 0 0.8rem;
@@ -856,7 +856,7 @@ body.device-detail-page .dv-token-value {
   margin-top: 0.45rem;
   padding: 0.75rem 0.8rem;
   border: 1px dashed var(--dv-gold-line);
-  background: rgba(11, 10, 8, 0.72);
+  background: rgba(var(--surface-0-rgb), 0.72);
   color: var(--cream);
   font-family: var(--font-mono);
   font-size: 0.72rem;

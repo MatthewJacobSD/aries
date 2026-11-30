@@ -95,12 +95,14 @@ class AccountRecoverConfirmRequest(BaseModel):
 
 class PreferencesResponse(BaseModel):
     language: str = "en"
+    theme: str = "dark"
     email_notifications: bool = True
     show_session_ip: bool = True
 
 
 class PreferencesUpdateRequest(BaseModel):
     language: str | None = None
+    theme: str | None = None
     email_notifications: bool | None = None
     show_session_ip: bool | None = None
 

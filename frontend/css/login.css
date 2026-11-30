@@ -2,22 +2,22 @@
    Scoped to body.login-page so the shared auth foundation stays intact. */
 
 body.login-page {
-  --lg-bg: #0b0a08;
-  --lg-panel-bg: #12110e;
-  --lg-line: rgba(244, 239, 230, 0.12);
-  --lg-line-strong: rgba(244, 239, 230, 0.22);
-  --lg-gold: #d6b36a;
-  --lg-gold-bright: #f0c078;
-  --lg-gold-line: rgba(214, 179, 106, 0.32);
-  --lg-muted: rgba(244, 239, 230, 0.66);
-  --lg-muted-strong: rgba(244, 239, 230, 0.84);
-  --lg-good: #7dcea0;
-  --lg-bad: #d9897a;
+  --lg-bg: var(--surface-0);
+  --lg-panel-bg: var(--surface-2);
+  --lg-line: rgba(var(--cream-rgb), 0.12);
+  --lg-line-strong: rgba(var(--cream-rgb), 0.22);
+  --lg-gold: var(--gold);
+  --lg-gold-bright: var(--gold-bright);
+  --lg-gold-line: rgba(var(--gold-rgb), 0.32);
+  --lg-muted: rgba(var(--cream-rgb), 0.66);
+  --lg-muted-strong: rgba(var(--cream-rgb), 0.84);
+  --lg-good: var(--good);
+  --lg-bad: var(--danger);
 
   min-height: 100vh;
   background:
-    radial-gradient(circle at 96% 0%, rgba(214, 179, 106, 0.08), transparent 30rem),
-    radial-gradient(circle at 0% 100%, rgba(125, 206, 160, 0.03), transparent 32rem),
+    radial-gradient(circle at 96% 0%, rgba(var(--gold-rgb), 0.08), transparent 30rem),
+    radial-gradient(circle at 0% 100%, rgba(var(--good-rgb), 0.03), transparent 32rem),
     var(--lg-bg);
   color: var(--cream);
   overflow-x: hidden;
@@ -58,11 +58,11 @@ body.login-page header.site {
   z-index: 30;
   width: 100%;
   padding: 1.15rem clamp(1.25rem, 4vw, 3.5rem);
-  background: rgba(11, 10, 8, 0.88);
+  background: rgba(var(--surface-0-rgb), 0.88);
   border-bottom-color: var(--lg-line);
 }
 body.login-page header.site.scrolled {
-  background: rgba(11, 10, 8, 0.96);
+  background: rgba(var(--surface-0-rgb), 0.96);
   border-bottom-color: var(--lg-gold-line);
 }
 body.login-page .logo {
@@ -140,8 +140,8 @@ body.login-page .lg-visual::before {
   inset: 0;
   z-index: 1;
   background:
-    radial-gradient(circle at 74% 18%, rgba(214, 179, 106, 0.16), transparent 34%),
-    linear-gradient(90deg, rgba(11, 10, 8, 0.74), rgba(11, 10, 8, 0.08) 80%);
+    radial-gradient(circle at 74% 18%, rgba(var(--gold-rgb), 0.16), transparent 34%),
+    linear-gradient(90deg, rgba(var(--surface-0-rgb), 0.74), rgba(var(--surface-0-rgb), 0.08) 80%);
   pointer-events: none;
 }
 body.login-page .lg-visual::after {
@@ -151,9 +151,9 @@ body.login-page .lg-visual::after {
   z-index: 1;
   background: linear-gradient(
     180deg,
-    rgba(11, 10, 8, 0.3) 0%,
-    rgba(11, 10, 8, 0.12) 30%,
-    rgba(11, 10, 8, 0.95) 100%
+    rgba(var(--surface-0-rgb), 0.3) 0%,
+    rgba(var(--surface-0-rgb), 0.12) 30%,
+    rgba(var(--surface-0-rgb), 0.95) 100%
   );
   pointer-events: none;
 }
@@ -225,7 +225,7 @@ body.login-page .lg-panel {
   justify-content: center;
   padding: clamp(3rem, 7vh, 5.5rem) clamp(1.25rem, 5vw, 4rem);
   background:
-    radial-gradient(circle at 100% 0%, rgba(214, 179, 106, 0.055), transparent 24rem),
+    radial-gradient(circle at 100% 0%, rgba(var(--gold-rgb), 0.055), transparent 24rem),
     var(--lg-panel-bg);
   border-left: 1px solid var(--lg-line);
 }
@@ -289,15 +289,15 @@ body.login-page .alert:empty {
   display: none;
 }
 body.login-page .alert.show.ok {
-  border-color: rgba(125, 206, 160, 0.34);
+  border-color: rgba(var(--good-rgb), 0.34);
   border-left-color: var(--lg-good);
-  background: rgba(125, 206, 160, 0.06);
+  background: rgba(var(--good-rgb), 0.06);
   color: var(--lg-good);
 }
 body.login-page .alert.show.err {
-  border-color: rgba(217, 137, 122, 0.34);
+  border-color: rgba(var(--danger-rgb), 0.34);
   border-left-color: var(--lg-bad);
-  background: rgba(217, 137, 122, 0.06);
+  background: rgba(var(--danger-rgb), 0.06);
   color: var(--lg-bad);
 }
 
@@ -315,7 +315,7 @@ body.login-page .lg-social {
   gap: 0.7rem;
   border: 1px solid var(--lg-line-strong);
   border-radius: var(--radius-sm);
-  background: rgba(244, 239, 230, 0.035);
+  background: rgba(var(--cream-rgb), 0.035);
   color: var(--cream);
   font-size: 0.72rem;
   font-weight: 500;
@@ -331,7 +331,7 @@ body.login-page .lg-social svg {
 }
 body.login-page .lg-social:hover:not(:disabled) {
   border-color: var(--lg-gold-line);
-  background: rgba(214, 179, 106, 0.08);
+  background: rgba(var(--gold-rgb), 0.08);
 }
 body.login-page .lg-social:focus-visible {
   outline: 2px solid var(--lg-gold);
@@ -407,17 +407,17 @@ body.login-page .lg-field input {
   padding: 0.85rem 1rem;
   border: 1px solid var(--lg-line-strong);
   outline: none;
-  background: rgba(11, 10, 8, 0.72);
+  background: rgba(var(--surface-0-rgb), 0.72);
   color: var(--cream);
   font-family: var(--font-mono);
   font-size: 0.86rem;
   letter-spacing: 0.04em;
 }
 body.login-page .lg-field input::placeholder {
-  color: rgba(244, 239, 230, 0.35);
+  color: rgba(var(--cream-rgb), 0.35);
 }
 body.login-page .lg-field input:hover {
-  border-color: rgba(244, 239, 230, 0.32);
+  border-color: rgba(var(--cream-rgb), 0.32);
 }
 body.login-page .lg-field input:focus {
   border-color: var(--lg-gold);
@@ -463,6 +463,27 @@ body.login-page .lg-submit[disabled],
 body.login-page .lg-submit[aria-busy="true"] {
   opacity: 0.62;
   cursor: wait;
+}
+
+/* ---------------------------- Recovery prompt ---------------------------- */
+body.login-page .lg-recovery {
+  margin: 1rem 0 0;
+  padding: 0.75rem 0.9rem;
+  border: 1px solid rgba(var(--warning-rgb), 0.32);
+  border-radius: var(--radius-sm);
+  background: rgba(var(--warning-rgb), 0.08);
+  color: var(--lg-muted-strong);
+  font-size: 0.76rem;
+  line-height: 1.6;
+}
+body.login-page .lg-recovery[hidden] {
+  display: none;
+}
+body.login-page .lg-recovery a {
+  color: var(--lg-gold);
+  font-weight: 500;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
 }
 
 /* --------------------------------- Notes -------------------------------- */
@@ -513,7 +534,7 @@ body.login-page .lg-note {
     justify-content: flex-start;
     gap: 0;
     padding: 0.75rem clamp(1.25rem, 4vw, 3.5rem) 1.25rem;
-    background: rgba(11, 10, 8, 0.97);
+    background: rgba(var(--surface-0-rgb), 0.97);
     border-bottom: 1px solid var(--lg-line);
     box-shadow: var(--shadow-dropdown);
   }

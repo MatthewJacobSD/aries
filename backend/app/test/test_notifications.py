@@ -146,3 +146,69 @@ def test_unknown_template_returns_false(monkeypatch):
 
     assert render_template("does_not_exist") is None
     assert send_templated_email("does_not_exist", "user@test.com") is False
+
+
+async def test_email_notifications_disabled_skips_password_reset(client, monkeypatch):
+    _configure_smtp(monkeypatch)
+    monkeypatch.setattr("smtplib.SMTP", FakeSMTP)
+
+    await client.post("/api/auth/register", json={
+        "email": "optout@test.com",
+        "password": "Optout1234",
+        "full_name": "Opt Out User",
+    })
+    await client.post("/api/auth/login", json={
+        "username": "optout@test.com",
+        "password": "Optout1234",
+    })
+    prefs = await client.put("/api/auth/preferences", json={"email_notifications": False})
+    assert prefs.status_code == 200
+
+    response = await client.post("/api/auth/forgot-password", json={
+        "email": "optout@test.com",
+    })
+
+    assert response.status_code == 200
+    assert FakeSMTP.instances == []
+
+
+async def test_email_notifications_disabled_skips_email_change(client, monkeypatch):
+    _configure_smtp(monkeypatch)
+    monkeypatch.setattr("smtplib.SMTP", FakeSMTP)
+
+    await client.post("/api/auth/register", json={
+        "email": "changeoptout@test.com",
+        "password": "Change1234",
+        "full_name": "Change Opt Out",
+    })
+    await client.post("/api/auth/login", json={
+        "username": "changeoptout@test.com",
+        "password": "Change1234",
+    })
+    await client.put("/api/auth/preferences", json={"email_notifications": False})
+
+    response = await client.post("/api/auth/email-change/request", json={
+        "new_email": "newaddress@test.com",
+        "current_password": "Change1234",
+    })
+
+    assert response.status_code == 200
+    assert FakeSMTP.instances == []
+
+
+def test_account_templates_contain_links():
+    url = "https://app.example/recover-account.html?token=abc123"
+
+    email_change = render_template(
+        "email_change",
+        reset_url="https://app.example/confirm-email.html?token=abc123",
+    )
+    deleted = render_template("account_deleted", reset_url=url)
+    recovered = render_template("account_recovered", reset_url=url)
+
+    assert email_change is not None
+    assert "confirm-email.html?token=abc123" in email_change.plain_text
+    assert deleted is not None
+    assert url in deleted.plain_text
+    assert recovered is not None
+    assert url in recovered.html

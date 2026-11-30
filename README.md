@@ -132,6 +132,10 @@ Aries is a full-stack web application for managing creator agencies. It provides
 
 ## Design System
 
+### Themes
+
+Aries supports **dark** and **light** themes. Dark remains the canonical/default style; light is opt-in from Settings and persists through `js/theme.js` plus the user's preference record. Full token mapping and implementation rules are in [`THEME_SPEC.md`](THEME_SPEC.md).
+
 ### Color Palette
 
 | Token | Value | Usage |
