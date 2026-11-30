@@ -450,6 +450,93 @@
   }
 
   /**
+   * Return setup items an account has not completed. Read-only on purpose:
+   * the user decides what to change when they open the setup page.
+   */
+  function setupSuggestions(user) {
+    const reviewHref = (focus) =>
+      `onboarding.html?review=1${focus ? `&focus=${encodeURIComponent(focus)}` : ""}`;
+
+    if (!user.onboarding_completed) {
+      return [{
+        title: "Finish first-time setup",
+        detail: "Choose the options that shape your Aries workspace.",
+        href: "onboarding.html",
+      }];
+    }
+
+    const suggestions = [];
+    if (!user.onboarding_role) {
+      suggestions.push({
+        title: "Choose your role",
+        detail: "Tell Aries how you plan to use the workspace.",
+        href: reviewHref("role"),
+      });
+    }
+    if (!user.onboarding_workspace) {
+      suggestions.push({
+        title: "Name your workspace",
+        detail: "Give this desk a name your team will recognize.",
+        href: reviewHref("workspace"),
+      });
+    }
+    if (!Array.isArray(user.onboarding_platforms) || user.onboarding_platforms.length === 0) {
+      suggestions.push({
+        title: "Add your channels",
+        detail: "Mark the channels you already use today.",
+        href: reviewHref("platforms"),
+      });
+    }
+    if (!user.onboarding_team) {
+      suggestions.push({
+        title: "Set your team size",
+        detail: "Help Aries keep your starting desk simple.",
+        href: reviewHref("team"),
+      });
+    }
+    return suggestions;
+  }
+
+  function renderNotificationBell(user) {
+    const suggestions = setupSuggestions(user);
+    const count = suggestions.length;
+    const items = count
+      ? suggestions.map((item) => `
+          <a class="nav-notification-item" href="${item.href}">
+            <strong>${escapeHtml(item.title)}</strong>
+            <span>${escapeHtml(item.detail)}</span>
+          </a>`).join("")
+      : `<p class="nav-notification-empty">Nothing is missing right now. Your setup choices are saved.</p>`;
+
+    return `
+      <div class="nav-dropdown nav-dropdown--notifications" data-nav-dropdown>
+        <button
+          class="nav-dropdown-trigger nav-bell-trigger"
+          type="button"
+          aria-label="Setup suggestions${count ? `, ${count} item${count === 1 ? "" : "s"}` : ""}"
+          aria-haspopup="true"
+          aria-expanded="false"
+          aria-controls="setup-suggestions-menu"
+        >
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9" />
+            <path d="M10 21h4" />
+          </svg>
+          ${count ? `<span class="nav-bell-badge" aria-hidden="true">${count}</span>` : ""}
+        </button>
+        <div class="nav-dropdown-menu nav-notifications-menu" id="setup-suggestions-menu" role="group" aria-label="Setup suggestions">
+          <div class="nav-notifications-head">
+            <span class="nav-notifications-kicker">Setup suggestions</span>
+            <strong class="nav-notifications-title">${count ? `${count} item${count === 1 ? "" : "s"} to review` : "You're up to date"}</strong>
+            <p class="nav-notifications-sub">${count ? "Things you haven't set up on this account yet." : "Your workspace setup is complete."}</p>
+          </div>
+          ${items}
+          <a class="nav-notifications-footer" href="onboarding.html?review=1">Review setup</a>
+        </div>
+      </div>`;
+  }
+
+  /**
    * Build the root navigation from one shared definition. The caller supplies
    * the already-verified session user so authentication is never inferred here.
    */
@@ -469,6 +556,8 @@
     const featureItems = FEATURE_NAV.map((item) =>
       navItem(item, item.file, file, true)
     ).join("");
+
+    const notifications = user ? renderNotificationBell(user) : "";
 
     const account = user
       ? `
@@ -542,6 +631,7 @@
           ${featureItems}
         </div>
       </div>
+      ${notifications}
       ${account}
     `;
   }

@@ -1,0 +1,711 @@
+/* Aries workspace setup.
+   Scoped to body.onboarding-page so the shared auth foundation stays intact. */
+
+body.onboarding-page {
+  --ob-bg: #0b0a08;
+  --ob-panel-bg: #12110e;
+  --ob-line: rgba(244, 239, 230, 0.12);
+  --ob-line-strong: rgba(244, 239, 230, 0.22);
+  --ob-gold: #d6b36a;
+  --ob-gold-bright: #f0c078;
+  --ob-gold-line: rgba(214, 179, 106, 0.32);
+  --ob-muted: rgba(244, 239, 230, 0.66);
+  --ob-muted-strong: rgba(244, 239, 230, 0.86);
+  --ob-good: #7dcea0;
+  --ob-bad: #d9897a;
+
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at 88% 8%, rgba(214, 179, 106, 0.07), transparent 28rem),
+    var(--ob-bg);
+  color: var(--cream);
+  overflow-x: hidden;
+}
+
+body.onboarding-page [hidden] {
+  display: none !important;
+}
+
+body.onboarding-page :focus-visible {
+  outline: 2px solid var(--ob-gold);
+  outline-offset: 3px;
+}
+
+/* ------------------------------ Skip link ------------------------------ */
+body.onboarding-page .ob-skip {
+  position: fixed;
+  top: 0;
+  left: 50%;
+  z-index: 120;
+  padding: 0.75rem 1.1rem;
+  background: var(--ob-gold);
+  color: var(--ob-bg);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  transform: translate(-50%, -120%);
+  transition: transform 0.2s var(--ease);
+}
+body.onboarding-page .ob-skip:focus {
+  transform: translate(-50%, 0);
+}
+
+/* ------------------------------ Navigation ----------------------------- */
+body.onboarding-page header.site {
+  position: fixed;
+  z-index: 30;
+  width: 100%;
+  padding: 1.15rem clamp(1.25rem, 4vw, 3.5rem);
+  background: rgba(11, 10, 8, 0.88);
+  border-bottom-color: var(--ob-line);
+}
+body.onboarding-page header.site.scrolled {
+  background: rgba(11, 10, 8, 0.96);
+  border-bottom-color: var(--ob-gold-line);
+}
+body.onboarding-page .logo {
+  color: var(--cream);
+  font-size: 1.42rem;
+  letter-spacing: 0.42em;
+}
+body.onboarding-page nav.primary {
+  gap: clamp(0.7rem, 1.4vw, 1.4rem);
+}
+body.onboarding-page nav.primary a,
+body.onboarding-page nav.primary .nav-dropdown-trigger,
+body.onboarding-page #authSlot a {
+  color: var(--cream);
+  font-size: 0.68rem;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  opacity: 0.76;
+}
+body.onboarding-page nav.primary a:hover,
+body.onboarding-page nav.primary a[aria-current="page"],
+body.onboarding-page nav.primary .nav-dropdown-trigger:hover,
+body.onboarding-page nav.primary .nav-dropdown.open .nav-dropdown-trigger {
+  opacity: 1;
+  color: var(--ob-gold);
+}
+body.onboarding-page nav.primary .nav-sign-in,
+body.onboarding-page #authSlot a {
+  padding: 0.55rem 0.9rem;
+  border: 1px solid var(--ob-gold-line);
+  color: var(--ob-gold);
+  opacity: 1;
+}
+body.onboarding-page nav.primary .nav-sign-in:hover,
+body.onboarding-page #authSlot a:hover {
+  background: var(--ob-gold);
+  border-color: var(--ob-gold);
+  color: var(--ob-bg);
+}
+body.onboarding-page .nav-bell-trigger,
+body.onboarding-page .nav-bell-trigger:hover {
+  color: var(--ob-gold);
+  opacity: 1;
+}
+body.onboarding-page .mobile-menu-toggle {
+  color: var(--cream);
+}
+body.onboarding-page .mobile-menu-toggle span {
+  background: currentColor;
+}
+
+/* -------------------------------- Shell -------------------------------- */
+body.onboarding-page .ob-wrap {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(400px, 560px);
+  min-height: 100vh;
+  padding-top: 4.5rem;
+}
+
+/* ------------------------------- Visual -------------------------------- */
+body.onboarding-page .ob-aside {
+  position: relative;
+  display: flex;
+  min-width: 0;
+  min-height: calc(100vh - 4.5rem);
+  align-items: flex-end;
+  overflow: hidden;
+  isolation: isolate;
+}
+body.onboarding-page .ob-aside::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background: url("../images/auth-desk.jpg") center 48% / cover no-repeat;
+  filter: saturate(0.7) contrast(1.06);
+}
+body.onboarding-page .ob-aside::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background:
+    radial-gradient(circle at 72% 20%, rgba(214, 179, 106, 0.18), transparent 32%),
+    linear-gradient(180deg, rgba(11, 10, 8, 0.32) 0%, rgba(11, 10, 8, 0.94) 100%);
+  pointer-events: none;
+}
+body.onboarding-page .ob-aside-content {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 44rem;
+  padding: clamp(3rem, 8vh, 6rem) clamp(1.5rem, 6vw, 5rem);
+}
+body.onboarding-page .ob-aside-logo {
+  display: inline-block;
+  margin-bottom: clamp(3rem, 9vh, 6rem);
+  color: var(--cream);
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  letter-spacing: 0.38em;
+  text-transform: uppercase;
+}
+body.onboarding-page .ob-aside-eyebrow {
+  margin: 0 0 1rem;
+  color: var(--ob-gold-bright);
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  font-weight: 500;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+}
+body.onboarding-page .ob-aside-title {
+  max-width: 17ch;
+  margin: 0;
+  color: var(--cream);
+  font-family: var(--font-display);
+  font-size: clamp(2.8rem, 5vw, 4.8rem);
+  font-weight: 400;
+  letter-spacing: 0.02em;
+  line-height: 0.98;
+}
+body.onboarding-page .ob-aside-copy {
+  max-width: 31rem;
+  margin: 1.25rem 0 0;
+  color: var(--ob-muted-strong);
+  font-size: 0.92rem;
+  font-weight: 300;
+  line-height: 1.7;
+}
+body.onboarding-page .ob-aside-steps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.25rem;
+  margin: 2.25rem 0 0;
+  padding: 1rem 0 0;
+  border-top: 1px solid var(--ob-gold-line);
+  list-style: none;
+}
+body.onboarding-page .ob-aside-steps li {
+  color: var(--ob-muted);
+  font-family: var(--font-mono);
+  font-size: 0.56rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  transition: color 0.2s var(--ease);
+}
+body.onboarding-page .ob-aside-steps li span {
+  margin-right: 0.45rem;
+  color: rgba(244, 239, 230, 0.35);
+}
+body.onboarding-page .ob-aside-steps li.on,
+body.onboarding-page .ob-aside-steps li.on span {
+  color: var(--ob-gold-bright);
+}
+body.onboarding-page .ob-aside-foot {
+  max-width: 31rem;
+  margin: 1.5rem 0 0;
+  color: var(--ob-muted);
+  font-size: 0.7rem;
+  font-weight: 300;
+  line-height: 1.6;
+}
+
+/* --------------------------------- Card -------------------------------- */
+body.onboarding-page .ob-card {
+  display: flex;
+  width: 100%;
+  max-width: 580px;
+  flex-direction: column;
+  justify-content: center;
+  padding: clamp(2.5rem, 6vh, 4.5rem) clamp(1.25rem, 5vw, 4rem);
+  background:
+    radial-gradient(circle at 100% 0%, rgba(214, 179, 106, 0.055), transparent 22rem),
+    var(--ob-panel-bg);
+  border-left: 1px solid var(--ob-line);
+}
+body.onboarding-page .ob-back {
+  margin: 0 0 2rem;
+}
+body.onboarding-page .ob-back a {
+  color: var(--ob-gold);
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-decoration: none;
+}
+body.onboarding-page .ob-back a:hover {
+  color: var(--ob-gold-bright);
+}
+body.onboarding-page .ob-header {
+  margin-bottom: 1.5rem;
+}
+body.onboarding-page .ob-kicker {
+  margin: 0 0 0.85rem;
+  color: var(--ob-gold);
+  font-family: var(--font-mono);
+  font-size: 0.56rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+body.onboarding-page .ob-title {
+  margin: 0;
+  color: var(--cream);
+  font-family: var(--font-display);
+  font-size: clamp(2.4rem, 3.4vw, 3.2rem);
+  font-weight: 400;
+  letter-spacing: 0.02em;
+  line-height: 1.02;
+}
+body.onboarding-page .ob-lede {
+  margin: 1rem 0 0;
+  color: var(--ob-muted);
+  font-size: 0.9rem;
+  font-weight: 300;
+  line-height: 1.7;
+}
+body.onboarding-page .ob-notice {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 0.65rem;
+  align-items: baseline;
+  margin-bottom: 1.25rem;
+  padding: 0.8rem 0.9rem;
+  border: 1px solid var(--ob-gold-line);
+  background: rgba(214, 179, 106, 0.06);
+}
+body.onboarding-page .ob-notice strong {
+  color: var(--ob-gold-bright);
+  font-family: var(--font-mono);
+  font-size: 0.58rem;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+body.onboarding-page .ob-notice span {
+  color: var(--ob-muted-strong);
+  font-size: 0.76rem;
+  line-height: 1.5;
+}
+
+/* -------------------------------- Alerts ------------------------------- */
+body.onboarding-page .alert {
+  margin-bottom: 1.15rem;
+  padding: 0.85rem 1rem;
+  border: 1px solid var(--ob-bad);
+  border-left-width: 2px;
+  background: rgba(217, 137, 122, 0.08);
+  color: var(--cream);
+  font-size: 0.78rem;
+  line-height: 1.55;
+}
+body.onboarding-page .alert[hidden] {
+  display: none !important;
+}
+body.onboarding-page .alert.ok {
+  border-color: var(--ob-good);
+  background: rgba(125, 206, 160, 0.08);
+}
+
+/* ------------------------------- Progress ------------------------------ */
+body.onboarding-page .progress {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.55rem;
+  margin: 0 0 1.75rem;
+  list-style: none;
+}
+body.onboarding-page .progress-item {
+  min-width: 0;
+}
+body.onboarding-page .progress-item i {
+  display: block;
+  height: 2px;
+  background: var(--ob-line-strong);
+  transition: background 0.25s var(--ease);
+}
+body.onboarding-page .progress-item span {
+  display: block;
+  margin-top: 0.5rem;
+  overflow: hidden;
+  color: rgba(244, 239, 230, 0.38);
+  font-family: var(--font-mono);
+  font-size: 0.5rem;
+  letter-spacing: 0.1em;
+  text-overflow: ellipsis;
+  text-transform: uppercase;
+  white-space: nowrap;
+  transition: color 0.25s var(--ease);
+}
+body.onboarding-page .progress-item[aria-current] i,
+body.onboarding-page .progress-item.done i {
+  background: var(--ob-gold);
+}
+body.onboarding-page .progress-item[aria-current] span,
+body.onboarding-page .progress-item.done span {
+  color: var(--ob-gold-bright);
+}
+
+/* --------------------------------- Steps -------------------------------- */
+body.onboarding-page .ob-step:not([hidden]) {
+  animation: obStepIn 0.3s var(--ease) both;
+}
+@keyframes obStepIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: none; }
+}
+body.onboarding-page .ob-step:focus,
+body.onboarding-page .ob-step-title:focus {
+  outline: none;
+}
+body.onboarding-page .ob-step-kicker {
+  margin: 0 0 0.75rem;
+  color: var(--ob-gold);
+  font-family: var(--font-mono);
+  font-size: 0.55rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+body.onboarding-page .ob-step-title {
+  margin: 0;
+  color: var(--cream);
+  font-family: var(--font-display);
+  font-size: clamp(1.9rem, 2.6vw, 2.4rem);
+  font-weight: 400;
+  letter-spacing: 0.02em;
+  line-height: 1.1;
+}
+body.onboarding-page .ob-step-copy {
+  margin: 0.75rem 0 1.5rem;
+  color: var(--ob-muted);
+  font-size: 0.82rem;
+  font-weight: 300;
+  line-height: 1.65;
+}
+
+/* -------------------------------- Choices ------------------------------ */
+body.onboarding-page .choices {
+  display: grid;
+  gap: 0.6rem;
+}
+body.onboarding-page .choices--compact {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+body.onboarding-page .choice {
+  position: relative;
+  display: flex;
+  width: 100%;
+  min-height: 64px;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 0.9rem 2.5rem 0.9rem 1rem;
+  border: 1px solid var(--ob-line);
+  background: rgba(255, 255, 255, 0.012);
+  color: var(--cream);
+  cursor: pointer;
+  text-align: left;
+  transition:
+    border-color 0.18s var(--ease),
+    background 0.18s var(--ease),
+    transform 0.18s var(--ease);
+}
+body.onboarding-page .choice:hover {
+  border-color: var(--ob-gold-line);
+  background: rgba(214, 179, 106, 0.045);
+  transform: translateY(-1px);
+}
+body.onboarding-page .choice-label {
+  display: block;
+  color: var(--cream);
+  font-size: 0.84rem;
+  font-weight: 500;
+  line-height: 1.35;
+}
+body.onboarding-page .choice small {
+  display: block;
+  margin-top: 0.3rem;
+  color: var(--ob-muted);
+  font-size: 0.7rem;
+  font-weight: 300;
+  line-height: 1.45;
+}
+body.onboarding-page .choice::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  right: 1rem;
+  width: 16px;
+  height: 16px;
+  border: 1px solid var(--ob-line-strong);
+  border-radius: 50%;
+  transform: translateY(-50%);
+  transition:
+    border-color 0.18s var(--ease),
+    background 0.18s var(--ease);
+}
+body.onboarding-page .choice[aria-pressed="true"],
+body.onboarding-page .choice.on {
+  border-color: var(--ob-gold);
+  background: rgba(214, 179, 106, 0.08);
+}
+body.onboarding-page .choice[aria-pressed="true"]::after,
+body.onboarding-page .choice.on::after {
+  border-color: var(--ob-gold);
+  background: var(--ob-gold);
+  box-shadow: inset 0 0 0 3px var(--ob-panel-bg);
+}
+
+/* --------------------------------- Field -------------------------------- */
+body.onboarding-page .field {
+  max-width: 28rem;
+}
+body.onboarding-page .field label {
+  display: block;
+  margin-bottom: 0.6rem;
+  color: var(--ob-muted-strong);
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+body.onboarding-page .field input {
+  width: 100%;
+  min-height: 52px;
+  padding: 0.85rem 1rem;
+  border: 1px solid var(--ob-line);
+  border-radius: 0;
+  background: rgba(255, 255, 255, 0.02);
+  color: var(--cream);
+  font-family: var(--font-sans, "Inter", sans-serif);
+  font-size: 0.92rem;
+  transition:
+    border-color 0.18s var(--ease),
+    background 0.18s var(--ease);
+}
+body.onboarding-page .field input::placeholder {
+  color: rgba(244, 239, 230, 0.32);
+}
+body.onboarding-page .field input:hover {
+  border-color: var(--ob-gold-line);
+}
+body.onboarding-page .field input:focus {
+  border-color: var(--ob-gold);
+  background: rgba(214, 179, 106, 0.04);
+  outline: none;
+}
+body.onboarding-page .field-hint {
+  display: block;
+  margin-top: 0.55rem;
+  color: var(--ob-muted);
+  font-size: 0.7rem;
+  line-height: 1.5;
+}
+
+/* -------------------------------- Actions ------------------------------ */
+body.onboarding-page .actions {
+  display: flex;
+  gap: 0.65rem;
+  margin-top: 1.75rem;
+  padding-top: 1.35rem;
+  border-top: 1px solid var(--ob-line);
+}
+body.onboarding-page .actions .btn {
+  min-height: 48px;
+  flex: 1;
+  padding: 0.8rem 1rem;
+  border: 1px solid var(--ob-gold);
+  background: var(--ob-gold);
+  color: var(--ob-bg);
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition:
+    background 0.18s var(--ease),
+    color 0.18s var(--ease),
+    border-color 0.18s var(--ease);
+}
+body.onboarding-page .actions .btn:hover:not(:disabled) {
+  background: var(--ob-gold-bright);
+  border-color: var(--ob-gold-bright);
+}
+body.onboarding-page .actions .btn.ghost {
+  border-color: var(--ob-line-strong);
+  background: transparent;
+  color: var(--ob-muted-strong);
+}
+body.onboarding-page .actions .btn.ghost:hover:not(:disabled) {
+  border-color: var(--ob-gold-line);
+  background: rgba(214, 179, 106, 0.05);
+  color: var(--cream);
+}
+body.onboarding-page .actions .btn:disabled {
+  opacity: 0.38;
+  cursor: not-allowed;
+}
+body.onboarding-page .ob-footnote {
+  margin: 1rem 0 0;
+  color: rgba(244, 239, 230, 0.42);
+  font-size: 0.66rem;
+  font-weight: 300;
+  line-height: 1.6;
+  text-align: center;
+}
+
+/* ------------------------------ Breakpoints ----------------------------- */
+@media (max-width: 980px) {
+  body.onboarding-page .ob-wrap {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  body.onboarding-page .ob-aside {
+    min-height: 17rem;
+  }
+  body.onboarding-page .ob-aside-logo,
+  body.onboarding-page .ob-aside-steps {
+    display: none;
+  }
+  body.onboarding-page .ob-card {
+    max-width: none;
+    border-top: 1px solid var(--ob-line);
+    border-left: 0;
+  }
+}
+
+@media (max-width: 800px) {
+  body.onboarding-page nav.primary {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: flex-start;
+    gap: 0;
+    padding: 0.75rem clamp(1.25rem, 4vw, 3.5rem) 1.25rem;
+    background: rgba(11, 10, 8, 0.97);
+    border-bottom: 1px solid var(--ob-line);
+    box-shadow: var(--shadow-dropdown);
+  }
+  body.onboarding-page nav.primary.open {
+    display: flex;
+    max-height: calc(100vh - 4rem);
+    overflow-y: auto;
+  }
+  body.onboarding-page nav.primary a,
+  body.onboarding-page nav.primary .nav-dropdown-trigger,
+  body.onboarding-page nav.primary .nav-sign-in {
+    width: 100%;
+    min-height: 44px;
+    padding: 0.8rem 0;
+    border: 0;
+    text-align: left;
+  }
+  body.onboarding-page .nav-dropdown--notifications .nav-bell-trigger {
+    width: auto;
+    min-height: 44px;
+    padding: 0 0.75rem;
+    justify-content: flex-start;
+    border: 0;
+  }
+}
+
+@media (max-width: 560px) {
+  body.onboarding-page header.site {
+    padding: 0.9rem 1rem;
+  }
+  body.onboarding-page .ob-wrap {
+    padding-top: 4rem;
+  }
+  body.onboarding-page .ob-aside {
+    display: none;
+  }
+  body.onboarding-page .ob-card {
+    padding: 2.5rem 1.15rem 3.25rem;
+  }
+  body.onboarding-page .ob-title {
+    font-size: 2.35rem;
+  }
+  body.onboarding-page .ob-step-title {
+    font-size: 1.85rem;
+  }
+  body.onboarding-page .field input {
+    font-size: 16px;
+  }
+  body.onboarding-page .choices--compact {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  body.onboarding-page .actions {
+    flex-direction: column;
+  }
+  body.onboarding-page .progress-item span {
+    font-size: 0.46rem;
+  }
+}
+
+@media (max-width: 374px) {
+  body.onboarding-page .ob-title {
+    font-size: 2.1rem;
+  }
+  body.onboarding-page .ob-step-title {
+    font-size: 1.7rem;
+  }
+  body.onboarding-page .choice {
+    padding-right: 2rem;
+  }
+}
+
+@media (hover: none) and (pointer: coarse) {
+  body.onboarding-page .choice,
+  body.onboarding-page .actions .btn {
+    min-height: 54px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body.onboarding-page .ob-skip,
+  body.onboarding-page .choice,
+  body.onboarding-page .actions .btn,
+  body.onboarding-page .progress-item i,
+  body.onboarding-page .progress-item span {
+    transition: none;
+  }
+  body.onboarding-page .ob-step:not([hidden]) {
+    animation: none;
+  }
+}
+
+@media print {
+  body.onboarding-page header.site,
+  body.onboarding-page .ob-aside,
+  body.onboarding-page .actions,
+  body.onboarding-page #toast-region {
+    display: none !important;
+  }
+  body.onboarding-page .ob-wrap {
+    display: block;
+    padding-top: 0;
+  }
+  body.onboarding-page .ob-card {
+    border: 0;
+    background: #fff;
+    color: #000;
+  }
+}

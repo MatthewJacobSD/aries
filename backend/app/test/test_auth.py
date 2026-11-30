@@ -12,6 +12,7 @@ class TestRegistration:
         })
         assert r.status_code == 201
         assert r.json()["role"] == "admin"
+        assert r.json()["onboarding_completed"] is False
 
     async def test_register_second_user_is_creator(self, client):
         await client.post("/api/auth/register", json={
@@ -62,6 +63,7 @@ class TestLogin:
         })
         assert r.status_code == 200
         assert "aries_session" in r.cookies
+        assert r.json()["user"]["onboarding_completed"] is False
 
     async def test_login_invalid_password(self, client):
         await client.post("/api/auth/register", json={
@@ -93,6 +95,36 @@ class TestMe:
     async def test_me_unauthenticated(self, client):
         r = await client.get("/api/auth/me")
         assert r.status_code == 401
+
+
+class TestOnboarding:
+    async def test_complete_onboarding_persists_preferences(self, creator_client):
+        r = await creator_client.post("/api/auth/complete-onboarding", json={
+            "role": "creator",
+            "workspace": "North Atelier",
+            "platforms": ["telegram", "payments"],
+            "team": "small",
+        })
+        assert r.status_code == 200
+        body = r.json()
+        assert body["onboarding_completed"] is True
+        assert body["onboarding_role"] == "creator"
+        assert body["onboarding_workspace"] == "North Atelier"
+        assert body["onboarding_platforms"] == ["telegram", "payments"]
+        assert body["onboarding_team"] == "small"
+
+        me = await creator_client.get("/api/auth/me")
+        assert me.json()["onboarding_completed"] is True
+        assert me.json()["onboarding_workspace"] == "North Atelier"
+
+    async def test_onboarding_rejects_unknown_platform(self, creator_client):
+        r = await creator_client.post("/api/auth/complete-onboarding", json={
+            "role": "creator",
+            "workspace": "North Atelier",
+            "platforms": ["unknown"],
+            "team": "small",
+        })
+        assert r.status_code == 422
 
 
 class TestRoleEscalation:

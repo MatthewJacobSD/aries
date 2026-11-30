@@ -126,6 +126,19 @@ async def _register_and_login(client, email, password="Password1234"):
     return (await client.get("/api/auth/me")).json()
 
 
+async def _register_complete_and_logout(client, email, password="Password1234"):
+    """Create a returning account that should not be sent through onboarding."""
+    await _register_and_login(client, email, password)
+    r = await client.post("/api/auth/complete-onboarding", json={
+        "role": "creator",
+        "workspace": "Test Workspace",
+        "platforms": ["telegram"],
+        "team": "solo",
+    })
+    assert r.status_code == 200, r.text
+    await client.post("/api/auth/logout")
+
+
 class TestOAuthStart:
     async def test_start_redirects_to_google_and_sets_state_cookie(self, client, monkeypatch):
         _configure(monkeypatch)
@@ -246,7 +259,8 @@ class TestOAuthCallback:
             follow_redirects=False,
         )
         assert r.status_code == 303
-        assert r.headers["location"].endswith("/dashboard.html")
+        # A brand-new account goes straight through setup, even with a next path.
+        assert r.headers["location"].endswith("/onboarding.html")
         assert settings.COOKIE_NAME in r.cookies
         assert oauth_provider.STATE_COOKIE not in r.cookies or not r.cookies.get(
             oauth_provider.STATE_COOKIE
@@ -255,11 +269,13 @@ class TestOAuthCallback:
         me = await client.get("/api/auth/me")
         assert me.status_code == 200
         assert me.json()["email"] == GOOGLE_EMAIL
+        assert me.json()["onboarding_completed"] is False
         assert await _count_users(test_engine) == 1
         assert len(await _linked_accounts(test_engine, me.json()["id"])) == 1
 
     async def test_callback_redirects_to_signed_next_path(self, client, monkeypatch):
         _configure(monkeypatch)
+        await _register_complete_and_logout(client, GOOGLE_EMAIL)
         _mock_profile(monkeypatch, _google_profile())
         state = oauth_provider.create_state(
             "google", next_path="/settings.html?tab=integrations#delivery"
@@ -277,6 +293,7 @@ class TestOAuthCallback:
 
     async def test_callback_ignores_unsafe_next_in_state(self, client, monkeypatch):
         _configure(monkeypatch)
+        await _register_complete_and_logout(client, GOOGLE_EMAIL)
         _mock_profile(monkeypatch, _google_profile())
         state = oauth_provider.create_state("google", next_path="//evil.example/steal")
         _set_state_cookie(client, state)

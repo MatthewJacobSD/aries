@@ -3172,6 +3172,132 @@ body {
   }
 }
 
+/* ------------------------[Setup notification bell]------------------------ */
+.nav-dropdown--notifications .nav-bell-trigger {
+  position: relative;
+  display: inline-flex;
+  min-width: 36px;
+  min-height: 36px;
+  align-items: center;
+  justify-content: center;
+  padding: 0.35rem;
+  border: 1px solid var(--gold-line);
+  color: var(--gold);
+  opacity: 1;
+}
+.nav-bell-trigger svg {
+  width: 16px;
+  height: 16px;
+}
+.nav-bell-badge {
+  position: absolute;
+  top: -5px;
+  right: -5px;
+  display: inline-flex;
+  min-width: 16px;
+  height: 16px;
+  align-items: center;
+  justify-content: center;
+  padding: 0 3px;
+  border-radius: 999px;
+  background: var(--gold);
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: 9px;
+  line-height: 1;
+}
+.nav-notifications-menu {
+  left: auto;
+  right: 0;
+  min-width: 19rem;
+  max-width: min(22rem, calc(100vw - 2rem));
+  padding: 0;
+  overflow: hidden;
+}
+.nav-notifications-head {
+  padding: 0.9rem 1rem;
+  border-bottom: 1px solid var(--line);
+}
+.nav-notifications-kicker {
+  display: block;
+  margin-bottom: 0.35rem;
+  color: var(--gold);
+  font-family: var(--font-mono);
+  font-size: 0.54rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+.nav-notifications-title {
+  display: block;
+  color: var(--cream);
+  font-size: 0.86rem;
+  font-weight: 500;
+  line-height: 1.35;
+}
+.nav-notifications-sub {
+  margin: 0.35rem 0 0;
+  color: var(--muted);
+  font-size: 0.7rem;
+  font-weight: 300;
+  line-height: 1.5;
+}
+.nav-notification-item {
+  display: block;
+  padding: 0.7rem 1rem;
+  border-bottom: 1px solid var(--line);
+}
+.nav-notification-item strong {
+  display: block;
+  color: var(--cream);
+  font-size: 0.76rem;
+  font-weight: 500;
+  letter-spacing: 0;
+  text-transform: none;
+}
+.nav-notification-item span {
+  display: block;
+  margin-top: 0.2rem;
+  color: var(--muted);
+  font-size: 0.68rem;
+  font-weight: 300;
+  letter-spacing: 0;
+  line-height: 1.45;
+  text-transform: none;
+}
+.nav-notification-empty {
+  margin: 0;
+  padding: 1rem;
+  color: var(--muted);
+  font-size: 0.74rem;
+  font-weight: 300;
+  line-height: 1.55;
+}
+.nav-notifications-footer {
+  justify-content: center;
+  color: var(--gold) !important;
+  font-family: var(--font-mono);
+  font-size: 0.6rem !important;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+@media (max-width: 800px) {
+  .nav-dropdown--notifications .nav-bell-trigger {
+    width: auto;
+    min-height: 44px;
+    padding: 0 0.75rem;
+    justify-content: flex-start;
+    border: 0;
+  }
+  .nav-notifications-menu {
+    position: static;
+    width: 100%;
+    min-width: 0;
+    max-width: none;
+    box-shadow: none;
+  }
+}
+
 /* ------------------------[Responsive: Print]------------------------ */
 @media print {
   header.site, footer.site, .chat-fab, .live-panel {

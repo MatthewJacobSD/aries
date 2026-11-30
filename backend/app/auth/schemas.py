@@ -44,6 +44,11 @@ class UserResponse(BaseModel):
     email: str
     full_name: str
     role: str
+    onboarding_completed: bool = False
+    onboarding_role: str | None = None
+    onboarding_workspace: str | None = None
+    onboarding_platforms: list[str] = []
+    onboarding_team: str | None = None
 
     model_config = {"from_attributes": True}
 
@@ -167,4 +172,31 @@ class CompleteOnboardingRequest(BaseModel):
     def validate_role(cls, v):
         if v and v not in [r.value for r in Role]:
             raise ValueError(f"Role must be one of: {', '.join(r.value for r in Role)}")
+        return v
+
+    @field_validator("workspace")
+    @classmethod
+    def validate_workspace(cls, v):
+        v = v.strip()
+        if len(v) > 255:
+            raise ValueError("Workspace name must be 255 characters or fewer")
+        return v
+
+    @field_validator("platforms")
+    @classmethod
+    def validate_platforms(cls, v):
+        allowed = {"fanvue", "telegram", "whatsapp", "payments"}
+        cleaned: list[str] = []
+        for platform in v:
+            if platform not in allowed:
+                raise ValueError("Unsupported platform in onboarding selection")
+            if platform not in cleaned:
+                cleaned.append(platform)
+        return cleaned
+
+    @field_validator("team")
+    @classmethod
+    def validate_team(cls, v):
+        if v and v not in {"solo", "small", "mid", "large"}:
+            raise ValueError("Team size must be one of: solo, small, mid, large")
         return v

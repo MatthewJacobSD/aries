@@ -55,6 +55,21 @@ logger = logging.getLogger("aries")
 router = APIRouter(prefix="/api/auth", tags=["auth"])
 
 
+def _login_user_payload(user: User) -> dict:
+    """Keep the legacy login shape while exposing onboarding state to the client."""
+    return {
+        "id": user.id,
+        "email": user.email,
+        "name": user.full_name,
+        "role": user.role,
+        "onboarding_completed": bool(getattr(user, "onboarding_completed", False)),
+        "onboarding_role": getattr(user, "onboarding_role", None),
+        "onboarding_workspace": getattr(user, "onboarding_workspace", None),
+        "onboarding_platforms": getattr(user, "onboarding_platforms", []) or [],
+        "onboarding_team": getattr(user, "onboarding_team", None),
+    }
+
+
 @router.post("/register", response_model=UserResponse, status_code=status.HTTP_201_CREATED)
 async def register(
     body: RegisterRequest,
@@ -101,7 +116,7 @@ async def login(
 
         await register_session(str(user.id), jti, request)
     set_session_cookie(response, token)
-    return {"message": "Logged in", "user": {"id": user.id, "email": user.email, "name": user.full_name, "role": user.role}}
+    return {"message": "Logged in", "user": _login_user_payload(user)}
 
 
 @router.post("/logout")
@@ -261,6 +276,8 @@ async def oauth_callback(
         await register_session(str(user.id), _jti, request)
     if payload.get("link_user_id"):
         page = f"settings.html?oauth_linked={provider}"
+    elif not getattr(user, "onboarding_completed", False):
+        page = "onboarding.html"
     else:
         page = _safe_next_path(payload.get("next")) or "dashboard.html"
     redirect = _oauth_callback_redirect(page)
@@ -757,7 +774,12 @@ async def complete_onboarding(
     user: User = Depends(get_current_user),
     db: AsyncSession = Depends(get_db),
 ):
-    # Onboarding does not assign roles. Role is set by admin.
+    # Onboarding records preferences only. Account roles stay admin-controlled.
+    user.onboarding_completed = True
+    user.onboarding_role = body.role or None
+    user.onboarding_workspace = body.workspace or None
+    user.onboarding_platforms = body.platforms or []
+    user.onboarding_team = body.team or None
     await db.commit()
     await db.refresh(user)
     return user

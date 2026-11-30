@@ -1,9 +1,18 @@
 (function () {
   "use strict";
 
-  const { api, getSession, showToast, safeNext, getParam, ONBOARD_KEY } = window.Aries;
+  const { api, getSession, showToast, safeNext, getParam, ONBOARD_KEY, DRAFT_KEY } = window.Aries;
 
-  function targetAfterAuth() {
+  function targetAfterAuth(user) {
+    // Server state is the source of truth. A requested next path never skips
+    // setup for a brand-new account.
+    if (user && typeof user === "object") {
+      if (user.onboarding_completed === false) {return "onboarding.html";}
+      if (user.onboarding_completed === true) {
+        return safeNext(getParam("next")) || "dashboard.html";
+      }
+    }
+
     return safeNext(getParam("next")) ||
       (localStorage.getItem(ONBOARD_KEY) === "complete" ? "dashboard.html" : "onboarding.html");
   }
@@ -63,7 +72,7 @@
     const existingUser = await getSession();
     window.Aries.renderSiteNav?.(existingUser);
     if (existingUser) {
-      window.location.replace(targetAfterAuth());
+      window.location.replace(targetAfterAuth(existingUser));
     }
   }
 
@@ -102,10 +111,13 @@
           throw new Error("Check your email and password, or try again shortly.");
         }
         succeeded = true;
+        // Never let a draft or flag from a previous account leak into this one.
+        localStorage.removeItem(ONBOARD_KEY);
+        localStorage.removeItem(DRAFT_KEY);
         setSubmitBusy(loginForm, true, "Redirecting…");
         setAuthAlert("ok", "Signed in. Opening your workspace…");
         setTimeout(() => {
-          window.location.replace(targetAfterAuth());
+          window.location.replace(targetAfterAuth(result.user));
         }, 700);
       } catch (err) {
         announceAuthError("Sign-in failed", err.message || "Check your email and password.");
@@ -173,8 +185,9 @@
         setSubmitBusy(registerForm, true, "Redirecting…");
         setAuthAlert("ok", "Account created. Opening setup…");
         localStorage.removeItem(ONBOARD_KEY);
+        localStorage.removeItem(DRAFT_KEY);
         setTimeout(() => {
-          window.location.replace(safeNext(getParam("next")) || "onboarding.html");
+          window.location.replace(targetAfterAuth(signedIn.user));
         }, 800);
       } catch (err) {
         if (registered) {
