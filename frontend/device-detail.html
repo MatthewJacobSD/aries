@@ -3,16 +3,24 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Device — Aries</title>
+    <title>Device record — Aries</title>
+    <meta
+      name="description"
+      content="Open a registered device to review its record, status, and available logs, with controls matched to your workspace role."
+    />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"
       rel="stylesheet"
     />
     <link rel="stylesheet" href="css/aries.css" />
+    <link rel="stylesheet" href="css/device-detail.css" />
   </head>
-  <body class="app" data-protected="true">
+
+  <body class="app device-detail-page" data-protected="true">
+    <a href="#main" class="dv-skip">Skip to device workspace</a>
+
     <header class="site">
       <a class="logo" href="index.html">Aries</a>
       <button class="mobile-menu-toggle" type="button" aria-label="Toggle menu" aria-expanded="false" aria-controls="primary-nav" onclick="window.Aries.toggleSiteNav(this)"><span></span><span></span><span></span></button>
@@ -22,71 +30,208 @@
         <span id="authSlot"><a href="login.html">Sign in</a></span>
       </nav>
     </header>
-    <div class="app-shell" id="main">
-      <div class="dash">
-        <aside class="dash-side">
-          <div class="mark">ARIES</div>
-          <nav class="dash-nav">
+
+    <div class="app-shell dv-shell" id="main">
+      <div class="dash dv-dash">
+        <aside class="dash-side dv-side">
+          <div class="mark">Aries</div>
+          <p class="dv-side-label">Device workspace</p>
+
+          <nav class="dash-nav dv-nav" aria-label="Device workspace">
             <a class="dash-nav-link" href="dashboard.html">Overview</a>
             <a class="dash-nav-link" href="dashboard.html#devices">Devices</a>
-            <button class="active" type="button">Device</button>
+            <button class="active" type="button" aria-current="page">This record</button>
+            <button class="dv-nav-create" id="dv-new-device" type="button" hidden>Register device</button>
           </nav>
-        </aside>
-        <div class="dash-main detail-shell">
-          <div id="loading" class="empty-state">
-            <p>Loading device...</p>
+
+          <div class="side-footer dv-side-foot">
+            <span class="dv-side-status" id="dv-access-label">Device access</span>
+            <small id="dv-role-note">Checking role</small>
           </div>
+        </aside>
+
+        <div class="dash-main dv-main detail-shell">
+          <div id="loading" class="empty-state dv-loading">
+            <div class="empty-state-icon">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2" /><path d="M8 8h8" /><path d="M8 12h8" /><path d="M8 16h4" /></svg>
+            </div>
+            <h3>Opening device</h3>
+            <p>Reading the record and its activity.</p>
+          </div>
+
           <div id="content" style="display: none">
-            <div class="detail-top">
-              <div>
-                <span class="kicker">Device record</span>
-                <h1 id="device-name"></h1>
-                <p id="device-desc" class="subhead"></p>
-              </div>
-              <span class="live-dot" id="device-status"></span>
+            <div class="dv-record-line">
+              <span>Device record</span>
+              <span id="dv-record-id"></span>
             </div>
 
-            <section class="detail-section">
-              <div class="detail-section-head">
-                <div>
-                  <span class="kicker">At a glance</span>
-                  <h3>Device information</h3>
-                </div>
+            <section class="dv-hero" aria-labelledby="device-name">
+              <div class="dv-hero-main">
+                <p class="kicker">Registered hardware</p>
+                <h1 id="device-name"></h1>
+                <p id="device-desc" class="subhead"></p>
+                <div class="dv-meta-row" id="device-meta"></div>
               </div>
-              <div class="metrics" id="device-metrics"></div>
-            </section>
 
-            <section class="detail-section">
-              <div class="detail-section-head">
-                <div>
-                  <span class="kicker">Details</span>
-                  <h3>Device configuration</h3>
+              <div class="dv-hero-side">
+                <div class="dv-status-block">
+                  <span class="dv-status-label">Current state</span>
+                  <span class="dv-badge dv-badge--neutral" id="device-status"></span>
                 </div>
-              </div>
-              <div class="table-wrap">
-                <table class="ledger">
-                  <thead>
-                    <tr><th>Field</th><th>Value</th></tr>
-                  </thead>
-                  <tbody id="device-details"></tbody>
-                </table>
+                <div class="dv-actions">
+                  <button class="dv-btn dv-btn--solid" id="dv-update-status" type="button" hidden>Update status</button>
+                  <button class="dv-btn dv-btn--danger" id="dv-delete-device" type="button" hidden>Delete device</button>
+                </div>
+                <p class="dv-permission-note" id="dv-permission-note" hidden></p>
               </div>
             </section>
 
-            <section class="detail-section">
-              <div class="detail-section-head">
+            <section class="dv-section dv-overview" aria-labelledby="dv-overview-title">
+              <header class="dv-section-head">
                 <div>
-                  <span class="kicker">Logs</span>
-                  <h3>Recent activity</h3>
+                  <p class="kicker">Operating snapshot</p>
+                  <h2 id="dv-overview-title">Device position</h2>
                 </div>
-              </div>
-              <div class="queue" id="device-logs"></div>
+                <p class="dv-section-note">Fields and activity counts as recorded by the device service.</p>
+              </header>
+              <div class="metrics dv-metrics" id="device-metrics"></div>
+            </section>
+
+            <div class="dv-columns">
+              <section class="dv-section dv-details" aria-labelledby="dv-details-title">
+                <header class="dv-section-head">
+                  <div>
+                    <p class="kicker">Record fields</p>
+                    <h2 id="dv-details-title">Device information</h2>
+                  </div>
+                </header>
+                <div class="table-wrap dv-table-wrap" tabindex="0" role="region" aria-label="Device information">
+                  <table class="ledger dv-ledger">
+                    <thead>
+                      <tr><th scope="col">Field</th><th scope="col">Recorded value</th></tr>
+                    </thead>
+                    <tbody id="device-details"></tbody>
+                  </table>
+                </div>
+              </section>
+
+              <section class="dv-section dv-logs" aria-labelledby="dv-logs-title">
+                <header class="dv-section-head">
+                  <div>
+                    <p class="kicker">Service activity</p>
+                    <h2 id="dv-logs-title">Available logs</h2>
+                  </div>
+                </header>
+                <p class="dv-section-note">Entries reported by the device service. An empty list means no entries have been recorded.</p>
+                <div class="queue dv-items dv-log-list" id="device-logs" aria-live="polite"></div>
+              </section>
+            </div>
+
+            <section class="dv-section dv-controls" aria-labelledby="dv-controls-title">
+              <header class="dv-section-head">
+                <div>
+                  <p class="kicker">Workspace controls</p>
+                  <h2 id="dv-controls-title">What can be changed here</h2>
+                </div>
+              </header>
+              <p class="dv-section-note">Administrators and creators can register devices, change a device status, and delete device records. Status is a free-form value; registering a device returns a one-time token and always starts the record offline.</p>
             </section>
           </div>
         </div>
       </div>
     </div>
+
     <div id="toast-region" aria-live="polite" aria-atomic="true" style="position:fixed;top:1rem;right:1rem;z-index:9999;"></div>
+
+    <div class="modal-overlay dv-modal-overlay" id="dv-device-modal" style="display: none" aria-labelledby="dv-device-modal-title">
+      <div class="modal dv-modal" role="document">
+        <div class="modal-head">
+          <div>
+            <p class="kicker" id="dv-device-modal-kicker">Device setup</p>
+            <h3 id="dv-device-modal-title">Register device</h3>
+          </div>
+          <button class="modal-close dv-modal-close" type="button" data-close-modal="dv-device-modal" aria-label="Close device form">×</button>
+        </div>
+
+        <form id="dv-device-form">
+          <div class="dv-form-grid">
+            <label class="dv-field dv-field--wide">
+              <span>Device name</span>
+              <input id="dv-device-name" name="name" type="text" maxlength="255" required />
+            </label>
+            <label class="dv-field">
+              <span>Platform</span>
+              <input id="dv-device-platform" name="platform" type="text" maxlength="50" required />
+            </label>
+            <label class="dv-field">
+              <span>Serial</span>
+              <input id="dv-device-serial" name="serial" type="text" maxlength="255" required />
+            </label>
+            <label class="dv-field dv-field--wide">
+              <span>Creator ID (optional)</span>
+              <input id="dv-device-creator" name="creator_id" type="text" maxlength="36" placeholder="Leave blank for no assignment" />
+            </label>
+          </div>
+          <p class="dv-form-hint">New devices start offline. The registration token is returned once after the record is created.</p>
+          <div class="modal-actions dv-modal-actions">
+            <button class="dv-btn" type="button" data-close-modal="dv-device-modal">Cancel</button>
+            <button class="dv-btn dv-btn--solid" id="dv-device-save" type="submit">Register device</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <div class="modal-overlay dv-modal-overlay" id="dv-status-modal" style="display: none" aria-labelledby="dv-status-modal-title">
+      <div class="modal dv-modal" role="document">
+        <div class="modal-head">
+          <div>
+            <p class="kicker" id="dv-status-modal-kicker">Current state</p>
+            <h3 id="dv-status-modal-title">Update status</h3>
+          </div>
+          <button class="modal-close dv-modal-close" type="button" data-close-modal="dv-status-modal" aria-label="Close status form">×</button>
+        </div>
+
+        <form id="dv-status-form">
+          <div class="dv-form-grid">
+            <label class="dv-field dv-field--wide">
+              <span>Status</span>
+              <input id="dv-status-input" name="status" type="text" maxlength="80" required />
+            </label>
+          </div>
+          <p class="dv-form-hint">The backend accepts free-form status text. Saving a status also refreshes the device’s last-seen value.</p>
+          <div class="modal-actions dv-modal-actions">
+            <button class="dv-btn" type="button" data-close-modal="dv-status-modal">Cancel</button>
+            <button class="dv-btn dv-btn--solid" id="dv-status-save" type="submit">Save status</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <div class="modal-overlay dv-modal-overlay" id="dv-token-modal" style="display: none" aria-labelledby="dv-token-modal-title">
+      <div class="modal dv-modal" role="document">
+        <div class="modal-head">
+          <div>
+            <p class="kicker" id="dv-token-modal-kicker">One-time credential</p>
+            <h3 id="dv-token-modal-title">Registration complete</h3>
+          </div>
+          <button class="modal-close dv-modal-close" type="button" data-close-modal="dv-token-modal" aria-label="Close registration token">×</button>
+        </div>
+
+        <div class="dv-token-panel">
+          <p class="dv-token-summary">Device <b id="dv-token-name"></b> is registered. Its token is shown below for this session only.</p>
+          <span class="dv-token-label">Device ID</span>
+          <span class="dv-token-value" id="dv-token-device-id"></span>
+          <span class="dv-token-label">Device token</span>
+          <span class="dv-token-value" id="dv-token-value"></span>
+          <p class="dv-token-note">Copy this token now and store it with the device setup. It is not returned again and cannot be recovered from the record.</p>
+          <div class="dv-token-actions">
+            <button class="dv-btn" id="dv-copy-token" type="button">Copy token</button>
+            <button class="dv-btn dv-btn--solid" id="dv-open-new-device" type="button">Open device record</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
     <script src="js/config.js"></script>
     <script src="js/core.js"></script>
     <script src="js/session.js"></script>
@@ -97,38 +242,408 @@
       (function () {
         "use strict";
         const { api, getParam, escapeHtml, showContent } = window.AriesDetail;
+        const { showToast, confirmDialog, openModal, closeModal } = window.Aries;
         const id = getParam("id");
         if (!id) {
           window.location.href = "dashboard.html#devices";
           return;
         }
-        (async () => {
-          const device = await api(`/api/devices/${id}`);
-          if (!device) {
-            document.getElementById("loading").innerHTML = "<p>Device not found.</p>";
+
+        // Mirrors backend/app/auth/policies.py: every device command is a
+        // manager action, and MANAGER_ROLES is admin plus creator. Buyers have
+        // no device read permission, so they make no device requests here.
+        const MANAGER_ROLES = ["admin", "creator"];
+        const STATUS_CLASSES = {
+          online: "online",
+          active: "online",
+          offline: "offline",
+          inactive: "offline",
+          maintenance: "maintenance",
+          review: "maintenance",
+          retired: "retired",
+          cancelled: "retired",
+        };
+        let sessionUser = null;
+        let device = null;
+        let logsData = null;
+        let lastToken = "";
+        let pendingTokenResult = null;
+        let pendingTokenName = "";
+
+        const asText = (value) => (value === undefined || value === null ? "" : String(value));
+        const esc = (value) => escapeHtml(asText(value));
+        const dash = (value) => asText(value) || "\u2014";
+        const failure = (error, fallback) => (error && error.message) || fallback;
+        const shortId = (value) => {
+          const text = asText(value);
+          return text.length > 8 ? `${text.slice(0, 8)}\u2026` : text || "\u2014";
+        };
+        const normalize = (value) =>
+          asText(value).toLowerCase().trim().replace(/[^a-z0-9_-]+/g, "-").replace(/^-+|-+$/g, "");
+        const badgeClass = (value) => {
+          const key = normalize(value);
+          return STATUS_CLASSES[key] || key || "neutral";
+        };
+        const statusBadge = (value) =>
+          `<span class="dv-badge dv-badge--${badgeClass(value)}">${esc(asText(value) || "not set")}</span>`;
+
+        const formatDateTime = (value) => {
+          const text = asText(value);
+          if (!text) {return "Not recorded";}
+          const parsed = new Date(text);
+          if (Number.isNaN(parsed.getTime())) {return text;}
+          return parsed.toLocaleString(undefined, {
+            year: "numeric",
+            month: "short",
+            day: "numeric",
+            hour: "2-digit",
+            minute: "2-digit",
+          });
+        };
+
+        const currentRole = () => asText(sessionUser && sessionUser.role).toLowerCase();
+        const canManage = () => MANAGER_ROLES.includes(currentRole());
+        const emptyItem = (title, message) =>
+          `<div class="dv-empty-item"><b>${esc(title)}</b><span>${esc(message)}</span></div>`;
+        const errorItem = (title, message) =>
+          `<div class="dv-empty-item dv-empty-item--error"><b>${esc(title)}</b><span>${esc(message)}</span></div>`;
+
+        function applyPermissions() {
+          const role = currentRole();
+          const roleLabel = role ? role.charAt(0).toUpperCase() + role.slice(1) : "Viewer";
+          const allowed = canManage();
+          const access = document.getElementById("dv-access-label");
+          access.textContent = allowed ? "Full control" : "Restricted";
+          access.classList.toggle("dv-side-status--restricted", !allowed);
+          document.getElementById("dv-role-note").textContent = allowed
+            ? `${roleLabel} · device management`
+            : `${roleLabel} · device access restricted`;
+
+          const visibility = {
+            "dv-new-device": allowed,
+            "dv-update-status": allowed,
+            "dv-delete-device": allowed,
+          };
+          Object.entries(visibility).forEach(([buttonId, visible]) => {
+            const button = document.getElementById(buttonId);
+            if (button) {button.hidden = !visible;}
+          });
+          document.getElementById("dv-permission-note").hidden = allowed;
+
+          if (!allowed) {
+            document.getElementById("loading").innerHTML = `
+              <div class="empty-state-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="10" rx="2" /><path d="M8 10V7a4 4 0 0 1 8 0v3" /><path d="M12 14v2" /></svg></div>
+              <h3>Device access is restricted</h3>
+              <p>Your role does not include device records. An administrator or creator can open this device for you.</p>
+            `;
+            document.getElementById("content").style.display = "none";
+          }
+          return allowed;
+        }
+
+        function renderMetrics() {
+          const entries = logsData && Array.isArray(logsData.logs) ? logsData.logs.length : null;
+          document.getElementById("device-metrics").innerHTML = `
+            <article class="metric dv-metric"><span>Current status</span><strong class="is-text">${esc(dash(device.status))}</strong><small>Status value on the record</small></article>
+            <article class="metric dv-metric"><span>Platform</span><strong class="is-text">${esc(dash(device.platform))}</strong><small>Platform on file</small></article>
+            <article class="metric dv-metric"><span>Last seen</span><strong class="is-text">${esc(formatDateTime(device.last_seen_at))}</strong><small>Refreshed by status updates and heartbeats</small></article>
+            <article class="metric dv-metric"><span>Log entries</span><strong>${entries === null ? "\u2014" : esc(entries)}</strong><small>Available service logs</small></article>
+          `;
+        }
+
+        function renderDevice() {
+          const name = asText(device.name) || "Untitled device";
+          const platform = asText(device.platform);
+          const serial = asText(device.serial);
+          const status = asText(device.status) || "not set";
+          const statusElement = document.getElementById("device-status");
+
+          document.getElementById("device-name").textContent = name;
+          document.getElementById("device-desc").textContent =
+            platform && serial
+              ? `Registered on ${platform} · Serial ${serial}`
+              : platform || serial || "No platform or serial is recorded for this device.";
+          document.getElementById("dv-record-id").textContent = `ID ${shortId(device.id || id)}`;
+          statusElement.textContent = status;
+          statusElement.className = `dv-badge dv-badge--${badgeClass(status)}`;
+          document.getElementById("device-meta").innerHTML = [
+            platform ? `<span>${esc(platform)}</span>` : "",
+            serial ? `<span>${esc(serial)}</span>` : "",
+            `<span class="mono">${esc(shortId(device.id || id))}</span>`,
+          ].filter(Boolean).join("");
+
+          const creatorCell = device.creator_id
+            ? `<a href="creator-detail.html?id=${esc(encodeURIComponent(device.creator_id))}" title="${esc(device.creator_id)}">${esc(shortId(device.creator_id))}</a>`
+            : "\u2014";
+          const details = [
+            ["Device ID", esc(dash(device.id || id))],
+            ["Name", esc(dash(device.name))],
+            ["Serial", esc(dash(device.serial))],
+            ["Platform", esc(dash(platform))],
+            ["Creator", creatorCell],
+            ["Status", esc(dash(device.status))],
+            ["Last seen", esc(formatDateTime(device.last_seen_at))],
+          ];
+          document.getElementById("device-details").innerHTML = details
+            .map(([label, value]) => `<tr><th scope="row">${label}</th><td>${value}</td></tr>`)
+            .join("");
+
+          renderMetrics();
+          document.title = `${name} — Aries`;
+        }
+
+        function logMessage(entry) {
+          const message = asText(entry.message);
+          if (message) {return message;}
+          const fallbackKeys = ["event", "action", "type", "event_type"];
+          for (const key of fallbackKeys) {
+            if (asText(entry[key])) {return asText(entry[key]);}
+          }
+          try {return JSON.stringify(entry);}
+          catch (error) {return "Log entry";}
+        }
+
+        function logTimestamp(entry) {
+          const stamp = asText(entry.timestamp || entry.time || entry.created_at);
+          if (!stamp) {return "No time recorded";}
+          const parsed = new Date(stamp);
+          if (Number.isNaN(parsed.getTime())) {return stamp;}
+          return parsed.toLocaleString(undefined, {
+            year: "numeric",
+            month: "short",
+            day: "numeric",
+            hour: "2-digit",
+            minute: "2-digit",
+          });
+        }
+
+        async function loadDevice() {
+          const result = await api(`/api/devices/${encodeURIComponent(id)}`);
+          if (!result) {throw new Error("The device record could not be loaded.");}
+          device = result;
+          renderDevice();
+        }
+
+        async function loadLogs() {
+          const container = document.getElementById("device-logs");
+          try {
+            const data = await api(`/api/devices/${encodeURIComponent(id)}/logs?limit=100`);
+            if (!data) {throw new Error("The device logs could not be loaded.");}
+            logsData = data;
+            const entries = Array.isArray(data.logs) ? data.logs : [];
+            if (!entries.length) {
+              container.innerHTML = emptyItem(
+                "No log entries yet",
+                "The device service has not recorded activity for this device."
+              );
+              return;
+            }
+            container.innerHTML = entries.map((entry) => {
+              const level = asText(entry.level || entry.severity);
+              return `
+                <article class="dv-item">
+                  <div class="dv-item-main">
+                    <div class="dv-item-head"><b>${esc(logMessage(entry))}</b>${level ? statusBadge(level) : ""}</div>
+                    <div class="dv-item-meta"><span>${esc(logTimestamp(entry))}</span></div>
+                  </div>
+                </article>
+              `;
+            }).join("");
+          } catch (error) {
+            logsData = null;
+            container.innerHTML = errorItem(
+              "Logs unavailable",
+              failure(error, "The device logs could not be loaded.")
+            );
+          }
+          renderMetrics();
+        }
+
+        function openCreateModal() {
+          if (!canManage()) {return;}
+          pendingTokenResult = null;
+          pendingTokenName = "";
+          const form = document.getElementById("dv-device-form");
+          form.reset();
+          document.getElementById("dv-device-modal-title").textContent = "Register device";
+          document.getElementById("dv-device-modal-kicker").textContent = "Device setup";
+          document.getElementById("dv-device-save").textContent = "Register device";
+          openModal(document.getElementById("dv-device-modal"), {
+            labelledBy: "dv-device-modal-title",
+            initialFocus: document.getElementById("dv-device-name"),
+            onClosed: () => {
+              if (pendingTokenResult) {
+                const result = pendingTokenResult;
+                const name = pendingTokenName;
+                pendingTokenResult = null;
+                pendingTokenName = "";
+                showTokenModal(result, name);
+              }
+            },
+          });
+        }
+
+        function openStatusModal() {
+          if (!canManage() || !device) {return;}
+          document.getElementById("dv-status-input").value = asText(device.status);
+          document.getElementById("dv-status-modal-kicker").textContent = shortId(device.id || id);
+          openModal(document.getElementById("dv-status-modal"), {
+            labelledBy: "dv-status-modal-title",
+            initialFocus: document.getElementById("dv-status-input"),
+          });
+        }
+
+        function showTokenModal(result, name) {
+          lastToken = asText(result.device_token);
+          document.getElementById("dv-token-name").textContent = name;
+          document.getElementById("dv-token-device-id").textContent = dash(result.device_id);
+          document.getElementById("dv-token-value").textContent = lastToken || "Not returned";
+          const openButton = document.getElementById("dv-open-new-device");
+          openButton.hidden = !result.device_id;
+          openButton.dataset.deviceId = asText(result.device_id);
+          openModal(document.getElementById("dv-token-modal"), {
+            labelledBy: "dv-token-modal-title",
+            initialFocus: document.getElementById("dv-copy-token"),
+          });
+        }
+
+        async function submitDeviceForm(event) {
+          event.preventDefault();
+          if (!canManage()) {return;}
+
+          const name = document.getElementById("dv-device-name").value.trim();
+          const platform = document.getElementById("dv-device-platform").value.trim();
+          const serial = document.getElementById("dv-device-serial").value.trim();
+          const creatorId = document.getElementById("dv-device-creator").value.trim();
+          if (!name || !platform || !serial) {
+            showToast("err", "Missing device details", "Name, platform, and serial are required.");
             return;
           }
-          document.getElementById("loading").style.display = "none";
-          showContent("content");
-          document.getElementById("device-name").textContent = device.name;
-          document.getElementById("device-desc").textContent = `${device.platform} · ${device.serial}`;
-          document.getElementById("device-status").textContent = device.status;
-          document.getElementById("device-metrics").innerHTML = `<div class="metric"><span>Platform</span><strong class="is-text">${escapeHtml(device.platform)}</strong></div><div class="metric"><span>Status</span><strong class="is-text">${escapeHtml(device.status)}</strong></div>`;
-          document.getElementById("device-details").innerHTML = `<tr><td>Serial</td><td class="mono">${escapeHtml(device.serial)}</td></tr><tr><td>Platform</td><td>${escapeHtml(device.platform)}</td></tr><tr><td>Creator</td><td>${device.creator_id ? device.creator_id.slice(0, 8) : "\u2014"}</td></tr>`;
-          const logs = await api(`/api/devices/${id}/logs?limit=20`);
-          if (logs && logs.logs && logs.logs.length > 0) {
-            let html = "";
-            logs.logs.forEach((l) => {
-              html += `<div class="queue-item"><b>${escapeHtml(l.message || JSON.stringify(l))}</b><span>${escapeHtml(l.timestamp || "")}</span></div>`;
+
+          const body = { name, platform, serial };
+          if (creatorId) {body.creator_id = creatorId;}
+          try {
+            const result = await api("/api/devices/register", {
+              method: "POST",
+              body: JSON.stringify(body),
             });
-            document.getElementById("device-logs").innerHTML = html;
-          } else {
-            document.getElementById("device-logs").innerHTML = "<div class='queue-item'><b>No logs yet</b><span>—</span></div>";
+            if (!result || !result.device_id || !result.device_token) {
+              throw new Error("The registration response did not include a device ID and token.");
+            }
+            pendingTokenResult = result;
+            pendingTokenName = name;
+            closeModal(document.getElementById("dv-device-modal"));
+            showToast("ok", "Device registered", `${name} starts offline in this workspace.`);
+          } catch (error) {
+            showToast(
+              "err",
+              "Registration failed",
+              failure(error, "The device request could not be completed.")
+            );
           }
-          document.title = `${device.name} — Aries`;
+        }
+
+        async function submitStatusForm(event) {
+          event.preventDefault();
+          if (!canManage() || !device) {return;}
+
+          const status = document.getElementById("dv-status-input").value.trim();
+          if (!status) {
+            showToast("err", "Status required", "Enter a status before saving.");
+            return;
+          }
+          try {
+            const result = await api(`/api/devices/${encodeURIComponent(id)}/status`, {
+              method: "PATCH",
+              body: JSON.stringify({ status }),
+            });
+            if (!result) {throw new Error("The updated device record was not returned.");}
+            device = result;
+            renderDevice();
+            closeModal(document.getElementById("dv-status-modal"));
+            showToast("ok", "Status updated", "The device record now shows the new status.");
+          } catch (error) {
+            showToast(
+              "err",
+              "Update failed",
+              failure(error, "The status request could not be completed.")
+            );
+          }
+        }
+
+        async function copyToken() {
+          if (!lastToken) {return;}
+          try {
+            if (!navigator.clipboard || !navigator.clipboard.writeText) {
+              throw new Error("Clipboard access is not available in this browser.");
+            }
+            await navigator.clipboard.writeText(lastToken);
+            showToast("ok", "Token copied", "Store it with the device setup now.");
+          } catch (error) {
+            showToast(
+              "err",
+              "Copy unavailable",
+              failure(error, "Select the token manually to copy it.")
+            );
+          }
+        }
+
+        function wireEvents() {
+          document.querySelectorAll("[data-close-modal]").forEach((button) => {
+            button.addEventListener("click", () => {
+              closeModal(document.getElementById(button.dataset.closeModal));
+            });
+          });
+
+          document.getElementById("dv-new-device").addEventListener("click", openCreateModal);
+          document.getElementById("dv-update-status").addEventListener("click", openStatusModal);
+          document.getElementById("dv-device-form").addEventListener("submit", submitDeviceForm);
+          document.getElementById("dv-status-form").addEventListener("submit", submitStatusForm);
+          document.getElementById("dv-copy-token").addEventListener("click", copyToken);
+          document.getElementById("dv-open-new-device").addEventListener("click", (event) => {
+            const newId = event.currentTarget.dataset.deviceId;
+            if (!newId) {return;}
+            window.location.href = `device-detail.html?id=${encodeURIComponent(newId)}`;
+          });
+
+          document.getElementById("dv-delete-device").addEventListener("click", async () => {
+            if (!canManage()) {return;}
+            const confirmed = await confirmDialog(
+              "Delete this device?",
+              "The device record will be removed from this workspace. This cannot be undone.",
+              { confirmLabel: "Delete device", danger: true }
+            );
+            if (!confirmed) {return;}
+            try {
+              const result = await api(`/api/devices/${encodeURIComponent(id)}`, { method: "DELETE" });
+              if (result === null) {throw new Error("The delete request could not be completed.");}
+              showToast("ok", "Device deleted", "You are returning to the device list.");
+              window.location.href = "dashboard.html#devices";
+            } catch (error) {
+              showToast("err", "Delete failed", failure(error, "The delete request could not be completed."));
+            }
+          });
+        }
+
+        (async () => {
+          wireEvents();
+          sessionUser = await window.Aries.getSession();
+          if (!sessionUser || !applyPermissions()) {return;}
+          try {
+            await loadDevice();
+            document.getElementById("loading").style.display = "none";
+            showContent("content");
+            await loadLogs();
+          } catch (error) {
+            document.getElementById("loading").innerHTML = `
+              <div class="empty-state-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M12 8v5" /><path d="M12 16h.01" /></svg></div>
+              <h3>Device unavailable</h3>
+              <p>${esc(failure(error, "The device record could not be loaded."))}</p>
+            `;
+          }
         })();
       })();
     </script>
-      <script src="js/cookie-consent.js"></script>
+    <script src="js/cookie-consent.js"></script>
   </body>
 </html>
