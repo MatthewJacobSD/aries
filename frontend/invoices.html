@@ -176,7 +176,12 @@
           </div>
           <div class="field">
             <label for="dueDate">Due date</label>
-            <input id="dueDate" name="due_date" type="date" />
+            <div class="inv-date-control">
+              <input id="dueDate" name="due_date" type="date" />
+              <button class="inv-date-trigger" type="button" aria-label="Open due date calendar" aria-expanded="false" aria-controls="inv-date-picker">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2" /><line x1="8" y1="3" x2="8" y2="7" /><line x1="16" y1="3" x2="16" y2="7" /><line x1="3" y1="10" x2="21" y2="10" /></svg>
+              </button>
+            </div>
           </div>
           <button class="btn inv-form-submit" type="submit">Record invoice</button>
         </form>
@@ -282,6 +287,161 @@
             amountInput.value = next.toFixed(2);
             amountInput.dispatchEvent(new Event("input", { bubbles: true }));
           });
+        });
+
+        const dateInput = document.getElementById("dueDate");
+        const dateTrigger = document.querySelector(".inv-date-trigger");
+        const datePicker = document.createElement("div");
+        const monthNames = [
+          "January", "February", "March", "April", "May", "June",
+          "July", "August", "September", "October", "November", "December",
+        ];
+        let viewYear = new Date().getFullYear();
+        let viewMonth = new Date().getMonth();
+
+        datePicker.className = "inv-date-picker";
+        datePicker.id = "inv-date-picker";
+        datePicker.setAttribute("role", "dialog");
+        datePicker.setAttribute("aria-label", "Choose due date");
+        datePicker.hidden = true;
+        datePicker.innerHTML = `
+          <div class="inv-date-head">
+            <button type="button" class="inv-date-nav" data-nav="prev" aria-label="Previous month">&lsaquo;</button>
+            <strong class="inv-date-month" aria-live="polite"></strong>
+            <button type="button" class="inv-date-nav" data-nav="next" aria-label="Next month">&rsaquo;</button>
+          </div>
+          <div class="inv-date-weekdays" aria-hidden="true"><span>Su</span><span>Mo</span><span>Tu</span><span>We</span><span>Th</span><span>Fr</span><span>Sa</span></div>
+          <div class="inv-date-days" role="grid"></div>
+          <div class="inv-date-actions">
+            <button type="button" class="inv-date-today">Today</button>
+            <button type="button" class="inv-date-clear">Clear</button>
+          </div>
+        `;
+        document.body.appendChild(datePicker);
+
+        const dateValue = (year, month, day) =>
+          `${year}-${String(month + 1).padStart(2, "0")}-${String(day).padStart(2, "0")}`;
+        const parseDate = (value) => {
+          const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(value || "");
+          return match
+            ? { year: Number(match[1]), month: Number(match[2]) - 1, day: Number(match[3]) }
+            : null;
+        };
+
+        const renderDatePicker = () => {
+          const selected = parseDate(dateInput.value);
+          const today = new Date();
+          const todayValue = dateValue(today.getFullYear(), today.getMonth(), today.getDate());
+          const firstDay = new Date(viewYear, viewMonth, 1).getDay();
+          const daysInMonth = new Date(viewYear, viewMonth + 1, 0).getDate();
+          const daysInPreviousMonth = new Date(viewYear, viewMonth, 0).getDate();
+          const days = datePicker.querySelector(".inv-date-days");
+
+          datePicker.querySelector(".inv-date-month").textContent = `${monthNames[viewMonth]} ${viewYear}`;
+          days.textContent = "";
+          for (let index = 0; index < 42; index += 1) {
+            let day = index - firstDay + 1;
+            let month = viewMonth;
+            if (day < 1) {
+              day += daysInPreviousMonth;
+              month -= 1;
+            } else if (day > daysInMonth) {
+              day -= daysInMonth;
+              month += 1;
+            }
+            const cellDate = new Date(viewYear, month, day);
+            const value = dateValue(cellDate.getFullYear(), cellDate.getMonth(), cellDate.getDate());
+            const button = document.createElement("button");
+            button.type = "button";
+            button.className = "inv-day";
+            button.textContent = String(day);
+            button.dataset.date = value;
+            button.setAttribute("aria-label", cellDate.toLocaleDateString(undefined, {
+              weekday: "long", year: "numeric", month: "long", day: "numeric",
+            }));
+            if (month !== viewMonth) {button.classList.add("muted");}
+            if (value === todayValue) {button.classList.add("today");}
+            if (selected && value === dateValue(selected.year, selected.month, selected.day)) {
+              button.classList.add("selected");
+            }
+            button.addEventListener("click", () => {
+              dateInput.value = value;
+              dateInput.dispatchEvent(new Event("input", { bubbles: true }));
+              dateInput.dispatchEvent(new Event("change", { bubbles: true }));
+              closeDatePicker();
+            });
+            days.appendChild(button);
+          }
+        };
+
+        const positionDatePicker = () => {
+          const rect = dateTrigger.getBoundingClientRect();
+          const width = datePicker.offsetWidth;
+          const height = datePicker.offsetHeight;
+          const left = Math.min(Math.max(8, rect.left), Math.max(8, window.innerWidth - width - 8));
+          const below = rect.bottom + 8;
+          const top = below + height > window.innerHeight - 8
+            ? Math.max(8, rect.top - height - 8)
+            : below;
+          datePicker.style.left = `${left}px`;
+          datePicker.style.top = `${top}px`;
+        };
+
+        const openDatePicker = () => {
+          const selected = parseDate(dateInput.value) || { year: viewYear, month: viewMonth };
+          viewYear = selected.year;
+          viewMonth = selected.month;
+          renderDatePicker();
+          datePicker.hidden = false;
+          dateTrigger.setAttribute("aria-expanded", "true");
+          positionDatePicker();
+          (datePicker.querySelector(".selected") || datePicker.querySelector(".today") || datePicker.querySelector(".inv-day:not(.muted)"))?.focus();
+        };
+
+        const closeDatePicker = () => {
+          datePicker.hidden = true;
+          dateTrigger.setAttribute("aria-expanded", "false");
+        };
+
+        dateTrigger.addEventListener("click", (event) => {
+          event.stopPropagation();
+          if (datePicker.hidden) {openDatePicker();} else {closeDatePicker();}
+        });
+        datePicker.addEventListener("click", (event) => event.stopPropagation());
+        document.addEventListener("click", (event) => {
+          if (!datePicker.hidden && !datePicker.contains(event.target) && event.target !== dateTrigger) {
+            closeDatePicker();
+          }
+        });
+        document.addEventListener("keydown", (event) => {
+          if (event.key === "Escape" && !datePicker.hidden) {
+            closeDatePicker();
+            dateTrigger.focus();
+          }
+        });
+        window.addEventListener("resize", () => {
+          if (!datePicker.hidden) {positionDatePicker();}
+        });
+        datePicker.querySelector('[data-nav="prev"]').addEventListener("click", () => {
+          viewMonth -= 1;
+          if (viewMonth < 0) {viewMonth = 11; viewYear -= 1;}
+          renderDatePicker();
+        });
+        datePicker.querySelector('[data-nav="next"]').addEventListener("click", () => {
+          viewMonth += 1;
+          if (viewMonth > 11) {viewMonth = 0; viewYear += 1;}
+          renderDatePicker();
+        });
+        datePicker.querySelector(".inv-date-today").addEventListener("click", () => {
+          const today = new Date();
+          dateInput.value = dateValue(today.getFullYear(), today.getMonth(), today.getDate());
+          dateInput.dispatchEvent(new Event("change", { bubbles: true }));
+          closeDatePicker();
+        });
+        datePicker.querySelector(".inv-date-clear").addEventListener("click", () => {
+          dateInput.value = "";
+          dateInput.dispatchEvent(new Event("change", { bubbles: true }));
+          closeDatePicker();
         });
 
         document.getElementById("invoiceForm").addEventListener("submit", async (e) => {
