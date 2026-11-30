@@ -3,10 +3,10 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Accessibility Statement — Aries</title>
+    <title>Accessibility — Aries</title>
     <meta
       name="description"
-      content="Accessibility Statement for Aries — our commitment to inclusive design."
+      content="Read the Aries accessibility statement: what we aim for, what is built in, known limitations, and how to send feedback."
     />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -15,11 +15,15 @@
       rel="stylesheet"
     />
     <link rel="stylesheet" href="css/aries.css" />
+    <link rel="stylesheet" href="css/accessibility.css" />
   </head>
-  <body>
-    <a href="#main" class="skip-to-content" style="position:absolute;left:-9999px;top:0;z-index:9999;padding:0.5rem 1rem;background:#d6b36a;color:#0c0b09;font-size:0.78rem;font-weight:600;text-decoration:none;" onfocus="this.style.left='0'" onblur="this.style.left='-9999px'">Skip to content</a>
+
+  <body class="accessibility-page">
+    <a href="#main" class="a11y-skip">Skip to content</a>
+
     <header class="site">
       <a class="logo" href="index.html">Aries</a>
+
       <button class="mobile-menu-toggle" type="button" aria-label="Toggle menu" aria-expanded="false" aria-controls="primary-nav" onclick="window.Aries.toggleSiteNav(this)"><span></span><span></span><span></span></button>
       <nav class="primary" aria-label="Primary" id="primary-nav">
         <a href="index.html">Home</a>
@@ -28,71 +32,156 @@
       </nav>
     </header>
 
-    <section class="section" id="main">
-      <p class="kicker">Legal</p>
-      <h1>Accessibility Statement</h1>
-      <p class="intro">
-        Last updated: 2026-09-11
-      </p>
+    <main id="main">
+      <section class="a11y-hero" aria-labelledby="a11y-title">
+        <div class="a11y-wrap a11y-hero-inner">
+          <p class="eyebrow">Accessibility statement</p>
+          <h1 id="a11y-title">A workspace should work for <em>everyone.</em></h1>
+          <p class="lede">
+            This is a plain-language account of what Aries aims for, what is already built in,
+            and where the gaps still are. If something gets in your way, we want to hear about it.
+          </p>
+          <p class="a11y-updated">Last updated: 2026-09-11</p>
+        </div>
+      </section>
 
-      <div class="card" style="max-width: 800px; margin: 0 auto;">
-        <h2>1. Our commitment</h2>
-        <p>
-          Aries is committed to making its website and application accessible to all
-          users, including people with disabilities. We aim to conform to the Web
-          Content Accessibility Guidelines (WCAG) 2.1 Level AA.
-        </p>
+      <section class="a11y-summary" aria-label="Statement at a glance">
+        <div class="a11y-wrap a11y-summary-grid">
+          <article class="a11y-summary-card reveal">
+            <span class="a11y-summary-label">Target</span>
+            <strong>WCAG 2.1 AA</strong>
+            <p>The standard we aim to meet across the website and application.</p>
+          </article>
 
-        <h2>2. What we do</h2>
-        <p>We take the following measures to support accessibility:</p>
-        <ul>
-          <li>Use semantic HTML elements for structure and navigation.</li>
-          <li>Provide alt text for all meaningful images.</li>
-          <li>Use ARIA attributes where appropriate for interactive elements.</li>
-          <li>Ensure forms use proper labels and error messages.</li>
-          <li>Support keyboard navigation for all interactive elements.</li>
-          <li>Maintain sufficient colour contrast between text and backgrounds.</li>
-          <li>Provide responsive layouts that work across screen sizes.</li>
-        </ul>
+          <article class="a11y-summary-card reveal" data-delay="60">
+            <span class="a11y-summary-label">Assessment</span>
+            <strong>Self-reviewed</strong>
+            <p>This statement reflects our own review, not a third-party audit.</p>
+          </article>
 
-        <h2>3. Known limitations</h2>
-        <p>
-          Aries is under active development. Some areas may not yet fully meet
-          accessibility standards:
-        </p>
-        <ul>
-          <li>Some dynamic content (dashboard panes, live updates) may not be fully announced to screen readers.</li>
-          <li>Toast notifications may not be consistently announced to assistive technology.</li>
-          <li>Some data visualisations (charts, graphs) may lack text alternatives.</li>
-          <li>The mobile agent interface has not been audited for accessibility.</li>
-        </ul>
-        <p>
-          We are actively working to address these limitations.
-        </p>
+          <article class="a11y-summary-card reveal" data-delay="120">
+            <span class="a11y-summary-label">Feedback</span>
+            <strong>Direct email</strong>
+            <p>Barriers and alternative-format requests go straight to the team.</p>
+          </article>
+        </div>
+      </section>
 
-        <h2>4. Feedback</h2>
-        <p>
-          If you encounter an accessibility barrier on Aries, or if you need
-          information in an alternative format, please contact us:
-        </p>
-        <p>
-          <a href="mailto:contact@aries.example">contact@aries.example</a>
-        </p>
-        <p>
-          We will do our best to respond within 5 business days and to provide
-          the information or fix the issue.
-        </p>
+      <div class="a11y-wrap a11y-document">
+        <aside class="a11y-index" aria-label="On this page">
+          <p class="a11y-index-title">On this page</p>
+          <nav>
+            <a href="#commitment"><span>01</span> Commitment</a>
+            <a href="#practices"><span>02</span> What is built in</a>
+            <a href="#limitations"><span>03</span> Known limitations</a>
+            <a href="#feedback"><span>04</span> Feedback</a>
+            <a href="#assessment"><span>05</span> Assessment</a>
+          </nav>
+        </aside>
 
-        <h2>5. Assessment approach</h2>
-        <p>
-          This statement was prepared based on a self-assessment of the Aries
-          website and application. We have not commissioned a third-party
-          accessibility audit at this time.
-        </p>
+        <div class="a11y-article">
+          <article class="a11y-block reveal" id="commitment" aria-labelledby="commitment-title">
+            <span class="a11y-block-num" aria-hidden="true">01</span>
+            <p class="a11y-kicker">Commitment</p>
+            <h2 id="commitment-title">We aim for clarity, control, and an equal path through the work.</h2>
+            <p>
+              Aries is built for teams doing detailed operational work, and that work should not
+              become harder because of how an interface is presented. We aim to conform to the
+              Web Content Accessibility Guidelines (WCAG) 2.1 Level AA across the website and
+              application.
+            </p>
+            <p>
+              This statement is a working document. It describes the current state of the product
+              and the areas we know still need attention; it is not a certification or a guarantee
+              that every view is fully conformant.
+            </p>
+          </article>
+
+          <article class="a11y-block reveal" id="practices" aria-labelledby="practices-title">
+            <span class="a11y-block-num" aria-hidden="true">02</span>
+            <p class="a11y-kicker">What is built in</p>
+            <h2 id="practices-title">The basics are part of the interface, not an afterthought.</h2>
+            <p>
+              These practices are applied across the public pages and the application shell as the
+              product grows:
+            </p>
+            <ul class="a11y-list a11y-list--good">
+              <li>Semantic headings, landmarks, and navigation regions give pages a clear structure.</li>
+              <li>Skip links let keyboard users move directly to the main content.</li>
+              <li>Visible focus styles show which control is active.</li>
+              <li>Form fields use labels, hints, and inline error messages rather than placeholder-only guidance.</li>
+              <li>ARIA roles, states, and labels are used where native HTML alone does not describe the control.</li>
+              <li>Interactive controls are reachable and operable by keyboard.</li>
+              <li>Responsive layouts keep content usable across screen sizes and zoom levels.</li>
+              <li>Reduced-motion preferences are respected for animation and parallax effects.</li>
+              <li>Meaningful images use alternative text; decorative marks are hidden from assistive technology.</li>
+            </ul>
+          </article>
+
+          <article class="a11y-block a11y-block--warning reveal" id="limitations" aria-labelledby="limitations-title">
+            <span class="a11y-block-num" aria-hidden="true">03</span>
+            <p class="a11y-kicker">Known limitations</p>
+            <h2 id="limitations-title">Aries is still evolving, and some gaps remain.</h2>
+            <p>
+              We are actively developing the platform. The following areas may not yet provide a
+              complete assistive-technology experience:
+            </p>
+            <ul class="a11y-list a11y-list--warning">
+              <li>Dynamic dashboard panes and live updates may not be fully announced to screen readers.</li>
+              <li>Toast notifications may not be consistently announced to assistive technology.</li>
+              <li>Some charts and data visualisations may lack equivalent text alternatives.</li>
+              <li>The mobile agent interface has not been audited for accessibility.</li>
+            </ul>
+            <p>
+              If you rely on a specific assistive technology and a view is difficult to use, the
+              feedback route below is the fastest way to tell us what needs attention.
+            </p>
+          </article>
+
+          <article class="a11y-block reveal" id="feedback" aria-labelledby="feedback-title">
+            <span class="a11y-block-num" aria-hidden="true">04</span>
+            <p class="a11y-kicker">Feedback</p>
+            <h2 id="feedback-title">Tell us what blocked you.</h2>
+            <p>
+              If you encounter an accessibility barrier, need information in another format, or
+              want to suggest a practical improvement, email us. Include the page or view, the
+              browser and assistive technology you use, and what you expected to happen.
+            </p>
+            <a class="a11y-email" href="mailto:contact@aries.example">
+              <span>Email the Aries team</span>
+              <strong>contact@aries.example</strong>
+              <span aria-hidden="true">↗</span>
+            </a>
+          </article>
+
+          <article class="a11y-block reveal" id="assessment" aria-labelledby="assessment-title">
+            <span class="a11y-block-num" aria-hidden="true">05</span>
+            <p class="a11y-kicker">Assessment</p>
+            <h2 id="assessment-title">How this statement was prepared.</h2>
+            <p>
+              This statement is based on a self-assessment of the Aries website and application.
+              We have not commissioned an independent accessibility audit. As the product changes,
+              we expect to revise this statement and address the limitations listed above in the
+              normal development cycle.
+            </p>
+          </article>
+        </div>
       </div>
-    </section>
 
-    <footer class="site">
+      <section class="a11y-final" aria-labelledby="a11y-final-title">
+        <div class="a11y-wrap a11y-final-inner reveal">
+          <p class="a11y-kicker">Keep us honest</p>
+          <h2 id="a11y-final-title">Accessibility improves when people tell us what they see.</h2>
+          <p>Your report helps make the next release more usable for everyone.</p>
+          <div class="cta-row">
+            <a class="cta solid" href="mailto:contact@aries.example"> Send feedback </a>
+            <a class="cta" href="index.html"> Back to home </a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site a11y-footer">
       <span>Aries · Agency Operations</span>
       <span>
         <a href="privacy.html">Privacy</a> ·
@@ -109,6 +198,6 @@
     <script src="js/core.js"></script>
     <script src="js/session.js"></script>
     <script src="js/main.js"></script>
-      <script src="js/cookie-consent.js"></script>
+    <script src="js/cookie-consent.js"></script>
   </body>
 </html>
