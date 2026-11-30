@@ -943,15 +943,124 @@
     });
     window.loadTasksFilter = setTaskPreset;
 
+    let clientsSnapshotSeq = 0;
+    const loadClientsSnapshot = async (data, items, state) => {
+      const metrics = document.getElementById("clients-metrics");
+      if (!metrics) {return;}
+      const seq = ++clientsSnapshotSeq;
+
+      const total = Number(data?.total ?? items.length) || 0;
+      const statusFiltered = Boolean(state.filters.status);
+      const isFilter = ([key, value]) =>
+        value && key !== "status" && key !== "sort";
+      const hasFilters = statusFiltered ||
+        Object.entries(state.preset).some(isFilter) ||
+        Object.entries(state.filters).some(isFilter);
+
+      const countQuery = () => {
+        const params = new URLSearchParams();
+        params.set("page", "1");
+        params.set("limit", "1");
+        Object.entries({ ...state.preset, ...state.filters }).forEach(([key, value]) => {
+          if (isFilter([key, value])) {params.set(key, value);}
+        });
+        return params.toString();
+      };
+
+      const countNote = (value, fromPage) => {
+        if (value === null) {return "Loading…";}
+        if (fromPage) {return "Current page";}
+        if (statusFiltered) {return "Across all clients";}
+        return total ? `${Math.round((value / total) * 100)}% of total` : "No clients";
+      };
+
+      const render = (activeValue, inactiveValue, fromPage) => {
+        const updated = document.getElementById("clients-updated");
+        if (updated) {
+          updated.textContent = `Updated ${new Date().toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit" })}`;
+        }
+        metrics.innerHTML = `
+          <div class="metric">
+            <span>${hasFilters ? "Matching clients" : "Total clients"}</span>
+            <strong>${formatNum(total)}</strong>
+            <small>${hasFilters ? "Current filters" : "Current scope"}</small>
+          </div>
+          <div class="metric">
+            <span>Active</span>
+            <strong>${activeValue === null ? "—" : formatNum(activeValue)}</strong>
+            <small>${countNote(activeValue, fromPage)}</small>
+          </div>
+          <div class="metric">
+            <span>Inactive</span>
+            <strong>${inactiveValue === null ? "—" : formatNum(inactiveValue)}</strong>
+            <small>${countNote(inactiveValue, fromPage)}</small>
+          </div>`;
+
+        const scope = document.getElementById("clients-scope");
+        if (scope) {scope.textContent = hasFilters ? "Filtered view" : "Current scope";}
+        const count = document.getElementById("clients-count");
+        if (count) {
+          count.textContent = total
+            ? `${formatNum(items.length)} shown${total > items.length ? ` of ${formatNum(total)}` : ""}`
+            : "0 shown";
+        }
+        const note = document.getElementById("clients-note-text");
+        if (note) {
+          note.textContent = fromPage === null
+            ? `Counts come from the client records${hasFilters ? " and reflect the current filters" : ""}. Loading full status totals… Contact and industry come from each client record.`
+            : fromPage
+              ? "Counts come from the client records currently loaded. Full status totals were unavailable, so active and inactive numbers reflect this page only. Contact and industry come from each client record."
+              : `Counts come from the client records${hasFilters ? " and reflect the current filters" : ""}. ${statusFiltered ? "Active and inactive totals ignore the status filter so they stay comparable; other statuses remain in the total." : "Other statuses remain in the total."} Contact and industry come from each client record.`;
+        }
+      };
+
+      render(null, null, null);
+
+      let activeTotal = null;
+      let inactiveTotal = null;
+      try {
+        const [activeData, inactiveData] = await Promise.all([
+          api(`/api/clients?${countQuery()}&status=active`),
+          api(`/api/clients?${countQuery()}&status=inactive`),
+        ]);
+        if (seq !== clientsSnapshotSeq) {return;}
+        if (activeData && typeof activeData.total === "number") {activeTotal = activeData.total;}
+        if (inactiveData && typeof inactiveData.total === "number") {inactiveTotal = inactiveData.total;}
+      } catch (_) {
+        if (seq !== clientsSnapshotSeq) {return;}
+        // Fall back to the loaded page below if count lookups are unavailable.
+      }
+
+      const fromPage = activeTotal === null || inactiveTotal === null;
+      const activeCount = fromPage ? items.filter((c) => c.status === "active").length : activeTotal;
+      const inactiveCount = fromPage ? items.filter((c) => c.status === "inactive").length : inactiveTotal;
+      render(activeCount, inactiveCount, fromPage);
+    };
+
     const clientsList = createListController({
       name: "clients",
       endpoint: "/api/clients",
       listId: "clients-list",
+      onLoad: (data, items, state) => {
+        loadClientsSnapshot(data, items, state).catch(() => {});
+      },
       render: (items) => {
         const list = document.getElementById("clients-list");
         if (!list) {return;}
         list.innerHTML = items
-          .map((c) => `<div class="queue-item"><b><a href="client-detail.html?id=${c.id}">${escapeHtml(c.name)}</a></b><span>${escapeHtml(c.status)}</span></div>`)
+          .map((c) => {
+            const email = c.contact_email ? String(c.contact_email) : "";
+            const industry = c.industry ? String(c.industry) : "";
+            return `<tr>
+            <td>
+              <a href="client-detail.html?id=${encodeURIComponent(c.id || "")}">${escapeHtml(c.name || "—")}</a>
+              <span class="clients-row-note mono">${escapeHtml(shortId(c.id))}</span>
+            </td>
+            <td><span class="clients-contact">${email ? escapeHtml(email) : "—"}</span></td>
+            <td><span class="clients-industry">${industry ? escapeHtml(industry) : "—"}</span></td>
+            <td>${statusBadge(c.status)}</td>
+          </tr>`;
+          })
           .join("");
       },
     });

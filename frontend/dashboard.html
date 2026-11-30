@@ -509,26 +509,78 @@
             </div>
           </div>
 
-          <div class="pane" id="pane-clients">
-            <p class="subhead">Client records and their current status.</p>
-            <div class="empty-state" id="clients-empty">
+          <div class="pane clients-pane" id="pane-clients">
+            <div class="clients-intro">
+              <div>
+                <p class="kicker">Relationships</p>
+                <h2 id="clients-heading">Client roster</h2>
+                <p class="subhead">Client records, contacts, and account status from this workspace.</p>
+              </div>
+              <span class="clients-updated" id="clients-updated"></span>
+            </div>
+
+            <div class="empty-state clients-empty" id="clients-empty">
               <div class="empty-state-icon">
                 <svg viewBox="0 0 24 24">
                   <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
                 </svg>
               </div>
-              <h3>No client rooms</h3>
-              <p>Invite a client when a brief exists.</p>
-            </div>
-            <div class="filled" id="clients-filled" style="display: none">
-              <div class="list-toolbar" data-list="clients">
-                <label><span>Search</span><input type="search" data-control="search" placeholder="Name, email, industry" aria-label="Search clients" /></label>
-                <label><span>Status</span><select data-control="status" aria-label="Filter clients by status"><option value="">All statuses</option><option value="active">Active</option><option value="inactive">Inactive</option></select></label>
-                <label><span>Sort</span><select data-control="sort" aria-label="Sort clients"><option value="-created_at">Newest</option><option value="created_at">Oldest</option><option value="name">Name A–Z</option><option value="-name">Name Z–A</option></select></label>
+              <h3>No clients yet</h3>
+              <p>Client records will appear here once they are added to this workspace.</p>
+              <div class="clients-empty-actions">
+                <a class="cta" href="#overview" data-overview-link="overview">Back to overview</a>
               </div>
-              <div class="no-results" id="clients-no-results" hidden>No results found. Try a different search or filter.</div>
-              <div class="queue" id="clients-list"></div>
-              <div class="list-pager" data-pager="clients" hidden><span data-role="summary" aria-live="polite"></span><div class="pager-actions"><button type="button" data-role="prev">Previous</button><button type="button" data-role="next">Next</button></div></div>
+            </div>
+
+            <div class="clients-filled" id="clients-filled" style="display: none">
+              <section class="clients-section" aria-labelledby="clients-snapshot-title">
+                <div class="clients-section-head">
+                  <div>
+                    <p class="kicker">At a glance</p>
+                    <h3 id="clients-snapshot-title">Client snapshot</h3>
+                  </div>
+                  <span class="clients-scope" id="clients-scope"></span>
+                </div>
+                <div class="metrics clients-metrics" id="clients-metrics"></div>
+              </section>
+
+              <section class="clients-note" aria-labelledby="clients-note-title">
+                <span class="clients-note-icon" aria-hidden="true">i</span>
+                <div>
+                  <h3 id="clients-note-title">How this roster is built</h3>
+                  <p id="clients-note-text"></p>
+                </div>
+              </section>
+
+              <section class="clients-card" aria-labelledby="clients-list-title">
+                <div class="clients-card-head">
+                  <div>
+                    <p class="kicker">Roster</p>
+                    <h3 id="clients-list-title">All clients</h3>
+                  </div>
+                  <span class="clients-count" id="clients-count"></span>
+                </div>
+                <div class="list-toolbar clients-toolbar" data-list="clients">
+                  <label><span>Search</span><input type="search" data-control="search" placeholder="Name, email, industry" aria-label="Search clients" /></label>
+                  <label><span>Status</span><select data-control="status" aria-label="Filter clients by status"><option value="">All statuses</option><option value="active">Active</option><option value="inactive">Inactive</option></select></label>
+                  <label><span>Sort</span><select data-control="sort" aria-label="Sort clients"><option value="-created_at">Newest</option><option value="created_at">Oldest</option><option value="name">Name A–Z</option><option value="-name">Name Z–A</option></select></label>
+                </div>
+                <div class="no-results" id="clients-no-results" hidden>No results found. Try a different search or filter.</div>
+                <div class="table-wrap" tabindex="0" role="region" aria-label="Clients">
+                  <table class="ledger clients-ledger">
+                    <thead>
+                      <tr>
+                        <th>Client</th>
+                        <th>Contact</th>
+                        <th>Industry</th>
+                        <th>Status</th>
+                      </tr>
+                    </thead>
+                    <tbody id="clients-list"></tbody>
+                  </table>
+                </div>
+                <div class="list-pager" data-pager="clients" hidden><span data-role="summary" aria-live="polite"></span><div class="pager-actions"><button type="button" data-role="prev">Previous</button><button type="button" data-role="next">Next</button></div></div>
+              </section>
             </div>
           </div>
 
