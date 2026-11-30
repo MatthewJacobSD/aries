@@ -584,9 +584,17 @@
             </div>
           </div>
 
-          <div class="pane" id="pane-devices">
-            <p class="subhead">Registered devices and their last reported state.</p>
-            <div class="empty-state" id="devices-empty">
+          <div class="pane devices-pane" id="pane-devices">
+            <div class="devices-intro">
+              <div>
+                <p class="kicker">Fleet</p>
+                <h2 id="devices-heading">Device fleet</h2>
+                <p class="subhead">Registered devices, their platform, and last reported state from this workspace.</p>
+              </div>
+              <span class="devices-updated" id="devices-updated"></span>
+            </div>
+
+            <div class="empty-state devices-empty" id="devices-empty">
               <div class="empty-state-icon">
                 <svg viewBox="0 0 24 24">
                   <rect x="4" y="2" width="16" height="20" rx="2" />
@@ -594,29 +602,62 @@
                 </svg>
               </div>
               <h3>No devices yet</h3>
-              <p>Register a device before expecting status updates here.</p>
+              <p>Device records will appear here once they are registered in this workspace.</p>
+              <div class="devices-empty-actions">
+                <a class="cta" href="#overview" data-overview-link="overview">Back to overview</a>
+              </div>
             </div>
-            <div class="filled" id="devices-filled" style="display: none">
-              <div class="list-toolbar" data-list="devices">
-                <label><span>Search</span><input type="search" data-control="search" placeholder="Name, serial, platform" aria-label="Search devices" /></label>
-                <label><span>Status</span><select data-control="status" aria-label="Filter devices by status"><option value="">All statuses</option><option value="online">Online</option><option value="offline">Offline</option></select></label>
-                <label><span>Sort</span><select data-control="sort" aria-label="Sort devices"><option value="-last_seen_at">Recently seen</option><option value="name">Name A–Z</option><option value="-name">Name Z–A</option><option value="status">Status</option></select></label>
-              </div>
-              <div class="no-results" id="devices-no-results" hidden>No results found. Try a different search or filter.</div>
-              <div class="table-wrap" tabindex="0" role="region" aria-label="Devices">
-                <table class="ledger">
-                  <thead>
-                    <tr>
-                      <th>Device</th>
-                      <th>Platform</th>
-                      <th>Status</th>
-                      <th>Last seen</th>
-                    </tr>
-                  </thead>
-                  <tbody id="devices-list"></tbody>
-                </table>
-              </div>
-              <div class="list-pager" data-pager="devices" hidden><span data-role="summary" aria-live="polite"></span><div class="pager-actions"><button type="button" data-role="prev">Previous</button><button type="button" data-role="next">Next</button></div></div>
+
+            <div class="devices-filled" id="devices-filled" style="display: none">
+              <section class="devices-section" aria-labelledby="devices-snapshot-title">
+                <div class="devices-section-head">
+                  <div>
+                    <p class="kicker">At a glance</p>
+                    <h3 id="devices-snapshot-title">Device snapshot</h3>
+                  </div>
+                  <span class="devices-scope" id="devices-scope"></span>
+                </div>
+                <div class="metrics devices-metrics" id="devices-metrics"></div>
+              </section>
+
+              <section class="devices-note" aria-labelledby="devices-note-title">
+                <span class="devices-note-icon" aria-hidden="true">i</span>
+                <div>
+                  <h3 id="devices-note-title">How this fleet view is built</h3>
+                  <p id="devices-note-text"></p>
+                </div>
+              </section>
+
+              <section class="devices-card" aria-labelledby="devices-list-title">
+                <div class="devices-card-head">
+                  <div>
+                    <p class="kicker">Fleet</p>
+                    <h3 id="devices-list-title">All devices</h3>
+                  </div>
+                  <span class="devices-count" id="devices-count"></span>
+                </div>
+                <div class="list-toolbar devices-toolbar" data-list="devices">
+                  <label><span>Search</span><input type="search" data-control="search" placeholder="Name, serial, platform" aria-label="Search devices" /></label>
+                  <label><span>Status</span><select data-control="status" aria-label="Filter devices by status"><option value="">All statuses</option><option value="online">Online</option><option value="offline">Offline</option></select></label>
+                  <label><span>Sort</span><select data-control="sort" aria-label="Sort devices"><option value="-last_seen_at">Recently seen</option><option value="last_seen_at">Longest since seen</option><option value="name">Name A–Z</option><option value="-name">Name Z–A</option><option value="platform">Platform A–Z</option><option value="status">Status</option></select></label>
+                </div>
+                <div class="no-results" id="devices-no-results" hidden>No results found. Try a different search or filter.</div>
+                <div class="table-wrap" tabindex="0" role="region" aria-label="Devices">
+                  <table class="ledger devices-ledger">
+                    <thead>
+                      <tr>
+                        <th>Device</th>
+                        <th>Serial</th>
+                        <th>Platform</th>
+                        <th>Status</th>
+                        <th>Last seen</th>
+                      </tr>
+                    </thead>
+                    <tbody id="devices-list"></tbody>
+                  </table>
+                </div>
+                <div class="list-pager" data-pager="devices" hidden><span data-role="summary" aria-live="polite"></span><div class="pager-actions"><button type="button" data-role="prev">Previous</button><button type="button" data-role="next">Next</button></div></div>
+              </section>
             </div>
           </div>
 

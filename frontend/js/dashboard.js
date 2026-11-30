@@ -268,6 +268,19 @@
       return date.toLocaleDateString("en-US", { month: "short", day: "numeric" });
     };
 
+    const displayTimestamp = (value) => {
+      if (!value) {return "—";}
+      const raw = String(value);
+      const date = new Date(raw);
+      if (Number.isNaN(date.getTime())) {return raw;}
+      return date.toLocaleString("en-US", {
+        month: "short",
+        day: "numeric",
+        hour: "numeric",
+        minute: "2-digit",
+      });
+    };
+
     const moneyWithCurrency = (value, currency) => {
       const code = (currency || "usd").toUpperCase();
       return code === "USD" ? `$${formatNum(value || 0)}` : `${code} ${formatNum(value || 0)}`;
@@ -1065,23 +1078,123 @@
       },
     });
 
+    let devicesSnapshotSeq = 0;
+    const loadDevicesSnapshot = async (data, items, state) => {
+      const metrics = document.getElementById("devices-metrics");
+      if (!metrics) {return;}
+      const seq = ++devicesSnapshotSeq;
+
+      const total = Number(data?.total ?? items.length) || 0;
+      const statusFiltered = Boolean(state.filters.status);
+      const isFilter = ([key, value]) =>
+        value && key !== "status" && key !== "sort";
+      const hasFilters = statusFiltered ||
+        Object.entries(state.preset).some(isFilter) ||
+        Object.entries(state.filters).some(isFilter);
+
+      const countQuery = () => {
+        const params = new URLSearchParams();
+        params.set("page", "1");
+        params.set("limit", "1");
+        Object.entries({ ...state.preset, ...state.filters }).forEach(([key, value]) => {
+          if (isFilter([key, value])) {params.set(key, value);}
+        });
+        return params.toString();
+      };
+
+      const countNote = (value, fromPage) => {
+        if (value === null) {return "Loading…";}
+        if (fromPage) {return "Current page";}
+        if (statusFiltered) {return "Across all devices";}
+        return total ? `${Math.round((value / total) * 100)}% of total` : "No devices";
+      };
+
+      const render = (onlineValue, offlineValue, fromPage) => {
+        const updated = document.getElementById("devices-updated");
+        if (updated) {
+          updated.textContent = `Updated ${new Date().toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit" })}`;
+        }
+        metrics.innerHTML = `
+          <div class="metric">
+            <span>${hasFilters ? "Matching devices" : "Total devices"}</span>
+            <strong>${formatNum(total)}</strong>
+            <small>${hasFilters ? "Current filters" : "Current scope"}</small>
+          </div>
+          <div class="metric">
+            <span>Online</span>
+            <strong>${onlineValue === null ? "—" : formatNum(onlineValue)}</strong>
+            <small>${countNote(onlineValue, fromPage)}</small>
+          </div>
+          <div class="metric">
+            <span>Offline</span>
+            <strong>${offlineValue === null ? "—" : formatNum(offlineValue)}</strong>
+            <small>${countNote(offlineValue, fromPage)}</small>
+          </div>`;
+
+        const scope = document.getElementById("devices-scope");
+        if (scope) {scope.textContent = hasFilters ? "Filtered view" : "Current scope";}
+        const count = document.getElementById("devices-count");
+        if (count) {
+          count.textContent = total
+            ? `${formatNum(items.length)} shown${total > items.length ? ` of ${formatNum(total)}` : ""}`
+            : "0 shown";
+        }
+        const note = document.getElementById("devices-note-text");
+        if (note) {
+          note.textContent = fromPage === null
+            ? `Counts come from the device records${hasFilters ? " and reflect the current filters" : ""}. Loading full status totals… Serial, platform, and last seen come from each device record.`
+            : fromPage
+              ? "Counts come from the device records currently loaded. Full status totals were unavailable, so online and offline numbers reflect this page only. Serial, platform, and last seen come from each device record."
+              : `Counts come from the device records${hasFilters ? " and reflect the current filters" : ""}. ${statusFiltered ? "Online and offline totals ignore the status filter so they stay comparable; other statuses remain in the total." : "Other statuses remain in the total."} Serial, platform, and last seen come from each device record.`;
+        }
+      };
+
+      render(null, null, null);
+
+      let onlineTotal = null;
+      let offlineTotal = null;
+      try {
+        const [onlineData, offlineData] = await Promise.all([
+          api(`/api/devices?${countQuery()}&status=online`),
+          api(`/api/devices?${countQuery()}&status=offline`),
+        ]);
+        if (seq !== devicesSnapshotSeq) {return;}
+        if (onlineData && typeof onlineData.total === "number") {onlineTotal = onlineData.total;}
+        if (offlineData && typeof offlineData.total === "number") {offlineTotal = offlineData.total;}
+      } catch (_) {
+        if (seq !== devicesSnapshotSeq) {return;}
+        // Fall back to the loaded page below if count lookups are unavailable.
+      }
+
+      const fromPage = onlineTotal === null || offlineTotal === null;
+      const onlineCount = fromPage ? items.filter((d) => d.status === "online").length : onlineTotal;
+      const offlineCount = fromPage ? items.filter((d) => d.status === "offline").length : offlineTotal;
+      render(onlineCount, offlineCount, fromPage);
+    };
+
     const devicesList = createListController({
       name: "devices",
       endpoint: "/api/devices",
       listId: "devices-list",
+      onLoad: (data, items, state) => {
+        loadDevicesSnapshot(data, items, state).catch(() => {});
+      },
       render: (items) => {
         const list = document.getElementById("devices-list");
         if (!list) {return;}
         list.innerHTML = items
           .map((d) => {
-            const lastSeen = d.last_seen_at
-              ? new Date(d.last_seen_at).toLocaleString()
-              : "Never";
+            const serial = d.serial ? String(d.serial) : "";
+            const platform = d.platform ? String(d.platform) : "";
             return `<tr>
-              <td><a href="device-detail.html?id=${d.id}">${escapeHtml(d.name)}</a></td>
-              <td>${escapeHtml(d.platform)}</td>
-              <td><span class="badge">${escapeHtml(d.status)}</span></td>
-              <td>${escapeHtml(lastSeen)}</td>
+              <td>
+                <a href="device-detail.html?id=${encodeURIComponent(d.id || "")}">${escapeHtml(d.name || "—")}</a>
+                <span class="devices-row-note mono">${escapeHtml(shortId(d.id))}</span>
+              </td>
+              <td><span class="devices-serial">${serial ? escapeHtml(serial) : "—"}</span></td>
+              <td><span class="devices-platform">${platform ? escapeHtml(platform) : "—"}</span></td>
+              <td>${statusBadge(d.status)}</td>
+              <td><span class="devices-seen">${escapeHtml(displayTimestamp(d.last_seen_at))}</span></td>
             </tr>`;
           })
           .join("");

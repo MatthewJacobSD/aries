@@ -1825,6 +1825,245 @@ body.app[data-desk="demo"] .empty-state {
   }
 }
 
+/**------------------------[Devices]--------------------**/
+
+.devices-pane [hidden] {
+  display: none !important;
+}
+
+.devices-intro {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1.25rem;
+  padding-bottom: var(--space-md);
+  border-bottom: 1px solid var(--line);
+}
+
+.devices-intro > div:first-child {
+  min-width: 0;
+}
+
+.devices-intro h2 {
+  margin: 0.15rem 0 0.5rem;
+  font-family: "Cormorant Garamond", serif;
+  font-size: clamp(1.5rem, 2.6vw, 2.2rem);
+  font-weight: 500;
+  line-height: 1.1;
+  overflow-wrap: anywhere;
+}
+
+.devices-intro .subhead {
+  margin-bottom: 0;
+}
+
+.devices-updated {
+  flex-shrink: 0;
+  color: var(--muted);
+  font-size: 0.66rem;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+}
+
+.devices-empty {
+  margin-top: 1rem;
+}
+
+.devices-empty-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.devices-empty-actions .cta {
+  margin-top: 0;
+}
+
+.devices-filled {
+  display: grid;
+  gap: 1.4rem;
+  min-width: 0;
+  margin-top: 1.15rem;
+}
+
+.devices-section,
+.devices-card {
+  min-width: 0;
+}
+
+.devices-section-head,
+.devices-card-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 0.75rem;
+}
+
+.devices-section-head > div,
+.devices-card-head > div {
+  min-width: 0;
+}
+
+.devices-section-head .kicker,
+.devices-card-head .kicker {
+  margin-bottom: 0.15rem;
+}
+
+.devices-section-head h3,
+.devices-card-head h3 {
+  margin: 0;
+  font-family: "Cormorant Garamond", serif;
+  font-size: 1.2rem;
+  font-weight: 500;
+}
+
+.devices-scope,
+.devices-count {
+  flex-shrink: 0;
+  color: var(--muted);
+  font-size: 0.66rem;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+}
+
+.devices-metrics {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin-bottom: 0;
+}
+
+.devices-metrics .metric > strong {
+  font-size: clamp(1.3rem, 2vw, 1.85rem);
+}
+
+.devices-note {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  padding: 0.9rem 1rem;
+  border: 1px solid var(--line);
+  border-left: 2px solid var(--gold-line);
+  background: var(--panel-soft);
+}
+
+.devices-note-icon {
+  display: inline-flex;
+  flex: 0 0 1.5rem;
+  align-items: center;
+  justify-content: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  border: 1px solid var(--gold-line);
+  border-radius: 50%;
+  color: var(--gold);
+  font-family: "Cormorant Garamond", serif;
+  font-size: 0.95rem;
+  line-height: 1;
+}
+
+.devices-note h3 {
+  margin: 0 0 0.25rem;
+  font-family: "Cormorant Garamond", serif;
+  font-size: 1rem;
+  font-weight: 500;
+}
+
+.devices-note p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.8rem;
+  line-height: 1.55;
+}
+
+.devices-card {
+  display: grid;
+  gap: 0.75rem;
+  padding: 1rem;
+  border: 1px solid var(--line);
+  background: var(--panel);
+}
+
+.devices-toolbar {
+  margin-bottom: 0;
+}
+
+.devices-card .no-results,
+.devices-card .list-pager {
+  margin-top: 0;
+}
+
+.devices-ledger {
+  min-width: 44rem;
+}
+
+.devices-ledger th,
+.devices-ledger td {
+  vertical-align: top;
+}
+
+.devices-ledger td a {
+  color: var(--cream);
+  text-decoration: none;
+}
+
+.devices-ledger td a:hover,
+.devices-ledger td a:focus-visible {
+  color: var(--gold);
+}
+
+.devices-row-note {
+  display: block;
+  margin-top: 0.15rem;
+  color: var(--muted);
+  font-size: 0.68rem;
+  overflow-wrap: anywhere;
+}
+
+.devices-serial {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.72rem;
+  overflow-wrap: anywhere;
+}
+
+.devices-platform {
+  color: var(--muted);
+  font-size: 0.74rem;
+  overflow-wrap: anywhere;
+}
+
+.devices-seen {
+  font-size: 0.74rem;
+  white-space: nowrap;
+}
+
+.devices-ledger .badge {
+  white-space: nowrap;
+}
+
+@media (max-width: 800px) {
+  .devices-intro {
+    flex-direction: column;
+  }
+}
+
+@media (max-width: 560px) {
+  .devices-metrics {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .devices-section-head,
+  .devices-card-head {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 0.4rem;
+  }
+}
+
+@media (max-width: 380px) {
+  .devices-metrics {
+    grid-template-columns: 1fr;
+  }
+}
+
 /**------------------------[Dashboard chat]--------------------**/
 
 .app-shell .dash-chat {
