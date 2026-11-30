@@ -1,8 +1,28 @@
+"use strict";
+/**
+ * Aries dashboard controller.
+ *
+ * TypeScript migration of dashboard.js.
+ * Runtime behaviour and existing API contracts are intentionally preserved.
+ */
 (function () {
   "use strict";
-
   const {api, getSession, formatNum, escapeHtml, setScrollLock} = window.Aries;
-
+  const asRecord = (value) =>
+    value && typeof value === "object" && !Array.isArray(value) ? value : {};
+  const asRecordOrNull = (value) =>
+    value && typeof value === "object" && !Array.isArray(value) ? value : null;
+  const asUser = (value) => {
+    const record = asRecord(value);
+    return Object.keys(record).length ? record : null;
+  };
+  const num = (value) => Number(value) || 0;
+  const totalOf = (value) => {
+    const total = asRecord(value).total;
+    return typeof total === "number" ? total : null;
+  };
+  const idParam = (value) => encodeURIComponent(String(value || ""));
+  const dateTime = (value) => new Date(value || 0).getTime();
   const showFilled = (pane) => {
     const empty = document.getElementById(`${pane}-empty`);
     const filled = document.getElementById(`${pane}-filled`);
@@ -13,7 +33,6 @@
       filled.style.display = "";
     }
   };
-
   const showEmpty = (pane) => {
     const empty = document.getElementById(`${pane}-empty`);
     const filled = document.getElementById(`${pane}-filled`);
@@ -24,7 +43,6 @@
       filled.style.display = "none";
     }
   };
-
   const setPaneBusy = (id, busy) => {
     const pane = document.getElementById(`pane-${id}`);
     if (pane) {
@@ -35,10 +53,8 @@
       }
     }
   };
-
   window.AriesDashboardUI = {showFilled, showEmpty, setPaneBusy};
   const createListController = window.AriesListController;
-
   const PANE_LABELS = {
     overview: "Overview",
     revenue: "Revenue",
@@ -51,20 +67,17 @@
     integrations: "Integrations",
     settings: "Settings"
   };
-
   const setWorkspaceContext = (id) => {
     if (!PANE_LABELS[id]) {
       return;
     }
     window.AriesWorkspaceAssistant?.setContext(PANE_LABELS[id]);
   };
-
   /**
    * Wire one dashboard list to its toolbar and pager.
    * Unknown sort values are passed through to the API, which allowlists them.
    */
   let userData = null;
-
   async function initDashboard() {
     // core.js already redirects unauthenticated visitors using this same
     // backend-verified session; no separate localStorage flag is trusted.
@@ -72,15 +85,12 @@
     if (!userData) {
       return;
     }
-
     const workspaceName = userData.full_name || "Workspace";
     const userRole = userData.role || "buyer";
     const ROLE_HIERARCHY = ["buyer", "creator", "admin"];
-
     const hasMinRole = (required) => {
       return ROLE_HIERARCHY.indexOf(userRole) >= ROLE_HIERARCHY.indexOf(required);
     };
-
     document
       .querySelectorAll("nav.primary a[data-min-role], .dash-nav-secondary a[data-min-role]")
       .forEach((link) => {
@@ -89,33 +99,30 @@
           link.hidden = true;
         }
       });
-
     const buttons = document.querySelectorAll(".dash-nav button[data-pane]");
     const panes = document.querySelectorAll(".pane");
     const title = document.getElementById("deskTitle");
     const loaded = {};
     let firstVisiblePane = null;
-
     buttons.forEach((btn) => {
       const minRole = btn.getAttribute("data-min-role");
       if (minRole && !hasMinRole(minRole)) {
         btn.hidden = true;
-        const pane = document.getElementById(`pane-${btn.getAttribute("data-pane")}`);
+        const pane = document.getElementById(`pane-${btn.getAttribute("data-pane") ?? ""}`);
         if (pane) {
           pane.hidden = true;
         }
         return;
       }
       if (!firstVisiblePane) {
-        firstVisiblePane = btn.getAttribute("data-pane");
+        firstVisiblePane = btn.getAttribute("data-pane") ?? null;
       }
-
       btn.addEventListener("click", () => {
-        const id = btn.getAttribute("data-pane");
+        const id = btn.getAttribute("data-pane") ?? "";
         buttons.forEach((b) => b.classList.toggle("active", b === btn));
         panes.forEach((p) => p.classList.toggle("on", p.id === `pane-${id}`));
         if (title) {
-          title.textContent = `${workspaceName} · ${btn.textContent.trim()}`;
+          title.textContent = `${workspaceName} · ${(btn.textContent ?? "").trim()}`;
         }
         setWorkspaceContext(id);
         history.pushState(null, "", `#${id}`);
@@ -125,16 +132,14 @@
         }
       });
     });
-
     document.querySelectorAll(".dash-nav-group").forEach((group) => {
       const hasVisibleButton = Boolean(group.querySelector("button[data-pane]:not([hidden])"));
       group.hidden = !hasVisibleButton;
-      const label = document.getElementById(group.getAttribute("aria-labelledby"));
+      const label = document.getElementById(group.getAttribute("aria-labelledby") ?? "");
       if (label) {
         label.hidden = !hasVisibleButton;
       }
     });
-
     const openPane = (id) => {
       const match = document.querySelector(`.dash-nav button[data-pane="${id}"]`);
       if (match && !match.hidden) {
@@ -143,7 +148,6 @@
       }
       return false;
     };
-
     // Overview shortcuts only point at panes the current role can actually open.
     document.querySelectorAll("[data-overview-link]").forEach((link) => {
       const required = link.getAttribute("data-min-role");
@@ -152,21 +156,24 @@
       }
     });
     document.addEventListener("click", (event) => {
-      const link = event.target.closest("[data-overview-link]");
+      const target = event.target;
+      const link = target instanceof Element ? target.closest("[data-overview-link]") : null;
       if (!link || link.hidden) {
         return;
       }
       event.preventDefault();
-      openPane(link.getAttribute("data-overview-link"));
+      openPane(link.getAttribute("data-overview-link") ?? "");
     });
-
     /* Pane loaders */
-    const listFrom = (data) => (Array.isArray(data) ? data : data?.items || []);
-
+    const listFrom = (data) => {
+      if (Array.isArray(data)) {
+        return data;
+      }
+      const items = asRecord(data).items;
+      return Array.isArray(items) ? items : [];
+    };
     const statusBadge = (status) => `<span class="badge">${escapeHtml(status || "—")}</span>`;
-
     const humanLabel = (value) => escapeHtml(String(value || "—").replace(/_/g, " "));
-
     const displayDate = (value) => {
       if (!value) {
         return "—";
@@ -178,7 +185,6 @@
       }
       return date.toLocaleDateString("en-US", {month: "short", day: "numeric"});
     };
-
     const displayTimestamp = (value) => {
       if (!value) {
         return "—";
@@ -195,24 +201,22 @@
         minute: "2-digit"
       });
     };
-
     const moneyWithCurrency = (value, currency) => {
-      const code = (currency || "usd").toUpperCase();
+      const code = String(currency || "usd").toUpperCase();
       return code === "USD" ? `$${formatNum(value || 0)}` : `${code} ${formatNum(value || 0)}`;
     };
-
     const shortId = (value) => {
       const id = String(value || "");
       return id.length > 8 ? `${id.slice(0, 8)}…` : id || "—";
     };
-
     const loadOverview = async () => {
-      const [revenue, tasksData, creatorsData, campaignsData] = await Promise.all([
+      const [revenueData, tasksData, creatorsData, campaignsData] = await Promise.all([
         api("/api/payments/revenue?period=monthly"),
         api("/api/tasks?page=1&limit=20"),
         api("/api/creators?page=1&limit=20"),
         api("/api/campaigns?page=1&limit=20")
       ]);
+      const revenue = asRecordOrNull(revenueData);
       const tasks = listFrom(tasksData);
       const creators = listFrom(creatorsData);
       const campaigns = listFrom(campaignsData);
@@ -223,9 +227,8 @@
       if (greeting) {
         greeting.textContent = `${salutation}, ${firstName}`;
       }
-
       const hasData = Boolean(
-        (revenue && (revenue.gross > 0 || revenue.outstanding > 0)) ||
+        (revenue && (num(revenue.gross) > 0 || num(revenue.outstanding) > 0)) ||
         tasks.length ||
         creators.length ||
         campaigns.length
@@ -234,12 +237,10 @@
         showEmpty("overview");
       }
       showFilled("overview");
-
       const updated = document.getElementById("overview-updated");
       if (updated) {
         updated.textContent = `Updated ${new Date().toLocaleTimeString("en-US", {hour: "numeric", minute: "2-digit"})}`;
       }
-
       const money = (value) => `$${formatNum(value || 0)}`;
       const activeCampaigns = campaigns.filter(
         (c) => c.status === "active" || c.status === "review"
@@ -248,8 +249,8 @@
       const blockedTasks = openTasks.filter((t) => t.status === "blocked").length;
       const activeCreators = creators.filter((c) => c.status === "active").length;
       const netValue =
-        revenue && revenue.net !== null && revenue.net !== undefined
-          ? money(revenue.net)
+        revenue && revenue?.net !== null && revenue?.net !== undefined
+          ? money(revenue?.net)
           : "Not calculated";
       const metrics = document.getElementById("overview-metrics");
       if (metrics) {
@@ -285,7 +286,6 @@
             <small>${formatNum(creators.length)} total</small>
           </div>`;
       }
-
       const focus = document.getElementById("overview-focus");
       if (focus) {
         const priorityRank = {high: 0, urgent: 0, medium: 1, low: 2};
@@ -294,7 +294,8 @@
           .sort(
             (a, b) =>
               rankStatus(a) - rankStatus(b) ||
-              (priorityRank[a.priority] ?? 3) - (priorityRank[b.priority] ?? 3)
+              (priorityRank[String(a.priority ?? "")] ?? 3) -
+                (priorityRank[String(b.priority ?? "")] ?? 3)
           )
           .slice(0, 4);
         focus.innerHTML = queue.length
@@ -312,7 +313,6 @@
               .join("")
           : `<p class="overview-empty-note">No open tasks. The queue is clear.</p>`;
       }
-
       const pulse = document.getElementById("overview-campaigns");
       if (pulse) {
         const rankCampaign = (campaign) =>
@@ -322,13 +322,13 @@
           ? ranked
               .map((campaign) => {
                 const name = hasMinRole("creator")
-                  ? `<a href="campaign-detail.html?id=${encodeURIComponent(campaign.id)}">${escapeHtml(campaign.name)}</a>`
+                  ? `<a href="campaign-detail.html?id=${idParam(campaign.id)}">${escapeHtml(campaign.name)}</a>`
                   : escapeHtml(campaign.name);
                 return `
               <div class="overview-item">
                 <div class="overview-item-main">
                   <strong>${name}</strong>
-                  <span>${statusBadge(campaign.status)}${campaign.budget > 0 ? `<span class="overview-note">${money(campaign.budget)}</span>` : ""}</span>
+                  <span>${statusBadge(campaign.status)}${num(campaign.budget) > 0 ? `<span class="overview-note">${money(campaign.budget)}</span>` : ""}</span>
                 </div>
                 <time>${displayDate(campaign.end_date || campaign.start_date)}</time>
               </div>`;
@@ -336,11 +336,9 @@
               .join("")
           : `<p class="overview-empty-note">No campaigns yet.</p>`;
       }
-
       const activity = document.getElementById("overview-activity");
       if (activity) {
-        const byWhen = (a, b) =>
-          new Date(b.sortDate || 0).getTime() - new Date(a.sortDate || 0).getTime();
+        const byWhen = (a, b) => dateTime(b.sortDate) - dateTime(a.sortDate);
         const rows = [
           ...tasks.map((task) => ({
             area: "Tasks",
@@ -375,21 +373,21 @@
           : `<tr><td colspan="4">No recent activity</td></tr>`;
       }
     };
-
     const loadRevenue = async () => {
-      const [data, invoicesData, payoutsData] = await Promise.all([
+      const [revenueData, invoicesData, payoutsData] = await Promise.all([
         api("/api/payments/revenue?period=monthly"),
         api("/api/payments/invoices?page=1&limit=5&sort=-created_at"),
         api("/api/payments/payouts?page=1&limit=5&sort=-created_at")
       ]);
+      const data = asRecordOrNull(revenueData);
       const invoices = listFrom(invoicesData);
       const payouts = listFrom(payoutsData);
       const hasData = Boolean(
         (data &&
-          (data.gross > 0 ||
-            data.outstanding > 0 ||
-            data.invoice_count > 0 ||
-            data.payout_count > 0)) ||
+          (num(data.gross) > 0 ||
+            num(data.outstanding) > 0 ||
+            num(data.invoice_count) > 0 ||
+            num(data.payout_count) > 0)) ||
         invoices.length ||
         payouts.length
       );
@@ -397,7 +395,6 @@
         showEmpty("revenue");
       }
       showFilled("revenue");
-
       const timestamp = (value) => {
         const date = new Date(value);
         return Number.isNaN(date.getTime()) ? escapeHtml(String(value)) : date.toLocaleString();
@@ -408,17 +405,18 @@
           ? `As of ${timestamp(data.as_of)}`
           : `Updated ${new Date().toLocaleTimeString("en-US", {hour: "numeric", minute: "2-digit"})}`;
       }
-
+      const revenueRecord = data ?? {};
+      const fees = revenueRecord.fees;
+      const net = revenueRecord.net;
       const feesCalculated =
-        Boolean(data?.calculated?.fees) && data.fees !== null && data.fees !== undefined;
+        Boolean(asRecord(revenueRecord.calculated).fees) && fees !== null && fees !== undefined;
       const netCalculated =
-        Boolean(data?.calculated?.net) && data.net !== null && data.net !== undefined;
-      const feesValue = feesCalculated ? moneyWithCurrency(data.fees, "usd") : "Not calculated";
-      const netValue = netCalculated ? moneyWithCurrency(data.net, "usd") : "Not calculated";
+        Boolean(asRecord(revenueRecord.calculated).net) && net !== null && net !== undefined;
+      const feesValue = feesCalculated ? moneyWithCurrency(fees, "usd") : "Not calculated";
+      const netValue = netCalculated ? moneyWithCurrency(net, "usd") : "Not calculated";
       const invoiceTotal =
-        Number(data?.invoice_count || invoicesData?.total || invoices.length) || 0;
-      const payoutTotal = Number(data?.payout_count || payoutsData?.total || payouts.length) || 0;
-
+        num(revenueRecord.invoice_count) || totalOf(invoicesData) || invoices.length;
+      const payoutTotal = num(revenueRecord.payout_count) || totalOf(payoutsData) || payouts.length;
       const metrics = document.getElementById("revenue-metrics");
       if (metrics) {
         metrics.innerHTML = `
@@ -453,7 +451,6 @@
             <small>All-time records</small>
           </div>`;
       }
-
       const note = document.getElementById("revenue-note-text");
       if (note) {
         note.textContent =
@@ -461,7 +458,6 @@
             ? "Fees and net come from your connected billing data. Gross is the sum of recorded invoices; outstanding is the sum of payouts that have not cleared or been paid."
             : "Fees and net are not calculated yet because no fee model is configured. Gross is the sum of recorded invoices; outstanding is the sum of payouts that have not cleared or been paid.";
       }
-
       const invoiceBody = document.getElementById("revenue-invoices");
       if (invoiceBody) {
         invoiceBody.innerHTML = invoices.length
@@ -501,7 +497,6 @@
               .join("")
           : `<tr><td colspan="4">No payouts recorded</td></tr>`;
       }
-
       const setCount = (id, shown, total) => {
         const el = document.getElementById(id);
         if (el) {
@@ -512,32 +507,28 @@
       setCount("revenue-invoice-count", invoices.length, invoiceTotal);
       setCount("revenue-payout-count", payouts.length, payoutTotal);
     };
-
     const loadCreatorsSnapshot = async (data, items, state) => {
       const metrics = document.getElementById("creators-metrics");
       if (!metrics) {
         return;
       }
-
       const total = Number(data?.total ?? items.length) || 0;
       const statusFiltered = Boolean(state.filters.status);
       const hasFilters =
         statusFiltered ||
         Object.keys(state.preset).length > 0 ||
         Object.entries(state.filters).some(([key, value]) => key !== "status" && Boolean(value));
-
       const countQuery = () => {
         const params = new URLSearchParams();
         params.set("page", "1");
         params.set("limit", "1");
         Object.entries({...state.preset, ...state.filters}).forEach(([key, value]) => {
           if (value && key !== "status") {
-            params.set(key, value);
+            params.set(key, String(value));
           }
         });
         return params.toString();
       };
-
       let activeTotal = null;
       let inactiveTotal = null;
       try {
@@ -545,23 +536,20 @@
           api(`/api/creators?${countQuery()}&status=active`),
           api(`/api/creators?${countQuery()}&status=inactive`)
         ]);
-        if (activeData && typeof activeData.total === "number") {
-          activeTotal = activeData.total;
-        }
-        if (inactiveData && typeof inactiveData.total === "number") {
-          inactiveTotal = inactiveData.total;
-        }
+        activeTotal = totalOf(activeData);
+        inactiveTotal = totalOf(inactiveData);
       } catch {
         // Fall back to the loaded page below if count lookups are unavailable.
       }
-
       const fromPage = activeTotal === null || inactiveTotal === null;
       const activeCount =
-        activeTotal === null ? items.filter((c) => c.status === "active").length : activeTotal;
+        activeTotal === null
+          ? items.filter((c) => c.status === "active").length
+          : (activeTotal ?? 0);
       const inactiveCount =
         inactiveTotal === null
           ? items.filter((c) => c.status === "inactive").length
-          : inactiveTotal;
+          : (inactiveTotal ?? 0);
       const countNote = (value) => {
         if (fromPage) {
           return "Current page";
@@ -571,7 +559,6 @@
         }
         return total ? `${Math.round((value / total) * 100)}% of total` : "No profiles";
       };
-
       const updated = document.getElementById("creators-updated");
       if (updated) {
         updated.textContent = `Updated ${new Date().toLocaleTimeString("en-US", {hour: "numeric", minute: "2-digit"})}`;
@@ -592,7 +579,6 @@
           <strong>${formatNum(inactiveCount)}</strong>
           <small>${countNote(inactiveCount)}</small>
         </div>`;
-
       const scope = document.getElementById("creators-scope");
       if (scope) {
         scope.textContent = hasFilters ? "Filtered view" : "All-time records";
@@ -610,7 +596,6 @@
           : `Counts come from the creator records${hasFilters ? " and reflect the current filters" : ""}. ${statusFiltered ? "Active and inactive totals ignore the status filter so they stay comparable; other statuses remain in the total." : "Other statuses remain in the total."} Revenue share is the percentage stored on each profile.`;
       }
     };
-
     const creatorsList = createListController({
       name: "creators",
       endpoint: "/api/creators",
@@ -634,7 +619,7 @@
             const share = Math.round((Number(c.revenue_share) || 0) * 100);
             return `<tr>
             <td>
-              <a href="creator-detail.html?id=${encodeURIComponent(c.id || "")}">${escapeHtml(c.name)}</a>
+              <a href="creator-detail.html?id=${idParam(c.id || "")}">${escapeHtml(c.name)}</a>
               <span class="creators-row-note">${escapeHtml(secondary)}</span>
             </td>
             <td>
@@ -648,32 +633,28 @@
           .join("");
       }
     });
-
     const loadCampaignsSnapshot = async (data, items, state) => {
       const metrics = document.getElementById("campaigns-metrics");
       if (!metrics) {
         return;
       }
-
       const total = Number(data?.total ?? items.length) || 0;
       const statusFiltered = Boolean(state.filters.status);
       const hasFilters =
         statusFiltered ||
         Object.keys(state.preset).length > 0 ||
         Object.entries(state.filters).some(([key, value]) => key !== "status" && Boolean(value));
-
       const countQuery = () => {
         const params = new URLSearchParams();
         params.set("page", "1");
         params.set("limit", "1");
         Object.entries({...state.preset, ...state.filters}).forEach(([key, value]) => {
           if (value && key !== "status") {
-            params.set(key, value);
+            params.set(key, String(value));
           }
         });
         return params.toString();
       };
-
       let activeTotal = null;
       let reviewTotal = null;
       let completedTotal = null;
@@ -683,23 +664,19 @@
           api(`/api/campaigns?${countQuery()}&status=review`),
           api(`/api/campaigns?${countQuery()}&status=completed`)
         ]);
-        if (activeData && typeof activeData.total === "number") {
-          activeTotal = activeData.total;
-        }
-        if (reviewData && typeof reviewData.total === "number") {
-          reviewTotal = reviewData.total;
-        }
-        if (completedData && typeof completedData.total === "number") {
-          completedTotal = completedData.total;
-        }
+        activeTotal = totalOf(activeData);
+        reviewTotal = totalOf(reviewData);
+        completedTotal = totalOf(completedData);
       } catch {
         // Fall back to the loaded page below if count lookups are unavailable.
       }
-
       const fromPage = activeTotal === null || reviewTotal === null || completedTotal === null;
-      const fromItems = (statuses) => items.filter((item) => statuses.includes(item.status)).length;
-      const inFlightCount = fromPage ? fromItems(["active", "review"]) : activeTotal + reviewTotal;
-      const completedCount = fromPage ? fromItems(["completed"]) : completedTotal;
+      const fromItems = (statuses) =>
+        items.filter((item) => statuses.includes(String(item.status))).length;
+      const inFlightCount = fromPage
+        ? fromItems(["active", "review"])
+        : (activeTotal ?? 0) + (reviewTotal ?? 0);
+      const completedCount = fromPage ? fromItems(["completed"]) : (completedTotal ?? 0);
       const countNote = (value) => {
         if (fromPage) {
           return "Current page";
@@ -709,7 +686,6 @@
         }
         return total ? `${Math.round((value / total) * 100)}% of total` : "No campaigns";
       };
-
       const updated = document.getElementById("campaigns-updated");
       if (updated) {
         updated.textContent = `Updated ${new Date().toLocaleTimeString("en-US", {hour: "numeric", minute: "2-digit"})}`;
@@ -730,7 +706,6 @@
           <strong>${formatNum(completedCount)}</strong>
           <small>${countNote(completedCount)}</small>
         </div>`;
-
       const scope = document.getElementById("campaigns-scope");
       if (scope) {
         scope.textContent = hasFilters ? "Filtered view" : "Current scope";
@@ -748,7 +723,6 @@
           : `Counts come from the campaign records visible to your role${hasFilters ? " and reflect the current filters" : ""}. In flight combines active and review. ${statusFiltered ? "Status totals ignore the status filter so they stay comparable; other statuses remain in the total." : "Other statuses remain in the total."} Budget is the amount stored on each campaign.`;
       }
     };
-
     const campaignsList = createListController({
       name: "campaigns",
       endpoint: "/api/campaigns",
@@ -773,7 +747,7 @@
             const window = start === "—" && end === "—" ? "—" : `${start} – ${end}`;
             return `<tr>
             <td>
-              <a href="campaign-detail.html?id=${encodeURIComponent(c.id || "")}">${escapeHtml(c.name)}</a>
+              <a href="campaign-detail.html?id=${idParam(c.id || "")}">${escapeHtml(c.name)}</a>
               <span class="campaigns-row-note">${escapeHtml(secondary)}</span>
             </td>
             <td>${statusBadge(c.status)}</td>
@@ -784,32 +758,28 @@
           .join("");
       }
     });
-
     const loadTasksSnapshot = async (data, items, state) => {
       const metrics = document.getElementById("tasks-metrics");
       if (!metrics) {
         return;
       }
-
       const total = Number(data?.total ?? items.length) || 0;
       const statusFiltered = Boolean(state.filters.status || state.preset.status);
       const hasFilters =
         statusFiltered ||
         Object.keys(state.preset).some((key) => key !== "status") ||
         Object.entries(state.filters).some(([key, value]) => key !== "status" && Boolean(value));
-
       const countQuery = () => {
         const params = new URLSearchParams();
         params.set("page", "1");
         params.set("limit", "1");
         Object.entries({...state.preset, ...state.filters}).forEach(([key, value]) => {
           if (value && key !== "status") {
-            params.set(key, value);
+            params.set(key, String(value));
           }
         });
         return params.toString();
       };
-
       let pendingTotal = null;
       let inProgressTotal = null;
       let blockedTotal = null;
@@ -821,33 +791,25 @@
           api(`/api/tasks?${countQuery()}&status=blocked`),
           api(`/api/tasks?${countQuery()}&status=completed`)
         ]);
-        if (pendingData && typeof pendingData.total === "number") {
-          pendingTotal = pendingData.total;
-        }
-        if (inProgressData && typeof inProgressData.total === "number") {
-          inProgressTotal = inProgressData.total;
-        }
-        if (blockedData && typeof blockedData.total === "number") {
-          blockedTotal = blockedData.total;
-        }
-        if (completedData && typeof completedData.total === "number") {
-          completedTotal = completedData.total;
-        }
+        pendingTotal = totalOf(pendingData);
+        inProgressTotal = totalOf(inProgressData);
+        blockedTotal = totalOf(blockedData);
+        completedTotal = totalOf(completedData);
       } catch {
         // Fall back to the loaded page below if count lookups are unavailable.
       }
-
       const fromPage =
         pendingTotal === null ||
         inProgressTotal === null ||
         blockedTotal === null ||
         completedTotal === null;
-      const fromItems = (statuses) => items.filter((item) => statuses.includes(item.status)).length;
+      const fromItems = (statuses) =>
+        items.filter((item) => statuses.includes(String(item.status))).length;
       const activeCount = fromPage
         ? fromItems(["pending", "in_progress"])
-        : pendingTotal + inProgressTotal;
-      const blockedCount = fromPage ? fromItems(["blocked"]) : blockedTotal;
-      const completedCount = fromPage ? fromItems(["completed"]) : completedTotal;
+        : (pendingTotal ?? 0) + (inProgressTotal ?? 0);
+      const blockedCount = fromPage ? fromItems(["blocked"]) : (blockedTotal ?? 0);
+      const completedCount = fromPage ? fromItems(["completed"]) : (completedTotal ?? 0);
       const countNote = (value) => {
         if (fromPage) {
           return "Current page";
@@ -857,7 +819,6 @@
         }
         return total ? `${Math.round((value / total) * 100)}% of total` : "No tasks";
       };
-
       const updated = document.getElementById("tasks-updated");
       if (updated) {
         updated.textContent = `Updated ${new Date().toLocaleTimeString("en-US", {hour: "numeric", minute: "2-digit"})}`;
@@ -883,7 +844,6 @@
           <strong>${formatNum(completedCount)}</strong>
           <small>${countNote(completedCount)}</small>
         </div>`;
-
       const scope = document.getElementById("tasks-scope");
       if (scope) {
         scope.textContent = hasFilters ? "Filtered view" : "Current scope";
@@ -901,7 +861,6 @@
           : `Counts come from the task records returned by the API${hasFilters ? " and reflect the current filters" : ""}. Active combines pending and in progress. ${statusFiltered ? "Status totals ignore the status filter or preset so they stay comparable; " : ""}Cancelled tasks remain in the total. Owner is the stored assigned ID; unassigned tasks show Unassigned.`;
       }
     };
-
     const tasksList = createListController({
       name: "tasks",
       endpoint: "/api/tasks",
@@ -920,7 +879,7 @@
             const descriptionNote =
               description.length > 72 ? `${description.slice(0, 72)}…` : description;
             const campaignNote = t.campaign_id
-              ? `<a href="campaign-detail.html?id=${encodeURIComponent(t.campaign_id)}">Campaign ${escapeHtml(shortId(t.campaign_id))}</a>`
+              ? `<a href="campaign-detail.html?id=${idParam(t.campaign_id)}">Campaign ${escapeHtml(shortId(t.campaign_id))}</a>`
               : "";
             const secondary = [campaignNote, descriptionNote ? escapeHtml(descriptionNote) : ""]
               .filter(Boolean)
@@ -945,7 +904,6 @@
           .join("");
       }
     });
-
     const setTaskPreset = (filter) => {
       document.querySelectorAll(".task-filter-btn").forEach((btn) => {
         btn.classList.toggle("active", btn.dataset.preset === filter);
@@ -965,12 +923,10 @@
       }
       tasksList.setPreset(preset);
     };
-
     document.querySelectorAll(".task-filter-btn").forEach((btn) => {
-      btn.addEventListener("click", () => setTaskPreset(btn.dataset.preset));
+      btn.addEventListener("click", () => setTaskPreset(btn.dataset.preset ?? ""));
     });
     window.loadTasksFilter = setTaskPreset;
-
     let clientsSnapshotSeq = 0;
     const loadClientsSnapshot = async (data, items, state) => {
       const metrics = document.getElementById("clients-metrics");
@@ -978,7 +934,6 @@
         return;
       }
       const seq = ++clientsSnapshotSeq;
-
       const total = Number(data?.total ?? items.length) || 0;
       const statusFiltered = Boolean(state.filters.status);
       const isFilter = ([key, value]) => value && key !== "status" && key !== "sort";
@@ -986,19 +941,17 @@
         statusFiltered ||
         Object.entries(state.preset).some(isFilter) ||
         Object.entries(state.filters).some(isFilter);
-
       const countQuery = () => {
         const params = new URLSearchParams();
         params.set("page", "1");
         params.set("limit", "1");
         Object.entries({...state.preset, ...state.filters}).forEach(([key, value]) => {
           if (isFilter([key, value])) {
-            params.set(key, value);
+            params.set(key, String(value));
           }
         });
         return params.toString();
       };
-
       const countNote = (value, fromPage) => {
         if (value === null) {
           return "Loading…";
@@ -1011,7 +964,6 @@
         }
         return total ? `${Math.round((value / total) * 100)}% of total` : "No clients";
       };
-
       const render = (activeValue, inactiveValue, fromPage) => {
         const updated = document.getElementById("clients-updated");
         if (updated) {
@@ -1033,7 +985,6 @@
             <strong>${inactiveValue === null ? "—" : formatNum(inactiveValue)}</strong>
             <small>${countNote(inactiveValue, fromPage)}</small>
           </div>`;
-
         const scope = document.getElementById("clients-scope");
         if (scope) {
           scope.textContent = hasFilters ? "Filtered view" : "Current scope";
@@ -1054,9 +1005,7 @@
                 : `Counts come from the client records${hasFilters ? " and reflect the current filters" : ""}. ${statusFiltered ? "Active and inactive totals ignore the status filter so they stay comparable; other statuses remain in the total." : "Other statuses remain in the total."} Contact and industry come from each client record.`;
         }
       };
-
       render(null, null, null);
-
       let activeTotal = null;
       let inactiveTotal = null;
       try {
@@ -1067,29 +1016,23 @@
         if (seq !== clientsSnapshotSeq) {
           return;
         }
-        if (activeData && typeof activeData.total === "number") {
-          activeTotal = activeData.total;
-        }
-        if (inactiveData && typeof inactiveData.total === "number") {
-          inactiveTotal = inactiveData.total;
-        }
+        activeTotal = totalOf(activeData);
+        inactiveTotal = totalOf(inactiveData);
       } catch {
         if (seq !== clientsSnapshotSeq) {
           return;
         }
         // Fall back to the loaded page below if count lookups are unavailable.
       }
-
       const fromPage = activeTotal === null || inactiveTotal === null;
       const activeCount = fromPage
         ? items.filter((c) => c.status === "active").length
-        : activeTotal;
+        : (activeTotal ?? 0);
       const inactiveCount = fromPage
         ? items.filter((c) => c.status === "inactive").length
-        : inactiveTotal;
+        : (inactiveTotal ?? 0);
       render(activeCount, inactiveCount, fromPage);
     };
-
     const clientsList = createListController({
       name: "clients",
       endpoint: "/api/clients",
@@ -1108,7 +1051,7 @@
             const industry = c.industry ? String(c.industry) : "";
             return `<tr>
             <td>
-              <a href="client-detail.html?id=${encodeURIComponent(c.id || "")}">${escapeHtml(c.name || "—")}</a>
+              <a href="client-detail.html?id=${idParam(c.id || "")}">${escapeHtml(c.name || "—")}</a>
               <span class="clients-row-note mono">${escapeHtml(shortId(c.id))}</span>
             </td>
             <td><span class="clients-contact">${email ? escapeHtml(email) : "—"}</span></td>
@@ -1119,7 +1062,6 @@
           .join("");
       }
     });
-
     let devicesSnapshotSeq = 0;
     const loadDevicesSnapshot = async (data, items, state) => {
       const metrics = document.getElementById("devices-metrics");
@@ -1127,7 +1069,6 @@
         return;
       }
       const seq = ++devicesSnapshotSeq;
-
       const total = Number(data?.total ?? items.length) || 0;
       const statusFiltered = Boolean(state.filters.status);
       const isFilter = ([key, value]) => value && key !== "status" && key !== "sort";
@@ -1135,19 +1076,17 @@
         statusFiltered ||
         Object.entries(state.preset).some(isFilter) ||
         Object.entries(state.filters).some(isFilter);
-
       const countQuery = () => {
         const params = new URLSearchParams();
         params.set("page", "1");
         params.set("limit", "1");
         Object.entries({...state.preset, ...state.filters}).forEach(([key, value]) => {
           if (isFilter([key, value])) {
-            params.set(key, value);
+            params.set(key, String(value));
           }
         });
         return params.toString();
       };
-
       const countNote = (value, fromPage) => {
         if (value === null) {
           return "Loading…";
@@ -1160,7 +1099,6 @@
         }
         return total ? `${Math.round((value / total) * 100)}% of total` : "No devices";
       };
-
       const render = (onlineValue, offlineValue, fromPage) => {
         const updated = document.getElementById("devices-updated");
         if (updated) {
@@ -1182,7 +1120,6 @@
             <strong>${offlineValue === null ? "—" : formatNum(offlineValue)}</strong>
             <small>${countNote(offlineValue, fromPage)}</small>
           </div>`;
-
         const scope = document.getElementById("devices-scope");
         if (scope) {
           scope.textContent = hasFilters ? "Filtered view" : "Current scope";
@@ -1203,9 +1140,7 @@
                 : `Counts come from the device records${hasFilters ? " and reflect the current filters" : ""}. ${statusFiltered ? "Online and offline totals ignore the status filter so they stay comparable; other statuses remain in the total." : "Other statuses remain in the total."} Serial, platform, and last seen come from each device record.`;
         }
       };
-
       render(null, null, null);
-
       let onlineTotal = null;
       let offlineTotal = null;
       try {
@@ -1216,29 +1151,23 @@
         if (seq !== devicesSnapshotSeq) {
           return;
         }
-        if (onlineData && typeof onlineData.total === "number") {
-          onlineTotal = onlineData.total;
-        }
-        if (offlineData && typeof offlineData.total === "number") {
-          offlineTotal = offlineData.total;
-        }
+        onlineTotal = totalOf(onlineData);
+        offlineTotal = totalOf(offlineData);
       } catch {
         if (seq !== devicesSnapshotSeq) {
           return;
         }
         // Fall back to the loaded page below if count lookups are unavailable.
       }
-
       const fromPage = onlineTotal === null || offlineTotal === null;
       const onlineCount = fromPage
         ? items.filter((d) => d.status === "online").length
-        : onlineTotal;
+        : (onlineTotal ?? 0);
       const offlineCount = fromPage
         ? items.filter((d) => d.status === "offline").length
-        : offlineTotal;
+        : (offlineTotal ?? 0);
       render(onlineCount, offlineCount, fromPage);
     };
-
     const devicesList = createListController({
       name: "devices",
       endpoint: "/api/devices",
@@ -1257,7 +1186,7 @@
             const platform = d.platform ? String(d.platform) : "";
             return `<tr>
               <td>
-                <a href="device-detail.html?id=${encodeURIComponent(d.id || "")}">${escapeHtml(d.name || "—")}</a>
+                <a href="device-detail.html?id=${idParam(d.id || "")}">${escapeHtml(d.name || "—")}</a>
                 <span class="devices-row-note mono">${escapeHtml(shortId(d.id))}</span>
               </td>
               <td><span class="devices-serial">${serial ? escapeHtml(serial) : "—"}</span></td>
@@ -1269,7 +1198,6 @@
           .join("");
       }
     });
-
     let automationSnapshotSeq = 0;
     const loadAutomationSnapshot = async (data, items, state) => {
       const metrics = document.getElementById("automation-metrics");
@@ -1277,7 +1205,6 @@
         return;
       }
       const seq = ++automationSnapshotSeq;
-
       const total = Number(data?.total ?? items.length) || 0;
       const statusFiltered = Boolean(state.filters.status);
       const isFilter = ([key, value]) => value && key !== "status" && key !== "sort";
@@ -1285,19 +1212,17 @@
         statusFiltered ||
         Object.entries(state.preset).some(isFilter) ||
         Object.entries(state.filters).some(isFilter);
-
       const countQuery = () => {
         const params = new URLSearchParams();
         params.set("page", "1");
         params.set("limit", "1");
         Object.entries({...state.preset, ...state.filters}).forEach(([key, value]) => {
           if (isFilter([key, value])) {
-            params.set(key, value);
+            params.set(key, String(value));
           }
         });
         return params.toString();
       };
-
       const countNote = (value, fromPage) => {
         if (value === null) {
           return "Loading…";
@@ -1310,7 +1235,6 @@
         }
         return total ? `${Math.round((value / total) * 100)}% of total` : "No jobs";
       };
-
       const render = (runningValue, pausedValue, fromPage) => {
         const updated = document.getElementById("automation-updated");
         if (updated) {
@@ -1332,7 +1256,6 @@
             <strong>${pausedValue === null ? "—" : formatNum(pausedValue)}</strong>
             <small>${countNote(pausedValue, fromPage)}</small>
           </div>`;
-
         const scope = document.getElementById("automation-scope");
         if (scope) {
           scope.textContent = hasFilters ? "Filtered view" : "Current scope";
@@ -1353,9 +1276,7 @@
                 : `Counts come from the automation job records${hasFilters ? " and reflect the current filters" : ""}. ${statusFiltered ? "Running and paused totals ignore the status filter so they stay comparable; other statuses remain in the total." : "Other statuses remain in the total."} Type, schedule, creator, and device come from each job record; IDs are shortened.`;
         }
       };
-
       render(null, null, null);
-
       let runningTotal = null;
       let pausedTotal = null;
       try {
@@ -1366,29 +1287,23 @@
         if (seq !== automationSnapshotSeq) {
           return;
         }
-        if (runningData && typeof runningData.total === "number") {
-          runningTotal = runningData.total;
-        }
-        if (pausedData && typeof pausedData.total === "number") {
-          pausedTotal = pausedData.total;
-        }
+        runningTotal = totalOf(runningData);
+        pausedTotal = totalOf(pausedData);
       } catch {
         if (seq !== automationSnapshotSeq) {
           return;
         }
         // Fall back to the loaded page below if count lookups are unavailable.
       }
-
       const fromPage = runningTotal === null || pausedTotal === null;
       const runningCount = fromPage
         ? items.filter((j) => j.status === "running").length
-        : runningTotal;
+        : (runningTotal ?? 0);
       const pausedCount = fromPage
         ? items.filter((j) => j.status === "paused").length
-        : pausedTotal;
+        : (pausedTotal ?? 0);
       render(runningCount, pausedCount, fromPage);
     };
-
     const automationList = createListController({
       name: "automation",
       endpoint: "/api/automation/jobs",
@@ -1406,7 +1321,7 @@
             const schedule = j.schedule ? String(j.schedule) : "";
             return `<tr>
               <td>
-                <a href="job-detail.html?id=${encodeURIComponent(j.id || "")}">${escapeHtml(j.name || "—")}</a>
+                <a href="job-detail.html?id=${idParam(j.id || "")}">${escapeHtml(j.name || "—")}</a>
                 <span class="automation-row-note mono">${escapeHtml(shortId(j.id))}</span>
               </td>
               <td><span class="automation-type">${humanLabel(j.type)}</span></td>
@@ -1419,7 +1334,6 @@
           .join("");
       }
     });
-
     let integrationsSnapshotSeq = 0;
     const loadIntegrationsSnapshot = async (data, items, state) => {
       const metrics = document.getElementById("integrations-metrics");
@@ -1427,7 +1341,6 @@
         return;
       }
       const seq = ++integrationsSnapshotSeq;
-
       const total = Number(data?.total ?? items.length) || 0;
       const statusFiltered = Boolean(state.filters.status);
       const isFilter = ([key, value]) => value && key !== "status" && key !== "sort";
@@ -1435,19 +1348,17 @@
         statusFiltered ||
         Object.entries(state.preset).some(isFilter) ||
         Object.entries(state.filters).some(isFilter);
-
       const countQuery = () => {
         const params = new URLSearchParams();
         params.set("page", "1");
         params.set("limit", "1");
         Object.entries({...state.preset, ...state.filters}).forEach(([key, value]) => {
           if (isFilter([key, value])) {
-            params.set(key, value);
+            params.set(key, String(value));
           }
         });
         return params.toString();
       };
-
       const countNote = (value, fromPage) => {
         if (value === null) {
           return "Loading…";
@@ -1460,7 +1371,6 @@
         }
         return total ? `${Math.round((value / total) * 100)}% of total` : "No connections";
       };
-
       const render = (connectedValue, errorValue, fromPage) => {
         const updated = document.getElementById("integrations-updated");
         if (updated) {
@@ -1482,7 +1392,6 @@
             <strong>${errorValue === null ? "—" : formatNum(errorValue)}</strong>
             <small>${countNote(errorValue, fromPage)}</small>
           </div>`;
-
         const scope = document.getElementById("integrations-scope");
         if (scope) {
           scope.textContent = hasFilters ? "Filtered view" : "Current scope";
@@ -1503,9 +1412,7 @@
                 : `Counts come from the integration records${hasFilters ? " and reflect the current filters" : ""}. ${statusFiltered ? "Connected and error totals ignore the status filter so they stay comparable; other statuses remain in the total." : "Other statuses remain in the total."} The table shows the stored type, status, creator, and number of config fields; values are never displayed and IDs are shortened.`;
         }
       };
-
       render(null, null, null);
-
       let connectedTotal = null;
       let errorTotal = null;
       try {
@@ -1516,30 +1423,26 @@
         if (seq !== integrationsSnapshotSeq) {
           return;
         }
-        if (connectedData && typeof connectedData.total === "number") {
-          connectedTotal = connectedData.total;
-        }
-        if (errorData && typeof errorData.total === "number") {
-          errorTotal = errorData.total;
-        }
+        connectedTotal = totalOf(connectedData);
+        errorTotal = totalOf(errorData);
       } catch {
         if (seq !== integrationsSnapshotSeq) {
           return;
         }
         // Fall back to the loaded page below if count lookups are unavailable.
       }
-
       const fromPage = connectedTotal === null || errorTotal === null;
       const connectedCount = fromPage
         ? items.filter((i) => i.status === "connected").length
-        : connectedTotal;
-      const errorCount = fromPage ? items.filter((i) => i.status === "error").length : errorTotal;
+        : (connectedTotal ?? 0);
+      const errorCount = fromPage
+        ? items.filter((i) => i.status === "error").length
+        : (errorTotal ?? 0);
       render(connectedCount, errorCount, fromPage);
     };
-
     const configFieldCount = (config) => {
       try {
-        const parsed = JSON.parse(config || "{}");
+        const parsed = JSON.parse(String(config || "{}"));
         const fields =
           parsed && typeof parsed === "object" && !Array.isArray(parsed)
             ? Object.keys(parsed).length
@@ -1549,7 +1452,6 @@
         return "—";
       }
     };
-
     const integrationsList = createListController({
       name: "integrations",
       endpoint: "/api/integrations",
@@ -1577,7 +1479,6 @@
           .join("");
       }
     });
-
     let integrationDeliverySeq = 0;
     const loadIntegrationDeliveries = async () => {
       const container = document.getElementById("integrations-deliveries");
@@ -1594,7 +1495,6 @@
       if (note) {
         note.textContent = "";
       }
-
       let deliveries = null;
       try {
         deliveries = await api("/api/integrations/deliveries");
@@ -1604,7 +1504,6 @@
       if (seq !== integrationDeliverySeq) {
         return;
       }
-
       if (deliveries === null) {
         container.innerHTML =
           '<div class="integrations-delivery-empty">Delivery status not available.</div>';
@@ -1616,7 +1515,6 @@
         }
         return;
       }
-
       const records = Array.isArray(deliveries) ? deliveries : [];
       if (count) {
         count.textContent = `${formatNum(records.length)} recorded`;
@@ -1630,7 +1528,6 @@
           '<div class="integrations-delivery-empty">No delivery records found.</div>';
         return;
       }
-
       container.innerHTML = records
         .map((d) => {
           const http =
@@ -1652,16 +1549,14 @@
         })
         .join("");
     };
-
     const refreshIntegrations = async () => {
       await Promise.all([
         Promise.resolve(integrationsList.refresh()),
         loadIntegrationDeliveries().catch(() => {})
       ]);
     };
-
     const loadSettings = async () => {
-      const user = userData || (await api("/api/auth/me"));
+      const user = userData || asUser(await api("/api/auth/me"));
       const el = document.getElementById("settings-metrics");
       if (el && user) {
         el.innerHTML = `
@@ -1669,7 +1564,6 @@
           <div class="metric"><span>Role</span><strong class="is-text">${escapeHtml(user.role)}</strong></div>`;
       }
     };
-
     // Function declaration (not const) so the initial pane load can call it
     // before this point in initDashboard is reached.
     function loadPane(id) {
@@ -1702,7 +1596,6 @@
         })
         .finally(() => setPaneBusy(id, false));
     }
-
     // Start the initial pane only after every loader above is initialized.
     if (location.hash) {
       const hashPane = location.hash.replace("#", "");
@@ -1719,9 +1612,9 @@
       loadPane(firstVisiblePane);
       setWorkspaceContext(firstVisiblePane);
     }
-
     // Live-event handlers only refresh panes that have already been loaded.
-    if (window.AriesWS) {
+    const websocket = window.AriesWS;
+    if (websocket) {
       const refreshLoadedPanes = (ids) => {
         ids.forEach((id) => {
           if (loaded[id]) {
@@ -1735,11 +1628,10 @@
         "tasks.changed": ["tasks", "overview"]
       };
       Object.entries(subscriptions).forEach(([type, ids]) => {
-        window.AriesWS.on(type, () => refreshLoadedPanes(ids));
+        websocket.on(type, () => refreshLoadedPanes(ids));
       });
-      window.AriesWS.connect();
+      websocket.connect();
     }
-
     window.addEventListener("hashchange", () => {
       const id = location.hash.replace("#", "");
       if (openPane(id)) {
@@ -1747,19 +1639,16 @@
       }
       const active = document.querySelector(".dash-nav button[data-pane].active:not([hidden])");
       if (active) {
-        setWorkspaceContext(active.getAttribute("data-pane"));
+        setWorkspaceContext(active.getAttribute("data-pane") ?? "");
       }
     });
   }
-
   initDashboard();
-
   /* Mobile menu */
   const menuToggle = document.querySelector(".dash-drawer-toggle");
   const dashSide = document.querySelector(".dash-side");
   let overlay = null;
   let drawerReturnFocus = null;
-
   const closeMobileMenu = (restoreFocus = false) => {
     menuToggle?.classList.remove("open");
     menuToggle?.setAttribute("aria-expanded", "false");
@@ -1771,7 +1660,6 @@
     }
     drawerReturnFocus = null;
   };
-
   const openMobileMenu = () => {
     if (!overlay) {
       overlay = document.createElement("div");
@@ -1779,7 +1667,8 @@
       document.body.appendChild(overlay);
       overlay.addEventListener("click", () => closeMobileMenu(true));
     }
-    drawerReturnFocus = document.activeElement;
+    drawerReturnFocus =
+      document.activeElement instanceof HTMLElement ? document.activeElement : null;
     menuToggle?.classList.add("open");
     menuToggle?.setAttribute("aria-expanded", "true");
     dashSide?.classList.add("open");
@@ -1789,11 +1678,9 @@
       dashSide?.querySelector(".dash-nav button[data-pane]:not([hidden])")?.focus()
     );
   };
-
   menuToggle?.addEventListener("click", () => {
     menuToggle.classList.contains("open") ? closeMobileMenu() : openMobileMenu();
   });
-
   document.querySelectorAll(".dash-nav button[data-pane]").forEach((btn) => {
     btn.addEventListener("click", () => {
       if (window.innerWidth <= 800) {
@@ -1801,7 +1688,6 @@
       }
     });
   });
-
   document.querySelectorAll(".dash-nav-secondary a").forEach((link) => {
     link.addEventListener("click", () => {
       if (window.innerWidth <= 800) {
@@ -1809,16 +1695,15 @@
       }
     });
   });
-
   window.addEventListener("resize", () => {
     if (window.innerWidth > 800 && dashSide?.classList.contains("open")) {
       closeMobileMenu();
     }
   });
-
   document.addEventListener("keydown", (e) => {
     if (e.key === "Escape" && dashSide?.classList.contains("open")) {
       closeMobileMenu(true);
     }
   });
 })();
+//# sourceMappingURL=dashboard.js.map

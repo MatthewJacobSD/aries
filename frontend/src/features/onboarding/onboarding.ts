@@ -1,57 +1,70 @@
 (function () {
   "use strict";
 
-  const {api, getSession, safeNext, getParam, showToast, ONBOARD_KEY, DRAFT_KEY} = (window as any).Aries;
+  const {api, getSession, safeNext, getParam, showToast, ONBOARD_KEY, DRAFT_KEY} = window.Aries;
 
   const ROLE_VALUES = ["admin", "creator", "buyer"];
   const PLATFORM_VALUES = ["fanvue", "telegram", "whatsapp", "payments"];
   const TEAM_VALUES = ["solo", "small", "mid", "large"];
-  const FOCUS_STEP = {role: 0, workspace: 1, platforms: 2, team: 3};
+  const FOCUS_STEP: Record<string, number> = {role: 0, workspace: 1, platforms: 2, team: 3};
+
+  interface Draft {
+    role: string;
+    workspace: string;
+    platforms: string[];
+    team: string;
+  }
 
   const review = getParam("review") === "1";
   const afterOnboarding = () => safeNext(getParam("next")) || "dashboard.html";
 
-  function allowed(value: any, values: any) {
+  function allowed(value: unknown, values: string[]): string {
     return typeof value === "string" && values.includes(value) ? value : "";
   }
 
-  function emptyDraft(): any {
+  function emptyDraft(): Draft {
     return {role: "", workspace: "", platforms: [], team: ""};
   }
 
-  function mergeDraft(target: any, source: any) {
+  function mergeDraft(target: Draft, source: unknown): Draft {
     if (!source || typeof source !== "object") {
       return target;
     }
+    const values = source as AriesRecord;
 
-    target.role = allowed(source.role, ROLE_VALUES) || target.role;
+    target.role = allowed(values.role, ROLE_VALUES) || target.role;
 
-    if (typeof source.workspace === "string" && source.workspace.trim()) {
-      target.workspace = source.workspace.trim().slice(0, 255);
+    if (typeof values.workspace === "string" && values.workspace.trim()) {
+      target.workspace = values.workspace.trim().slice(0, 255);
     }
 
-    if (Array.isArray(source.platforms)) {
+    if (Array.isArray(values.platforms)) {
       target.platforms = Array.from(
-        new Set(source.platforms.filter((value: any) => PLATFORM_VALUES.includes(value)))
+        new Set(
+          values.platforms
+            .filter((value: unknown) => typeof value === "string" && PLATFORM_VALUES.includes(value))
+            .map((value) => String(value))
+        )
       );
     }
 
-    target.team = allowed(source.team, TEAM_VALUES) || target.team;
+    target.team = allowed(values.team, TEAM_VALUES) || target.team;
     return target;
   }
 
-  function storedDraft() {
+  function storedDraft(): Draft {
     const draft = emptyDraft();
     try {
-      mergeDraft(draft, JSON.parse(localStorage.getItem(DRAFT_KEY) || "null"));
+      const parsed: unknown = JSON.parse(localStorage.getItem(DRAFT_KEY) || "null");
+      mergeDraft(draft, parsed);
     } catch {
       // A corrupt draft should never stop setup from loading.
     }
     return draft;
   }
 
-  function draftFromUser(user: any, fallback: any) {
-    const draft = {...fallback, platforms: [...fallback.platforms]};
+  function draftFromUser(user: AriesUser, fallback: Draft): Draft {
+    const draft: Draft = {...fallback, platforms: [...fallback.platforms]};
 
     if (typeof user.onboarding_role === "string" && user.onboarding_role.trim()) {
       draft.role = allowed(user.onboarding_role, ROLE_VALUES);
@@ -61,7 +74,11 @@
     }
     if (Array.isArray(user.onboarding_platforms)) {
       draft.platforms = Array.from(
-        new Set(user.onboarding_platforms.filter((value: any) => PLATFORM_VALUES.includes(value)))
+        new Set(
+          user.onboarding_platforms
+            .filter((value: unknown) => typeof value === "string" && PLATFORM_VALUES.includes(value))
+            .map((value) => String(value))
+        )
       );
     }
     if (typeof user.onboarding_team === "string" && user.onboarding_team.trim()) {
@@ -88,21 +105,21 @@
     }
 
     const draft = draftFromUser(user, storedDraft());
-    const alertEl = document.getElementById("authAlert") as any;
-    const workspace = document.getElementById("workspace") as any;
-    const stepEls = Array.from(document.querySelectorAll("[data-step]")) as any[];
+    const alertEl = document.getElementById("authAlert");
+    const workspace = document.getElementById("workspace") as HTMLInputElement | null;
+    const stepEls = Array.from(document.querySelectorAll<HTMLElement>("[data-step]"));
     const progressEls = Array.from(document.querySelectorAll("[data-progress]"));
     const asideEls = Array.from(document.querySelectorAll("[data-aside-step]"));
-    const nextBtn = document.getElementById("nextBtn") as any;
-    const finishBtn = document.getElementById("finishBtn") as any;
-    const backBtn = document.getElementById("backBtn") as any;
+    const nextBtn = document.getElementById("nextBtn") as HTMLButtonElement | null;
+    const finishBtn = document.getElementById("finishBtn") as HTMLButtonElement | null;
+    const backBtn = document.getElementById("backBtn") as HTMLButtonElement | null;
     let index = 0;
 
-    function setAlert(message: any, type = "err") {
+    function setAlert(message: unknown, type = "err") {
       if (!alertEl) {
         return;
       }
-      alertEl.textContent = message;
+      alertEl.textContent = String(message ?? "");
       alertEl.className = `alert show ${type === "ok" ? "ok" : "err"}`;
       alertEl.hidden = false;
       alertEl.setAttribute("role", type === "err" ? "alert" : "status");
@@ -147,20 +164,20 @@
       });
 
       document.querySelectorAll(".choice[data-platform]").forEach((button) => {
-        const selected = draft.platforms.includes(button.getAttribute("data-platform"));
+        const selected = draft.platforms.includes(button.getAttribute("data-platform") || "");
         button.classList.toggle("on", selected);
         button.setAttribute("aria-pressed", String(selected));
       });
     }
 
-    function show(i: any, options: any = {}) {
+    function show(i: number, options: {focus?: boolean} = {}) {
       if (i < 0 || i >= stepEls.length) {
         return;
       }
       index = i;
       clearAlert();
 
-      stepEls.forEach((el: any, n: any) => {
+      stepEls.forEach((el, n) => {
         el.hidden = n !== i;
       });
       progressEls.forEach((el, n) => {
@@ -185,13 +202,13 @@
       }
 
       if (options.focus) {
-        const heading = stepEls[i].querySelector(".ob-step-title") || stepEls[i];
-        (heading as any)?.focus?.({preventScroll: true});
+        const heading = stepEls[i].querySelector<HTMLElement>(".ob-step-title") || stepEls[i];
+        heading?.focus?.({preventScroll: true});
         stepEls[i].scrollIntoView?.({block: "nearest"});
       }
     }
 
-    function validationMessage(i: any) {
+    function validationMessage(i: number) {
       syncWorkspaceFromInput();
       if (i === 0 && !draft.role) {
         return "Choose how you plan to use Aries before continuing.";
@@ -208,19 +225,19 @@
       return "";
     }
 
-    function focusInvalid(i: any) {
+    function focusInvalid(i: number) {
       const selectors = [
         ".choice[data-role]",
         "#workspace",
         ".choice[data-platform]",
         ".choice[data-team]"
       ];
-      (document.querySelector(selectors[i]) as any)?.focus();
+      document.querySelector<HTMLElement>(selectors[i])?.focus();
     }
 
     document.querySelectorAll(".choice[data-role]").forEach((button) => {
       button.addEventListener("click", () => {
-        draft.role = button.getAttribute("data-role");
+        draft.role = button.getAttribute("data-role") || "";
         syncChoices();
         persistDraft();
         clearAlert();
@@ -229,7 +246,7 @@
 
     document.querySelectorAll(".choice[data-team]").forEach((button) => {
       button.addEventListener("click", () => {
-        draft.team = button.getAttribute("data-team");
+        draft.team = button.getAttribute("data-team") || "";
         syncChoices();
         persistDraft();
         clearAlert();
@@ -238,7 +255,7 @@
 
     document.querySelectorAll(".choice[data-platform]").forEach((button) => {
       button.addEventListener("click", () => {
-        const value = button.getAttribute("data-platform");
+        const value = button.getAttribute("data-platform") || "";
         const at = draft.platforms.indexOf(value);
         if (at === -1) {
           draft.platforms.push(value);
@@ -301,7 +318,7 @@
 
       try {
         // api() resolves to null on 401/network failure; never treat that as success.
-        const result = await api("/api/auth/complete-onboarding", {
+        const result = (await api("/api/auth/complete-onboarding", {
           method: "POST",
           body: JSON.stringify({
             role: draft.role,
@@ -309,7 +326,7 @@
             platforms: draft.platforms,
             team: draft.team
           })
-        });
+        })) as AriesRecord | null;
         if (!result || result.onboarding_completed !== true) {
           throw new Error("Your choices were not saved. Please try again.");
         }
@@ -320,10 +337,11 @@
         setTimeout(() => {
           window.location.replace(afterOnboarding());
         }, 700);
-      } catch (err: any) {
+      } catch (err: unknown) {
+        const error = err as {message?: unknown} | null;
         const detail =
-          err && typeof err.message === "string" && err.message.trim()
-            ? err.message.trim()
+          error && typeof error.message === "string" && error.message.trim()
+            ? error.message.trim()
             : "Please try again.";
         setAlert(`We couldn't save your setup. ${detail}`);
         finishBtn.disabled = false;
@@ -332,14 +350,14 @@
       }
     });
 
-    const hello = document.getElementById("helloName") as any;
+    const hello = document.getElementById("helloName");
     if (hello) {
       hello.textContent = String(user.full_name || user.email || "there").trim();
     }
 
-    const modeLabel = document.getElementById("modeLabel") as any;
-    const reviewNotice = document.getElementById("reviewNotice") as any;
-    const lede = document.querySelector(".ob-lede") as any;
+    const modeLabel = document.getElementById("modeLabel");
+    const reviewNotice = document.getElementById("reviewNotice");
+    const lede = document.querySelector(".ob-lede");
     if (review) {
       if (modeLabel) {
         modeLabel.textContent = "Setup review";
@@ -355,8 +373,8 @@
 
     syncChoices();
     const focus = getParam("focus");
-    const hasFocus = review && Object.prototype.hasOwnProperty.call(FOCUS_STEP, focus);
-    const start = hasFocus ? (FOCUS_STEP as any)[focus] : 0;
+    const hasFocus = review && focus !== null && Object.prototype.hasOwnProperty.call(FOCUS_STEP, focus);
+    const start = hasFocus ? FOCUS_STEP[focus || ""] : 0;
     show(start, {focus: hasFocus});
   }
 

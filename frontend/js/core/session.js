@@ -1,7 +1,7 @@
 "use strict";
 (function () {
   "use strict";
-  const {getSession, signOut, renderSiteNav, renderAccountSidebar} = window.Aries || {};
+  const {getSession, signOut, renderSiteNav, renderAccountSidebar} = window.Aries;
   async function initNav() {
     const user = await getSession();
     renderSiteNav(user);

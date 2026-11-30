@@ -19,15 +19,16 @@
       node.className = className;
     }
     if (text !== undefined) {
-      node.textContent = text;
+      node.textContent = String(text);
     }
     return node;
   }
   async function answerFor(text) {
-    if (!window.AriesKnowledge) {
+    const knowledge = window.AriesKnowledge;
+    if (!knowledge) {
       return {answer: UNKNOWN_FALLBACK, known: false, id: "fallback.unknown", category: null};
     }
-    return window.AriesKnowledge.answerFor(text, {categories: ["website", "support"]});
+    return knowledge.answerFor(text, {categories: ["website", "support"]});
   }
   function addBubble(log, text, type, author) {
     const bubble = element("div", `bubble ${type}`);

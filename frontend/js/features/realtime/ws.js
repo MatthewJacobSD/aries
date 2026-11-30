@@ -9,7 +9,7 @@
    * uses exponential backoff with jitter; 1008 (auth/origin policy) is not
    * retried because retrying cannot fix it.
    */
-  const WS_URL = (window.Aries && window.Aries.WS_URL) || "";
+  const WS_URL = window.Aries.WS_URL || "";
   const BASE_DELAY_MS = 1000;
   const MAX_DELAY_MS = 30000;
   const STATUS_LABELS = {
@@ -21,7 +21,7 @@
   };
   const listeners = new Map();
   let socket = null;
-  let reconnectTimer = null;
+  let reconnectTimer;
   let attempt = 0;
   let stopped = false;
   let status = "idle";
@@ -88,16 +88,17 @@
       if (!message || typeof message !== "object") {
         return;
       }
-      if (message.type === "ping") {
+      const payload = message;
+      if (payload.type === "ping") {
         if (candidate.readyState === WebSocket.OPEN) {
           candidate.send(JSON.stringify({type: "pong"}));
         }
         return;
       }
-      if (message.type === "pong") {
+      if (payload.type === "pong") {
         return;
       }
-      emit(message.type || "message", message);
+      emit(typeof payload.type === "string" ? payload.type : "message", message);
     });
     candidate.addEventListener("close", (event) => {
       if (socket === candidate) {
@@ -140,7 +141,7 @@
     if (!listeners.has(type)) {
       listeners.set(type, new Set());
     }
-    listeners.get(type).add(handler);
+    listeners.get(type)?.add(handler);
   }
   function off(type, handler) {
     listeners.get(type)?.delete(handler);

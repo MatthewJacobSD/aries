@@ -206,7 +206,8 @@
     `;
   }
   document.addEventListener("click", (event) => {
-    const button = event.target.closest?.("[data-sign-out]");
+    const target = event.target;
+    const button = target?.closest?.("[data-sign-out]");
     if (!button) {
       return;
     }
@@ -227,7 +228,8 @@
     });
   };
   document.addEventListener("click", (event) => {
-    const trigger = event.target.closest?.(".nav-dropdown-trigger");
+    const target = event.target;
+    const trigger = target?.closest?.(".nav-dropdown-trigger");
     if (trigger && trigger.tagName === "BUTTON") {
       event.stopPropagation();
       const dropdown = trigger.closest("[data-nav-dropdown]");
@@ -239,15 +241,15 @@
       setDropdownOpen(dropdown, !wasOpen);
       return;
     }
-    if (event.target.closest?.(".nav-account-trigger")) {
+    if (target?.closest?.(".nav-account-trigger")) {
       closeDropdowns();
       return;
     }
-    if (event.target.closest?.(".nav-dropdown-menu a")) {
+    if (target?.closest?.(".nav-dropdown-menu a")) {
       closeDropdowns();
       return;
     }
-    if (!event.target.closest?.("[data-nav-dropdown]")) {
+    if (!target?.closest?.("[data-nav-dropdown]")) {
       closeDropdowns();
     }
   });
@@ -266,10 +268,11 @@
     }
   });
   document.addEventListener("focusin", (event) => {
-    if (!event.target.matches?.(":focus-visible")) {
+    const target = event.target;
+    if (!target?.matches?.(":focus-visible")) {
       return;
     }
-    const dropdown = event.target.closest?.("[data-nav-dropdown]");
+    const dropdown = target.closest("[data-nav-dropdown]");
     if (!dropdown) {
       closeDropdowns();
       return;
@@ -286,7 +289,8 @@
   });
   if (canHover.matches) {
     document.addEventListener("pointerover", (event) => {
-      const dropdown = event.target.closest?.("[data-nav-dropdown]");
+      const target = event.target;
+      const dropdown = target?.closest("[data-nav-dropdown]");
       if (!dropdown) {
         return;
       }
@@ -294,11 +298,12 @@
       setDropdownOpen(dropdown, true);
     });
     document.addEventListener("pointerout", (event) => {
-      const dropdown = event.target.closest?.("[data-nav-dropdown]");
+      const target = event.target;
+      const dropdown = target?.closest("[data-nav-dropdown]");
       if (!dropdown) {
         return;
       }
-      if (event.relatedTarget && dropdown.contains(event.relatedTarget)) {
+      if (event.relatedTarget instanceof Node && dropdown.contains(event.relatedTarget)) {
         return;
       }
       setDropdownOpen(dropdown, false);
@@ -357,7 +362,8 @@
     if (!toggle || !side) {
       return;
     }
-    accountDrawerReturnFocus = document.activeElement;
+    accountDrawerReturnFocus =
+      document.activeElement instanceof HTMLElement ? document.activeElement : null;
     if (!accountOverlay) {
       accountOverlay = document.createElement("div");
       accountOverlay.className = "mobile-nav-overlay account-nav-overlay";
@@ -373,15 +379,16 @@
   }
   /* Delegated so re-rendering the sidebar never duplicates handlers. */
   document.addEventListener("click", (event) => {
-    if (event.target.closest?.(".account-drawer-toggle")) {
+    const target = event.target;
+    if (target?.closest?.(".account-drawer-toggle")) {
       isAccountDrawerOpen() ? closeAccountDrawer() : openAccountDrawer();
       return;
     }
-    if (event.target.closest?.(".dash-side-close")) {
+    if (target?.closest?.(".dash-side-close")) {
       closeAccountDrawer(true);
       return;
     }
-    if (isAccountDrawerOpen() && event.target.closest?.("#account-side a") && isCompactViewport()) {
+    if (isAccountDrawerOpen() && target?.closest?.("#account-side a") && isCompactViewport()) {
       closeAccountDrawer();
     }
   });

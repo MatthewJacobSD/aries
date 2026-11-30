@@ -45,19 +45,19 @@
       node.className = className;
     }
     if (text !== undefined) {
-      node.textContent = text;
+      node.textContent = String(text);
     }
     return node;
   }
   function resolveContext(value) {
-    return window.AriesKnowledge?.resolveContext(value) || value || "Overview";
+    return window.AriesKnowledge?.resolveContext(value) || String(value || "") || "Overview";
   }
   function detectContext() {
     const active = document.querySelector(".dash-nav button[data-pane].active");
     if (active) {
       const raw =
         PANE_LABELS[active.getAttribute("data-pane") || ""] ||
-        active.textContent.trim() ||
+        active.textContent?.trim() ||
         "Overview";
       return resolveContext(raw);
     }
@@ -69,10 +69,11 @@
     return resolveContext(PAGE_LABELS[file || ""] || "Overview");
   }
   async function answerFor(text, currentContext = context) {
-    if (!window.AriesKnowledge) {
+    const knowledge = window.AriesKnowledge;
+    if (!knowledge) {
       return {answer: UNKNOWN_FALLBACK, known: false, id: "fallback.unknown", category: null};
     }
-    return window.AriesKnowledge.answerFor(text, {
+    return knowledge.answerFor(text, {
       categories: ["dashboard", "support", "website"],
       context: currentContext
     });
@@ -222,7 +223,7 @@
       if (root.classList.contains("open")) {
         return;
       }
-      lastFocus = document.activeElement;
+      lastFocus = document.activeElement instanceof HTMLElement ? document.activeElement : null;
       root.classList.add("open");
       panel.setAttribute("aria-hidden", "false");
       launcher.setAttribute("aria-expanded", "true");

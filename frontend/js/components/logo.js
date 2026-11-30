@@ -24,7 +24,7 @@
       .replace(/</g, "&lt;")
       .replace(/>/g, "&gt;");
   }
-  function AriesLogo(options) {
+  function AriesLogo(options = {}) {
     const config = options || {};
     const className = config.className || "";
     const src = config.src || DEFAULT_SRC;

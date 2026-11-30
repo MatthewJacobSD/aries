@@ -33,6 +33,7 @@
     settings: "Settings",
     profile: "Profile"
   };
+  const asRecord = (value) => (value && typeof value === "object" ? value : {});
   let data = null;
   let attempted = false;
   let pending = null;
@@ -50,7 +51,9 @@
     return value === undefined || value === null ? [] : [value];
   }
   function fallback(name) {
-    return data?.fallbacks?.[name] || DEFAULT_FALLBACK;
+    const fallbacks = asRecord(data?.fallbacks);
+    const value = fallbacks[String(name)];
+    return typeof value === "string" ? value : DEFAULT_FALLBACK;
   }
   function load() {
     if (attempted) {
@@ -81,20 +84,26 @@
     return pending;
   }
   function allQuestions(categoryIds) {
-    const categories = data?.categories || {};
-    const ids = categoryIds && categoryIds.length ? categoryIds : Object.keys(categories);
+    const categories = asRecord(data?.categories);
+    const ids =
+      Array.isArray(categoryIds) && categoryIds.length ? categoryIds : Object.keys(categories);
     return ids.flatMap((id) => {
-      const category = categories[id];
-      return toArray(category?.questions).map((question) => ({...question, id: question.id || id}));
+      const category = asRecord(categories[String(id)]);
+      return toArray(category.questions).map((question) => {
+        const item = asRecord(question);
+        return {...item, id: item.id || id};
+      });
     });
   }
   function resolveContext(raw) {
     const key = normalize(raw);
-    const aliases = {...DEFAULT_ALIASES, ...(data?.contexts?.aliases || {})};
+    const aliases = {...DEFAULT_ALIASES, ...asRecord(asRecord(data?.contexts).aliases)};
     if (!key) {
-      return data?.contexts?.default || "Overview";
+      const fallbackContext = asRecord(data?.contexts).default;
+      return typeof fallbackContext === "string" ? fallbackContext : "Overview";
     }
-    return aliases[key] || aliases[key.replace(/[-_]+/g, " ")] || key;
+    const value = aliases[key] || aliases[key.replace(/[-_]+/g, " ")] || key;
+    return String(value);
   }
   function interpolate(text, context) {
     return String(text || "").replace(/\{context\}/g, context || "current dashboard section");
@@ -138,7 +147,7 @@
     if (!query) {
       return miss;
     }
-    let best = null;
+    let best;
     let bestScore = 0;
     allQuestions(categories).forEach((item) => {
       const score = scoreQuestion(item, query, context);
@@ -147,18 +156,23 @@
         bestScore = score;
       }
     });
-    if (!best || bestScore < 15) {
+    const matched = best;
+    if (!matched || bestScore < 15) {
       return miss;
     }
+    const categoriesRecord = asRecord(data?.categories);
+    const category =
+      Object.keys(categoriesRecord).find((id) =>
+        toArray(asRecord(categoriesRecord[id]).questions).some(
+          (item) => asRecord(item).id === matched.id
+        )
+      ) || null;
     return {
-      answer: interpolate(best.answer, context),
+      answer: interpolate(matched.answer, context),
       known: true,
-      id: best.id,
-      question: best.question,
-      category:
-        Object.keys(data?.categories || {}).find((id) =>
-          toArray(data.categories[id]?.questions).some((item) => item.id === best.id)
-        ) || null
+      id: String(matched.id),
+      question: String(matched.question || ""),
+      category
     };
   }
   function questions(options = {}) {
@@ -173,20 +187,25 @@
     const selected = [];
     const seen = new Set();
     const add = (item) => {
-      if (!item || seen.has(item.id)) {
+      if (!item || seen.has(String(item.id))) {
         return;
       }
-      seen.add(item.id);
+      seen.add(String(item.id));
       selected.push(item);
     };
-    wantedIds.forEach((id) => add(byId.get(id)));
+    wantedIds.forEach((id) => add(byId.get(String(id))));
     if (context) {
-      pool.filter((item) => item.featured && toArray(item.contexts).includes(context)).forEach(add);
+      pool
+        .filter((item) => Boolean(item.featured) && toArray(item.contexts).includes(context))
+        .forEach(add);
     }
-    pool.filter((item) => item.featured).forEach(add);
-    pool.forEach((item) => add(item));
+    pool.filter((item) => Boolean(item.featured)).forEach(add);
+    pool.forEach(add);
+    const limitOption = options.limit;
     const limit =
-      Number.isInteger(options.limit) && options.limit >= 0 ? options.limit : selected.length;
+      typeof limitOption === "number" && Number.isInteger(limitOption) && limitOption >= 0
+        ? limitOption
+        : selected.length;
     return selected.slice(0, limit).map((item) => ({
       id: item.id,
       question: item.question,
@@ -195,8 +214,9 @@
     }));
   }
   function contextConfig(name) {
-    const key = name ? resolveContext(name) : data?.contexts?.default || "Overview";
-    return data?.contexts?.labels?.[key] || null;
+    const key = name ? resolveContext(name) : asRecord(data?.contexts).default || "Overview";
+    const config = asRecord(asRecord(asRecord(data?.contexts).labels)[String(key)]);
+    return Object.keys(config).length ? config : null;
   }
   window.AriesKnowledge = {
     DATA_URL,
@@ -207,7 +227,8 @@
     resolveContext,
     contextConfig,
     get supportEmail() {
-      return data?.supportEmail || DEFAULT_EMAIL;
+      const email = data?.supportEmail;
+      return typeof email === "string" ? email : DEFAULT_EMAIL;
     },
     get fallback() {
       return fallback("unknown");

@@ -1,9 +1,17 @@
 (function () {
   "use strict";
 
-  const {api, getSession, showToast, safeNext, getParam, ONBOARD_KEY, DRAFT_KEY} = (window as any).Aries || {};
+  const {api, getSession, showToast, safeNext, getParam, ONBOARD_KEY, DRAFT_KEY} = window.Aries;
 
-  function targetAfterAuth(user: any) {
+  const asRecord = (value: unknown): AriesRecord =>
+    value && typeof value === "object" ? (value as AriesRecord) : {};
+
+  const asUser = (value: unknown): AriesUser | null => {
+    const record = asRecord(value);
+    return Object.keys(record).length ? (record as AriesUser) : null;
+  };
+
+  function targetAfterAuth(user: AriesUser | null) {
     // Server state is the source of truth. A requested next path never skips
     // setup for a brand-new account.
     if (user && typeof user === "object") {
@@ -21,7 +29,7 @@
     );
   }
 
-  const OAUTH_ERRORS = {
+  const OAUTH_ERRORS: Record<string, string> = {
     not_configured: "Social sign-in is not configured on the backend.",
     denied: "Provider sign-in was cancelled.",
     invalid_state: "The sign-in session expired. Please try again.",
@@ -38,18 +46,18 @@
     unsupported_provider: "That sign-in provider is not supported."
   };
 
-  const setSubmitBusy = (form: any, busy: any, text?: any) => {
-    const submit = form.querySelector('[type="submit"]');
+  const setSubmitBusy = (form: HTMLElement, busy: boolean, text?: unknown) => {
+    const submit = form.querySelector<HTMLButtonElement | HTMLInputElement>('[type="submit"]');
     if (!submit) {
       return;
     }
     submit.disabled = busy;
     if (busy) {
       if (!submit.dataset.originalText) {
-        submit.dataset.originalText = submit.textContent;
+        submit.dataset.originalText = submit.textContent || "";
       }
       if (text) {
-        submit.textContent = text;
+        submit.textContent = String(text);
       }
       submit.setAttribute("aria-busy", "true");
     } else {
@@ -61,33 +69,34 @@
     }
   };
 
-  function setAuthAlert(type: any, message: any) {
+  function setAuthAlert(type: string, message: unknown) {
     const alert = document.getElementById("authAlert");
     if (!alert) {
       return false;
     }
     alert.className = `alert show ${type === "err" ? "err" : "ok"}`;
-    alert.textContent = message;
+    alert.textContent = String(message ?? "");
     return true;
   }
 
-  function announceAuthError(title: any, message: any) {
+  function announceAuthError(title: unknown, message: unknown) {
     if (!setAuthAlert("err", message)) {
       showToast("err", title, message);
     }
   }
 
-  function authErrorMessage(err: any, fallback: any) {
-    const message = err && typeof err.message === "string" ? err.message.trim() : "";
+  function authErrorMessage(err: unknown, fallback: unknown) {
+    const error = err as {message?: unknown} | null;
+    const message = error && typeof error.message === "string" ? error.message.trim() : "";
     if (!message || message.includes("[object Object]")) {
-      return fallback;
+      return String(fallback);
     }
     return message;
   }
 
   async function init() {
     const existingUser = await getSession();
-    (window as any).Aries.renderSiteNav?.(existingUser);
+    window.Aries.renderSiteNav?.(existingUser);
     if (existingUser) {
       window.location.replace(targetAfterAuth(existingUser));
     }
@@ -97,7 +106,7 @@
 
   const oauthError = new URLSearchParams(window.location.search).get("oauth_error");
   if (oauthError) {
-    const message = (OAUTH_ERRORS as any)[oauthError] || "Please try again.";
+    const message = OAUTH_ERRORS[oauthError] || "Please try again.";
     announceAuthError(
       oauthError === "facebook_troubleshooting" ? "Facebook sign-in" : "Social sign-in failed",
       message
@@ -112,8 +121,9 @@
       if (loginForm.dataset.busy === "true") {
         return;
       }
-      const email = ((document.getElementById("email") as any)?.value || "").trim().toLowerCase();
-      const password = (document.getElementById("password") as any)?.value || "";
+      const email = (document.getElementById("email") as HTMLInputElement | null)?.value || "";
+      const normalizedEmail = email.trim().toLowerCase();
+      const password = (document.getElementById("password") as HTMLInputElement | null)?.value || "";
 
       let succeeded = false;
       loginForm.dataset.busy = "true";
@@ -122,11 +132,14 @@
       try {
         // The API wrapper returns null for 401 on public pages and for network
         // failures, so a null result must not be treated as a successful login.
-        const result = await api("/api/auth/login", {
-          method: "POST",
-          body: JSON.stringify({username: email, password})
-        });
-        if (!result || !result.user) {
+        const result = asRecord(
+          await api("/api/auth/login", {
+            method: "POST",
+            body: JSON.stringify({username: normalizedEmail, password})
+          })
+        );
+        const user = asUser(result.user);
+        if (!user) {
           throw new Error("Check your email and password, or try again shortly.");
         }
         succeeded = true;
@@ -136,18 +149,22 @@
         setSubmitBusy(loginForm, true, "Redirecting…");
         setAuthAlert("ok", "Signed in. Opening your workspace…");
         setTimeout(() => {
-          window.location.replace(targetAfterAuth(result.user));
+          window.location.replace(targetAfterAuth(user));
         }, 700);
-      } catch (err: any) {
-        if ((err as any) && (err as any).code === "account_deleted") {
+      } catch (err: unknown) {
+        const error = err as AriesError | null;
+        if (error?.code === "account_deleted") {
           const notice = document.getElementById("recoveryNotice");
-          const link = document.getElementById("recoveryLink");
+          const link = document.getElementById("recoveryLink") as HTMLAnchorElement | null;
           if (notice && link) {
-            (link as any).href = `recover-account.html?email=${encodeURIComponent(email)}`;
+            link.href = `recover-account.html?email=${encodeURIComponent(normalizedEmail)}`;
             notice.hidden = false;
           }
         }
-        announceAuthError("Sign-in failed", (err as any).message || "Check your email and password.");
+        announceAuthError(
+          "Sign-in failed",
+          error?.message || "Check your email and password."
+        );
       } finally {
         delete loginForm.dataset.busy;
         if (!succeeded) {
@@ -165,10 +182,12 @@
       if (registerForm.dataset.busy === "true") {
         return;
       }
-      const name = ((document.getElementById("name") as any)?.value || "").trim();
-      const email = ((document.getElementById("email") as any)?.value || "").trim().toLowerCase();
-      const password = (document.getElementById("password") as any)?.value || "";
-      const confirm = (document.getElementById("confirm") as any)?.value || "";
+      const name = ((document.getElementById("name") as HTMLInputElement | null)?.value || "").trim();
+      const email = ((document.getElementById("email") as HTMLInputElement | null)?.value || "")
+        .trim()
+        .toLowerCase();
+      const password = (document.getElementById("password") as HTMLInputElement | null)?.value || "";
+      const confirm = (document.getElementById("confirm") as HTMLInputElement | null)?.value || "";
 
       if (name.length < 2) {
         announceAuthError("Name too short", "Enter at least 2 characters for your name.");
@@ -196,20 +215,25 @@
       setSubmitBusy(registerForm, true, "Creating account…");
       setAuthAlert("ok", "Creating your account…");
       try {
-        const created = await api("/api/auth/register", {
-          method: "POST",
-          body: JSON.stringify({email, password, full_name: name})
-        });
-        if (!created || !created.id) {
+        const created = asRecord(
+          await api("/api/auth/register", {
+            method: "POST",
+            body: JSON.stringify({email, password, full_name: name})
+          })
+        );
+        if (!created.id) {
           throw new Error("We couldn't create the account. Check your details or try again.");
         }
         registered = true;
         setAuthAlert("ok", "Account created. Signing you in…");
-        const signedIn = await api("/api/auth/login", {
-          method: "POST",
-          body: JSON.stringify({username: email, password})
-        });
-        if (!signedIn || !signedIn.user) {
+        const signedIn = asRecord(
+          await api("/api/auth/login", {
+            method: "POST",
+            body: JSON.stringify({username: email, password})
+          })
+        );
+        const signedInUser = asUser(signedIn.user);
+        if (!signedInUser) {
           throw new Error("We couldn't sign you in after creating the account.");
         }
         succeeded = true;
@@ -218,9 +242,9 @@
         localStorage.removeItem(ONBOARD_KEY);
         localStorage.removeItem(DRAFT_KEY);
         setTimeout(() => {
-          window.location.replace(targetAfterAuth(signedIn.user));
+          window.location.replace(targetAfterAuth(signedInUser));
         }, 800);
-      } catch (err) {
+      } catch (err: unknown) {
         if (registered) {
           announceAuthError(
             "Account created",
@@ -257,7 +281,7 @@
       }
       const next = safeNext(getParam("next"));
       const suffix = next ? `?next=${encodeURIComponent(next)}` : "";
-      window.location.assign(`${(window as any).Aries.API_URL}/api/auth/oauth/${provider}${suffix}`);
+      window.location.assign(`${window.Aries.API_URL}/api/auth/oauth/${provider}${suffix}`);
     });
   });
 })();

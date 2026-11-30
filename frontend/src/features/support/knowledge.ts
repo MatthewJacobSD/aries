@@ -12,7 +12,7 @@
   const DEFAULT_EMAIL = "contact@aries.example";
   const DEFAULT_FALLBACK =
     "I don't currently have verified information about that Aries feature. I don't want to give you incorrect instructions. Please contact Aries support for further assistance.";
-  const DEFAULT_ALIASES = {
+  const DEFAULT_ALIASES: AriesRecord = {
     overview: "Overview",
     revenue: "Revenue",
     creator: "Creators",
@@ -34,11 +34,14 @@
     profile: "Profile"
   };
 
-  let data: any = null;
-  let attempted = false;
-  let pending: any = null;
+  const asRecord = (value: unknown): AriesRecord =>
+    value && typeof value === "object" ? (value as AriesRecord) : {};
 
-  function normalize(value: any) {
+  let data: AriesRecord | null = null;
+  let attempted = false;
+  let pending: Promise<AriesRecord | null> | null = null;
+
+  function normalize(value: unknown): string {
     return String(value || "")
       .replace(/[’‘]/g, "'")
       .toLowerCase()
@@ -46,18 +49,20 @@
       .trim();
   }
 
-  function toArray(value: any): any {
+  function toArray(value: unknown): unknown[] {
     if (Array.isArray(value)) {
       return value;
     }
     return value === undefined || value === null ? [] : [value];
   }
 
-  function fallback(name: any): any {
-    return data?.fallbacks?.[name] || DEFAULT_FALLBACK;
+  function fallback(name: unknown): string {
+    const fallbacks = asRecord(data?.fallbacks);
+    const value = fallbacks[String(name)];
+    return typeof value === "string" ? value : DEFAULT_FALLBACK;
   }
 
-  function load(): any {
+  function load(): Promise<AriesRecord | null> {
     if (attempted) {
       return pending || Promise.resolve(data);
     }
@@ -67,13 +72,13 @@
         if (!response.ok) {
           throw new Error(`Knowledge request failed: ${response.status}`);
         }
-        return response.json();
+        return response.json() as Promise<unknown>;
       })
       .then((parsed) => {
         if (!parsed || typeof parsed !== "object") {
           return null;
         }
-        data = parsed;
+        data = parsed as AriesRecord;
         return data;
       })
       .catch(() => {
@@ -86,29 +91,35 @@
     return pending;
   }
 
-  function allQuestions(categoryIds: any): any {
-    const categories = data?.categories || {};
-    const ids = categoryIds && categoryIds.length ? categoryIds : Object.keys(categories);
-    return ids.flatMap((id: any) => {
-      const category = categories[id];
-      return toArray(category?.questions).map((question: any) => ({...question, id: question.id || id}));
+  function allQuestions(categoryIds: unknown): AriesKnowledgeQuestion[] {
+    const categories = asRecord(data?.categories);
+    const ids: unknown[] =
+      Array.isArray(categoryIds) && categoryIds.length ? categoryIds : Object.keys(categories);
+    return ids.flatMap((id) => {
+      const category = asRecord(categories[String(id)]);
+      return toArray(category.questions).map((question) => {
+        const item = asRecord(question);
+        return {...item, id: item.id || id} as AriesKnowledgeQuestion;
+      });
     });
   }
 
-  function resolveContext(raw: any): any {
+  function resolveContext(raw: unknown): string {
     const key = normalize(raw);
-    const aliases = {...DEFAULT_ALIASES, ...(data?.contexts?.aliases || {})};
+    const aliases = {...DEFAULT_ALIASES, ...asRecord(asRecord(data?.contexts).aliases)};
     if (!key) {
-      return data?.contexts?.default || "Overview";
+      const fallbackContext = asRecord(data?.contexts).default;
+      return typeof fallbackContext === "string" ? fallbackContext : "Overview";
     }
-    return aliases[key] || aliases[key.replace(/[-_]+/g, " ")] || key;
+    const value = aliases[key] || aliases[key.replace(/[-_]+/g, " ")] || key;
+    return String(value);
   }
 
-  function interpolate(text: any, context: any): any {
+  function interpolate(text: unknown, context: string): string {
     return String(text || "").replace(/\{context\}/g, context || "current dashboard section");
   }
 
-  function scoreQuestion(item: any, query: any, context: any): any {
+  function scoreQuestion(item: AriesRecord, query: string, context: string): number {
     const question = normalize(item.question);
     let score = 0;
     let keywordMatched = false;
@@ -119,7 +130,7 @@
       score += 80;
     }
 
-    toArray(item.keywords).forEach((rawKeyword: any) => {
+    toArray(item.keywords).forEach((rawKeyword) => {
       const keyword = normalize(rawKeyword);
       if (!keyword || !query.includes(keyword)) {
         return;
@@ -137,12 +148,15 @@
     return score;
   }
 
-  async function answerFor(text: any, options: any = {}) {
+  async function answerFor(
+    text: unknown,
+    options: AriesKnowledgeOptions = {}
+  ): Promise<AriesKnowledgeAnswer> {
     await load();
     const query = normalize(text);
     const categories = toArray(options.categories);
     const context = options.context ? resolveContext(options.context) : "";
-    const miss = {
+    const miss: AriesKnowledgeAnswer = {
       answer: fallback("unknown"),
       known: false,
       id: "fallback.unknown",
@@ -152,9 +166,9 @@
       return miss;
     }
 
-    let best: any = null;
+    let best: AriesKnowledgeQuestion | undefined;
     let bestScore = 0;
-    allQuestions(categories).forEach((item: any) => {
+    allQuestions(categories).forEach((item) => {
       const score = scoreQuestion(item, query, context);
       if (score > bestScore) {
         best = item;
@@ -162,22 +176,25 @@
       }
     });
 
-    if (!best || bestScore < 15) {
+    const matched = best as AriesKnowledgeQuestion | undefined;
+    if (!matched || bestScore < 15) {
       return miss;
     }
+    const categoriesRecord = asRecord(data?.categories);
+    const category =
+      Object.keys(categoriesRecord).find((id) =>
+        toArray(asRecord(categoriesRecord[id]).questions).some((item) => asRecord(item).id === matched.id)
+      ) || null;
     return {
-      answer: interpolate(best.answer, context),
+      answer: interpolate(matched.answer, context),
       known: true,
-      id: best.id,
-      question: best.question,
-      category:
-        Object.keys(data?.categories || {}).find((id) =>
-          toArray(data.categories[id]?.questions).some((item: any) => item.id === best.id)
-        ) || null
+      id: String(matched.id),
+      question: String(matched.question || ""),
+      category
     };
   }
 
-  function questions(options: any = {}) {
+  function questions(options: AriesKnowledgeQueryOptions = {}): AriesKnowledgeQuestion[] {
     if (!data) {
       return [];
     }
@@ -185,27 +202,32 @@
     const context = options.context ? resolveContext(options.context) : "";
     const wantedIds = toArray(options.ids);
     const pool = allQuestions(categories);
-    const byId = new Map(pool.map((item: any) => [item.id, item]));
-    const selected: any[] = [];
-    const seen = new Set();
+    const byId = new Map(pool.map((item) => [item.id, item]));
+    const selected: AriesKnowledgeQuestion[] = [];
+    const seen = new Set<string>();
 
-    const add = (item: any) => {
-      if (!item || seen.has(item.id)) {
+    const add = (item?: AriesKnowledgeQuestion) => {
+      if (!item || seen.has(String(item.id))) {
         return;
       }
-      seen.add(item.id);
+      seen.add(String(item.id));
       selected.push(item);
     };
 
-    wantedIds.forEach((id: any) => add(byId.get(id)));
+    wantedIds.forEach((id) => add(byId.get(String(id))));
     if (context) {
-      pool.filter((item: any) => item.featured && toArray(item.contexts).includes(context)).forEach(add);
+      pool
+        .filter((item) => Boolean(item.featured) && toArray(item.contexts).includes(context))
+        .forEach(add);
     }
-    pool.filter((item: any) => item.featured).forEach(add);
-    pool.forEach((item: any) => add(item));
+    pool.filter((item) => Boolean(item.featured)).forEach(add);
+    pool.forEach(add);
 
+    const limitOption = options.limit;
     const limit =
-      Number.isInteger((options as any).limit) && (options as any).limit >= 0 ? (options as any).limit : selected.length;
+      typeof limitOption === "number" && Number.isInteger(limitOption) && limitOption >= 0
+        ? limitOption
+        : selected.length;
     return selected.slice(0, limit).map((item) => ({
       id: item.id,
       question: item.question,
@@ -214,12 +236,13 @@
     }));
   }
 
-  function contextConfig(name: any): any {
-    const key = name ? resolveContext(name) : data?.contexts?.default || "Overview";
-    return data?.contexts?.labels?.[key] || null;
+  function contextConfig(name: unknown): AriesContextConfig | null {
+    const key = name ? resolveContext(name) : asRecord(data?.contexts).default || "Overview";
+    const config = asRecord(asRecord(asRecord(data?.contexts).labels)[String(key)]);
+    return Object.keys(config).length ? (config as AriesContextConfig) : null;
   }
 
-  (window as any).AriesKnowledge = {
+  window.AriesKnowledge = {
     DATA_URL,
     load,
     ready: load,
@@ -228,7 +251,8 @@
     resolveContext,
     contextConfig,
     get supportEmail() {
-      return data?.supportEmail || DEFAULT_EMAIL;
+      const email = data?.supportEmail;
+      return typeof email === "string" ? email : DEFAULT_EMAIL;
     },
     get fallback() {
       return fallback("unknown");

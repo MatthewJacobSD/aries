@@ -10,9 +10,9 @@
     window.addEventListener("scroll", updateNav, {passive: true});
   }
 
-  const motionImages = document.querySelectorAll(".hero img") as any;
-  const markReady = (img: any) => img.classList.add("is-ready");
-  motionImages.forEach((img: any) => {
+  const motionImages = document.querySelectorAll<HTMLImageElement>(".hero img");
+  const markReady = (img: HTMLImageElement) => img.classList.add("is-ready");
+  motionImages.forEach((img: HTMLImageElement) => {
     if (img.complete && img.naturalWidth) {
       markReady(img);
     } else {
@@ -30,7 +30,7 @@
       ticking = true;
       requestAnimationFrame(() => {
         const vh = window.innerHeight;
-        motionImages.forEach((img: any) => {
+        motionImages.forEach((img: HTMLImageElement) => {
           const rect = img.getBoundingClientRect();
           if (rect.bottom < -80 || rect.top > vh + 80) {
             return;
@@ -94,7 +94,7 @@
   }
 
   const openBtn = document.getElementById("openChat");
-  const support = (window as any).AriesSupport?.mount(panel, {
+  const support = window.AriesSupport?.mount(panel, {
     compact: true,
     onClose: () => {
       toggleChat(false);
@@ -104,13 +104,13 @@
 
   const compactQuery = window.matchMedia("(max-width: 800px)");
   const updateScrollLock = () => {
-    (window as any).Aries.setScrollLock(
+    window.Aries.setScrollLock(
       "public-chat",
       panel.classList.contains("open") && compactQuery.matches
     );
   };
 
-  const toggleChat = (open: any) => {
+  const toggleChat = (open: boolean) => {
     panel.classList.toggle("open", open);
     panel.setAttribute("aria-hidden", open ? "false" : "true");
     openBtn?.setAttribute("aria-expanded", String(open));

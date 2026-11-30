@@ -6,13 +6,13 @@
 
   function getConsent() {
     try {
-      return JSON.parse(localStorage.getItem(CONSENT_KEY) || "null");
+      return JSON.parse(localStorage.getItem(CONSENT_KEY) || "null") as unknown;
     } catch {
       return null;
     }
   }
 
-  function setConsent(value: any) {
+  function setConsent(value: unknown) {
     localStorage.setItem(CONSENT_KEY, JSON.stringify(value));
   }
 

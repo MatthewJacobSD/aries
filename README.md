@@ -845,11 +845,27 @@ object storage. Those remain human/infrastructure decisions before production.
 cd frontend
 npm install
 
-# Lint
+# Lint (includes mechanical global-IIFE dependency-boundary enforcement)
 npm run lint
 
 # Format
 npm run format
+
+# TypeScript source check
+npm run typecheck
+
+# Build TypeScript to static js/ output
+npm run build
+
+# Static E2E / accessibility checks (zero-dependency Node runner)
+npm run serve:test
+npm run test:static
+npm run test:a11y
+npm run test:e2e
+
+# Static bundle / code-splitting checks
+npm run build:bundles
+npm run test:bundles
 ```
 
 ### Backend

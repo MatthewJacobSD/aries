@@ -1,15 +1,10 @@
+"use strict";
 (function () {
   "use strict";
-
   const SEARCH_DEBOUNCE_MS = 300;
-
   function createListController(config) {
-    const {api} = window.Aries || {};
-    const ui = window.AriesDashboardUI || {};
-    const showFilled = ui.showFilled;
-    const showEmpty = ui.showEmpty;
-    const setPaneBusy = ui.setPaneBusy;
-
+    const {api} = window.Aries;
+    const {showFilled, showEmpty, setPaneBusy} = window.AriesDashboardUI;
     const toolbar = document.querySelector(`[data-list="${config.name}"]`);
     const pager = document.querySelector(`[data-pager="${config.name}"]`);
     const noResults = document.getElementById(`${config.name}-no-results`);
@@ -23,12 +18,10 @@
       filters: {},
       preset: {}
     };
-    let debounceTimer = null;
+    let debounceTimer;
     let latestRequest = 0;
-
     const hasFilters = () =>
       Object.values(state.filters).some(Boolean) || Object.keys(state.preset).length > 0;
-
     const queryString = () => {
       const params = new URLSearchParams();
       params.set("page", String(state.page));
@@ -38,19 +31,19 @@
       }
       Object.entries({...state.preset, ...state.filters}).forEach(([key, value]) => {
         if (value) {
-          params.set(key, value);
+          params.set(key, String(value));
         }
       });
       return params.toString();
     };
-
     const updatePager = (data) => {
       if (!pager) {
         return;
       }
-      const total = data.total || 0;
-      const from = total ? (data.page - 1) * data.limit + 1 : 0;
-      const to = Math.min(data.page * data.limit, total);
+      const response = data;
+      const total = response.total || 0;
+      const from = total ? ((response.page || 1) - 1) * (response.limit || 0) + 1 : 0;
+      const to = Math.min((response.page || 1) * (response.limit || 0), total);
       const summary = pager.querySelector('[data-role="summary"]');
       if (summary) {
         summary.textContent = total ? `Showing ${from}–${to} of ${total}` : "0 results";
@@ -58,14 +51,13 @@
       const previous = pager.querySelector('[data-role="prev"]');
       const next = pager.querySelector('[data-role="next"]');
       if (previous) {
-        previous.disabled = !data.has_prev;
+        previous.disabled = !response.has_prev;
       }
       if (next) {
-        next.disabled = !data.has_next;
+        next.disabled = !response.has_next;
       }
-      pager.hidden = !data.has_next && !data.has_prev;
+      pager.hidden = !response.has_next && !response.has_prev;
     };
-
     const load = async () => {
       const requestId = ++latestRequest;
       const filtered = hasFilters();
@@ -125,25 +117,22 @@
         }
       }
     };
-
     const scheduleLoad = () => {
       clearTimeout(debounceTimer);
       debounceTimer = setTimeout(load, SEARCH_DEBOUNCE_MS);
     };
-
     if (toolbar) {
       toolbar.querySelectorAll("[data-control]").forEach((control) => {
         const eventName = control.tagName === "INPUT" ? "input" : "change";
         control.addEventListener(eventName, () => {
           const key = control.dataset.control;
-          state.filters[key] =
-            typeof control.value === "string" ? control.value.trim() : control.value;
+          const value = control.value;
+          state.filters[key] = typeof value === "string" ? value.trim() : value;
           state.page = 1;
           scheduleLoad();
         });
       });
     }
-
     if (pager) {
       pager.querySelector('[data-role="prev"]')?.addEventListener("click", () => {
         if (state.page > 1) {
@@ -156,7 +145,6 @@
         load();
       });
     }
-
     return {
       refresh: load,
       setPreset(preset) {
@@ -166,6 +154,6 @@
       }
     };
   }
-
   window.AriesListController = createListController;
 })();
+//# sourceMappingURL=list-controller.js.map

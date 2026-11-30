@@ -29,7 +29,7 @@
 
   apply(readStored());
 
-  (window as any).AriesTheme = {
+  window.AriesTheme = {
     get: () => normalize(document.documentElement.getAttribute("data-theme")),
     apply,
   };

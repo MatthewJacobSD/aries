@@ -1,0 +1,28 @@
+{
+  "head": ["js/core/theme.js"],
+  "core": [
+    "js/components/logo.js",
+    "js/config/config.js",
+    "js/core/services.js",
+    "js/core/utils.js",
+    "js/core/navigation.js",
+    "js/core/modal.js",
+    "js/core/core.js",
+    "js/core/session.js"
+  ],
+  "ui": ["js/ui/main.js", "js/ui/cookie-consent.js"],
+  "dashboard": [
+    "js/features/dashboard/list-controller.js",
+    "js/features/realtime/ws.js",
+    "js/features/dashboard/dashboard.js"
+  ],
+  "detail": [
+    "js/features/support/knowledge.js",
+    "js/features/support/support.js",
+    "js/features/workspace-assistant/workspace-assistant.js",
+    "js/features/detail/detail.js"
+  ],
+  "auth": ["js/features/auth/auth.js"],
+  "demo": ["js/features/demo/demo-viewport.js"],
+  "support": ["js/features/support/knowledge.js", "js/features/support/support.js"]
+}

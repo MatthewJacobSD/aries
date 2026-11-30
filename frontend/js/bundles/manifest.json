@@ -1,0 +1,72 @@
+{
+  "head": {
+    "files": [
+      "js/core/theme.js"
+    ],
+    "sha256": "4fd97024165945eae7bfb7f44ff8b93518eca08e1f5e5a4fae409f71c5005d02",
+    "bytes": 815
+  },
+  "core": {
+    "files": [
+      "js/components/logo.js",
+      "js/config/config.js",
+      "js/core/services.js",
+      "js/core/utils.js",
+      "js/core/navigation.js",
+      "js/core/modal.js",
+      "js/core/core.js",
+      "js/core/session.js"
+    ],
+    "sha256": "e4782c10d61b8dec6b1f7c33c378308c7ef87e1e7cb5db4c8fcc451f74385682",
+    "bytes": 35209
+  },
+  "ui": {
+    "files": [
+      "js/ui/main.js",
+      "js/ui/cookie-consent.js"
+    ],
+    "sha256": "c05ec08e57bd99148b332ebee2d0dffb790d31ca45ca797b88addc12460421b8",
+    "bytes": 6834
+  },
+  "dashboard": {
+    "files": [
+      "js/features/dashboard/list-controller.js",
+      "js/features/realtime/ws.js",
+      "js/features/dashboard/dashboard.js"
+    ],
+    "sha256": "bc9dc6aef319eb0bc3dd4c5e8d9e830235e2836c2d840ff767144ffa3b2056d8",
+    "bytes": 81791
+  },
+  "detail": {
+    "files": [
+      "js/features/support/knowledge.js",
+      "js/features/support/support.js",
+      "js/features/workspace-assistant/workspace-assistant.js",
+      "js/features/detail/detail.js"
+    ],
+    "sha256": "0464f96ee64420baa5db944187b09dce266cdee909a43116e92c487e7b87735d",
+    "bytes": 25871
+  },
+  "auth": {
+    "files": [
+      "js/features/auth/auth.js"
+    ],
+    "sha256": "6faacb3a850ce97e58c34f49f565b1e1ebc20567db6f71b02fde84f323a9e001",
+    "bytes": 9946
+  },
+  "demo": {
+    "files": [
+      "js/features/demo/demo-viewport.js"
+    ],
+    "sha256": "b5a2df2a1146f6d1a1ca5902febf4dbae2ba58895a6960deabe613bb4735a335",
+    "bytes": 8923
+  },
+  "support": {
+    "files": [
+      "js/features/support/knowledge.js",
+      "js/features/support/support.js"
+    ],
+    "sha256": "062f4b4784d8a881a04c1252e9f7ae515503a2fb2b61aa3a050cbef6e2193081",
+    "bytes": 13794
+  }
+}

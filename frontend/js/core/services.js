@@ -38,8 +38,8 @@
         let code = "";
         try {
           const data = await response.json();
-          message = data.detail || message;
-          code = data.code || "";
+          message = typeof data.detail === "string" ? data.detail : message;
+          code = typeof data.code === "string" ? data.code : "";
         } catch {}
         const error = new Error(message);
         error.status = response.status;
@@ -49,10 +49,11 @@
       if (response.status === 204) {
         return true;
       }
-      return response.json();
+      return await response.json();
     } catch (err) {
-      if (err && err.status) {
-        throw err;
+      const error = err;
+      if (error && error.status) {
+        throw error;
       }
       return null;
     }
@@ -63,7 +64,8 @@
         credentials: "include"
       });
       if (res.ok) {
-        return await res.json();
+        const user = await res.json();
+        return user && typeof user === "object" ? user : null;
       }
     } catch {}
     return null;

@@ -15,13 +15,13 @@
     redirectToLogin,
     protectPage,
     signOut,
-  } = (window as any).AriesServices || {};
+  } = window.AriesServices || {};
   const { formatNum, escapeHtml, getParam, setScrollLock, isCompactViewport, toggleSiteNav } =
-    (window as any).AriesUtils || {};
-  const { renderSiteNav, renderAccountSidebar } = (window as any).AriesNavigation || {};
-  const { showToast, openModal, closeModal, confirmDialog } = (window as any).AriesModal || {};
+    window.AriesUtils || {};
+  const { renderSiteNav, renderAccountSidebar } = window.AriesNavigation || {};
+  const { showToast, openModal, closeModal, confirmDialog } = window.AriesModal || {};
 
-  (window as any).Aries = {
+  window.Aries = {
     API_URL,
     WS_URL,
     ONBOARD_KEY,
@@ -49,5 +49,5 @@
     renderAccountSidebar,
   };
 
-  (window as any).Aries.protectPage();
+  window.Aries.protectPage();
 })();

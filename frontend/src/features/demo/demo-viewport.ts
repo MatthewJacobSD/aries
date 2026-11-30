@@ -1,8 +1,25 @@
 (function () {
   "use strict";
 
+  interface DemoItem {
+    title: string;
+    meta: string;
+    status: string;
+  }
+
+  interface DemoTab {
+    id: string;
+    label: string;
+    items: DemoItem[];
+  }
+
+  interface DemoConfig {
+    title: string;
+    tabs: DemoTab[];
+  }
+
   const page = (window.location.pathname.split("/").pop() || "").toLowerCase();
-  const data = {
+  const data: Record<string, DemoConfig> = {
     "creators.html": {
       title: "Creators demo viewport",
       tabs: [
@@ -168,28 +185,25 @@
     }
   };
 
-  const config = (data as any)[page];
+  const config = data[page];
   if (!config) {
     return;
   }
 
-  function esc(value: any) {
-    return String(value ?? "").replace(
-      /[&<>"']/g,
-      (char: string) =>
-        ({
-          "&": "&amp;",
-          "<": "&lt;",
-          ">": "&gt;",
-          '"': "&quot;",
-          "'": "&#039;"
-        } as any)[char]
-    );
+  function esc(value: unknown): string {
+    const entities: Record<string, string> = {
+      "&": "&amp;",
+      "<": "&lt;",
+      ">": "&gt;",
+      '"': "&quot;",
+      "'": "&#039;"
+    };
+    return String(value ?? "").replace(/[&<>"']/g, (char) => entities[char]);
   }
 
-  function renderItems(items: any, query: any) {
+  function renderItems(items: DemoItem[], query: string): string {
     const needle = query.trim().toLowerCase();
-    const filtered = items.filter((item: any) => {
+    const filtered = items.filter((item) => {
       if (!needle) {
         return true;
       }
@@ -200,7 +214,7 @@
     }
     return filtered
       .map(
-        (item: any) => `
+        (item) => `
       <div class="demo-viewport__item" data-status="${esc(item.status)}">
         <div>
           <strong>${esc(item.title)}</strong>
@@ -217,7 +231,7 @@
     if (document.querySelector(".demo-viewport")) {
       return;
     }
-    const anchor = document.querySelector("#toast-region") || document.body;
+    const anchor = document.querySelector<HTMLElement>("#toast-region") || document.body;
     const section = document.createElement("section");
     section.className = "demo-viewport";
     section.setAttribute("aria-label", config.title);
@@ -228,11 +242,11 @@
           <span class="demo-viewport__badge">Demo / Sample data only</span>
         </div>
         <div class="demo-viewport__tabs" role="tablist">
-          ${config.tabs.map((tab: any, index: any) => `<button type="button" class="demo-viewport__tab${index === 0 ? " is-active" : ""}" role="tab" aria-selected="${index === 0}" data-tab="${esc(tab.id)}">${esc(tab.label)}</button>`).join("")}
+          ${config.tabs.map((tab, index) => `<button type="button" class="demo-viewport__tab${index === 0 ? " is-active" : ""}" role="tab" aria-selected="${index === 0}" data-tab="${esc(tab.id)}">${esc(tab.label)}</button>`).join("")}
         </div>
         ${config.tabs
           .map(
-            (tab: any, index: any) => `
+            (tab, index) => `
           <div class="demo-viewport__panel${index === 0 ? " is-active" : ""}" data-panel="${esc(tab.id)}">
             <div class="demo-viewport__toolbar">
               <input class="demo-viewport__search" type="search" placeholder="Filter demo records" aria-label="Filter demo records" />
@@ -244,30 +258,30 @@
           .join("")}
       </div>
     `;
-    (anchor.parentNode as any).insertBefore(section, anchor);
+    anchor.parentNode?.insertBefore(section, anchor);
 
-    const tabs = Array.from(section.querySelectorAll(".demo-viewport__tab"));
-    const panels = Array.from(section.querySelectorAll(".demo-viewport__panel"));
-    tabs.forEach((tab: any) => {
+    const tabs = Array.from(section.querySelectorAll<HTMLButtonElement>(".demo-viewport__tab"));
+    const panels = Array.from(section.querySelectorAll<HTMLElement>(".demo-viewport__panel"));
+    tabs.forEach((tab) => {
       tab.addEventListener("click", () => {
         const id = tab.getAttribute("data-tab");
         tabs.forEach((item) => {
           item.classList.toggle("is-active", item === tab);
           item.setAttribute("aria-selected", item === tab ? "true" : "false");
         });
-        panels.forEach((panel: any) => {
+        panels.forEach((panel) => {
           panel.classList.toggle("is-active", panel.getAttribute("data-panel") === id);
         });
       });
     });
 
     panels.forEach((panel) => {
-      const input = panel.querySelector(".demo-viewport__search");
-      const items = panel.querySelector(".demo-viewport__items");
-      const tab = config.tabs.find((entry: any) => entry.id === panel.getAttribute("data-panel"));
+      const input = panel.querySelector<HTMLInputElement>(".demo-viewport__search");
+      const items = panel.querySelector<HTMLElement>(".demo-viewport__items");
+      const tab = config.tabs.find((entry) => entry.id === panel.getAttribute("data-panel"));
       if (input && items && tab) {
         input.addEventListener("input", () => {
-          items.innerHTML = renderItems(tab.items, (input as any).value);
+          items.innerHTML = renderItems(tab.items, input.value);
         });
       }
     });

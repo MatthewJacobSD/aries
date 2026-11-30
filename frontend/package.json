@@ -10,8 +10,15 @@
     "format:check": "prettier --check js/ css/ *.html",
     "test:refs": "node tests/check-html-references.js",
     "typecheck": "tsc --noEmit",
-    "build": "tsc && prettier --write js/",
-    "postbuild": "prettier --check js/"
+    "build": "tsc && prettier --write js/ && npm run build:bundles",
+    "postbuild": "prettier --check js/",
+    "serve:test": "node tests/static-server.js",
+    "test:static": "node tests/e2e-static.js",
+    "test:a11y": "node tests/e2e-static.js --a11y",
+    "test:e2e": "npm run test:static && node tests/browser-checks.js",
+    "test:all": "npm run typecheck && npm run test:refs && npm run test:bundles && npm run test:e2e",
+    "build:bundles": "node scripts/build-bundles.js",
+    "test:bundles": "node scripts/check-bundles.js"
   },
   "keywords": [],
   "author": "",

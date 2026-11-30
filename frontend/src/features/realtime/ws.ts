@@ -9,10 +9,10 @@
    * uses exponential backoff with jitter; 1008 (auth/origin policy) is not
    * retried because retrying cannot fix it.
    */
-  const WS_URL = ((window as any).Aries && (window as any).Aries.WS_URL) || "";
+  const WS_URL = window.Aries.WS_URL || "";
   const BASE_DELAY_MS = 1000;
   const MAX_DELAY_MS = 30000;
-  const STATUS_LABELS = {
+  const STATUS_LABELS: Record<string, string> = {
     connecting: "Connecting live updates…",
     live: "Live updates connected",
     reconnecting: "Reconnecting live updates…",
@@ -20,26 +20,26 @@
     unavailable: "Live updates unavailable"
   };
 
-  const listeners = new Map();
-  let socket: any = null;
-  let reconnectTimer: any = null;
+  const listeners = new Map<string, Set<(message?: unknown) => void>>();
+  let socket: WebSocket | null = null;
+  let reconnectTimer: number | undefined;
   let attempt = 0;
   let stopped = false;
   let status = "idle";
 
-  function setStatus(next: any) {
+  function setStatus(next: string) {
     status = next;
     const indicator = document.getElementById("wsStatus");
     if (indicator) {
       indicator.className = next === "live" ? "live-dot" : `live-dot ${next}`;
-      indicator.textContent = (STATUS_LABELS as any)[next] || next;
+      indicator.textContent = STATUS_LABELS[next] || next;
     }
     window.dispatchEvent(new CustomEvent("aries:ws-status", {detail: {status: next}}));
   }
 
-  function emit(type: any, message: any) {
+  function emit(type: string, message: unknown) {
     const handlers = listeners.get(type) || [];
-    handlers.forEach((handler: any) => {
+    handlers.forEach((handler) => {
       try {
         handler(message);
       } catch {
@@ -71,7 +71,7 @@
     clearTimeout(reconnectTimer);
     setStatus(attempt ? "reconnecting" : "connecting");
 
-    let candidate;
+    let candidate: WebSocket;
     try {
       candidate = new WebSocket(WS_URL);
     } catch {
@@ -87,7 +87,7 @@
     });
 
     candidate.addEventListener("message", (event) => {
-      let message;
+      let message: unknown;
       try {
         message = JSON.parse(event.data);
       } catch {
@@ -96,16 +96,17 @@
       if (!message || typeof message !== "object") {
         return;
       }
-      if (message.type === "ping") {
+      const payload = message as AriesRecord;
+      if (payload.type === "ping") {
         if (candidate.readyState === WebSocket.OPEN) {
           candidate.send(JSON.stringify({type: "pong"}));
         }
         return;
       }
-      if (message.type === "pong") {
+      if (payload.type === "pong") {
         return;
       }
-      emit(message.type || "message", message);
+      emit(typeof payload.type === "string" ? payload.type : "message", message);
     });
 
     candidate.addEventListener("close", (event) => {
@@ -146,21 +147,21 @@
     connect();
   }
 
-  function on(type: any, handler: any) {
+  function on(type: string, handler: (message?: unknown) => void) {
     if (!type || typeof handler !== "function") {
       return;
     }
     if (!listeners.has(type)) {
       listeners.set(type, new Set());
     }
-    listeners.get(type).add(handler);
+    listeners.get(type)?.add(handler);
   }
 
-  function off(type: any, handler: any) {
+  function off(type: string, handler: (message?: unknown) => void) {
     listeners.get(type)?.delete(handler);
   }
 
-  (window as any).AriesWS = {
+  window.AriesWS = {
     connect,
     stop,
     reconnect,

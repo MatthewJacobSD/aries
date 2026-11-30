@@ -12,27 +12,32 @@
   const DEFAULT_EMAIL = "contact@aries.example";
   const UNKNOWN_FALLBACK =
     "I don't currently have verified information about that Aries feature. I don't want to give you incorrect instructions. Please contact Aries support for further assistance.";
-  const SUPPORT_EMAIL = (window as any).AriesKnowledge?.supportEmail || DEFAULT_EMAIL;
+  const SUPPORT_EMAIL = window.AriesKnowledge?.supportEmail || DEFAULT_EMAIL;
 
-  function element(tag: any, className?: any, text?: any) {
+  function element<K extends keyof HTMLElementTagNameMap>(
+    tag: K,
+    className?: string,
+    text?: unknown
+  ): HTMLElementTagNameMap[K] {
     const node = document.createElement(tag);
     if (className) {
       node.className = className;
     }
     if (text !== undefined) {
-      node.textContent = text;
+      node.textContent = String(text);
     }
     return node;
   }
 
-  async function answerFor(text: any) {
-    if (!(window as any).AriesKnowledge) {
+  async function answerFor(text: unknown): Promise<AriesKnowledgeAnswer> {
+    const knowledge = window.AriesKnowledge;
+    if (!knowledge) {
       return {answer: UNKNOWN_FALLBACK, known: false, id: "fallback.unknown", category: null};
     }
-    return (window as any).AriesKnowledge.answerFor(text, {categories: ["website", "support"]});
+    return knowledge.answerFor(text, {categories: ["website", "support"]});
   }
 
-  function addBubble(log: any, text: any, type: any, author?: any) {
+  function addBubble(log: HTMLElement, text: unknown, type: string, author?: unknown) {
     const bubble = element("div", `bubble ${type}`);
     if (author) {
       bubble.appendChild(element("span", "bubble-author", author));
@@ -42,14 +47,17 @@
     log.scrollTop = log.scrollHeight;
   }
 
-  function mount(container: any, options?: any) {
+  function mount(
+    container: HTMLElement | null,
+    options?: AriesSupportMountOptions
+  ): AriesSupportController | null {
     if (!container) {
       return null;
     }
     const settings = options || {};
     const compact = Boolean(settings.compact);
     let quickVersion = 0;
-    let escalateButton: any = null;
+    let escalateButton: HTMLButtonElement | null = null;
     container.replaceChildren();
     container.classList.add("support-panel");
 
@@ -102,7 +110,7 @@
     const submit = element("button", "", "Ask");
     submit.type = "submit";
     form.append(input, submit);
-    form.addEventListener("submit", (event: any) => {
+    form.addEventListener("submit", (event) => {
       event.preventDefault();
       ask(input.value);
     });
@@ -138,17 +146,17 @@
 
     async function renderQuick() {
       const version = ++quickVersion;
-      await (window as any).AriesKnowledge?.ready();
+      await window.AriesKnowledge?.ready();
       if (version !== quickVersion) {
         return;
       }
       const items =
-        (window as any).AriesKnowledge?.questions({
+        window.AriesKnowledge?.questions({
           categories: ["website", "support"],
           limit: compact ? 4 : 6
         }) || [];
       quick.replaceChildren();
-      items.forEach((item: any) => {
+      items.forEach((item) => {
         const button = element("button", "support-quick-btn", item.question);
         button.type = "button";
         button.addEventListener("click", () => ask(item.question));
@@ -163,7 +171,7 @@
       quick.appendChild(escalateButton);
     }
 
-    async function ask(text: any) {
+    async function ask(text: unknown) {
       const question = String(text || "").trim();
       if (!question) {
         return;
@@ -184,5 +192,5 @@
     return {ask, showEscalation, focus: () => input.focus()};
   }
 
-  (window as any).AriesSupport = {answerFor, mount, SUPPORT_EMAIL};
+  window.AriesSupport = {answerFor, mount, SUPPORT_EMAIL};
 })();

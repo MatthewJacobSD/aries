@@ -1,7 +1,7 @@
 (function () {
   "use strict";
 
-  const {escapeHtml, setScrollLock, isCompactViewport} = (window as any).AriesUtils || {};
+  const {escapeHtml, setScrollLock, isCompactViewport} = window.AriesUtils || {};
 
   /* ------------------------[Shared root navigation]------------------------ */
   const FEATURE_NAV = [
@@ -19,11 +19,24 @@
     {label: "Partners", anchor: "partners"}
   ];
 
+  interface NavItem {
+    label: string;
+    file?: string;
+    description?: string;
+    anchor?: string;
+  }
+
+  interface SetupSuggestion {
+    title: string;
+    detail: string;
+    href: string;
+  }
+
   function currentPageFile() {
     return window.location.pathname.split("/").pop() || "index.html";
   }
 
-  function navItem(item: any, href: string, file: string, withDescription = false) {
+  function navItem(item: NavItem, href: string, file: string, withDescription = false) {
     const active = file === item.file ? ' aria-current="page"' : "";
     const description = withDescription
       ? `<span class="nav-item-desc">${escapeHtml(item.description)}</span>`
@@ -35,8 +48,8 @@
    * Return setup items an account has not completed. Read-only on purpose:
    * the user decides what to change when they open the setup page.
    */
-  function setupSuggestions(user: any) {
-    const reviewHref = (focus: any) =>
+  function setupSuggestions(user: AriesUser): SetupSuggestion[] {
+    const reviewHref = (focus: string) =>
       `onboarding.html?review=1${focus ? `&focus=${encodeURIComponent(focus)}` : ""}`;
 
     if (!user.onboarding_completed) {
@@ -49,7 +62,7 @@
       ];
     }
 
-    const suggestions = [];
+    const suggestions: SetupSuggestion[] = [];
     if (!user.onboarding_role) {
       suggestions.push({
         title: "Choose your role",
@@ -81,7 +94,7 @@
     return suggestions;
   }
 
-  function renderNotificationBell(user: any) {
+  function renderNotificationBell(user: AriesUser) {
     const suggestions = setupSuggestions(user);
     const count = suggestions.length;
     const items = count
@@ -128,7 +141,7 @@
    * Build the root navigation from one shared definition. The caller supplies
    * the already-verified session user so authentication is never inferred here.
    */
-  function renderSiteNav(user: any) {
+  function renderSiteNav(user: AriesUser | null) {
     const nav = document.getElementById("primary-nav");
     if (!nav) {
       return;
@@ -224,25 +237,26 @@
     `;
   }
 
-  document.addEventListener("click", (event: any) => {
-    const button = (event.target as any).closest?.("[data-sign-out]");
+  document.addEventListener("click", (event: MouseEvent) => {
+    const target = event.target as Element | null;
+    const button = target?.closest?.("[data-sign-out]");
     if (!button) {
       return;
     }
     event.preventDefault();
-    (window as any).Aries?.signOut?.();
+    window.Aries?.signOut?.();
   });
 
   /* Root dropdowns use delegation so the shared nav renderer can replace them. */
   const canHover = window.matchMedia("(hover: hover) and (pointer: fine)");
 
-  const setDropdownOpen = (dropdown: any, open: boolean) => {
+  const setDropdownOpen = (dropdown: HTMLElement, open: boolean) => {
     dropdown.classList.toggle("open", open);
     dropdown.querySelector(".nav-dropdown-trigger")?.setAttribute("aria-expanded", String(open));
   };
 
-  const closeDropdowns = (except = null) => {
-    document.querySelectorAll("[data-nav-dropdown]").forEach((dropdown) => {
+  const closeDropdowns = (except: Element | null = null) => {
+    document.querySelectorAll<HTMLElement>("[data-nav-dropdown]").forEach((dropdown) => {
       if (dropdown !== except) {
         setDropdownOpen(dropdown, false);
       }
@@ -250,10 +264,11 @@
   };
 
   document.addEventListener("click", (event) => {
-    const trigger = (event.target as any).closest?.(".nav-dropdown-trigger");
+    const target = event.target as Element | null;
+    const trigger = target?.closest?.(".nav-dropdown-trigger");
     if (trigger && trigger.tagName === "BUTTON") {
       event.stopPropagation();
-      const dropdown = trigger.closest("[data-nav-dropdown]");
+      const dropdown = trigger.closest<HTMLElement>("[data-nav-dropdown]");
       if (!dropdown) {
         return;
       }
@@ -263,41 +278,42 @@
       return;
     }
 
-    if ((event.target as any).closest?.(".nav-account-trigger")) {
+    if (target?.closest?.(".nav-account-trigger")) {
       closeDropdowns();
       return;
     }
 
-    if ((event.target as any).closest?.(".nav-dropdown-menu a")) {
+    if (target?.closest?.(".nav-dropdown-menu a")) {
       closeDropdowns();
       return;
     }
 
-    if (!(event.target as any).closest?.("[data-nav-dropdown]")) {
+    if (!target?.closest?.("[data-nav-dropdown]")) {
       closeDropdowns();
     }
   });
 
-  document.addEventListener("keydown", (event: any) => {
+  document.addEventListener("keydown", (event: KeyboardEvent) => {
     if (event.key !== "Escape") {
       return;
     }
-    const openDropdown = document.querySelector("[data-nav-dropdown].open");
+    const openDropdown = document.querySelector<HTMLElement>("[data-nav-dropdown].open");
     if (!openDropdown) {
       return;
     }
     const focusWasInside = openDropdown.contains(document.activeElement);
     closeDropdowns();
     if (focusWasInside) {
-      (openDropdown.querySelector(".nav-dropdown-trigger") as any)?.focus();
+      openDropdown.querySelector<HTMLElement>(".nav-dropdown-trigger")?.focus();
     }
   });
 
   document.addEventListener("focusin", (event) => {
-    if (!(event.target as any).matches?.(":focus-visible")) {
+    const target = event.target as Element | null;
+    if (!target?.matches?.(":focus-visible")) {
       return;
     }
-    const dropdown = (event.target as any).closest?.("[data-nav-dropdown]");
+    const dropdown = target.closest<HTMLElement>("[data-nav-dropdown]");
     if (!dropdown) {
       closeDropdowns();
       return;
@@ -316,7 +332,8 @@
 
   if (canHover.matches) {
     document.addEventListener("pointerover", (event) => {
-      const dropdown = (event.target as any).closest?.("[data-nav-dropdown]");
+      const target = event.target as Element | null;
+      const dropdown = target?.closest<HTMLElement>("[data-nav-dropdown]");
       if (!dropdown) {
         return;
       }
@@ -325,11 +342,12 @@
     });
 
     document.addEventListener("pointerout", (event) => {
-      const dropdown = (event.target as any).closest?.("[data-nav-dropdown]");
+      const target = event.target as Element | null;
+      const dropdown = target?.closest<HTMLElement>("[data-nav-dropdown]");
       if (!dropdown) {
         return;
       }
-      if (event.relatedTarget && dropdown.contains(event.relatedTarget)) {
+      if (event.relatedTarget instanceof Node && dropdown.contains(event.relatedTarget)) {
         return;
       }
       setDropdownOpen(dropdown, false);
@@ -344,8 +362,8 @@
     {label: "Settings", file: "settings.html"}
   ];
 
-  let accountOverlay: any = null;
-  let accountDrawerReturnFocus: any = null;
+  let accountOverlay: HTMLDivElement | null = null;
+  let accountDrawerReturnFocus: HTMLElement | null = null;
 
   /**
    * Account pages share one navigation model. The renderer only needs the
@@ -385,8 +403,8 @@
     accountOverlay?.classList.remove("open");
     setScrollLock("account-nav", false);
 
-    if (restoreFocus && isCompactViewport() && (accountDrawerReturnFocus as any)?.isConnected) {
-      (accountDrawerReturnFocus as any).focus();
+    if (restoreFocus && isCompactViewport() && accountDrawerReturnFocus?.isConnected) {
+      accountDrawerReturnFocus.focus();
     }
     accountDrawerReturnFocus = null;
   }
@@ -398,7 +416,8 @@
       return;
     }
 
-    accountDrawerReturnFocus = document.activeElement;
+    accountDrawerReturnFocus =
+      document.activeElement instanceof HTMLElement ? document.activeElement : null;
     if (!accountOverlay) {
       accountOverlay = document.createElement("div");
       accountOverlay.className = "mobile-nav-overlay account-nav-overlay";
@@ -411,24 +430,21 @@
     side.classList.add("open");
     accountOverlay.classList.add("open");
     setScrollLock("account-nav", true);
-    requestAnimationFrame(() => (side.querySelector("a, button") as any)?.focus());
+    requestAnimationFrame(() => side.querySelector<HTMLElement>("a, button")?.focus());
   }
 
   /* Delegated so re-rendering the sidebar never duplicates handlers. */
   document.addEventListener("click", (event) => {
-    if ((event.target as any).closest?.(".account-drawer-toggle")) {
+    const target = event.target as Element | null;
+    if (target?.closest?.(".account-drawer-toggle")) {
       isAccountDrawerOpen() ? closeAccountDrawer() : openAccountDrawer();
       return;
     }
-    if ((event.target as any).closest?.(".dash-side-close")) {
+    if (target?.closest?.(".dash-side-close")) {
       closeAccountDrawer(true);
       return;
     }
-    if (
-      isAccountDrawerOpen() &&
-      (event.target as any).closest?.("#account-side a") &&
-      isCompactViewport()
-    ) {
+    if (isAccountDrawerOpen() && target?.closest?.("#account-side a") && isCompactViewport()) {
       closeAccountDrawer();
     }
   });
@@ -448,9 +464,9 @@
     if (event.key !== "Tab") {
       return;
     }
-    const focusables = Array.from(side.querySelectorAll("a[href], button:not([disabled])")).filter(
-      (node) => node.getClientRects().length
-    );
+    const focusables = Array.from(
+      side.querySelectorAll<HTMLElement>("a[href], button:not([disabled])")
+    ).filter((node) => node.getClientRects().length);
     if (!focusables.length) {
       return;
     }
@@ -460,10 +476,10 @@
 
     if (event.shiftKey && (document.activeElement === first || focusOutside)) {
       event.preventDefault();
-      (last as any).focus();
+      last.focus();
     } else if (!event.shiftKey && (document.activeElement === last || focusOutside)) {
       event.preventDefault();
-      (first as any).focus();
+      first.focus();
     }
   });
 
@@ -473,7 +489,7 @@
     }
   });
 
-  (window as any).AriesNavigation = {
+  window.AriesNavigation = {
     renderSiteNav,
     renderAccountSidebar
   };

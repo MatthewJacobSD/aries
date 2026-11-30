@@ -46,7 +46,7 @@
     button.setAttribute("aria-expanded", String(isOpen));
   }
 
-  (window as any).AriesUtils = {
+  window.AriesUtils = {
     scrollLocks,
     formatNum,
     escapeHtml,

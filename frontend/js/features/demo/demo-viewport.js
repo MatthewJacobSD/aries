@@ -172,17 +172,14 @@
     return;
   }
   function esc(value) {
-    return String(value ?? "").replace(
-      /[&<>"']/g,
-      (char) =>
-        ({
-          "&": "&amp;",
-          "<": "&lt;",
-          ">": "&gt;",
-          '"': "&quot;",
-          "'": "&#039;"
-        })[char]
-    );
+    const entities = {
+      "&": "&amp;",
+      "<": "&lt;",
+      ">": "&gt;",
+      '"': "&quot;",
+      "'": "&#039;"
+    };
+    return String(value ?? "").replace(/[&<>"']/g, (char) => entities[char]);
   }
   function renderItems(items, query) {
     const needle = query.trim().toLowerCase();
@@ -240,7 +237,7 @@
           .join("")}
       </div>
     `;
-    anchor.parentNode.insertBefore(section, anchor);
+    anchor.parentNode?.insertBefore(section, anchor);
     const tabs = Array.from(section.querySelectorAll(".demo-viewport__tab"));
     const panels = Array.from(section.querySelectorAll(".demo-viewport__panel"));
     tabs.forEach((tab) => {

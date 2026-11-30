@@ -11,9 +11,9 @@
   const DEFAULT_EMAIL = "contact@aries.example";
   const UNKNOWN_FALLBACK =
     "I don't currently have verified information about that Aries feature. I don't want to give you incorrect instructions. Please contact Aries support for further assistance.";
-  const SUPPORT_EMAIL = (window as any).AriesKnowledge?.supportEmail || DEFAULT_EMAIL;
+  const SUPPORT_EMAIL = window.AriesKnowledge?.supportEmail || DEFAULT_EMAIL;
 
-  const PANE_LABELS = {
+  const PANE_LABELS: Record<string, string> = {
     overview: "Overview",
     revenue: "Revenue",
     creators: "Creators",
@@ -26,7 +26,7 @@
     settings: "Settings"
   };
 
-  const PAGE_LABELS = {
+  const PAGE_LABELS: Record<string, string> = {
     "dashboard.html": "Overview",
     "settings.html": "Settings",
     "profile.html": "Profile",
@@ -40,50 +40,60 @@
     "onboarding.html": "Settings"
   };
 
-  let context: any = "Overview";
-  let api: any = null;
+  let context = "Overview";
+  let api: AriesWorkspaceAssistantController | null = null;
 
-  function element(tag: any, className?: any, text?: any) {
+  function element<K extends keyof HTMLElementTagNameMap>(
+    tag: K,
+    className?: string,
+    text?: unknown
+  ): HTMLElementTagNameMap[K] {
     const node = document.createElement(tag);
     if (className) {
       node.className = className;
     }
     if (text !== undefined) {
-      node.textContent = text;
+      node.textContent = String(text);
     }
     return node;
   }
 
-  function resolveContext(value: any) {
-    return (window as any).AriesKnowledge?.resolveContext(value) || value || "Overview";
+  function resolveContext(value: unknown): string {
+    return window.AriesKnowledge?.resolveContext(value) || String(value || "") || "Overview";
   }
 
-  function detectContext() {
+  function detectContext(): string {
     const active = document.querySelector(".dash-nav button[data-pane].active");
     if (active) {
       const raw =
-        (PANE_LABELS as any)[active.getAttribute("data-pane") || ""] || active.textContent.trim() || "Overview";
+        PANE_LABELS[active.getAttribute("data-pane") || ""] ||
+        active.textContent?.trim() ||
+        "Overview";
       return resolveContext(raw);
     }
     const hash = window.location.hash.replace("#", "");
-    if (hash && (PANE_LABELS as any)[hash]) {
-      return resolveContext((PANE_LABELS as any)[hash]);
+    if (hash && PANE_LABELS[hash]) {
+      return resolveContext(PANE_LABELS[hash]);
     }
     const file = window.location.pathname.split("/").pop();
-    return resolveContext((PAGE_LABELS as any)[file || ""] || "Overview");
+    return resolveContext(PAGE_LABELS[file || ""] || "Overview");
   }
 
-  async function answerFor(text: any, currentContext: any = context) {
-    if (!(window as any).AriesKnowledge) {
+  async function answerFor(
+    text: unknown,
+    currentContext: string = context
+  ): Promise<AriesKnowledgeAnswer> {
+    const knowledge = window.AriesKnowledge;
+    if (!knowledge) {
       return {answer: UNKNOWN_FALLBACK, known: false, id: "fallback.unknown", category: null};
     }
-    return (window as any).AriesKnowledge.answerFor(text, {
+    return knowledge.answerFor(text, {
       categories: ["dashboard", "support", "website"],
       context: currentContext
     });
   }
 
-  function addBubble(log: any, text: any, type: any, author?: any) {
+  function addBubble(log: HTMLElement, text: unknown, type: string, author?: unknown) {
     const bubble = element("div", `bubble ${type}`);
     if (author) {
       bubble.appendChild(element("span", "bubble-author", author));
@@ -93,7 +103,7 @@
     log.scrollTop = log.scrollHeight;
   }
 
-  function mount() {
+  function mount(): AriesWorkspaceAssistantController | null {
     if (api || !document.body) {
       return api;
     }
@@ -192,12 +202,12 @@
     document.body.appendChild(root);
 
     const compactQuery = window.matchMedia("(max-width: 800px)");
-    let lastFocus: any = null;
+    let lastFocus: HTMLElement | null = null;
     let quickVersion = 0;
-    let escalateButton: any = null;
+    let escalateButton: HTMLButtonElement | null = null;
 
     const updateScrollLock = () => {
-      (window as any).Aries.setScrollLock(
+      window.Aries.setScrollLock(
         "workspace-assistant",
         root.classList.contains("open") && compactQuery.matches
       );
@@ -205,21 +215,21 @@
 
     async function renderQuick() {
       const version = ++quickVersion;
-      await (window as any).AriesKnowledge?.ready();
+      await window.AriesKnowledge?.ready();
       if (version !== quickVersion) {
         return;
       }
-      const config = (window as any).AriesKnowledge?.contextConfig(context);
+      const config = window.AriesKnowledge?.contextConfig(context);
       const ids = config?.quickQuestionIds || [];
       const items =
-        (window as any).AriesKnowledge?.questions({
+        window.AriesKnowledge?.questions({
           categories: ["dashboard", "support", "website"],
           context,
           ids,
           limit: 2
         }) || [];
       quick.replaceChildren();
-      items.forEach((item: any) => {
+      items.forEach((item) => {
         const button = element("button", "support-quick-btn", item.question);
         button.type = "button";
         button.addEventListener("click", () => ask(item.question));
@@ -235,7 +245,7 @@
     }
 
     async function initialize() {
-      await (window as any).AriesKnowledge?.ready();
+      await window.AriesKnowledge?.ready();
       context = detectContext();
       contextLabel.textContent = `Section: ${context}`;
       renderQuick();
@@ -245,7 +255,7 @@
       if (root.classList.contains("open")) {
         return;
       }
-      lastFocus = document.activeElement;
+      lastFocus = document.activeElement instanceof HTMLElement ? document.activeElement : null;
       root.classList.add("open");
       panel.setAttribute("aria-hidden", "false");
       launcher.setAttribute("aria-expanded", "true");
@@ -268,7 +278,7 @@
       }
     }
 
-    async function ask(text: any) {
+    async function ask(text: unknown) {
       const question = String(text || "").trim();
       if (!question) {
         return;
@@ -281,7 +291,7 @@
       input.focus();
     }
 
-    function setContext(label: any) {
+    function setContext(label: unknown) {
       const next = resolveContext(label);
       if (next === context) {
         return;
@@ -296,7 +306,7 @@
     });
     closeButton.addEventListener("click", () => close());
     backdrop.addEventListener("click", () => close());
-    form.addEventListener("submit", (event: any) => {
+    form.addEventListener("submit", (event) => {
       event.preventDefault();
       ask(input.value);
     });
@@ -324,10 +334,10 @@
     return api;
   }
 
-  (window as any).AriesWorkspaceAssistant = {
+  window.AriesWorkspaceAssistant = {
     mount,
     answerFor,
-    setContext: (label: any) => api?.setContext(label),
+    setContext: (label: unknown) => api?.setContext(label),
     open: () => api?.open(),
     close: () => api?.close(),
     PANE_LABELS,

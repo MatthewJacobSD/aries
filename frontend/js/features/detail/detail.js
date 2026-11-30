@@ -1,7 +1,7 @@
 "use strict";
 (function () {
   "use strict";
-  const {api, getParam, formatNum, escapeHtml} = window.Aries || {};
+  const {api, getParam, formatNum, escapeHtml} = window.Aries;
   window.AriesDetail = {
     api,
     getParam,

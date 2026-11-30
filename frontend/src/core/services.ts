@@ -1,7 +1,7 @@
 (function (): void {
   "use strict";
 
-  const config = (window as any).AriesConfig || {};
+  const config = window.AriesConfig || {};
   const isLocalPage =
     window.location.hostname === "localhost" || window.location.hostname === "127.0.0.1";
   const trimSlash = (value: string): string => (value || "").replace(/\/+$/, "");
@@ -16,9 +16,9 @@
   const ONBOARD_KEY = "aries_onboarding";
   const DRAFT_KEY = "aries_onboarding_draft";
 
-  let sessionPromise: Promise<any> | null = null;
+  let sessionPromise: Promise<AriesUser | null> | null = null;
 
-  async function api(endpoint: string, opts: any = {}): Promise<any> {
+  async function api(endpoint: string, opts: AriesRequestOptions = {}): Promise<AriesApiResult> {
     try {
       const isFormData = typeof FormData !== "undefined" && opts.body instanceof FormData;
       const response = await fetch(`${API_URL}${endpoint}`, {
@@ -41,11 +41,11 @@
         let message = "Request failed";
         let code = "";
         try {
-          const data = await response.json();
-          message = data.detail || message;
-          code = data.code || "";
+          const data = (await response.json()) as AriesRecord;
+          message = typeof data.detail === "string" ? data.detail : message;
+          code = typeof data.code === "string" ? data.code : "";
         } catch {}
-        const error = new Error(message) as Error & {status?: number; code?: string};
+        const error = new Error(message) as AriesError;
         error.status = response.status;
         error.code = code;
         throw error;
@@ -54,32 +54,34 @@
       if (response.status === 204) {
         return true;
       }
-      return response.json();
-    } catch (err: any) {
-      if (err && err.status) {
-        throw err;
+      return (await response.json()) as AriesApiResult;
+    } catch (err: unknown) {
+      const error = err as AriesError | null;
+      if (error && error.status) {
+        throw error;
       }
       return null;
     }
   }
 
-  async function checkSession(): Promise<any> {
+  async function checkSession(): Promise<AriesUser | null> {
     try {
       const res = await fetch(`${API_URL}/api/auth/me`, {
         credentials: "include"
       });
       if (res.ok) {
-        return await res.json();
+        const user = (await res.json()) as unknown;
+        return user && typeof user === "object" ? (user as AriesUser) : null;
       }
     } catch {}
     return null;
   }
 
-  function getSession(options: {refresh?: boolean} = {}): Promise<any> {
+  function getSession(options: {refresh?: boolean} = {}): Promise<AriesUser | null> {
     if (options.refresh || !sessionPromise) {
       sessionPromise = checkSession();
     }
-    return sessionPromise as Promise<any>;
+    return sessionPromise;
   }
 
   function currentLocation(): string {
@@ -125,7 +127,7 @@
     window.location.replace(loginHref(next || currentLocation()));
   }
 
-  async function protectPage(): Promise<any> {
+  async function protectPage(): Promise<AriesUser | null> {
     if (document.body?.dataset.protected !== "true") {
       return getSession();
     }
@@ -157,7 +159,7 @@
     window.location.href = "login.html";
   }
 
-  (window as any).AriesServices = {
+  window.AriesServices = {
     API_URL,
     WS_URL,
     ONBOARD_KEY,

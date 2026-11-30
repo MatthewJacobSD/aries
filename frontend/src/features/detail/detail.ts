@@ -1,9 +1,9 @@
 (function () {
   "use strict";
 
-  const {api, getParam, formatNum, escapeHtml} = (window as any).Aries || {};
+  const {api, getParam, formatNum, escapeHtml} = window.Aries;
 
-  (window as any).AriesDetail = {
+  window.AriesDetail = {
     api,
     getParam,
     formatNum,
@@ -11,7 +11,7 @@
 
     // Empty/loading state for a detail page: show the requested region and
     // hide the loaded record so stale content is never left on screen.
-    showEmpty: (id: any) => {
+    showEmpty: (id: string) => {
       const el = document.getElementById(id);
       const content = document.getElementById("content");
       if (el) {
@@ -23,7 +23,7 @@
     },
 
     // Loaded state: remove the loading region and reveal the record.
-    showContent: (id: any) => {
+    showContent: (id: string) => {
       const el = document.getElementById(id);
       const loading = document.getElementById("loading");
       if (loading) {

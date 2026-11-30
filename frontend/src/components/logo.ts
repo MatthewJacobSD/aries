@@ -18,7 +18,7 @@
 
   const DEFAULT_SRC = "assets/brand/aries-logo.png";
 
-  function escapeAttr(value: any) {
+  function escapeAttr(value: unknown) {
     return String(value)
       .replace(/&/g, "&amp;")
       .replace(/"/g, "&quot;")
@@ -26,7 +26,7 @@
       .replace(/>/g, "&gt;");
   }
 
-  function AriesLogo(options: any) {
+  function AriesLogo(options: AriesLogoOptions | null = {}) {
     const config = options || {};
     const className = config.className || "";
     const src = config.src || DEFAULT_SRC;
@@ -45,15 +45,15 @@
     )}" />`;
   }
 
-  (window as any).AriesLogo = AriesLogo;
+  window.AriesLogo = AriesLogo;
 
-  function AriesLogoElement(this: any) {
+  function AriesLogoElement(this: HTMLElement) {
     return Reflect.construct(HTMLElement, [], this.constructor);
   }
 
   AriesLogoElement.prototype = Object.create(HTMLElement.prototype);
   AriesLogoElement.prototype.constructor = AriesLogoElement;
-  AriesLogoElement.prototype.connectedCallback = function () {
+  AriesLogoElement.prototype.connectedCallback = function (this: HTMLElement) {
     if (this.getAttribute("data-logo-rendered") === "true") {
       return;
     }
@@ -77,6 +77,6 @@
   };
 
   if (typeof customElements !== "undefined" && !customElements.get("aries-logo")) {
-    customElements.define("aries-logo", AriesLogoElement as any);
+    customElements.define("aries-logo", AriesLogoElement as unknown as CustomElementConstructor);
   }
 })();
