@@ -3,7 +3,11 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Payouts — Aries</title>
+    <title>Payout ledger — Aries</title>
+    <meta
+      name="description"
+      content="Record creator payouts and follow amount, currency, description, and status in the Aries billing ledger."
+    />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -11,8 +15,12 @@
       rel="stylesheet"
     />
     <link rel="stylesheet" href="css/aries.css" />
+    <link rel="stylesheet" href="css/payouts.css" />
   </head>
-  <body class="app" data-protected="true">
+
+  <body class="app payouts-page" data-protected="true">
+    <a href="#main" class="po-skip">Skip to workspace</a>
+
     <header class="site">
       <a class="logo" href="index.html">Aries</a>
       <button class="mobile-menu-toggle" type="button" aria-label="Toggle menu" aria-expanded="false" aria-controls="primary-nav" onclick="window.Aries.toggleSiteNav(this)"><span></span><span></span><span></span></button>
@@ -22,82 +30,152 @@
         <span id="authSlot"><a href="login.html">Sign in</a></span>
       </nav>
     </header>
-    <div class="app-shell" id="main">
-      <div class="dash">
-        <aside class="dash-side">
-          <div class="mark">ARIES</div>
-          <nav class="dash-nav">
-            <a class="dash-nav-link" href="dashboard.html">Dashboard</a>
+
+    <div class="app-shell po-shell" id="main">
+      <div class="dash po-dash">
+        <aside class="dash-side po-side">
+          <div class="mark">Aries</div>
+          <p class="po-side-label">Finance workspace</p>
+
+          <nav class="dash-nav po-nav" aria-label="Finance workspace">
+            <a class="dash-nav-link" href="dashboard.html">Overview</a>
             <a class="dash-nav-link" href="invoices.html">Invoices</a>
-            <button class="active" type="button">Payouts</button>
+            <button class="active" type="button" aria-current="page">Payouts</button>
           </nav>
+
+          <div class="side-footer po-side-foot">
+            <span class="side-status">Billing records</span>
+            <small>Invoices · payouts · revenue</small>
+          </div>
         </aside>
-        <div class="dash-main">
-          <div class="dash-top">
-            <div>
-              <h3>Payouts</h3>
-              <p class="subhead">Creator payout records and status.</p>
+
+        <div class="dash-main po-main">
+          <div class="dash-top po-top">
+            <div class="context po-context">
+              <p class="kicker po-kicker">Revenue operations / payouts</p>
+              <h3>Payout ledger</h3>
+              <p class="subhead po-subhead">
+                Record creator payouts, then follow amount, currency, description, and status in one place.
+              </p>
             </div>
-            <button class="cta solid primary-action" type="button" id="createBtn">Create Payout</button>
+            <button class="cta solid primary-action po-create" type="button" id="createBtn">New payout</button>
           </div>
 
-          <div class="empty-state" id="payouts-empty">
-            <div class="empty-state-icon">
-              <svg viewBox="0 0 24 24"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+          <section class="po-guide" aria-labelledby="po-guide-title">
+            <div class="po-guide-head">
+              <p class="kicker">Before you create</p>
+              <h4 id="po-guide-title">What each payout records.</h4>
             </div>
-            <h3>No payouts yet</h3>
-            <p>Create a payout when a creator's earnings are ready.</p>
-          </div>
+            <div class="po-guide-grid">
+              <article class="po-guide-item">
+                <span>01</span>
+                <div>
+                  <h5>Creator</h5>
+                  <p>Enter the creator record ID this payment belongs to. Short IDs appear in the ledger.</p>
+                </div>
+              </article>
+              <article class="po-guide-item">
+                <span>02</span>
+                <div>
+                  <h5>Amount</h5>
+                  <p>Set the amount and currency code. The ledger shows the value exactly as recorded.</p>
+                </div>
+              </article>
+              <article class="po-guide-item">
+                <span>03</span>
+                <div>
+                  <h5>State</h5>
+                  <p>New payouts start as pending. The state filter finds records already marked paid, cleared, or cancelled.</p>
+                </div>
+              </article>
+            </div>
+          </section>
 
-          <div class="filled" id="payouts-filled" style="display: none">
-            <div class="list-toolbar" data-list="payouts">
-              <label><span>Search</span><input type="search" data-control="search" placeholder="Description or currency" aria-label="Search payouts" /></label>
-              <label><span>Status</span><select data-control="status" aria-label="Filter payouts by status"><option value="">All statuses</option><option value="pending">Pending</option><option value="paid">Paid</option><option value="cleared">Cleared</option><option value="cancelled">Cancelled</option></select></label>
-              <label><span>Sort</span><select data-control="sort" aria-label="Sort payouts"><option value="-created_at">Newest</option><option value="created_at">Oldest</option><option value="amount">Amount low to high</option><option value="-amount">Amount high to low</option></select></label>
+          <section class="po-ledger-card" aria-labelledby="po-ledger-title">
+            <div class="po-ledger-head">
+              <div>
+                <p class="kicker">Ledger</p>
+                <h4 id="po-ledger-title">Creator payout records</h4>
+              </div>
+              <p class="po-ledger-hint">Search descriptions or currency, then filter by state or sort by amount.</p>
             </div>
-            <div class="no-results" id="payouts-no-results" hidden>No results found. Try a different search or filter.</div>
-            <table class="ledger">
-              <thead>
-                <tr>
-                  <th>Payout</th>
-                  <th>Creator</th>
-                  <th>Amount</th>
-                  <th>Currency</th>
-                  <th>Status</th>
-                </tr>
-              </thead>
-              <tbody id="payouts-list"></tbody>
-            </table>
-            <div class="list-pager" data-pager="payouts" hidden><span data-role="summary" aria-live="polite"></span><div class="pager-actions"><button type="button" data-role="prev">Previous</button><button type="button" data-role="next">Next</button></div></div>
-          </div>
+
+            <div class="empty-state po-empty" id="payouts-empty">
+              <div class="empty-state-icon">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="6" width="20" height="12" rx="2" /><circle cx="12" cy="12" r="2.5" /><path d="M6 12h.01M18 12h.01" /></svg>
+              </div>
+              <h3>No payouts recorded</h3>
+              <p>Create a payout when a creator's earnings are ready.</p>
+            </div>
+
+            <div class="filled po-filled" id="payouts-filled" style="display: none">
+              <div class="list-toolbar po-toolbar" data-list="payouts">
+                <label><span>Find</span><input type="search" data-control="search" placeholder="Description or currency" aria-label="Search payouts" /></label>
+                <label><span>State</span><select data-control="status" aria-label="Filter payouts by status"><option value="">Any status</option><option value="pending">Pending</option><option value="paid">Paid</option><option value="cleared">Cleared</option><option value="cancelled">Cancelled</option></select></label>
+                <label><span>Order</span><select data-control="sort" aria-label="Sort payouts"><option value="-created_at">Newest first</option><option value="created_at">Oldest first</option><option value="amount">Amount low to high</option><option value="-amount">Amount high to low</option></select></label>
+              </div>
+              <div class="no-results po-no-results" id="payouts-no-results" hidden>No payouts match those filters.</div>
+              <div class="table-wrap po-table-wrap" tabindex="0" role="region" aria-label="Payout records">
+                <table class="ledger po-ledger">
+                  <thead>
+                    <tr>
+                      <th>Payout</th>
+                      <th>Creator</th>
+                      <th>Amount</th>
+                      <th>Currency</th>
+                      <th>State</th>
+                    </tr>
+                  </thead>
+                  <tbody id="payouts-list"></tbody>
+                </table>
+              </div>
+              <div class="list-pager po-pager" data-pager="payouts" hidden><span data-role="summary" aria-live="polite"></span><div class="pager-actions"><button type="button" data-role="prev">Previous</button><button type="button" data-role="next">Next</button></div></div>
+            </div>
+          </section>
         </div>
       </div>
     </div>
 
-    <div class="modal-overlay" id="modal-overlay" aria-labelledby="payout-modal-title" style="display: none">
-      <div class="modal">
-        <div class="modal-head">
-          <h3 id="payout-modal-title">Create Payout</h3>
+    <div class="modal-overlay po-modal-overlay" id="modal-overlay" aria-labelledby="payout-modal-title" style="display: none">
+      <div class="modal po-modal">
+        <div class="modal-head po-modal-head">
+          <div>
+            <p class="kicker">New record</p>
+            <h3 id="payout-modal-title">Record a payout</h3>
+          </div>
           <button class="modal-close" type="button" id="modal-close">&times;</button>
         </div>
-        <form id="payoutForm">
+        <form id="payoutForm" class="po-form">
           <div class="field">
-            <label for="creatorId">Creator ID</label>
-            <input id="creatorId" name="creator_id" type="text" required />
+            <label for="creatorId">Creator record ID</label>
+            <input id="creatorId" name="creator_id" type="text" required maxlength="36" />
+          </div>
+          <div class="po-form-row">
+            <div class="field">
+              <label for="amount">Amount</label>
+              <div class="po-amount-control">
+                <input id="amount" name="amount" type="number" step="0.01" required />
+                <div class="po-spinner">
+                  <button class="po-spin" type="button" data-spin="up" aria-label="Increase amount">
+                    <svg viewBox="0 0 12 8" aria-hidden="true"><path d="M1 7l5-5 5 5" /></svg>
+                  </button>
+                  <button class="po-spin" type="button" data-spin="down" aria-label="Decrease amount">
+                    <svg viewBox="0 0 12 8" aria-hidden="true"><path d="M1 1l5 5 5-5" /></svg>
+                  </button>
+                </div>
+              </div>
+            </div>
+            <div class="field">
+              <label for="currency">Currency code</label>
+              <input id="currency" name="currency" type="text" value="usd" required maxlength="10" />
+            </div>
           </div>
           <div class="field">
-            <label for="amount">Amount</label>
-            <input id="amount" name="amount" type="number" step="0.01" required />
+            <label for="description">Description (optional)</label>
+            <input id="description" name="description" type="text" maxlength="500" />
           </div>
-          <div class="field">
-            <label for="currency">Currency</label>
-            <input id="currency" name="currency" type="text" value="usd" />
-          </div>
-          <div class="field">
-            <label for="description">Description</label>
-            <input id="description" name="description" type="text" />
-          </div>
-          <button class="btn" type="submit">Create</button>
+          <p class="po-form-note">New payouts are recorded as pending.</p>
+          <button class="btn po-form-submit" type="submit">Record payout</button>
         </form>
       </div>
     </div>
@@ -111,10 +189,29 @@
     <script>
       (function () {
         "use strict";
-        const { api, showToast, openModal, closeModal } = window.Aries;
+        const { api, showToast, openModal, closeModal, escapeHtml } = window.Aries;
 
         const listState = { page: 1, search: "", status: "", sort: "-created_at" };
         let debounceTimer = null;
+
+        const esc = (value) => escapeHtml(value == null ? "" : String(value));
+        const shortId = (value) => {
+          const text = String(value || "");
+          return text ? text.slice(0, 8) : "\u2014";
+        };
+        const formatAmount = (value, currency) => {
+          const amount = Number(value);
+          const code = String(currency || "usd").trim().toUpperCase();
+          if (!Number.isFinite(amount)) {return "\u2014";}
+          try {
+            return new Intl.NumberFormat(undefined, {
+              style: "currency",
+              currency: code,
+            }).format(amount);
+          } catch {
+            return `${amount.toLocaleString()} ${code}`.trim();
+          }
+        };
 
         const loadPayouts = async () => {
           const params = new URLSearchParams({
@@ -126,23 +223,23 @@
           const filled = document.getElementById("payouts-filled");
           const list = document.getElementById("payouts-list");
           const noResults = document.getElementById("payouts-no-results");
-          const noResultsText = "No results found. Try a different search or filter.";
+          const noResultsText = "No payouts match those filters.";
           const pager = document.querySelector('[data-pager="payouts"]');
           const filtered = Boolean(listState.search || listState.status);
 
           filled.setAttribute("aria-busy", "true");
           if (filtered) {
             noResults.hidden = false;
-            noResults.textContent = "Searching…";
+            noResults.textContent = "Searching payouts\u2026";
           }
           try {
             const data = await api(`/api/payments/payouts?${params}`);
             if (!data) {
               noResults.hidden = false;
-              noResults.textContent = "Payout data is not available right now.";
+              noResults.textContent = "Payout records are unavailable right now.";
               return;
             }
-            const items = data.items || [];
+            const items = Array.isArray(data.items) ? data.items : [];
             if (!items.length && !filtered) {
               empty.style.display = "";
               filled.style.display = "none";
@@ -153,19 +250,32 @@
             list.hidden = items.length === 0;
             noResults.hidden = items.length > 0;
             noResults.textContent = noResultsText;
-            list.innerHTML = items.map((p) =>
-              `<tr><td>${p.id.slice(0, 8)}</td><td>${p.creator_id.slice(0, 8)}</td><td>$${Number(p.amount).toLocaleString()}</td><td>${p.currency}</td><td><span class="badge">${p.status}</span></td></tr>`
-            ).join("");
+            list.innerHTML = items.map((payout) => {
+              const description = String(payout.description || "").trim();
+              const state = String(payout.status || "not set");
+              return `<tr>
+                <td><span>${esc(shortId(payout.id))}</span>${description ? `<small title="${esc(description)}">${esc(description)}</small>` : ""}</td>
+                <td title="${esc(payout.creator_id || "")}">${esc(shortId(payout.creator_id))}</td>
+                <td>${esc(formatAmount(payout.amount, payout.currency))}</td>
+                <td>${esc(String(payout.currency || "\u2014").toUpperCase())}</td>
+                <td><span class="badge" data-state="${esc(state.toLowerCase())}">${esc(state)}</span></td>
+              </tr>`;
+            }).join("");
             if (pager) {
+              const page = Number(data.page) || 1;
+              const limit = Number(data.limit) || items.length;
+              const total = Number(data.total) || 0;
               pager.hidden = !data.has_next && !data.has_prev;
               pager.querySelector('[data-role="summary"]').textContent =
-                `Showing ${(data.page - 1) * data.limit + 1}–${Math.min(data.page * data.limit, data.total)} of ${data.total}`;
+                `Showing ${total ? (page - 1) * limit + 1 : 0}\u2013${Math.min(page * limit, total)} of ${total}`;
               pager.querySelector('[data-role="prev"]').disabled = !data.has_prev;
               pager.querySelector('[data-role="next"]').disabled = !data.has_next;
             }
-          } catch {
+          } catch (error) {
             noResults.hidden = false;
-            noResults.textContent = "Payout data is not available right now.";
+            noResults.textContent = error?.message
+              ? `Payout records are unavailable: ${error.message}`
+              : "Payout records are unavailable right now.";
           } finally {
             filled.removeAttribute("aria-busy");
           }
@@ -174,7 +284,7 @@
         document.querySelectorAll('[data-list="payouts"] [data-control]').forEach((control) => {
           const eventName = control.tagName === "INPUT" ? "input" : "change";
           control.addEventListener(eventName, () => {
-            listState[control.dataset.control] = control.value.trim();
+            listState[control.dataset.control] = String(control.value).trim();
             listState.page = 1;
             clearTimeout(debounceTimer);
             debounceTimer = setTimeout(loadPayouts, 300);
@@ -189,29 +299,52 @@
         });
 
         const modal = document.getElementById("modal-overlay");
-        document.getElementById("createBtn").addEventListener("click", () => openModal(modal));
+        const form = document.getElementById("payoutForm");
+        document.getElementById("createBtn").addEventListener("click", () =>
+          openModal(modal, {
+            labelledBy: "payout-modal-title",
+            initialFocus: document.getElementById("creatorId"),
+          })
+        );
         document.getElementById("modal-close").addEventListener("click", () => closeModal(modal));
 
-        document.getElementById("payoutForm").addEventListener("submit", async (e) => {
-          e.preventDefault();
-          const form = e.currentTarget;
+        const amountInput = document.getElementById("amount");
+        document.querySelectorAll(".po-amount-control [data-spin]").forEach((button) => {
+          button.addEventListener("click", () => {
+            const step = Number.parseFloat(amountInput.step) || 1;
+            const current = Number.parseFloat(amountInput.value);
+            const next = (Number.isFinite(current) ? current : 0) + (button.dataset.spin === "up" ? step : -step);
+            amountInput.value = next.toFixed(2);
+            amountInput.dispatchEvent(new Event("input", { bubbles: true }));
+          });
+        });
+
+        form.addEventListener("submit", async (event) => {
+          event.preventDefault();
+          if (!form.reportValidity()) {return;}
           const submit = form.querySelector('[type="submit"]');
           const originalText = submit?.textContent || "";
-          if (submit) {submit.disabled = true; submit.setAttribute("aria-busy", "true"); submit.textContent = "Creating…";}
+          if (submit) {submit.disabled = true; submit.setAttribute("aria-busy", "true"); submit.textContent = "Recording\u2026";}
           const body = {
             creator_id: document.getElementById("creatorId").value.trim(),
-            amount: parseFloat(document.getElementById("amount").value),
+            amount: Number.parseFloat(document.getElementById("amount").value),
             currency: document.getElementById("currency").value.trim(),
             description: document.getElementById("description").value.trim(),
           };
           try {
-            await api("/api/payments/payouts", { method: "POST", body: JSON.stringify(body) });
+            const created = await api("/api/payments/payouts", {
+              method: "POST", body: JSON.stringify(body),
+            });
+            if (!created || !created.id) {
+              throw new Error("The payout was not returned by the ledger.");
+            }
             closeModal(modal);
             form.reset();
-            showToast("ok", "Payout created", "The payout is now in the ledger.");
+            document.getElementById("currency").value = "usd";
+            showToast("ok", "Payout recorded", "The payout is now in the ledger.");
             await loadPayouts();
-          } catch (err) {
-            showToast("err", "Payout not created", err.message || "Check the creator ID and amount, then try again.");
+          } catch (error) {
+            showToast("err", "Payout not recorded", error?.message || "Check the creator ID and amount, then try again.");
           } finally {
             if (submit) {submit.disabled = false; submit.removeAttribute("aria-busy"); submit.textContent = originalText;}
           }

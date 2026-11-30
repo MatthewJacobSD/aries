@@ -1,0 +1,887 @@
+/* Aries payout workspace.
+   Scoped to body.payouts-page so the shared dashboard foundation stays intact. */
+
+body.payouts-page {
+  --po-bg: #0b0a08;
+  --po-panel: #12110e;
+  --po-panel-raised: #17140f;
+  --po-line: rgba(244, 239, 230, 0.12);
+  --po-line-strong: rgba(244, 239, 230, 0.22);
+  --po-gold: #d6b36a;
+  --po-gold-bright: #f0c078;
+  --po-gold-line: rgba(214, 179, 106, 0.32);
+  --po-muted: rgba(244, 239, 230, 0.66);
+  --po-muted-strong: rgba(244, 239, 230, 0.82);
+  --po-good: #7dcea0;
+
+  min-height: 100vh;
+  background: var(--po-bg);
+  color: var(--cream);
+  overflow-x: hidden;
+}
+
+/* ------------------------------ Skip link ------------------------------ */
+body.payouts-page .po-skip {
+  position: fixed;
+  top: 0;
+  left: 50%;
+  z-index: 110;
+  padding: 0.7rem 1rem;
+  background: var(--po-gold);
+  color: var(--po-bg);
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  transform: translate(-50%, -120%);
+  transition: transform 0.2s var(--ease);
+}
+body.payouts-page .po-skip:focus {
+  transform: translate(-50%, 0);
+}
+
+/* --------------------------- Shell and sidebar ------------------------- */
+body.payouts-page .po-shell {
+  min-height: 100vh;
+  padding: 4.75rem clamp(0.75rem, 2vw, 1.5rem) 1.5rem;
+}
+body.payouts-page .po-shell .po-dash {
+  grid-template-columns: 232px minmax(0, 1fr);
+  min-height: calc(100vh - 6.25rem);
+  background: #100f0d;
+  border: 1px solid var(--po-line);
+  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.24);
+}
+body.payouts-page .po-shell .po-side {
+  min-width: 0;
+  padding: 1.4rem 1rem 1rem;
+  background:
+    radial-gradient(circle at 0% 0%, rgba(214, 179, 106, 0.08), transparent 18rem),
+    #14120f;
+  border-right: 1px solid var(--po-line);
+}
+body.payouts-page .po-side .mark {
+  margin: 0 0 1.5rem;
+  padding: 0 0.5rem 1.25rem;
+  border-bottom: 1px solid var(--po-line);
+  color: var(--cream);
+  font-family: var(--font-display);
+  font-size: 1rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+}
+body.payouts-page .po-side-label {
+  margin: 0 0 0.75rem;
+  padding: 0 0.55rem;
+  color: var(--po-gold);
+  font-family: var(--font-mono);
+  font-size: 0.54rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+body.payouts-page .po-shell .po-side .po-nav {
+  display: grid;
+  gap: 0.3rem;
+}
+body.payouts-page .po-shell .po-side .po-nav a,
+body.payouts-page .po-shell .po-side .po-nav button {
+  width: 100%;
+  min-height: 42px;
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.6rem 0.7rem;
+  border: 1px solid transparent;
+  border-left: 2px solid transparent;
+  background: transparent;
+  color: var(--po-muted);
+  font-family: var(--font-body);
+  font-size: 0.74rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-align: left;
+  text-decoration: none;
+  transition:
+    color 0.2s var(--ease),
+    background 0.2s var(--ease),
+    border-color 0.2s var(--ease);
+}
+body.payouts-page .po-nav a::before,
+body.payouts-page .po-nav button::before {
+  content: "";
+  width: 5px;
+  height: 5px;
+  flex: 0 0 5px;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+  opacity: 0.55;
+}
+body.payouts-page .po-shell .po-side .po-nav a:hover,
+body.payouts-page .po-shell .po-side .po-nav button:hover {
+  background: rgba(244, 239, 230, 0.04);
+  color: var(--cream);
+}
+body.payouts-page .po-shell .po-side .po-nav button.active {
+  background: linear-gradient(90deg, rgba(214, 179, 106, 0.12), rgba(214, 179, 106, 0.02));
+  border-color: transparent;
+  border-left-color: var(--po-gold);
+  color: var(--cream);
+}
+body.payouts-page .po-nav button.active::before {
+  border-color: var(--po-gold);
+  background: var(--po-gold);
+  box-shadow: 0 0 8px rgba(214, 179, 106, 0.35);
+  opacity: 1;
+}
+body.payouts-page .po-side-foot {
+  margin-top: auto;
+  padding: 0.85rem 0.55rem 0.2rem;
+  border-top: 1px solid var(--po-line);
+}
+body.payouts-page .po-side-foot .side-status {
+  color: var(--po-muted);
+  font-size: 0.56rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+body.payouts-page .po-side-foot .side-status::before {
+  background: var(--po-good);
+  box-shadow: 0 0 9px rgba(125, 206, 160, 0.3);
+}
+body.payouts-page .po-side-foot small {
+  color: rgba(244, 239, 230, 0.38);
+  font-family: var(--font-mono);
+  font-size: 0.54rem;
+}
+
+/* ---------------------------- Main workspace --------------------------- */
+body.payouts-page .po-shell .po-main {
+  min-width: 0;
+  padding: clamp(1.25rem, 3vw, 2rem);
+  background:
+    radial-gradient(circle at 92% 0%, rgba(214, 179, 106, 0.07), transparent 28rem),
+    var(--po-bg);
+}
+body.payouts-page .po-top {
+  align-items: flex-start;
+  gap: 1.25rem;
+  padding-bottom: 1.5rem;
+  margin-bottom: 1.5rem;
+  border-bottom: 1px solid var(--po-line);
+}
+body.payouts-page .po-kicker {
+  margin: 0 0 0.6rem;
+  color: var(--po-gold);
+  font-family: var(--font-mono);
+  font-size: 0.58rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+body.payouts-page .po-top h3 {
+  margin: 0;
+  color: var(--cream);
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 3.2vw, 2.8rem);
+  font-weight: 400;
+  letter-spacing: 0.02em;
+  line-height: 1;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+body.payouts-page .po-subhead {
+  max-width: 40rem;
+  margin: 0.7rem 0 0;
+  color: var(--po-muted);
+  font-size: 0.84rem;
+  font-weight: 300;
+  line-height: 1.65;
+}
+body.payouts-page .po-create {
+  flex: 0 0 auto;
+  min-height: 46px;
+  padding: 0.85rem 1.4rem;
+  background: var(--po-gold);
+  border-color: var(--po-gold);
+  color: var(--po-bg);
+  font-size: 0.66rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+}
+body.payouts-page .po-create:hover {
+  background: var(--po-gold-bright);
+  border-color: var(--po-gold-bright);
+  color: var(--po-bg);
+}
+body.payouts-page .po-create:focus-visible,
+body.payouts-page .po-side a:focus-visible,
+body.payouts-page .po-side button:focus-visible,
+body.payouts-page .po-toolbar input:focus-visible,
+body.payouts-page .po-toolbar select:focus-visible,
+body.payouts-page .po-pager button:focus-visible,
+body.payouts-page .po-form input:focus-visible,
+body.payouts-page .po-spin:focus-visible,
+body.payouts-page .modal-close:focus-visible {
+  outline: 2px solid var(--po-gold);
+  outline-offset: 3px;
+}
+
+/* -------------------------------- Guide -------------------------------- */
+body.payouts-page .po-guide {
+  margin-bottom: 1.5rem;
+  padding: 1.25rem;
+  background: linear-gradient(150deg, rgba(214, 179, 106, 0.06), transparent 62%), var(--po-panel);
+  border: 1px solid var(--po-line);
+  border-left: 2px solid var(--po-gold);
+}
+body.payouts-page .po-guide .kicker {
+  margin: 0 0 0.5rem;
+  color: var(--po-gold);
+  font-size: 0.58rem;
+  font-weight: 500;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+}
+body.payouts-page .po-guide h4 {
+  margin: 0 0 1.25rem;
+  color: var(--cream);
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 400;
+  line-height: 1.15;
+}
+body.payouts-page .po-guide-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1px;
+  background: var(--po-line);
+  border: 1px solid var(--po-line);
+}
+body.payouts-page .po-guide-item {
+  display: grid;
+  grid-template-columns: 1.7rem minmax(0, 1fr);
+  gap: 0.55rem;
+  min-width: 0;
+  padding: 1.1rem;
+  background: var(--po-panel-raised);
+}
+body.payouts-page .po-guide-item > span {
+  color: var(--po-gold);
+  font-family: var(--font-mono);
+  font-size: 0.58rem;
+  letter-spacing: 0.12em;
+}
+body.payouts-page .po-guide-item h5 {
+  margin: 0 0 0.45rem;
+  color: var(--cream);
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.05em;
+}
+body.payouts-page .po-guide-item p {
+  margin: 0;
+  color: var(--po-muted);
+  font-size: 0.72rem;
+  font-weight: 300;
+  line-height: 1.6;
+}
+
+/* ------------------------------- Ledger -------------------------------- */
+body.payouts-page .po-ledger-card {
+  padding: 1.25rem;
+  background: rgba(244, 239, 230, 0.016);
+  border: 1px solid var(--po-line);
+}
+body.payouts-page .po-ledger-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-bottom: 1.1rem;
+  margin-bottom: 1.1rem;
+  border-bottom: 1px solid var(--po-line);
+}
+body.payouts-page .po-ledger-head .kicker {
+  margin: 0 0 0.45rem;
+  color: var(--po-gold);
+  font-size: 0.58rem;
+  font-weight: 500;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+}
+body.payouts-page .po-ledger-head h4 {
+  margin: 0;
+  color: var(--cream);
+  font-family: var(--font-display);
+  font-size: 1.45rem;
+  font-weight: 400;
+  line-height: 1.1;
+}
+body.payouts-page .po-ledger-hint {
+  max-width: 20rem;
+  margin: 0;
+  color: var(--po-muted);
+  font-size: 0.72rem;
+  font-weight: 300;
+  line-height: 1.6;
+}
+body.payouts-page .po-toolbar {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.8fr) minmax(0, 0.9fr);
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+body.payouts-page .po-toolbar label {
+  display: grid;
+  gap: 0.4rem;
+  min-width: 0;
+}
+body.payouts-page .po-toolbar label > span {
+  color: var(--po-muted);
+  font-family: var(--font-mono);
+  font-size: 0.54rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+body.payouts-page .po-toolbar input,
+body.payouts-page .po-toolbar select {
+  width: 100%;
+  min-height: 40px;
+  padding: 0.55rem 0.7rem;
+  border: 1px solid var(--po-line-strong);
+  border-radius: 0;
+  outline: none;
+  background: rgba(11, 10, 8, 0.72);
+  color: var(--cream);
+  font-family: var(--font-body);
+  font-size: 0.76rem;
+}
+body.payouts-page .po-toolbar input::placeholder {
+  color: rgba(244, 239, 230, 0.35);
+}
+body.payouts-page .po-toolbar input:hover,
+body.payouts-page .po-toolbar select:hover {
+  border-color: rgba(244, 239, 230, 0.34);
+}
+body.payouts-page .po-toolbar input:focus,
+body.payouts-page .po-toolbar select:focus {
+  border-color: var(--po-gold);
+}
+body.payouts-page .po-no-results {
+  padding: 0.85rem 1rem;
+  margin-bottom: 1rem;
+  background: rgba(214, 179, 106, 0.07);
+  border: 1px solid var(--po-gold-line);
+  color: var(--po-gold-bright);
+  font-size: 0.75rem;
+  line-height: 1.5;
+}
+body.payouts-page .po-table-wrap {
+  max-width: 100%;
+  overflow-x: auto;
+  border: 1px solid var(--po-line);
+}
+body.payouts-page .po-ledger {
+  width: 100%;
+  min-width: 620px;
+  border-collapse: collapse;
+  background: var(--po-panel);
+}
+body.payouts-page .po-ledger th {
+  padding: 0.85rem 1rem !important;
+  background: var(--po-panel-raised);
+  border-bottom: 1px solid var(--po-line);
+  color: var(--po-gold);
+  font-family: var(--font-mono);
+  font-size: 0.56rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-align: left !important;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+body.payouts-page .po-ledger td {
+  padding: 0.85rem 1rem !important;
+  border-top: 1px solid var(--po-line);
+  color: var(--po-muted-strong);
+  font-size: 0.76rem;
+  font-weight: 300;
+  text-align: left;
+  white-space: nowrap;
+}
+body.payouts-page .po-ledger tbody tr:hover {
+  background: rgba(214, 179, 106, 0.035);
+}
+body.payouts-page .po-ledger td:first-child,
+body.payouts-page .po-ledger td:nth-child(2) {
+  color: var(--cream);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.04em;
+}
+body.payouts-page .po-ledger td:nth-child(3) {
+  color: var(--cream);
+  font-weight: 500;
+}
+body.payouts-page .po-ledger td:first-child small {
+  display: block;
+  max-width: 16rem;
+  margin-top: 0.25rem;
+  overflow: hidden;
+  color: var(--po-muted);
+  font-family: var(--font-body);
+  font-size: 0.68rem;
+  letter-spacing: 0;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+body.payouts-page .po-ledger .badge {
+  display: inline-block;
+  padding: 0.3rem 0.5rem;
+  border: 1px solid var(--po-gold-line);
+  background: rgba(214, 179, 106, 0.06);
+  color: var(--po-gold-bright);
+  font-family: var(--font-mono);
+  font-size: 0.55rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+body.payouts-page .po-ledger .badge[data-state="paid"],
+body.payouts-page .po-ledger .badge[data-state="cleared"] {
+  border-color: rgba(125, 206, 160, 0.34);
+  background: rgba(125, 206, 160, 0.08);
+  color: var(--po-good);
+}
+body.payouts-page .po-ledger .badge[data-state="cancelled"] {
+  border-color: rgba(217, 143, 143, 0.34);
+  background: rgba(217, 143, 143, 0.08);
+  color: #d98f8f;
+}
+body.payouts-page .po-pager {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 1rem;
+  color: var(--po-muted);
+  font-family: var(--font-mono);
+  font-size: 0.58rem;
+  letter-spacing: 0.06em;
+}
+body.payouts-page .po-pager .pager-actions {
+  display: flex;
+  gap: 0.5rem;
+}
+body.payouts-page .po-pager button {
+  min-height: 36px;
+  padding: 0.5rem 0.8rem;
+  border: 1px solid var(--po-line-strong);
+  background: transparent;
+  color: var(--po-muted-strong);
+  font-family: var(--font-body);
+  font-size: 0.66rem;
+  letter-spacing: 0.08em;
+  transition:
+    background 0.2s var(--ease),
+    border-color 0.2s var(--ease),
+    color 0.2s var(--ease);
+}
+body.payouts-page .po-pager button:hover:not(:disabled) {
+  background: var(--po-gold);
+  border-color: var(--po-gold);
+  color: var(--po-bg);
+}
+body.payouts-page .po-pager button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+/* ------------------------------ Empty state ---------------------------- */
+body.payouts-page .po-empty {
+  padding: 3rem 1rem;
+  background: var(--po-panel);
+  border: 1px dashed var(--po-line-strong);
+  text-align: center;
+}
+body.payouts-page .po-empty .empty-state-icon {
+  width: 3.25rem;
+  height: 3.25rem;
+  display: grid;
+  place-items: center;
+  margin: 0 auto 1.25rem;
+  border: 1px solid var(--po-gold-line);
+  color: var(--po-gold);
+}
+body.payouts-page .po-empty .empty-state-icon svg {
+  width: 1.35rem;
+  height: 1.35rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.4;
+}
+body.payouts-page .po-empty h3 {
+  margin: 0;
+  color: var(--cream);
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+  font-weight: 400;
+}
+body.payouts-page .po-empty p {
+  max-width: 24rem;
+  margin: 0.75rem auto 0;
+  color: var(--po-muted);
+  font-size: 0.8rem;
+  font-weight: 300;
+  line-height: 1.65;
+}
+
+/* -------------------------------- Modal -------------------------------- */
+body.payouts-page .po-modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  background: rgba(6, 6, 5, 0.82);
+  backdrop-filter: blur(6px);
+}
+body.payouts-page .po-modal {
+  width: min(100%, 36rem);
+  max-height: calc(100vh - 2rem);
+  overflow-y: auto;
+  background: var(--po-panel);
+  border: 1px solid var(--po-gold-line);
+  box-shadow: 0 30px 90px rgba(0, 0, 0, 0.55);
+}
+body.payouts-page .po-modal-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.5rem 1.5rem 1.25rem;
+  border-bottom: 1px solid var(--po-line);
+}
+body.payouts-page .po-modal-head .kicker {
+  margin: 0 0 0.45rem;
+  color: var(--po-gold);
+  font-size: 0.56rem;
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+}
+body.payouts-page .po-modal-head h3 {
+  margin: 0;
+  color: var(--cream);
+  font-family: var(--font-display);
+  font-size: 1.7rem;
+  font-weight: 400;
+  line-height: 1.1;
+}
+body.payouts-page .modal-close {
+  width: 38px;
+  height: 38px;
+  flex: 0 0 38px;
+  border: 1px solid var(--po-line-strong);
+  background: transparent;
+  color: var(--po-muted);
+  font-size: 1.3rem;
+  line-height: 1;
+  transition:
+    background 0.2s var(--ease),
+    color 0.2s var(--ease);
+}
+body.payouts-page .modal-close:hover {
+  background: var(--po-gold);
+  color: var(--po-bg);
+}
+body.payouts-page .po-form {
+  display: grid;
+  gap: 1rem;
+  padding: 1.5rem;
+}
+body.payouts-page .po-form-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+body.payouts-page .po-form .field {
+  display: grid;
+  gap: 0.4rem;
+  min-width: 0;
+}
+body.payouts-page .po-form label {
+  color: var(--po-muted);
+  font-family: var(--font-mono);
+  font-size: 0.58rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+body.payouts-page .po-form input {
+  width: 100%;
+  min-height: 44px;
+  padding: 0.7rem 0.8rem;
+  border: 1px solid var(--po-line-strong);
+  border-radius: 0;
+  outline: none;
+  background: rgba(11, 10, 8, 0.72);
+  color: var(--cream);
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+}
+body.payouts-page .po-form input:hover {
+  border-color: rgba(244, 239, 230, 0.34);
+}
+body.payouts-page .po-form input:focus {
+  border-color: var(--po-gold);
+}
+body.payouts-page .po-amount-control {
+  position: relative;
+  min-width: 0;
+}
+body.payouts-page .po-amount-control input[type="number"] {
+  -moz-appearance: textfield;
+  appearance: textfield;
+  padding-right: 2.6rem;
+}
+body.payouts-page .po-amount-control input[type="number"]::-webkit-inner-spin-button,
+body.payouts-page .po-amount-control input[type="number"]::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  appearance: none;
+  margin: 0;
+}
+body.payouts-page .po-spinner {
+  position: absolute;
+  top: 1px;
+  right: 1px;
+  bottom: 1px;
+  width: 2rem;
+  display: grid;
+  grid-template-rows: repeat(2, minmax(0, 1fr));
+  border-left: 1px solid var(--po-line-strong);
+  overflow: hidden;
+}
+body.payouts-page .po-spin {
+  display: grid;
+  place-items: center;
+  border: 0;
+  background: rgba(11, 10, 8, 0.72);
+  color: var(--po-gold);
+  cursor: pointer;
+  transition:
+    background 0.2s var(--ease),
+    color 0.2s var(--ease);
+}
+body.payouts-page .po-spin + .po-spin {
+  border-top: 1px solid var(--po-line);
+}
+body.payouts-page .po-spin:hover {
+  background: var(--po-gold);
+  color: var(--po-bg);
+}
+body.payouts-page .po-spin svg {
+  width: 0.7rem;
+  height: 0.48rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+body.payouts-page .po-form-note {
+  margin: -0.25rem 0 0;
+  color: var(--po-muted);
+  font-size: 0.72rem;
+  font-weight: 300;
+  line-height: 1.55;
+}
+body.payouts-page .po-form-submit {
+  min-height: 46px;
+  margin-top: 0.25rem;
+  border: 1px solid var(--po-gold);
+  background: var(--po-gold);
+  color: var(--po-bg);
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  transition:
+    background 0.2s var(--ease),
+    border-color 0.2s var(--ease);
+}
+body.payouts-page .po-form-submit:hover {
+  background: var(--po-gold-bright);
+  border-color: var(--po-gold-bright);
+}
+body.payouts-page .po-form-submit:disabled {
+  opacity: 0.62;
+}
+
+/* ------------------------------ Breakpoints ---------------------------- */
+@media (max-width: 1080px) {
+  body.payouts-page .po-shell .po-dash {
+    grid-template-columns: 1fr;
+    min-height: auto;
+  }
+  body.payouts-page .po-shell .po-side {
+    flex-direction: row;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+    padding: 0.75rem 1rem;
+    border-right: 0;
+    border-bottom: 1px solid var(--po-line);
+  }
+  /* The shared tablet rule pins .dash-main to column 2; this page stacks instead. */
+  body.payouts-page .po-shell .po-main {
+    grid-column: auto;
+  }
+  body.payouts-page .po-side .mark {
+    margin: 0;
+    padding: 0;
+    border-bottom: 0;
+  }
+  body.payouts-page .po-side-label,
+  body.payouts-page .po-side-foot {
+    display: none;
+  }
+  body.payouts-page .po-shell .po-side .po-nav {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+    margin-left: auto;
+  }
+  body.payouts-page .po-shell .po-side .po-nav a,
+  body.payouts-page .po-shell .po-side .po-nav button {
+    width: auto;
+    min-height: 38px;
+  }
+}
+
+@media (max-width: 800px) {
+  /* Keep the finance navigation inline instead of the shared off-canvas drawer. */
+  body.payouts-page .po-shell .po-side {
+    position: static;
+    width: auto;
+    z-index: auto;
+    transform: none;
+    overflow: visible;
+  }
+  body.payouts-page nav.primary {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: flex-start;
+    gap: 0;
+    padding: 0.75rem clamp(1.25rem, 4vw, 3.5rem) 1.25rem;
+    background: rgba(11, 10, 8, 0.97);
+    border-bottom: 1px solid var(--po-line);
+    box-shadow: var(--shadow-dropdown);
+  }
+  body.payouts-page nav.primary.open {
+    display: flex;
+    max-height: calc(100vh - 4rem);
+    overflow-y: auto;
+  }
+  body.payouts-page nav.primary a,
+  body.payouts-page nav.primary .nav-sign-in {
+    width: 100%;
+    min-height: 44px;
+    padding: 0.8rem 0;
+    border: 0;
+    border-bottom: 1px solid var(--po-line);
+    text-align: left;
+  }
+  body.payouts-page nav.primary .nav-sign-in,
+  body.payouts-page #authSlot a {
+    padding-left: 0;
+    background: transparent;
+    color: var(--po-gold);
+  }
+}
+
+@media (max-width: 700px) {
+  body.payouts-page .po-top {
+    flex-direction: column;
+  }
+  body.payouts-page .po-create {
+    width: 100%;
+  }
+  body.payouts-page .po-guide-grid {
+    grid-template-columns: 1fr;
+  }
+  body.payouts-page .po-ledger-head {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  body.payouts-page .po-ledger-hint {
+    max-width: none;
+  }
+  body.payouts-page .po-toolbar {
+    grid-template-columns: 1fr;
+  }
+  body.payouts-page .po-form-row {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 560px) {
+  body.payouts-page .po-shell {
+    padding: 4.25rem 0.6rem 0.75rem;
+  }
+  body.payouts-page .po-shell .po-main {
+    padding: 1rem 0.85rem;
+  }
+  body.payouts-page .po-shell .po-side {
+    gap: 0.75rem;
+    padding: 0.7rem 0.85rem;
+  }
+  body.payouts-page .po-shell .po-side .po-nav {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    margin-left: 0;
+  }
+  body.payouts-page .po-shell .po-side .po-nav a,
+  body.payouts-page .po-shell .po-side .po-nav button {
+    width: 100%;
+    justify-content: center;
+    padding: 0.5rem 0.25rem;
+    font-size: 0.68rem;
+    text-align: center;
+  }
+  body.payouts-page .po-pager {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+@media (max-width: 374px) {
+  body.payouts-page header.site {
+    padding: 0.75rem;
+  }
+  body.payouts-page .po-top h3 {
+    font-size: 1.9rem;
+  }
+  body.payouts-page .po-shell .po-side .po-nav a,
+  body.payouts-page .po-shell .po-side .po-nav button {
+    font-size: 0.62rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body.payouts-page .po-skip,
+  body.payouts-page .po-create,
+  body.payouts-page .po-pager button,
+  body.payouts-page .modal-close,
+  body.payouts-page .po-spin,
+  body.payouts-page .po-form-submit {
+    transition: none;
+  }
+}
