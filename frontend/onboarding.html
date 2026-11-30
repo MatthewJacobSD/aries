@@ -17,13 +17,15 @@
     <link rel="preload" as="image" href="images/auth-desk.jpg" />
     <link rel="stylesheet" href="css/aries.css" />
     <link rel="stylesheet" href="css/onboarding.css" />
+    <link rel="stylesheet" href="css/logo.css" />
+    <script src="js/logo.js" defer></script>
   </head>
 
   <body class="auth-page onboarding-page" data-protected="true">
     <a href="#main" class="ob-skip">Skip to setup</a>
 
     <header class="site">
-      <a class="logo" href="index.html">Aries</a>
+      <a class="logo aries-logo-link" href="index.html" aria-label="Aries home"><aries-logo class="aries-logo--site" src="images/aries-logo.png"><img src="images/aries-logo.png" alt="" aria-hidden="true" /></aries-logo></a>
       <button class="mobile-menu-toggle" type="button" aria-label="Toggle menu" aria-expanded="false" aria-controls="primary-nav" onclick="window.Aries.toggleSiteNav(this)"><span></span><span></span><span></span></button>
       <nav class="primary" aria-label="Primary" id="primary-nav">
         <a href="index.html">Home</a>
@@ -35,7 +37,7 @@
     <main id="main" class="ob-wrap">
       <aside class="ob-aside">
         <div class="ob-aside-content">
-          <span class="ob-aside-logo">Aries</span>
+          <span class="ob-aside-logo aries-logo-link" role="img" aria-label="Aries"><aries-logo class="aries-logo--visual" src="images/aries-logo.png"><img src="images/aries-logo.png" alt="" aria-hidden="true" /></aries-logo></span>
           <p class="ob-aside-eyebrow" id="modeLabel">First-time setup</p>
           <h2 class="ob-aside-title">Make the desk yours.</h2>
           <p class="ob-aside-copy">

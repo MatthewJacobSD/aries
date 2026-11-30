@@ -17,13 +17,15 @@
     <link rel="preload" as="image" href="images/auth-observatory.jpg" />
     <link rel="stylesheet" href="css/aries.css" />
     <link rel="stylesheet" href="css/register.css" />
+    <link rel="stylesheet" href="css/logo.css" />
+    <script src="js/logo.js" defer></script>
   </head>
 
   <body class="auth-page register-page">
     <a href="#main" class="rg-skip">Skip to account creation</a>
 
     <header class="site">
-      <a class="logo" href="index.html">Aries</a>
+      <a class="logo aries-logo-link" href="index.html" aria-label="Aries home"><aries-logo class="aries-logo--site" src="images/aries-logo.png"><img src="images/aries-logo.png" alt="" aria-hidden="true" /></aries-logo></a>
       <button class="mobile-menu-toggle" type="button" aria-label="Toggle menu" aria-expanded="false" aria-controls="primary-nav" onclick="window.Aries.toggleSiteNav(this)"><span></span><span></span><span></span></button>
       <nav class="primary" aria-label="Primary" id="primary-nav">
         <a href="index.html">Home</a>
@@ -37,7 +39,7 @@
         <img src="images/auth-observatory.jpg" alt="" />
 
         <div class="rg-visual-content">
-          <a class="rg-visual-logo" href="index.html">Aries</a>
+          <a class="rg-visual-logo aries-logo-link" href="index.html" aria-label="Aries home"><aries-logo class="aries-logo--visual" src="images/aries-logo.png"><img src="images/aries-logo.png" alt="" aria-hidden="true" /></aries-logo></a>
 
           <div class="rg-visual-message">
             <p class="rg-eyebrow">New workspace</p>

@@ -1,0 +1,69 @@
+/* Aries reusable wordmark.
+   The PNG is the visual source of truth; this file sizes it consistently. */
+
+.aries-logo-link {
+  display: inline-flex;
+  align-items: center;
+  line-height: 0;
+}
+
+aries-logo {
+  display: inline-block;
+  line-height: 0;
+}
+
+aries-logo > img,
+img.aries-logo {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* Auth visuals often make descendant images full-bleed backgrounds. The logo
+   must stay an inline wordmark inside those containers. */
+.aries-logo-link > aries-logo > img,
+.aries-logo-link > img.aries-logo {
+  position: static !important;
+  inset: auto !important;
+  z-index: auto !important;
+  height: auto !important;
+  object-fit: initial !important;
+  object-position: initial !important;
+  filter: none !important;
+}
+
+aries-logo.aries-logo--site,
+img.aries-logo--site,
+.aries-logo--site.aries-logo--mono {
+  width: 118px;
+}
+
+aries-logo.aries-logo--visual,
+img.aries-logo--visual,
+.aries-logo--visual.aries-logo--mono {
+  width: 190px;
+}
+
+/* Optional monochrome variant: still uses the PNG as a mask and inherits
+   the surrounding text color via currentColor. */
+.aries-logo--mono {
+  display: block;
+  aspect-ratio: 551 / 112;
+  background-color: currentColor;
+  -webkit-mask: url("../images/aries-logo.png") center / contain no-repeat;
+  mask: url("../images/aries-logo.png") center / contain no-repeat;
+}
+
+@media (max-width: 800px) {
+  aries-logo.aries-logo--site,
+  img.aries-logo--site,
+  .aries-logo--site.aries-logo--mono {
+    width: 96px;
+  }
+
+  aries-logo.aries-logo--visual,
+  img.aries-logo--visual,
+  .aries-logo--visual.aries-logo--mono {
+    width: 154px;
+  }
+}
