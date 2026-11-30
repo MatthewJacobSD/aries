@@ -121,7 +121,8 @@
   background: var(--ink);
   color: var(--cream);
 }
-.settings-field input[type="checkbox"] {
+.settings-field input[type="checkbox"],
+.settings-checkbox input[type="checkbox"] {
   appearance: none;
   -webkit-appearance: none;
   width: 1.05rem;
@@ -135,11 +136,13 @@
   position: relative;
   transition: border-color 0.2s ease, background 0.2s ease;
 }
-.settings-field input[type="checkbox"]:checked {
+.settings-field input[type="checkbox"]:checked,
+.settings-checkbox input[type="checkbox"]:checked {
   background: var(--gold);
   border-color: var(--gold);
 }
-.settings-field input[type="checkbox"]:checked::after {
+.settings-field input[type="checkbox"]:checked::after,
+.settings-checkbox input[type="checkbox"]:checked::after {
   content: "";
   position: absolute;
   left: 50%;
@@ -150,11 +153,13 @@
   border-width: 0 2px 2px 0;
   transform: translate(-50%, -50%) rotate(45deg);
 }
-.settings-field input[type="checkbox"]:focus {
+.settings-field input[type="checkbox"]:focus,
+.settings-checkbox input[type="checkbox"]:focus {
   outline: 2px solid var(--gold-line);
   outline-offset: 2px;
 }
-.settings-field label:has(input[type="checkbox"]) {
+.settings-field label:has(input[type="checkbox"]),
+.settings-checkbox {
   text-transform: none;
   letter-spacing: 0;
   color: var(--cream);
