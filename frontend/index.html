@@ -6,7 +6,7 @@
     <title>Aries — The operating workspace for creator agencies</title>
     <meta
       name="description"
-      content="Aries connects creator management, campaigns, tasks, client workspaces, and revenue in one operational workspace."
+      content="Aries connects creator management, campaigns, tasks, client workspaces, revenue, devices, automation, and integrations in one role-aware workspace."
     />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -14,11 +14,14 @@
       href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"
       rel="stylesheet"
     />
+    <link rel="preload" as="image" href="images/desert.jpg" />
     <link rel="stylesheet" href="css/aries.css" />
+    <link rel="stylesheet" href="css/home.css" />
   </head>
 
-  <body>
-    <a href="#main" class="skip-to-content" style="position:absolute;left:-9999px;top:0;z-index:9999;padding:0.5rem 1rem;background:#d6b36a;color:#0c0b09;font-size:0.78rem;font-weight:600;text-decoration:none;" onfocus="this.style.left='0'" onblur="this.style.left='-9999px'">Skip to content</a>
+  <body class="home-page">
+    <a href="#main" class="home-skip">Skip to content</a>
+
     <header class="site">
       <a class="logo" href="index.html">Aries</a>
 
@@ -30,636 +33,409 @@
       </nav>
     </header>
 
-    <section class="hero" id="main">
-      <img src="images/desert.jpg" alt="Golden desert dunes at dusk" />
+    <main id="main">
+      <section class="hero home-hero" aria-labelledby="home-title">
+        <img src="images/desert.jpg" alt="Golden desert dunes at dusk" fetchpriority="high" />
 
-      <div class="hero-copy">
-        <p class="eyebrow">Creator operations · Campaigns · Revenue · Client workspaces</p>
-
-        <h1>ARIES</h1>
-
-        <p class="lede">
-          The operating workspace for modern creator agencies. Keep creators, campaigns, tasks,
-          clients, and revenue connected so your team can see what is happening and act on what
-          comes next.
-        </p>
-
-        <div class="cta-row">
-          <a class="cta solid" href="dashboard.html"> Open the dashboard </a>
-          <a class="cta" href="#how"> See how it works </a>
-        </div>
-      </div>
-    </section>
-
-    <div class="hero-bridge" id="heroBridge">
-      <div class="glow"></div>
-      <div class="line"></div>
-      <span class="label"> People · Work · Money · Connected </span>
-    </div>
-
-    <section class="hero" id="mountain">
-      <img src="images/mountain.jpg" alt="Snow-capped mountain range at first light" />
-
-      <div class="hero-copy">
-        <p class="eyebrow">Know what is happening</p>
-
-        <h2 class="display">
-          Clear work.<br />
-          Clear ownership.
-        </h2>
-
-        <p class="lede">
-          A creator joins the team. A campaign is briefed. Tasks are assigned. Assets are reviewed.
-          Revenue arrives. Aries keeps those events connected so the team does not have to
-          reconstruct the story from separate tools.
-        </p>
-
-        <div class="cta-row">
-          <a class="cta" href="#platform"> Explore the platform </a>
-        </div>
-      </div>
-    </section>
-
-    <section class="section" id="platform">
-      <p class="kicker">The platform</p>
-
-      <h2>One operational layer for the work behind the business.</h2>
-
-      <p class="intro">
-        Aries brings the records and workflows around your creator business into one place. Each
-        part of the platform has a purpose, while the relationships between them give the team the
-        bigger picture.
-      </p>
-
-      <div class="grid-3">
-        <article class="card card-feature reveal">
-          <span class="tag">Creators</span>
-
-          <h3>Know who you work with</h3>
-
-          <p>
-            Keep creator profiles, active work, campaign history, tasks, and relevant financial
-            records connected to the relationship they belong to.
+        <div class="hero-copy home-hero-copy">
+          <p class="eyebrow">Creator agency operations · connected</p>
+          <h1 id="home-title">One workspace.<br /><em>Every moving part.</em></h1>
+          <p class="lede">
+            Aries connects the people, work, and money behind creator campaigns — so your team can
+            see the current state, understand what changed, and decide what happens next.
           </p>
 
-          <a class="cta" href="creators.html"> Explore creators </a>
-        </article>
-
-        <article class="card card-feature reveal" data-delay="80">
-          <span class="tag">Campaigns</span>
-
-          <h3>Know what is being delivered</h3>
-
-          <p>
-            Turn briefs into structured work with deliverables, owners, deadlines, approvals, and
-            campaign activity kept together.
-          </p>
-
-          <a class="cta" href="campaigns.html"> Explore campaigns </a>
-        </article>
-
-        <article class="card card-feature reveal" data-delay="160">
-          <span class="tag">Tasks</span>
-
-          <h3>Know what needs attention</h3>
-
-          <p>
-            Give work an owner, a due date, and enough context to act. Blocked, pending, and
-            completed work stays visible to the people responsible.
-          </p>
-
-          <a class="cta" href="tasks.html"> Explore tasks </a>
-        </article>
-
-        <article class="card card-feature reveal">
-          <span class="tag">Clients</span>
-
-          <h3>Give every client a workspace</h3>
-
-          <p>
-            Keep briefs, files, approvals, requests, and campaign communication together while
-            keeping internal agency operations private.
-          </p>
-
-          <a class="cta" href="clients.html"> Explore clients </a>
-        </article>
-
-        <article class="card card-feature reveal" data-delay="80">
-          <span class="tag">Revenue</span>
-
-          <h3>Follow the money</h3>
-
-          <p>
-            Connect revenue, fees, adjustments, shares, and payouts to the creator or campaign they
-            came from so financial activity can be reviewed instead of reconstructed.
-          </p>
-
-          <a class="cta" href="revenue.html"> Explore revenue </a>
-        </article>
-
-        <article class="card card-feature reveal" data-delay="160">
-          <span class="tag">Integrations</span>
-
-          <h3>Connect the systems around you</h3>
-
-          <p>
-            Bring relevant events between Aries and the services your agency already depends on
-            without making manual updates the only source of truth.
-          </p>
-
-          <a class="cta" href="integration.html"> Explore integrations </a>
-        </article>
-      </div>
-
-      <div class="trust-banner">
-        <span class="pill">Connected operational records</span>
-        <span class="pill">Clear ownership</span>
-        <span class="pill">Role-aware access</span>
-        <span class="pill">Traceable financial activity</span>
-      </div>
-    </section>
-
-    <section class="section alt" id="dashboard-preview">
-      <p class="kicker">Working view</p>
-
-      <h2>The business at a glance.</h2>
-
-      <p class="intro">
-        A sample agency workspace showing how operational information can come together in one view.
-        Figures below are demo data.
-      </p>
-
-      <div class="preview-metrics reveal">
-        <div class="preview-metric">
-          <span>Revenue · 30 days</span>
-          <strong>€48,290</strong>
-          <small class="positive">↑ 12.8%</small>
-        </div>
-
-        <div class="preview-metric">
-          <span>Net revenue</span>
-          <strong>€39,824</strong>
-          <small>after fees</small>
-        </div>
-
-        <div class="preview-metric">
-          <span>Active creators</span>
-          <strong>24</strong>
-          <small>18 active · 6 onboarding</small>
-        </div>
-
-        <div class="preview-metric">
-          <span>Tasks this week</span>
-          <strong>17</strong>
-          <small class="warning">4 due</small>
-        </div>
-      </div>
-
-      <div class="preview-grid reveal" data-delay="80">
-        <div class="preview-activity">
-          <div class="preview-panel-header">
-            <span class="kicker">Operations</span>
-            <h3>Recent activity</h3>
+          <div class="cta-row">
+            <a class="cta solid primary-action" href="dashboard.html"> Open the dashboard </a>
+            <a class="cta" href="#platform"> Explore the platform </a>
           </div>
 
-          <div class="preview-timeline">
-            <div class="timeline-item">
-              <span class="timeline-dot success"></span>
+          <p class="home-hero-note">Role-aware access · Recorded activity · Connected workflows</p>
+        </div>
 
-              <div class="timeline-content">
-                <strong>Payment received</strong>
-                <p>M. Voss · €2,840.00</p>
-              </div>
+        <div class="home-hero-rail" aria-hidden="true">
+          <span>People</span>
+          <span>Work</span>
+          <span>Money</span>
+        </div>
+      </section>
 
-              <time>4m</time>
+      <div class="hero-bridge home-bridge" id="heroBridge">
+        <div class="glow"></div>
+        <div class="line"></div>
+        <span class="label">People · Work · Money · Connected</span>
+      </div>
+
+      <section class="section home-section" id="platform" aria-labelledby="platform-title">
+        <div class="home-wrap">
+          <header class="home-section-head reveal">
+            <p class="kicker">The platform</p>
+            <h2 id="platform-title">Built around the records your agency lives by.</h2>
+            <p class="intro">
+              Creators, campaigns, tasks, clients, revenue, devices, automation, and integrations
+              each have a dedicated place. The relationships between them are what make the
+              workspace useful.
+            </p>
+          </header>
+
+          <div class="home-feature-grid">
+            <article class="home-card reveal">
+              <span class="home-card-index" aria-hidden="true">01</span>
+              <span class="home-card-tag">Creators</span>
+              <h3>Know who you work with</h3>
+              <p>Profiles, platform connections, revenue shares, and active work stay connected to the relationship they belong to.</p>
+              <a class="home-card-link" href="creators.html">Open creators <span aria-hidden="true">↗</span></a>
+            </article>
+
+            <article class="home-card reveal" data-delay="60">
+              <span class="home-card-index" aria-hidden="true">02</span>
+              <span class="home-card-tag">Campaigns</span>
+              <h3>Shape the work</h3>
+              <p>Turn a brief into deliverables, owners, deadlines, approvals, and campaign activity that stay together.</p>
+              <a class="home-card-link" href="campaigns.html">Open campaigns <span aria-hidden="true">↗</span></a>
+            </article>
+
+            <article class="home-card reveal" data-delay="120">
+              <span class="home-card-index" aria-hidden="true">03</span>
+              <span class="home-card-tag">Tasks</span>
+              <h3>Give work an owner</h3>
+              <p>Assign responsibility, set a due date, and keep blockers, pending work, and completions visible.</p>
+              <a class="home-card-link" href="tasks.html">Open tasks <span aria-hidden="true">↗</span></a>
+            </article>
+
+            <article class="home-card reveal">
+              <span class="home-card-index" aria-hidden="true">04</span>
+              <span class="home-card-tag">Clients</span>
+              <h3>Share the right context</h3>
+              <p>Keep briefs, files, approvals, requests, and campaign communication together without exposing internal operations.</p>
+              <a class="home-card-link" href="clients.html">Open clients <span aria-hidden="true">↗</span></a>
+            </article>
+
+            <article class="home-card reveal" data-delay="60">
+              <span class="home-card-index" aria-hidden="true">05</span>
+              <span class="home-card-tag">Revenue</span>
+              <h3>Follow the money</h3>
+              <p>Connect intake, fees, adjustments, shares, payouts, and invoices to the creator or campaign they came from.</p>
+              <a class="home-card-link" href="revenue.html">Open revenue <span aria-hidden="true">↗</span></a>
+            </article>
+
+            <article class="home-card reveal" data-delay="120">
+              <span class="home-card-index" aria-hidden="true">06</span>
+              <span class="home-card-tag">Devices</span>
+              <h3>Monitor the fleet</h3>
+              <p>Register devices, review status and logs, and keep operational context close to the work they support.</p>
+              <a class="home-card-link" href="dashboard.html#devices">Open devices <span aria-hidden="true">↗</span></a>
+            </article>
+
+            <article class="home-card reveal">
+              <span class="home-card-index" aria-hidden="true">07</span>
+              <span class="home-card-tag">Automation</span>
+              <h3>Run the routine</h3>
+              <p>Manage scheduled jobs, execution logs, and operational state without losing the history of what ran.</p>
+              <a class="home-card-link" href="dashboard.html#automation">Open automation <span aria-hidden="true">↗</span></a>
+            </article>
+
+            <article class="home-card reveal" data-delay="60">
+              <span class="home-card-index" aria-hidden="true">08</span>
+              <span class="home-card-tag">Integrations</span>
+              <h3>Connect the edges</h3>
+              <p>Keep connection records and delivery activity visible without exposing stored credentials.</p>
+              <a class="home-card-link" href="integration.html">Open integrations <span aria-hidden="true">↗</span></a>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section home-section home-preview-section" id="dashboard-preview" aria-labelledby="preview-title">
+        <div class="home-wrap">
+          <header class="home-section-head reveal">
+            <p class="kicker">Inside the workspace</p>
+            <h2 id="preview-title">A clearer view of what needs attention.</h2>
+            <p class="intro">
+              An illustrative interface preview. No account data is shown — only the kinds of
+              records and handoffs the workspace brings together.
+            </p>
+          </header>
+
+          <div class="home-showcase reveal" data-delay="80" aria-label="Illustrative Aries workspace interface">
+            <div class="home-showcase-bar">
+              <span class="home-window-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+              <span>Workspace overview</span>
+              <span class="home-showcase-badge">Illustrative interface</span>
             </div>
 
-            <div class="timeline-item">
-              <span class="timeline-dot"></span>
+            <div class="home-showcase-grid">
+              <article class="home-showcase-panel">
+                <span class="kicker">Today</span>
+                <h3>Needs attention</h3>
+                <ul class="home-task-list">
+                  <li>
+                    <span class="home-task-mark" aria-hidden="true"></span>
+                    <span class="home-task-copy"><strong>Review approval</strong><small>Campaign work</small></span>
+                    <span class="home-chip">Review</span>
+                  </li>
+                  <li>
+                    <span class="home-task-mark" aria-hidden="true"></span>
+                    <span class="home-task-copy"><strong>Confirm payout</strong><small>Finance</small></span>
+                    <span class="home-chip">Finance</span>
+                  </li>
+                  <li>
+                    <span class="home-task-mark" aria-hidden="true"></span>
+                    <span class="home-task-copy"><strong>Update brief</strong><small>Creator onboarding</small></span>
+                    <span class="home-chip">Planning</span>
+                  </li>
+                </ul>
+              </article>
 
-              <div class="timeline-content">
-                <strong>Campaign updated</strong>
-                <p>Autumn / Private Collection</p>
-              </div>
+              <article class="home-showcase-panel">
+                <span class="kicker">Campaign flow</span>
+                <h3>Work in sequence</h3>
+                <ol class="home-flow">
+                  <li><strong>Brief</strong><small>Defined</small></li>
+                  <li><strong>Production</strong><small>In progress</small></li>
+                  <li><strong>Review</strong><small>Awaiting approval</small></li>
+                  <li><strong>Complete</strong><small>Ready to assess</small></li>
+                </ol>
+              </article>
 
-              <time>18m</time>
+              <article class="home-showcase-panel">
+                <span class="kicker">Ledger</span>
+                <h3>Records with context</h3>
+                <div class="home-ledger">
+                  <div class="home-ledger-row"><span>Subscription</span><span class="home-chip">Recorded</span></div>
+                  <div class="home-ledger-row"><span>Message revenue</span><span class="home-chip">Recorded</span></div>
+                  <div class="home-ledger-row"><span>Payout</span><span class="home-chip home-chip-wait">Pending</span></div>
+                  <div class="home-ledger-row"><span>Adjustment</span><span class="home-chip">Reconciled</span></div>
+                </div>
+              </article>
+            </div>
+          </div>
+
+          <p class="home-showcase-note reveal">Interface preview only. No account data is shown.</p>
+
+          <div class="cta-row home-section-cta reveal">
+            <a class="cta solid" href="dashboard.html"> Open the dashboard </a>
+          </div>
+        </div>
+      </section>
+
+      <section class="section home-section" id="how" aria-labelledby="how-title">
+        <div class="home-wrap">
+          <header class="home-section-head reveal">
+            <p class="kicker">How it fits together</p>
+            <h2 id="how-title">From brief to payout, without losing the thread.</h2>
+            <p class="intro">
+              Aries is not another tool the team has to remember to update. It is built around the
+              relationships behind the work your agency already does.
+            </p>
+          </header>
+
+          <div class="home-step-grid">
+            <article class="home-step reveal">
+              <span class="home-step-num" aria-hidden="true">01</span>
+              <h3>Set the relationship</h3>
+              <p>Create the creator or client record and give the relationship a clear operational home.</p>
+            </article>
+
+            <article class="home-step reveal" data-delay="60">
+              <span class="home-step-num" aria-hidden="true">02</span>
+              <h3>Shape the work</h3>
+              <p>Turn a brief into a campaign with deliverables, owners, tasks, deadlines, and context.</p>
+            </article>
+
+            <article class="home-step reveal" data-delay="120">
+              <span class="home-step-num" aria-hidden="true">03</span>
+              <h3>Move it forward</h3>
+              <p>Track assignments, submissions, feedback, approvals, blockers, and changes together.</p>
+            </article>
+
+            <article class="home-step reveal" data-delay="180">
+              <span class="home-step-num" aria-hidden="true">04</span>
+              <h3>Understand the result</h3>
+              <p>Review completed work alongside the revenue and activity connected to it.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section home-section" id="trust" aria-labelledby="trust-title">
+        <div class="home-wrap">
+          <header class="home-section-head reveal">
+            <p class="kicker">Trust by design</p>
+            <h2 id="trust-title">Good operations make the business understandable.</h2>
+            <p class="intro">
+              Trust comes from clear ownership, appropriate access, consistent records, and a useful
+              history of what changed.
+            </p>
+          </header>
+
+          <div class="home-principle-grid">
+            <article class="home-principle reveal">
+              <span class="home-principle-symbol" aria-hidden="true">◎</span>
+              <h3>See the current state</h3>
+              <p>Know which campaigns are moving, what needs attention, and which records require review.</p>
+            </article>
+
+            <article class="home-principle reveal" data-delay="60">
+              <span class="home-principle-symbol" aria-hidden="true">↳</span>
+              <h3>Know who owns it</h3>
+              <p>Assign responsibility directly to the work and keep the history with the record.</p>
+            </article>
+
+            <article class="home-principle reveal" data-delay="120">
+              <span class="home-principle-symbol" aria-hidden="true">◇</span>
+              <h3>Share without overexposing</h3>
+              <p>Keep visibility aligned with each person's role and responsibility.</p>
+            </article>
+
+            <article class="home-principle reveal" data-delay="180">
+              <span class="home-principle-symbol" aria-hidden="true">≡</span>
+              <h3>Trace what changed</h3>
+              <p>Keep important activity associated with the records it affected.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section home-section" id="partners" aria-labelledby="access-title">
+        <div class="home-wrap">
+          <header class="home-section-head reveal">
+            <p class="kicker">Built around access</p>
+            <h2 id="access-title">The right people see the right work.</h2>
+            <p class="intro">
+              Aries separates collaboration from unrestricted access so the wider operation stays
+              protected while people do their part.
+            </p>
+          </header>
+
+          <div class="home-role-grid">
+            <article class="home-role reveal">
+              <span class="home-role-label">Admin</span>
+              <h3>Run the operation</h3>
+              <p>Full control of records, roles, integrations, devices, automation, and settings.</p>
+            </article>
+
+            <article class="home-role reveal" data-delay="60">
+              <span class="home-role-label">Creator</span>
+              <h3>Do the work</h3>
+              <p>Access assigned campaigns, tasks, devices, and relevant financial context.</p>
+            </article>
+
+            <article class="home-role reveal" data-delay="120">
+              <span class="home-role-label">Buyer</span>
+              <h3>Review the picture</h3>
+              <p>Read-only visibility into the work and financial records that matter to the engagement.</p>
+            </article>
+
+            <article class="home-role reveal" data-delay="180">
+              <span class="home-role-label">Client workspace</span>
+              <h3>Stay in the loop</h3>
+              <p>A dedicated place for briefs, deliverables, files, approvals, and communication.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section home-section" id="integrations" aria-labelledby="connected-title">
+        <div class="home-wrap home-integrations-layout">
+          <div class="home-network reveal" aria-hidden="true">
+            <svg viewBox="0 0 420 340" role="presentation" focusable="false">
+              <path d="M210 170 L84 76 M210 170 L336 76 M210 170 L84 264 M210 170 L336 264" />
+              <circle class="home-network-orbit" cx="210" cy="170" r="112" />
+              <circle class="home-network-core" cx="210" cy="170" r="46" />
+              <text class="home-network-core-text" x="210" y="176" text-anchor="middle">ARIES</text>
+              <text class="home-network-label" x="84" y="56" text-anchor="middle">REVENUE</text>
+              <text class="home-network-label" x="336" y="56" text-anchor="middle">CAMPAIGNS</text>
+              <text class="home-network-label" x="84" y="292" text-anchor="middle">RELATIONSHIPS</text>
+              <text class="home-network-label" x="336" y="292" text-anchor="middle">DELIVERY</text>
+              <circle class="home-network-node" cx="84" cy="76" r="7" />
+              <circle class="home-network-node" cx="336" cy="76" r="7" />
+              <circle class="home-network-node" cx="84" cy="264" r="7" />
+              <circle class="home-network-node" cx="336" cy="264" r="7" />
+            </svg>
+          </div>
+
+          <div class="home-integrations-copy">
+            <header class="home-section-head reveal">
+              <p class="kicker">Connected systems</p>
+              <h2 id="connected-title">Keep Aries connected to the tools around it.</h2>
+              <p class="intro">
+                Your agency already relies on other services. Aries provides an operational layer
+                around them so important events can move between systems without manual copying as
+                the default workflow.
+              </p>
+            </header>
+
+            <div class="home-integration-list">
+              <article class="home-integration reveal">
+                <h3>Revenue events</h3>
+                <p>Keep revenue, adjustments, fees, refunds, and payout activity associated with the records they affect.</p>
+              </article>
+              <article class="home-integration reveal" data-delay="60">
+                <h3>Work events</h3>
+                <p>Connect assignments, submissions, approvals, revisions, and completion to the campaign and people involved.</p>
+              </article>
+              <article class="home-integration reveal" data-delay="120">
+                <h3>Delivery state</h3>
+                <p>Review connection records and delivery activity without exposing stored credential values.</p>
+              </article>
             </div>
 
-            <div class="timeline-item">
-              <span class="timeline-dot warning"></span>
-
-              <div class="timeline-content">
-                <strong>Task requires attention</strong>
-                <p>Creator payout verification</p>
-              </div>
-
-              <time>42m</time>
-            </div>
-
-            <div class="timeline-item">
-              <span class="timeline-dot"></span>
-
-              <div class="timeline-content">
-                <strong>Creator connected</strong>
-                <p>L. Hart · Fanvue</p>
-              </div>
-
-              <time>1h</time>
+            <div class="cta-row home-section-cta reveal">
+              <a class="cta" href="integration.html"> Explore integrations </a>
             </div>
           </div>
         </div>
+      </section>
 
-        <div class="preview-transactions">
-          <div class="preview-panel-header">
-            <span class="kicker">Ledger</span>
-            <h3>Recent transactions</h3>
+      <section class="section home-section" id="chat" aria-labelledby="chat-title">
+        <div class="home-wrap">
+          <header class="home-section-head reveal">
+            <p class="kicker">Live desk</p>
+            <h2 id="chat-title">Answers stay close to the work.</h2>
+            <p class="intro">
+              Aries Desk answers common questions from the documented knowledge base. There is no
+              live agent connected, and unresolved questions have a clear email handoff.
+            </p>
+          </header>
+
+          <div class="home-support-grid">
+            <article class="home-support reveal">
+              <span class="home-support-dot" aria-hidden="true"></span>
+              <h3>Documented answers</h3>
+              <p>Get information drawn from the Aries knowledge base instead of guesswork.</p>
+            </article>
+            <article class="home-support reveal" data-delay="60">
+              <span class="home-support-dot" aria-hidden="true"></span>
+              <h3>Clear handoff</h3>
+              <p>When an answer is not documented, the assistant says so and offers a direct email.</p>
+            </article>
+            <article class="home-support reveal" data-delay="120">
+              <span class="home-support-dot" aria-hidden="true"></span>
+              <h3>Always available</h3>
+              <p>Open Aries Desk from the corner of the page without leaving your current view.</p>
+            </article>
           </div>
-
-          <table class="preview-table">
-            <thead>
-              <tr>
-                <th>Transaction</th>
-                <th>Creator</th>
-                <th>Status</th>
-                <th class="align-right">Amount</th>
-              </tr>
-            </thead>
-
-            <tbody>
-              <tr>
-                <td>
-                  <strong>Subscription</strong>
-                  <span class="table-id">TXN-8492</span>
-                </td>
-                <td>M. Voss</td>
-                <td>
-                  <span class="table-status completed"> Completed </span>
-                </td>
-                <td class="amount align-right">€2,840.00</td>
-              </tr>
-
-              <tr>
-                <td>
-                  <strong>Message revenue</strong>
-                  <span class="table-id">TXN-8491</span>
-                </td>
-                <td>L. Hart</td>
-                <td>
-                  <span class="table-status completed"> Completed </span>
-                </td>
-                <td class="amount align-right">€1,280.40</td>
-              </tr>
-
-              <tr>
-                <td>
-                  <strong>Subscription</strong>
-                  <span class="table-id">TXN-8488</span>
-                </td>
-                <td>A. Vale</td>
-                <td>
-                  <span class="table-status pending"> Pending </span>
-                </td>
-                <td class="amount align-right">€940.00</td>
-              </tr>
-
-              <tr>
-                <td>
-                  <strong>Tip revenue</strong>
-                  <span class="table-id">TXN-8484</span>
-                </td>
-                <td>N. Cole</td>
-                <td>
-                  <span class="table-status completed"> Completed </span>
-                </td>
-                <td class="amount align-right">€620.50</td>
-              </tr>
-            </tbody>
-          </table>
         </div>
-      </div>
+      </section>
 
-      <div class="preview-tasks reveal" data-delay="160">
-        <div class="preview-panel-header">
-          <span class="kicker">Today</span>
-          <h3>Priority tasks</h3>
+      <section class="home-final" aria-labelledby="final-title">
+        <div class="home-wrap home-final-inner reveal">
+          <p class="kicker">Move from scattered to connected</p>
+          <h2 id="final-title">Bring the operation into focus.</h2>
+          <p>
+            Open the workspace to review the records, handoffs, and activity that keep your agency
+            moving.
+          </p>
+          <div class="cta-row">
+            <a class="cta solid primary-action" href="dashboard.html"> Open the dashboard </a>
+            <a class="cta" href="about.html"> Learn about Aries </a>
+          </div>
         </div>
+      </section>
+    </main>
 
-        <div class="preview-task-list">
-          <label class="preview-task">
-            <input type="checkbox" />
-            <span class="task-check"></span>
-
-            <span class="task-copy">
-              <strong>Review creator payout</strong>
-              <small>Finance · Due today</small>
-            </span>
-
-            <span class="task-priority high">High</span>
-          </label>
-
-          <label class="preview-task">
-            <input type="checkbox" />
-            <span class="task-check"></span>
-
-            <span class="task-copy">
-              <strong>Approve campaign assets</strong>
-              <small>Campaigns · Due today</small>
-            </span>
-
-            <span class="task-priority medium">Medium</span>
-          </label>
-
-          <label class="preview-task">
-            <input type="checkbox" />
-            <span class="task-check"></span>
-
-            <span class="task-copy">
-              <strong>Connect Fanvue account</strong>
-              <small>Onboarding · Tomorrow</small>
-            </span>
-
-            <span class="task-priority medium">Medium</span>
-          </label>
-        </div>
-      </div>
-
-      <div class="cta-row" style="margin-top: 2rem">
-        <a class="cta solid" href="dashboard.html"> Open full dashboard </a>
-      </div>
-    </section>
-
-    <section class="section" id="how">
-      <p class="kicker">How Aries fits together</p>
-
-      <h2>The work stays connected from onboarding to payout.</h2>
-
-      <p class="intro">
-        Aries is not another tool your team has to remember to update. The platform is built around
-        the relationships between the work your agency already does.
-      </p>
-
-      <div class="grid-2 steps">
-        <article class="card reveal">
-          <h3>Build the relationship</h3>
-
-          <p>
-            Create the creator or client record, establish the people involved, and give the
-            relationship a clear operational home.
-          </p>
-        </article>
-
-        <article class="card reveal" data-delay="80">
-          <h3>Create the work</h3>
-
-          <p>
-            Turn a brief into a campaign with deliverables, owners, tasks, deadlines, and the
-            context people need to move it forward.
-          </p>
-        </article>
-
-        <article class="card reveal">
-          <h3>Move the work forward</h3>
-
-          <p>
-            Track assignments, submissions, feedback, approvals, blockers, and changes without
-            separating the activity from the campaign.
-          </p>
-        </article>
-
-        <article class="card reveal" data-delay="80">
-          <h3>Understand the result</h3>
-
-          <p>
-            Connect completed work with relevant revenue and activity so the team can understand
-            what happened, what remains outstanding, and what needs attention next.
-          </p>
-        </article>
-      </div>
-    </section>
-
-    <section class="section alt" id="trust">
-      <p class="kicker">Trust by design</p>
-
-      <h2>Good operations make the state of the business understandable.</h2>
-
-      <p class="intro">
-        Trust is not created by putting more information on a screen. It comes from clear ownership,
-        appropriate access, consistent records, and a useful history of what changed.
-      </p>
-
-      <div class="grid-3">
-        <article class="card reveal">
-          <span class="tag">Visibility</span>
-
-          <h3>See the current state</h3>
-
-          <p>
-            Know which campaigns are moving, which tasks need attention, which creators are active,
-            and which financial records require review.
-          </p>
-        </article>
-
-        <article class="card reveal" data-delay="80">
-          <span class="tag">Accountability</span>
-
-          <h3>Know who owns the work</h3>
-
-          <p>
-            Assign responsibility directly to the work. When ownership changes, the history remains
-            with the record rather than disappearing into someone's inbox.
-          </p>
-        </article>
-
-        <article class="card reveal" data-delay="160">
-          <span class="tag">Access</span>
-
-          <h3>Share without overexposing</h3>
-
-          <p>
-            Clients, creators, operators, and external partners do not need access to the entire
-            business. Keep visibility aligned with the work and responsibility of each role.
-          </p>
-        </article>
-      </div>
-
-      <div class="grid-2" style="margin-top: 1rem">
-        <article class="card reveal">
-          <span class="tag">History</span>
-
-          <h3>Understand what changed</h3>
-
-          <p>
-            Important activity can remain associated with the relevant record, giving the team a
-            starting point when a status, number, or responsibility changes.
-          </p>
-        </article>
-
-        <article class="card reveal" data-delay="120">
-          <span class="tag">Reconciliation</span>
-
-          <h3>Know what the numbers mean</h3>
-
-          <p>
-            Financial activity should remain traceable to its source and status, making outstanding
-            amounts and exceptions easier to review.
-          </p>
-        </article>
-      </div>
-    </section>
-
-    <section class="section" id="partners">
-      <p class="kicker">Built around your relationships</p>
-
-      <h2>Everyone involved gets the context they need.</h2>
-
-      <p class="intro">
-        Aries separates collaboration from unrestricted access. Bring the right people into the
-        right workspace and keep the wider operation protected.
-      </p>
-
-      <div class="partners">
-        <div class="partner">North Atelier</div>
-        <div class="partner">Helix Media</div>
-        <div class="partner">Vesper Finance</div>
-        <div class="partner">Keywell Studio</div>
-        <div class="partner">Orion Management</div>
-        <div class="partner">Plainfield Creative</div>
-      </div>
-
-      <div class="grid-3" style="margin-top: 1rem">
-        <article class="card reveal">
-          <span class="tag">Creators</span>
-
-          <h3>Work with the agency</h3>
-
-          <p>
-            Give creators access to their assignments, campaigns, feedback, and relevant financial
-            information without exposing internal operations.
-          </p>
-        </article>
-
-        <article class="card reveal" data-delay="80">
-          <span class="tag">Clients</span>
-
-          <h3>Work with the team</h3>
-
-          <p>
-            Give clients a dedicated place for briefs, deliverables, files, approvals, and campaign
-            communication.
-          </p>
-        </article>
-
-        <article class="card reveal" data-delay="160">
-          <span class="tag">Partners</span>
-
-          <h3>Bring in outside expertise</h3>
-
-          <p>
-            Accountants, production teams, contractors, and other partners can work within the
-            specific areas relevant to them.
-          </p>
-        </article>
-      </div>
-    </section>
-
-    <section class="section alt" id="integrations">
-      <p class="kicker">Connected systems</p>
-
-      <h2>Keep Aries connected to the tools around it.</h2>
-
-      <p class="intro">
-        Your agency already relies on other services. Aries provides an operational layer around
-        them so important events can move between systems without making manual copying the default
-        workflow.
-      </p>
-
-      <div class="grid-3">
-        <article class="card reveal">
-          <span class="tag">Revenue</span>
-
-          <h3>Financial events</h3>
-
-          <p>
-            Keep revenue, adjustments, fees, refunds, and payout-related activity associated with
-            the records they affect.
-          </p>
-        </article>
-
-        <article class="card reveal" data-delay="80">
-          <span class="tag">Campaigns</span>
-
-          <h3>Work events</h3>
-
-          <p>
-            Connect assignments, submissions, approvals, revisions, and completion events to the
-            campaign and people involved.
-          </p>
-        </article>
-
-        <article class="card reveal" data-delay="160">
-          <span class="tag">Workspace</span>
-
-          <h3>Relationship events</h3>
-
-          <p>
-            Keep relevant creator, client, team, and access changes visible to the systems and
-            people responsible for them.
-          </p>
-        </article>
-      </div>
-
-      <div class="cta-row">
-        <a class="cta" href="integration.html"> Explore integrations </a>
-      </div>
-    </section>
-
-    <section class="section" id="chat">
-      <p class="kicker">Live desk</p>
-
-      <h2>Keep conversations attached to the work.</h2>
-
-      <p class="intro">
-        Questions, approvals, requests, and updates are easier to act on when they stay connected to
-        the campaign, client, creator, or task they belong to.
-      </p>
-
-      <div class="grid-3">
-        <article class="card reveal">
-          <span class="tag">Context</span>
-
-          <h3>Talk where the work lives</h3>
-
-          <p>
-            Keep conversations close to the campaign, task, or client request they relate to instead
-            of scattering context across personal inboxes.
-          </p>
-        </article>
-
-        <article class="card reveal" data-delay="80">
-          <span class="tag">Handoffs</span>
-
-          <h3>Make transitions easier</h3>
-
-          <p>
-            When another team member takes over, the relevant context stays with the work rather
-            than depending on a private message history.
-          </p>
-        </article>
-
-        <article class="card reveal" data-delay="160">
-          <span class="tag">Continuity</span>
-
-          <h3>Keep the history useful</h3>
-
-          <p>
-            Decisions and updates can remain associated with the work they affected, giving the team
-            useful context after the conversation ends.
-          </p>
-        </article>
-      </div>
-    </section>
-
-    <footer class="site">
+    <footer class="site home-footer">
       <span>Aries · Agency Operations</span>
       <span>
         <a href="privacy.html">Privacy</a> ·
@@ -682,6 +458,6 @@
     <script src="js/knowledge.js"></script>
     <script src="js/support.js"></script>
     <script src="js/main.js"></script>
-      <script src="js/cookie-consent.js"></script>
+    <script src="js/cookie-consent.js"></script>
   </body>
 </html>
