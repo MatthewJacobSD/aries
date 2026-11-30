@@ -1,0 +1,666 @@
+/* Aries tasks page.
+   Scoped to body.tasks-page so the shared marketing stylesheet remains intact. */
+
+body.tasks-page {
+  --tk-bg: #0b0a08;
+  --tk-bg-raised: #100f0c;
+  --tk-panel: #15130f;
+  --tk-line: rgba(244, 239, 230, 0.12);
+  --tk-line-strong: rgba(244, 239, 230, 0.22);
+  --tk-gold: #d6b36a;
+  --tk-gold-bright: #f0c078;
+  --tk-gold-line: rgba(214, 179, 106, 0.32);
+  --tk-muted: rgba(244, 239, 230, 0.66);
+  --tk-muted-strong: rgba(244, 239, 230, 0.82);
+  --tk-max: 1240px;
+
+  background:
+    radial-gradient(circle at 90% 3%, rgba(214, 179, 106, 0.07), transparent 30rem),
+    var(--tk-bg);
+  color: var(--cream);
+  overflow-x: hidden;
+}
+
+/* ------------------------------ Skip link ------------------------------ */
+body.tasks-page .tk-skip {
+  position: fixed;
+  top: 0;
+  left: 50%;
+  z-index: 100;
+  padding: 0.75rem 1.1rem;
+  background: var(--tk-gold);
+  color: var(--tk-bg);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  transform: translate(-50%, -120%);
+  transition: transform 0.2s var(--ease);
+}
+body.tasks-page .tk-skip:focus {
+  transform: translate(-50%, 0);
+}
+
+/* ------------------------------ Navigation ----------------------------- */
+body.tasks-page header.site {
+  position: fixed;
+  padding: 1.15rem clamp(1.25rem, 4vw, 3.5rem);
+  background: rgba(11, 10, 8, 0.62);
+  border-bottom-color: transparent;
+}
+body.tasks-page header.site.scrolled {
+  background: rgba(11, 10, 8, 0.94);
+  border-bottom-color: var(--tk-line);
+}
+body.tasks-page .logo {
+  font-size: 1.42rem;
+  letter-spacing: 0.42em;
+}
+body.tasks-page nav.primary {
+  gap: clamp(0.85rem, 1.6vw, 1.6rem);
+}
+body.tasks-page nav.primary a,
+body.tasks-page nav.primary .nav-sign-in,
+body.tasks-page #authSlot a {
+  color: var(--cream);
+  font-size: 0.68rem;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  opacity: 0.76;
+}
+body.tasks-page nav.primary a:hover,
+body.tasks-page nav.primary a[aria-current="page"] {
+  opacity: 1;
+}
+body.tasks-page nav.primary .nav-sign-in,
+body.tasks-page #authSlot a {
+  padding: 0.55rem 0.9rem;
+  border: 1px solid var(--tk-gold-line);
+  color: var(--tk-gold);
+  opacity: 1;
+}
+body.tasks-page nav.primary .nav-sign-in:hover,
+body.tasks-page #authSlot a:hover {
+  background: var(--tk-gold);
+  border-color: var(--tk-gold);
+  color: var(--tk-bg);
+}
+body.tasks-page .mobile-menu-toggle {
+  color: var(--cream);
+}
+body.tasks-page .mobile-menu-toggle span {
+  background: currentColor;
+}
+
+/* -------------------------------- Buttons ------------------------------ */
+body.tasks-page .cta-row {
+  gap: 0.75rem;
+  margin-top: 1.75rem;
+}
+body.tasks-page .cta {
+  min-height: 46px;
+  padding: 0.9rem 1.5rem;
+  border-color: var(--tk-line-strong);
+  color: var(--cream);
+  font-size: 0.66rem;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+}
+body.tasks-page .cta.solid {
+  background: var(--tk-gold);
+  border-color: var(--tk-gold);
+  color: var(--tk-bg);
+  font-weight: 600;
+}
+body.tasks-page .cta:hover {
+  background: var(--tk-gold-bright);
+  border-color: var(--tk-gold-bright);
+  color: var(--tk-bg);
+}
+body.tasks-page .cta:focus-visible,
+body.tasks-page .tk-footer a:focus-visible {
+  outline: 2px solid var(--tk-gold);
+  outline-offset: 4px;
+}
+
+/* --------------------------------- Hero -------------------------------- */
+body.tasks-page .tk-hero {
+  display: flex;
+  min-height: 100vh;
+  min-height: 100dvh;
+  align-items: flex-end;
+  isolation: isolate;
+  overflow: hidden;
+  padding: clamp(7rem, 15vh, 11rem) clamp(1.25rem, 7vw, 7rem) clamp(4.5rem, 11vh, 8rem);
+  background: var(--tk-bg);
+}
+body.tasks-page .tk-hero img {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  width: 100%;
+  height: 120%;
+  object-fit: cover;
+  --parallax: 0px;
+  will-change: transform;
+  transform: translate3d(0, var(--parallax), 0);
+  object-position: center 52%;
+  filter: saturate(0.72) contrast(1.06);
+  transition: transform 0.3s linear;
+}
+body.tasks-page .tk-hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background:
+    radial-gradient(circle at 72% 22%, rgba(214, 179, 106, 0.14), transparent 34%),
+    linear-gradient(90deg, rgba(11, 10, 8, 0.7), rgba(11, 10, 8, 0.08) 78%);
+  pointer-events: none;
+}
+body.tasks-page .tk-hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(
+    180deg,
+    rgba(11, 10, 8, 0.34) 0%,
+    rgba(11, 10, 8, 0.12) 32%,
+    rgba(11, 10, 8, 0.95) 100%
+  );
+  pointer-events: none;
+}
+body.tasks-page .tk-wrap {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: var(--tk-max);
+  margin: 0 auto;
+}
+body.tasks-page .tk-hero-inner {
+  max-width: 60rem;
+  opacity: 0;
+  transform: translateY(22px);
+  animation: tkHeroIn 0.9s var(--ease) 0.1s forwards;
+}
+body.tasks-page .tk-hero .eyebrow {
+  margin-bottom: 1.1rem;
+  color: var(--tk-gold-bright);
+  font-size: 0.68rem;
+  letter-spacing: 0.34em;
+}
+body.tasks-page .tk-hero h1 {
+  max-width: 19ch;
+  margin: 0;
+  color: var(--cream);
+  font-family: var(--font-display);
+  font-size: clamp(3.5rem, 7.2vw, 6.8rem);
+  font-weight: 400;
+  letter-spacing: 0.03em;
+  line-height: 0.96;
+}
+body.tasks-page .tk-hero h1 em {
+  display: block;
+  color: var(--tk-gold-bright);
+  font-style: italic;
+}
+body.tasks-page .tk-hero .lede {
+  max-width: 43rem;
+  margin: 1.5rem 0 0;
+  color: var(--tk-muted-strong);
+  font-size: clamp(0.98rem, 1.15vw, 1.12rem);
+  font-weight: 300;
+  line-height: 1.72;
+}
+body.tasks-page .tk-hero-note {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem 1.25rem;
+  margin-top: 2.25rem;
+  color: var(--tk-muted);
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+body.tasks-page .tk-hero-note::before {
+  content: "";
+  width: 2.2rem;
+  height: 1px;
+  align-self: center;
+  background: var(--tk-gold);
+}
+body.tasks-page .tk-hero-index {
+  position: absolute;
+  right: clamp(1rem, 3vw, 3rem);
+  bottom: clamp(3rem, 8vh, 6rem);
+  z-index: 2;
+  display: grid;
+  gap: 0.7rem;
+  padding-left: 1rem;
+  border-left: 1px solid var(--tk-gold-line);
+  color: var(--tk-muted);
+  font-family: var(--font-mono);
+  font-size: 0.55rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+body.tasks-page .tk-hero-index span:nth-child(1) {
+  color: var(--tk-gold-bright);
+}
+
+/* ------------------------------ Hero bridge ---------------------------- */
+body.tasks-page .tk-bridge {
+  height: clamp(8rem, 13vh, 12rem);
+  background: linear-gradient(180deg, rgba(11, 10, 8, 0.4), var(--tk-bg));
+}
+body.tasks-page .tk-bridge .glow {
+  width: 88px;
+  height: 0;
+  background: radial-gradient(
+    ellipse 20px 46% at 50% 50%,
+    rgba(240, 192, 120, 0.45),
+    rgba(214, 179, 106, 0.1) 45%,
+    transparent 72%
+  );
+}
+body.tasks-page .tk-bridge .line {
+  width: 1px;
+  height: 0;
+  background: linear-gradient(180deg, transparent, var(--tk-gold-bright) 16%, var(--tk-gold) 50%, var(--tk-gold-bright) 84%, transparent);
+}
+body.tasks-page .tk-bridge.visible .glow,
+body.tasks-page .tk-bridge.visible .line {
+  height: 100%;
+}
+body.tasks-page .tk-bridge .label {
+  padding: 0.9rem 1.4rem;
+  background: var(--tk-bg);
+  border: 1px solid var(--tk-gold-line);
+  box-shadow: 0 0 34px 20px var(--tk-bg);
+  color: var(--tk-gold);
+  font-size: 0.62rem;
+  letter-spacing: 0.24em;
+}
+
+/* ------------------------------ Sections ------------------------------- */
+body.tasks-page .tk-section {
+  padding: clamp(5rem, 9vw, 8.5rem) clamp(1.25rem, 5vw, 4rem);
+  background: var(--tk-bg);
+  border-top: 1px solid var(--tk-line);
+  scroll-margin-top: 5rem;
+}
+body.tasks-page .tk-workflow,
+body.tasks-page .tk-queue-section {
+  background: linear-gradient(180deg, var(--tk-bg-raised), var(--tk-bg) 86%);
+}
+body.tasks-page .tk-section-head {
+  max-width: 55rem;
+  margin-bottom: clamp(2.5rem, 5vw, 4.25rem);
+}
+body.tasks-page .tk-workflow .tk-section-head {
+  margin-bottom: 2rem;
+}
+body.tasks-page .tk-section .kicker,
+body.tasks-page .tk-final .kicker {
+  margin: 0 0 1rem;
+  color: var(--tk-gold);
+  font-size: 0.64rem;
+  font-weight: 500;
+  letter-spacing: 0.3em;
+}
+body.tasks-page .tk-section h2 {
+  max-width: 25ch;
+  margin: 0;
+  color: var(--cream);
+  font-family: var(--font-display);
+  font-size: clamp(2.3rem, 4.4vw, 4.1rem);
+  font-weight: 400;
+  letter-spacing: 0.015em;
+  line-height: 1.02;
+}
+body.tasks-page .tk-section .intro {
+  max-width: 46rem;
+  margin: 1.25rem 0 0;
+  color: var(--tk-muted);
+  font-size: 1rem;
+  font-weight: 300;
+  line-height: 1.75;
+}
+body.tasks-page .tk-card-label {
+  display: block;
+  color: var(--tk-gold);
+  font-size: 0.6rem;
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+}
+body.tasks-page .tk-card-label {
+  font-family: var(--font-mono);
+  letter-spacing: 0.16em;
+}
+
+/* --------------------------------- Flow -------------------------------- */
+body.tasks-page .tk-flow-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1px;
+  background: var(--tk-line);
+  border: 1px solid var(--tk-line);
+}
+body.tasks-page .tk-step {
+  position: relative;
+  min-width: 0;
+  padding: 2rem 1.6rem;
+  background: #12110e;
+  transition: background 0.35s var(--ease);
+}
+body.tasks-page .tk-step:hover {
+  background: #1a1712;
+}
+body.tasks-page .tk-step::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 1px;
+  background: linear-gradient(90deg, var(--tk-gold), transparent);
+  opacity: 0.75;
+}
+body.tasks-page .tk-step-num {
+  display: block;
+  margin-bottom: 2.5rem;
+  color: var(--tk-gold);
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.14em;
+}
+body.tasks-page .tk-step h3,
+body.tasks-page .tk-card h3 {
+  margin: 0.8rem 0 0.9rem;
+  color: var(--cream);
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 500;
+  line-height: 1.12;
+}
+body.tasks-page .tk-step p,
+body.tasks-page .tk-card p {
+  color: var(--tk-muted);
+  font-size: 0.82rem;
+  font-weight: 300;
+  line-height: 1.7;
+}
+
+/* ------------------------------- Anatomy ------------------------------- */
+body.tasks-page .tk-card-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+}
+body.tasks-page .tk-card {
+  min-width: 0;
+  padding: 2rem;
+  background: rgba(244, 239, 230, 0.018);
+  border: 1px solid var(--tk-line);
+  transition:
+    border-color 0.3s var(--ease),
+    transform 0.4s var(--ease);
+}
+body.tasks-page .tk-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--tk-gold-line);
+}
+
+/* ------------------------------- Final CTA ----------------------------- */
+body.tasks-page .tk-final {
+  position: relative;
+  overflow: hidden;
+  padding: clamp(5rem, 9vw, 8rem) clamp(1.25rem, 5vw, 4rem);
+  background:
+    radial-gradient(circle at 50% 0%, rgba(214, 179, 106, 0.14), transparent 38rem),
+    linear-gradient(140deg, #17140e, var(--tk-bg) 62%);
+  border-top: 1px solid var(--tk-line);
+}
+body.tasks-page .tk-final::before {
+  content: "";
+  position: absolute;
+  inset: 1.25rem;
+  border: 1px solid rgba(214, 179, 106, 0.12);
+  pointer-events: none;
+}
+body.tasks-page .tk-final-inner {
+  max-width: 54rem;
+  margin: 0 auto;
+  text-align: center;
+}
+body.tasks-page .tk-final h2 {
+  margin: 0;
+  color: var(--cream);
+  font-family: var(--font-display);
+  font-size: clamp(2.8rem, 5.5vw, 5rem);
+  font-weight: 400;
+  letter-spacing: 0.02em;
+  line-height: 0.98;
+}
+body.tasks-page .tk-final p:not(.kicker) {
+  max-width: 38rem;
+  margin: 1.35rem auto 0;
+  color: var(--tk-muted);
+  font-size: 1rem;
+  font-weight: 300;
+  line-height: 1.75;
+}
+body.tasks-page .tk-final .cta-row {
+  justify-content: center;
+}
+
+/* -------------------------------- Footer ------------------------------- */
+body.tasks-page .tk-footer {
+  align-items: center;
+  padding: 2rem clamp(1.25rem, 5vw, 4rem) 3.5rem;
+  background: var(--tk-bg);
+  font-size: 0.62rem;
+}
+body.tasks-page .tk-footer a {
+  color: var(--tk-muted);
+  transition: color 0.25s var(--ease);
+}
+body.tasks-page .tk-footer a:hover {
+  color: var(--tk-gold);
+}
+
+/* -------------------------------- Reveals ------------------------------ */
+body.tasks-page .reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition:
+    opacity 0.65s var(--ease),
+    transform 0.75s var(--ease);
+}
+body.tasks-page .reveal.visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* ------------------------------ Animations ----------------------------- */
+@keyframes tkHeroIn {
+  from {
+    opacity: 0;
+    transform: translateY(22px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* -------------------------------- Queue --------------------------------- */
+body.tasks-page .tk-queue-panel {
+  position: relative;
+  padding: clamp(1.5rem, 4vw, 2.75rem);
+  background: linear-gradient(150deg, rgba(214, 179, 106, 0.06), transparent 58%), #11100d;
+  border: 1px solid var(--tk-line);
+}
+body.tasks-page .tk-queue-panel::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 1px;
+  background: linear-gradient(90deg, var(--tk-gold), transparent);
+  opacity: 0.75;
+}
+body.tasks-page .tk-queue-label {
+  display: block;
+  margin-bottom: 1.25rem;
+  color: var(--tk-gold);
+  font-family: var(--font-mono);
+  font-size: 0.55rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+body.tasks-page .task-queue {
+  display: grid;
+  gap: 0.75rem;
+}
+body.tasks-page .task-queue > div {
+  line-height: 1.65;
+}
+
+/* -------------------------------- Final CTA ------------------------------ */
+body.tasks-page .tk-final .kicker {
+  margin: 0 0 1.75rem;
+}
+body.tasks-page .tk-final .cta-row {
+  justify-content: center;
+  margin-top: 0;
+}
+
+/* ------------------------------ Breakpoints ---------------------------- */
+@media (max-width: 1180px) {
+  body.tasks-page .tk-flow-grid,
+  body.tasks-page .tk-card-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 980px) {
+  body.tasks-page .tk-hero-index {
+    display: none;
+  }
+}
+
+@media (max-width: 800px) {
+  body.tasks-page nav.primary {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: flex-start;
+    gap: 0;
+    padding: 0.75rem clamp(1.25rem, 4vw, 3.5rem) 1.25rem;
+    background: rgba(11, 10, 8, 0.97);
+    border-bottom: 1px solid var(--tk-line);
+    box-shadow: var(--shadow-dropdown);
+  }
+  body.tasks-page nav.primary.open {
+    display: flex;
+    max-height: calc(100vh - 4rem);
+    overflow-y: auto;
+  }
+  body.tasks-page nav.primary a,
+  body.tasks-page nav.primary .nav-sign-in {
+    width: 100%;
+    min-height: 44px;
+    padding: 0.8rem 0;
+    border: 0;
+    border-bottom: 1px solid var(--tk-line);
+    text-align: left;
+  }
+  body.tasks-page nav.primary .nav-sign-in,
+  body.tasks-page #authSlot a {
+    padding-left: 0;
+    background: transparent;
+    color: var(--tk-gold);
+  }
+}
+
+@media (max-width: 700px) {
+  body.tasks-page .tk-hero h1 {
+    font-size: clamp(3rem, 12vw, 4.8rem);
+  }
+  body.tasks-page .tk-flow-grid,
+  body.tasks-page .tk-card-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  body.tasks-page .tk-hero {
+    min-height: 92vh;
+    min-height: 92dvh;
+  }
+  body.tasks-page .tk-hero h1 {
+    font-size: clamp(3.2rem, 15vw, 5.2rem);
+    letter-spacing: 0.025em;
+  }
+  body.tasks-page .tk-hero .lede {
+    font-size: 0.95rem;
+  }
+  body.tasks-page .tk-step,
+  body.tasks-page .tk-card {
+    padding: 1.6rem;
+  }
+  body.tasks-page .tk-step-num {
+    margin-bottom: 1rem;
+  }
+  body.tasks-page .tk-final::before {
+    inset: 0.65rem;
+  }
+  body.tasks-page .tk-footer {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.75rem;
+    line-height: 1.8;
+  }
+}
+
+@media (max-width: 560px) {
+  body.tasks-page .cta-row {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  body.tasks-page .cta {
+    width: 100%;
+  }
+  body.tasks-page .tk-bridge .label {
+    max-width: calc(100vw - 2rem);
+    padding: 0.8rem 1rem;
+    font-size: 0.55rem;
+    letter-spacing: 0.16em;
+  }
+}
+
+@media (max-width: 374px) {
+  body.tasks-page header.site {
+    padding: 0.75rem 0.75rem;
+  }
+  body.tasks-page .tk-hero h1 {
+    font-size: clamp(2.9rem, 16vw, 4.2rem);
+  }
+  body.tasks-page .tk-hero-inner {
+    padding-right: 0.85rem;
+    padding-left: 0.85rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body.tasks-page .tk-hero-inner {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
+}
