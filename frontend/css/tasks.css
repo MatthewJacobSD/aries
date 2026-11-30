@@ -527,15 +527,6 @@ body.tasks-page .task-queue > div {
   line-height: 1.65;
 }
 
-/* -------------------------------- Final CTA ------------------------------ */
-body.tasks-page .tk-final .kicker {
-  margin: 0 0 1.75rem;
-}
-body.tasks-page .tk-final .cta-row {
-  justify-content: center;
-  margin-top: 0;
-}
-
 /* ------------------------------ Breakpoints ---------------------------- */
 @media (max-width: 1180px) {
   body.tasks-page .tk-flow-grid,
