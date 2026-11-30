@@ -238,16 +238,33 @@
           </section>
 
           <!-- 6. Danger Zone -->
-          <section class="settings-section" aria-labelledby="danger-heading" style="border:1px solid rgba(229,80,80,0.35);background:rgba(229,80,80,0.04);">
+          <section class="settings-section" aria-labelledby="danger-heading" style="border:1px solid rgba(229,80,80,0.4);background:rgba(229,80,80,0.05);border-radius:4px;">
             <div class="settings-section-head">
               <div>
                 <span class="kicker" style="color:#e55;">Danger zone</span>
                 <h3 id="danger-heading" style="color:#e55;">Dangerous actions</h3>
               </div>
             </div>
-            <button class="cta" type="button" id="signOutBtn" style="border-color: rgba(229, 80, 80, 0.5); color: #e55;">Sign out</button>
-            <button class="cta" type="button" id="deleteAccountBtn" style="border-color: rgba(229, 80, 80, 0.5); color: #e55; margin-top: 0.5rem;">Delete account</button>
-            <p style="font-size:0.72rem;color:rgba(244,239,230,0.5);margin-top:0.5rem;">
+
+            <div style="display:flex;flex-direction:column;gap:1rem;">
+              <div style="display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;padding:0.75rem 0;border-bottom:1px solid rgba(229,80,80,0.15);">
+                <div>
+                  <div style="font-size:0.85rem;color:var(--cream);">Sign out</div>
+                  <div style="font-size:0.72rem;color:rgba(244,239,230,0.5);">End your current session on this device.</div>
+                </div>
+                <button class="cta" type="button" id="signOutBtn" style="border-color: rgba(229, 80, 80, 0.5); color: #e55;">Sign out</button>
+              </div>
+
+              <div style="display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;padding:0.75rem 0;">
+                <div>
+                  <div style="font-size:0.85rem;color:#e55;">Delete account</div>
+                  <div style="font-size:0.72rem;color:rgba(244,239,230,0.5);">Schedule deletion with a 30-day recovery window.</div>
+                </div>
+                <button class="cta" type="button" id="deleteAccountBtn" style="border-color: rgba(229, 80, 80, 0.5); color: #e55;">Delete account</button>
+              </div>
+            </div>
+
+            <p style="font-size:0.72rem;color:rgba(244,239,230,0.5);margin-top:1rem;line-height:1.6;">
               Deleting your account schedules it for deletion with a 30-day recovery window. Your user record,
               password-reset tokens, and linked social sign-ins will be removed; task assignments cleared;
               workspace records and activity logs retained. This cannot be undone after the recovery window closes.
