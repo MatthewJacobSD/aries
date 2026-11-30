@@ -49,6 +49,7 @@
     const settings = options || {};
     const compact = Boolean(settings.compact);
     let quickVersion = 0;
+    let escalateButton = null;
     container.replaceChildren();
     container.classList.add("support-panel");
 
@@ -109,7 +110,14 @@
 
     const escalation = element("div", "support-escalation");
     escalation.hidden = true;
-    escalation.appendChild(element("strong", "", "Human support"));
+    const escalationClose = element("button", "support-escalation-close", "×");
+    escalationClose.type = "button";
+    escalationClose.setAttribute("aria-label", "Close human support");
+    escalationClose.addEventListener("click", () => {
+      escalation.hidden = true;
+      if (escalateButton?.isConnected) {escalateButton.focus();}
+    });
+    escalation.append(escalationClose, element("strong", "", "Human support"));
     escalation.appendChild(
       element(
         "p",
@@ -142,7 +150,7 @@
         button.addEventListener("click", () => ask(item.question));
         quick.appendChild(button);
       });
-      const escalateButton = element("button", "support-escalate", "Need a person?");
+      escalateButton = element("button", "support-escalate", "Need a person?");
       escalateButton.type = "button";
       escalateButton.addEventListener("click", () => {
         showEscalation();

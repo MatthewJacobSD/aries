@@ -147,7 +147,14 @@
 
     const escalation = element("div", "support-escalation");
     escalation.hidden = true;
-    escalation.appendChild(element("strong", "", "Human support"));
+    const escalationClose = element("button", "support-escalation-close", "×");
+    escalationClose.type = "button";
+    escalationClose.setAttribute("aria-label", "Close human support");
+    escalationClose.addEventListener("click", () => {
+      escalation.hidden = true;
+      if (escalateButton?.isConnected) {escalateButton.focus();}
+    });
+    escalation.append(escalationClose, element("strong", "", "Human support"));
     escalation.appendChild(
       element(
         "p",
@@ -174,6 +181,7 @@
     const compactQuery = window.matchMedia("(max-width: 800px)");
     let lastFocus = null;
     let quickVersion = 0;
+    let escalateButton = null;
 
     const updateScrollLock = () => {
       window.Aries.setScrollLock(
@@ -202,13 +210,13 @@
         button.addEventListener("click", () => ask(item.question));
         quick.appendChild(button);
       });
-      const human = element("button", "support-escalate", "Need a person?");
-      human.type = "button";
-      human.addEventListener("click", () => {
+      escalateButton = element("button", "support-escalate", "Need a person?");
+      escalateButton.type = "button";
+      escalateButton.addEventListener("click", () => {
         escalation.hidden = false;
         escalation.scrollIntoView?.({ block: "nearest" });
       });
-      quick.appendChild(human);
+      quick.appendChild(escalateButton);
     }
 
     async function initialize() {

@@ -699,7 +699,9 @@ body.app[data-desk="demo"] .empty-state {
 }
 
 .support-escalation {
+  position: relative;
   padding: var(--space-md);
+  padding-right: 3.25rem;
   border: 1px solid var(--line);
   border-radius: var(--radius-md);
   background: var(--panel-soft);
@@ -707,6 +709,29 @@ body.app[data-desk="demo"] .empty-state {
 
 .support-escalation[hidden] {
   display: none;
+}
+
+.support-escalation-close {
+  position: absolute;
+  top: 0.4rem;
+  right: 0.4rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--cream);
+  font-size: 1.2rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.support-escalation-close:hover {
+  color: var(--gold);
+  border-color: var(--gold-line);
 }
 
 .support-escalation p {
