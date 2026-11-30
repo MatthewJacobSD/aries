@@ -164,7 +164,7 @@
               <div style="display:flex;align-items:center;justify-content:space-between;gap:1rem;">
                 <span>Google</span>
                 <div style="display:flex;align-items:center;gap:0.5rem;">
-                  <span id="googleStatus" class="settings-status">Not linked</span>
+                  <span id="googleStatus" class="settings-status" data-oauth-status="google" aria-live="polite"></span>
                   <button class="cta" type="button" data-oauth-link="google" style="padding:0.4rem 0.8rem;font-size:0.62rem;">Link Google</button>
                   <button class="cta" type="button" data-oauth-unlink="google" style="padding:0.4rem 0.8rem;font-size:0.62rem;display:none;">Unlink</button>
                 </div>
@@ -172,7 +172,7 @@
               <div style="display:flex;align-items:center;justify-content:space-between;gap:1rem;">
                 <span>Facebook</span>
                 <div style="display:flex;align-items:center;gap:0.5rem;">
-                  <span id="facebookStatus" class="settings-status">Not linked</span>
+                  <span id="facebookStatus" class="settings-status" data-oauth-status="facebook" aria-live="polite"></span>
                   <button class="cta" type="button" data-oauth-link="facebook" style="padding:0.4rem 0.8rem;font-size:0.62rem;">Link Facebook</button>
                 </div>
               </div>
@@ -472,6 +472,10 @@
           document.getElementById("oauthStatus").textContent = data.linked.length
             ? `Linked: ${data.linked.map((p) => labels[p] || p).join(", ")}`
             : "No providers linked";
+          document.querySelectorAll("[data-oauth-status]").forEach((el) => {
+            const provider = el.getAttribute("data-oauth-status");
+            el.textContent = data.linked.includes(provider) ? "Linked" : "";
+          });
           document.querySelectorAll("[data-oauth-link]").forEach((btn) => {
             const provider = btn.getAttribute("data-oauth-link");
             const linked = data.linked.includes(provider);
