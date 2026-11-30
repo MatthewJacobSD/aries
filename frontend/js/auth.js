@@ -41,6 +41,18 @@
     }
   };
 
+  function setAuthAlert(type, message) {
+    const alert = document.getElementById("authAlert");
+    if (!alert) {return false;}
+    alert.className = `alert show ${type === "err" ? "err" : "ok"}`;
+    alert.textContent = message;
+    return true;
+  }
+
+  function announceAuthError(title, message) {
+    if (!setAuthAlert("err", message)) {showToast("err", title, message);}
+  }
+
   async function init() {
     const existingUser = await getSession();
     window.Aries.renderSiteNav?.(existingUser);
@@ -54,41 +66,10 @@
   const oauthError = new URLSearchParams(window.location.search).get("oauth_error");
   if (oauthError) {
     const message = OAUTH_ERRORS[oauthError] || "Please try again.";
-    if (oauthError === "facebook_troubleshooting") {
-      const overlay = document.createElement("div");
-      overlay.className = "modal-overlay aries-confirm-overlay";
-      const box = document.createElement("div");
-      box.className = "modal";
-      const head = document.createElement("div");
-      head.className = "modal-head";
-      const heading = document.createElement("h3");
-      heading.textContent = "Facebook sign-in";
-      const dismiss = document.createElement("button");
-      dismiss.type = "button";
-      dismiss.className = "modal-close";
-      dismiss.setAttribute("aria-label", "Close");
-      dismiss.textContent = "×";
-      head.append(heading, dismiss);
-      const body = document.createElement("p");
-      body.className = "toast-message";
-      body.textContent = message;
-      const actions = document.createElement("div");
-      actions.className = "modal-actions";
-      const ok = document.createElement("button");
-      ok.type = "button";
-      ok.className = "btn";
-      ok.textContent = "OK";
-      actions.append(ok);
-      box.append(head, body, actions);
-      overlay.appendChild(box);
-      document.body.appendChild(overlay);
-      const close = () => overlay.remove();
-      dismiss.addEventListener("click", close);
-      ok.addEventListener("click", close);
-      overlay.addEventListener("click", (e) => { if (e.target === overlay) {close();} });
-    } else {
-      showToast("err", "Social sign-in failed", message);
-    }
+    announceAuthError(
+      oauthError === "facebook_troubleshooting" ? "Facebook sign-in" : "Social sign-in failed",
+      message
+    );
   }
 
   /* Login */
@@ -96,26 +77,34 @@
   if (loginForm) {
     loginForm.addEventListener("submit", async (e) => {
       e.preventDefault();
+      if (loginForm.dataset.busy === "true") {return;}
       const email = (document.getElementById("email").value || "").trim().toLowerCase();
       const password = document.getElementById("password").value || "";
 
       let succeeded = false;
+      loginForm.dataset.busy = "true";
       setSubmitBusy(loginForm, true, "Signing in…");
+      setAuthAlert("ok", "Checking your credentials…");
       try {
-        showToast("ok", "Signing in", "Checking your credentials…");
-        await api("/api/auth/login", {
+        // The API wrapper returns null for 401 on public pages and for network
+        // failures, so a null result must not be treated as a successful login.
+        const result = await api("/api/auth/login", {
           method: "POST",
           body: JSON.stringify({ username: email, password }),
         });
+        if (!result || !result.user) {
+          throw new Error("Check your email and password, or try again shortly.");
+        }
         succeeded = true;
         setSubmitBusy(loginForm, true, "Redirecting…");
-        showToast("ok", "Signed in", "Taking you through…");
+        setAuthAlert("ok", "Signed in. Opening your workspace…");
         setTimeout(() => {
           window.location.replace(targetAfterAuth());
         }, 700);
       } catch (err) {
-        showToast("err", "Sign-in failed", err.message || "Check your email and password.");
+        announceAuthError("Sign-in failed", err.message || "Check your email and password.");
       } finally {
+        delete loginForm.dataset.busy;
         if (!succeeded) {setSubmitBusy(loginForm, false);}
       }
     });
@@ -172,38 +161,10 @@
     btn.addEventListener("click", () => {
       const provider = btn.getAttribute("data-provider");
       if (provider === "facebook") {
-        const message = "Facebook sign-in troubleshooting is still in the making. Please use email and password or Google for now.";
-        const overlay = document.createElement("div");
-        overlay.className = "modal-overlay aries-confirm-overlay";
-        const box = document.createElement("div");
-        box.className = "modal";
-        const head = document.createElement("div");
-        head.className = "modal-head";
-        const heading = document.createElement("h3");
-        heading.textContent = "Facebook sign-in";
-        const dismiss = document.createElement("button");
-        dismiss.type = "button";
-        dismiss.className = "modal-close";
-        dismiss.setAttribute("aria-label", "Close");
-        dismiss.textContent = "×";
-        head.append(heading, dismiss);
-        const body = document.createElement("p");
-        body.className = "toast-message";
-        body.textContent = message;
-        const actions = document.createElement("div");
-        actions.className = "modal-actions";
-        const ok = document.createElement("button");
-        ok.type = "button";
-        ok.className = "btn";
-        ok.textContent = "OK";
-        actions.append(ok);
-        box.append(head, body, actions);
-        overlay.appendChild(box);
-        document.body.appendChild(overlay);
-        const close = () => overlay.remove();
-        dismiss.addEventListener("click", close);
-        ok.addEventListener("click", close);
-        overlay.addEventListener("click", (e) => { if (e.target === overlay) {close();} });
+        announceAuthError(
+          "Facebook sign-in",
+          "Facebook sign-in is unavailable. Use Google or your email instead."
+        );
         return;
       }
       if (provider !== "google") {return;}

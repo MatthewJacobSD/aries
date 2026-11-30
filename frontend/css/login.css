@@ -1,0 +1,618 @@
+/* Aries sign-in workspace.
+   Scoped to body.login-page so the shared auth foundation stays intact. */
+
+body.login-page {
+  --lg-bg: #0b0a08;
+  --lg-panel-bg: #12110e;
+  --lg-line: rgba(244, 239, 230, 0.12);
+  --lg-line-strong: rgba(244, 239, 230, 0.22);
+  --lg-gold: #d6b36a;
+  --lg-gold-bright: #f0c078;
+  --lg-gold-line: rgba(214, 179, 106, 0.32);
+  --lg-muted: rgba(244, 239, 230, 0.66);
+  --lg-muted-strong: rgba(244, 239, 230, 0.84);
+  --lg-good: #7dcea0;
+  --lg-bad: #d9897a;
+
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at 96% 0%, rgba(214, 179, 106, 0.08), transparent 30rem),
+    radial-gradient(circle at 0% 100%, rgba(125, 206, 160, 0.03), transparent 32rem),
+    var(--lg-bg);
+  color: var(--cream);
+  overflow-x: hidden;
+}
+
+body.login-page [hidden] {
+  display: none !important;
+}
+
+body.login-page :focus-visible {
+  outline: 2px solid var(--lg-gold);
+  outline-offset: 2px;
+}
+
+/* ------------------------------ Skip link ------------------------------ */
+body.login-page .lg-skip {
+  position: fixed;
+  top: 0;
+  left: 50%;
+  z-index: 100;
+  padding: 0.75rem 1.1rem;
+  background: var(--lg-gold);
+  color: var(--lg-bg);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  transform: translate(-50%, -120%);
+  transition: transform 0.2s var(--ease);
+}
+body.login-page .lg-skip:focus {
+  transform: translate(-50%, 0);
+}
+
+/* ------------------------------ Navigation ----------------------------- */
+body.login-page header.site {
+  position: fixed;
+  z-index: 30;
+  width: 100%;
+  padding: 1.15rem clamp(1.25rem, 4vw, 3.5rem);
+  background: rgba(11, 10, 8, 0.88);
+  border-bottom-color: var(--lg-line);
+}
+body.login-page header.site.scrolled {
+  background: rgba(11, 10, 8, 0.96);
+  border-bottom-color: var(--lg-gold-line);
+}
+body.login-page .logo {
+  color: var(--cream);
+  font-size: 1.42rem;
+  letter-spacing: 0.42em;
+}
+body.login-page nav.primary {
+  gap: clamp(0.85rem, 1.6vw, 1.6rem);
+}
+body.login-page nav.primary a,
+body.login-page nav.primary .nav-sign-in,
+body.login-page #authSlot a {
+  color: var(--cream);
+  font-size: 0.68rem;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  opacity: 0.76;
+}
+body.login-page nav.primary a:hover,
+body.login-page nav.primary a[aria-current="page"] {
+  opacity: 1;
+}
+body.login-page nav.primary .nav-sign-in,
+body.login-page #authSlot a {
+  padding: 0.55rem 0.9rem;
+  border: 1px solid var(--lg-gold-line);
+  color: var(--lg-gold);
+  opacity: 1;
+}
+body.login-page nav.primary .nav-sign-in:hover,
+body.login-page #authSlot a:hover {
+  background: var(--lg-gold);
+  border-color: var(--lg-gold);
+  color: var(--lg-bg);
+}
+body.login-page .mobile-menu-toggle {
+  color: var(--cream);
+}
+body.login-page .mobile-menu-toggle span {
+  background: currentColor;
+}
+
+/* -------------------------------- Shell -------------------------------- */
+body.login-page .lg-shell {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(380px, 540px);
+  min-height: 100vh;
+  padding-top: 4.5rem;
+}
+
+/* ------------------------------- Visual -------------------------------- */
+body.login-page .lg-visual {
+  position: relative;
+  display: flex;
+  min-width: 0;
+  min-height: calc(100vh - 4.5rem);
+  align-items: flex-end;
+  overflow: hidden;
+  isolation: isolate;
+}
+body.login-page .lg-visual img {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 52%;
+  filter: saturate(0.72) contrast(1.06);
+}
+body.login-page .lg-visual::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background:
+    radial-gradient(circle at 74% 18%, rgba(214, 179, 106, 0.16), transparent 34%),
+    linear-gradient(90deg, rgba(11, 10, 8, 0.74), rgba(11, 10, 8, 0.08) 80%);
+  pointer-events: none;
+}
+body.login-page .lg-visual::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(
+    180deg,
+    rgba(11, 10, 8, 0.3) 0%,
+    rgba(11, 10, 8, 0.12) 30%,
+    rgba(11, 10, 8, 0.95) 100%
+  );
+  pointer-events: none;
+}
+body.login-page .lg-visual-content {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 46rem;
+  padding: clamp(3rem, 8vh, 6rem) clamp(1.5rem, 6vw, 5rem);
+}
+body.login-page .lg-visual-logo {
+  display: inline-block;
+  margin-bottom: clamp(3rem, 10vh, 7rem);
+  color: var(--cream);
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  letter-spacing: 0.38em;
+  text-transform: uppercase;
+}
+body.login-page .lg-eyebrow {
+  margin: 0 0 1rem;
+  color: var(--lg-gold-bright);
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  font-weight: 500;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+}
+body.login-page .lg-visual-message h1 {
+  max-width: 18ch;
+  margin: 0;
+  color: var(--cream);
+  font-family: var(--font-display);
+  font-size: clamp(2.8rem, 5.2vw, 5rem);
+  font-weight: 400;
+  letter-spacing: 0.02em;
+  line-height: 0.98;
+}
+body.login-page .lg-visual-message > p:not(.lg-eyebrow) {
+  max-width: 30rem;
+  margin: 1.35rem 0 0;
+  color: var(--lg-muted-strong);
+  font-size: 0.92rem;
+  font-weight: 300;
+  line-height: 1.7;
+}
+body.login-page .lg-visual-index {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.25rem;
+  margin-top: 2.5rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--lg-gold-line);
+  color: var(--lg-muted);
+  font-family: var(--font-mono);
+  font-size: 0.55rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+body.login-page .lg-visual-index span:first-child {
+  color: var(--lg-gold-bright);
+}
+
+/* -------------------------------- Panel -------------------------------- */
+body.login-page .lg-panel {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(3rem, 7vh, 5.5rem) clamp(1.25rem, 5vw, 4rem);
+  background:
+    radial-gradient(circle at 100% 0%, rgba(214, 179, 106, 0.055), transparent 24rem),
+    var(--lg-panel-bg);
+  border-left: 1px solid var(--lg-line);
+}
+body.login-page .lg-panel-inner {
+  width: 100%;
+  max-width: 27rem;
+}
+body.login-page .lg-back {
+  margin: 0 0 2.5rem;
+}
+body.login-page .lg-back a,
+body.login-page .lg-note a {
+  color: var(--lg-gold);
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-decoration: none;
+}
+body.login-page .lg-back a:hover,
+body.login-page .lg-note a:hover {
+  color: var(--lg-gold-bright);
+}
+body.login-page .lg-header {
+  margin-bottom: 1.5rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--lg-line);
+}
+body.login-page .lg-kicker {
+  margin: 0 0 0.9rem;
+  color: var(--lg-gold);
+  font-family: var(--font-mono);
+  font-size: 0.56rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+body.login-page .lg-header h2 {
+  margin: 0;
+  color: var(--cream);
+  font-family: var(--font-display);
+  font-size: clamp(2.4rem, 3.4vw, 3.2rem);
+  font-weight: 400;
+  letter-spacing: 0.02em;
+  line-height: 1.02;
+}
+body.login-page .lg-lede {
+  margin: 1rem 0 0;
+  color: var(--lg-muted);
+  font-size: 0.9rem;
+  font-weight: 300;
+  line-height: 1.7;
+}
+
+/* -------------------------------- Alerts -------------------------------- */
+body.login-page .alert {
+  margin-bottom: 1rem;
+  padding: 0.9rem 1rem;
+  border-left-width: 2px;
+  font-size: 0.78rem;
+  line-height: 1.55;
+}
+body.login-page .alert:empty {
+  display: none;
+}
+body.login-page .alert.show.ok {
+  border-color: rgba(125, 206, 160, 0.34);
+  border-left-color: var(--lg-good);
+  background: rgba(125, 206, 160, 0.06);
+  color: var(--lg-good);
+}
+body.login-page .alert.show.err {
+  border-color: rgba(217, 137, 122, 0.34);
+  border-left-color: var(--lg-bad);
+  background: rgba(217, 137, 122, 0.06);
+  color: var(--lg-bad);
+}
+
+/* ------------------------------- Providers ------------------------------ */
+body.login-page .lg-socials {
+  display: grid;
+  gap: 0.65rem;
+}
+body.login-page .lg-social {
+  width: 100%;
+  min-height: 52px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.7rem;
+  border: 1px solid var(--lg-line-strong);
+  border-radius: var(--radius-sm);
+  background: rgba(244, 239, 230, 0.035);
+  color: var(--cream);
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  transition:
+    border-color 0.2s var(--ease),
+    background 0.2s var(--ease);
+}
+body.login-page .lg-social svg {
+  width: 17px;
+  height: 17px;
+  flex: 0 0 17px;
+}
+body.login-page .lg-social:hover:not(:disabled) {
+  border-color: var(--lg-gold-line);
+  background: rgba(214, 179, 106, 0.08);
+}
+body.login-page .lg-social:focus-visible {
+  outline: 2px solid var(--lg-gold);
+  outline-offset: 3px;
+}
+body.login-page .lg-social:disabled {
+  opacity: 0.48;
+  cursor: not-allowed;
+}
+body.login-page .lg-availability {
+  margin: 0.65rem 0 0;
+  color: var(--lg-muted);
+  font-size: 0.68rem;
+  line-height: 1.5;
+}
+
+/* -------------------------------- Divider ------------------------------- */
+body.login-page .lg-divider {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  margin: 1.4rem 0;
+  color: var(--lg-muted);
+  font-family: var(--font-mono);
+  font-size: 0.55rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+body.login-page .lg-divider::before,
+body.login-page .lg-divider::after {
+  content: "";
+  height: 1px;
+  flex: 1 1 auto;
+  background: var(--lg-line);
+}
+
+/* ------------------------------ Form fields ----------------------------- */
+body.login-page .lg-form {
+  display: grid;
+  gap: 1.1rem;
+}
+body.login-page .lg-field {
+  display: grid;
+  gap: 0.5rem;
+  min-width: 0;
+}
+body.login-page .lg-field-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+body.login-page .lg-field label {
+  color: var(--lg-muted-strong);
+  font-size: 0.66rem;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+body.login-page .lg-forgot {
+  flex: 0 0 auto;
+  color: var(--lg-gold);
+  font-size: 0.68rem;
+  letter-spacing: 0.04em;
+  text-decoration: none;
+}
+body.login-page .lg-forgot:hover {
+  color: var(--lg-gold-bright);
+}
+body.login-page .lg-field input {
+  width: 100%;
+  min-height: 52px;
+  padding: 0.85rem 1rem;
+  border: 1px solid var(--lg-line-strong);
+  outline: none;
+  background: rgba(11, 10, 8, 0.72);
+  color: var(--cream);
+  font-family: var(--font-mono);
+  font-size: 0.86rem;
+  letter-spacing: 0.04em;
+}
+body.login-page .lg-field input::placeholder {
+  color: rgba(244, 239, 230, 0.35);
+}
+body.login-page .lg-field input:hover {
+  border-color: rgba(244, 239, 230, 0.32);
+}
+body.login-page .lg-field input:focus {
+  border-color: var(--lg-gold);
+}
+body.login-page .lg-field input:focus-visible {
+  outline: 2px solid var(--lg-gold-line);
+  outline-offset: 2px;
+}
+body.login-page .lg-hint {
+  margin: 0;
+  color: var(--lg-muted);
+  font-size: 0.7rem;
+  font-weight: 300;
+  line-height: 1.5;
+}
+
+/* -------------------------------- Button -------------------------------- */
+body.login-page .lg-submit {
+  width: 100%;
+  min-height: 52px;
+  margin-top: 0.2rem;
+  border: 1px solid var(--lg-gold);
+  border-radius: var(--radius-sm);
+  background: var(--lg-gold);
+  color: var(--lg-bg);
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  transition:
+    background 0.2s var(--ease),
+    border-color 0.2s var(--ease);
+}
+body.login-page .lg-submit:hover:not(:disabled) {
+  background: var(--lg-gold-bright);
+  border-color: var(--lg-gold-bright);
+}
+body.login-page .lg-submit:focus-visible {
+  outline: 2px solid var(--lg-gold);
+  outline-offset: 3px;
+}
+body.login-page .lg-submit[disabled],
+body.login-page .lg-submit[aria-busy="true"] {
+  opacity: 0.62;
+  cursor: wait;
+}
+
+/* --------------------------------- Notes -------------------------------- */
+body.login-page .lg-notes {
+  display: grid;
+  gap: 0.45rem;
+  margin: 1.5rem 0 0;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--lg-line);
+}
+body.login-page .lg-note {
+  margin: 0;
+  color: var(--lg-muted);
+  font-size: 0.78rem;
+  font-weight: 300;
+  line-height: 1.6;
+}
+
+/* ------------------------------ Breakpoints ----------------------------- */
+@media (max-width: 900px) {
+  body.login-page .lg-shell {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  body.login-page .lg-visual {
+    min-height: 18rem;
+  }
+  body.login-page .lg-visual-logo {
+    display: none;
+  }
+  body.login-page .lg-visual-message h1 {
+    font-size: clamp(2.6rem, 8vw, 4rem);
+  }
+  body.login-page .lg-panel {
+    border-top: 1px solid var(--lg-line);
+    border-left: 0;
+  }
+}
+
+@media (max-width: 800px) {
+  body.login-page nav.primary {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: flex-start;
+    gap: 0;
+    padding: 0.75rem clamp(1.25rem, 4vw, 3.5rem) 1.25rem;
+    background: rgba(11, 10, 8, 0.97);
+    border-bottom: 1px solid var(--lg-line);
+    box-shadow: var(--shadow-dropdown);
+  }
+  body.login-page nav.primary.open {
+    display: flex;
+    max-height: calc(100vh - 4rem);
+    overflow-y: auto;
+  }
+  body.login-page nav.primary a,
+  body.login-page nav.primary .nav-sign-in {
+    width: 100%;
+    min-height: 44px;
+    padding: 0.8rem 0;
+    border: 0;
+    border-bottom: 1px solid var(--lg-line);
+    text-align: left;
+  }
+  body.login-page nav.primary .nav-sign-in,
+  body.login-page #authSlot a {
+    padding-left: 0;
+    background: transparent;
+    color: var(--lg-gold);
+  }
+}
+
+@media (max-width: 560px) {
+  body.login-page header.site {
+    padding: 0.9rem 1rem;
+  }
+  body.login-page .lg-shell {
+    padding-top: 4rem;
+  }
+  body.login-page .lg-visual {
+    min-height: 15rem;
+  }
+  body.login-page .lg-visual-content {
+    padding: 2rem 1.25rem;
+  }
+  body.login-page .lg-visual-index {
+    display: none;
+  }
+  body.login-page .lg-panel {
+    padding: 2.75rem 1.25rem 3.5rem;
+  }
+  body.login-page .lg-header h2 {
+    font-size: 2.35rem;
+  }
+  body.login-page .lg-field input {
+    font-size: 16px;
+  }
+  body.login-page .lg-field-head {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 0.35rem;
+  }
+}
+
+@media (max-width: 374px) {
+  body.login-page .lg-visual-message h1 {
+    font-size: 2.4rem;
+  }
+  body.login-page .lg-header h2 {
+    font-size: 2.15rem;
+  }
+  body.login-page .lg-social {
+    font-size: 0.66rem;
+  }
+}
+
+@media (hover: none) and (pointer: coarse) {
+  body.login-page .lg-social,
+  body.login-page .lg-submit {
+    min-height: 54px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body.login-page .lg-skip,
+  body.login-page .lg-social,
+  body.login-page .lg-submit {
+    transition: none;
+  }
+}
+
+@media print {
+  body.login-page header.site,
+  body.login-page .lg-visual,
+  body.login-page .lg-socials,
+  body.login-page .lg-availability,
+  body.login-page .lg-divider {
+    display: none !important;
+  }
+  body.login-page .lg-shell {
+    display: block;
+    padding-top: 0;
+  }
+  body.login-page .lg-panel {
+    border: 0;
+    background: #fff;
+    color: #000;
+  }
+}
