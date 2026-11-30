@@ -1,0 +1,1003 @@
+/* Aries client detail workspace.
+   Scoped to body.client-detail-page so the shared dashboard foundation stays intact. */
+
+body.client-detail-page {
+  --cl-bg: #0b0a08;
+  --cl-panel: #12110e;
+  --cl-panel-raised: #191612;
+  --cl-line: rgba(244, 239, 230, 0.12);
+  --cl-line-strong: rgba(244, 239, 230, 0.22);
+  --cl-gold: #d6b36a;
+  --cl-gold-bright: #f0c078;
+  --cl-gold-line: rgba(214, 179, 106, 0.32);
+  --cl-muted: rgba(244, 239, 230, 0.66);
+  --cl-muted-strong: rgba(244, 239, 230, 0.84);
+  --cl-good: #7dcea0;
+  --cl-warn: #d8b878;
+  --cl-warning-border: rgba(216, 184, 120, 0.4);
+  --cl-warning-bg: rgba(216, 184, 120, 0.1);
+  --cl-danger: #e4a497;
+
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at 92% 0%, rgba(214, 179, 106, 0.075), transparent 28rem),
+    radial-gradient(circle at 0% 100%, rgba(214, 179, 106, 0.035), transparent 30rem),
+    var(--cl-bg);
+  color: var(--cream);
+  overflow-x: hidden;
+}
+
+body.client-detail-page [hidden] {
+  display: none !important;
+}
+
+body.client-detail-page :focus-visible {
+  outline: 2px solid var(--cl-gold);
+  outline-offset: 2px;
+}
+
+/* ------------------------------ Skip link ------------------------------ */
+body.client-detail-page .cl-skip {
+  position: fixed;
+  top: 0;
+  left: 50%;
+  z-index: 110;
+  padding: 0.7rem 1rem;
+  background: var(--cl-gold);
+  color: var(--cl-bg);
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  transform: translate(-50%, -120%);
+  transition: transform 0.2s var(--ease);
+}
+body.client-detail-page .cl-skip:focus {
+  transform: translate(-50%, 0);
+}
+
+/* ------------------------------ Navigation ----------------------------- */
+body.client-detail-page header.site {
+  padding: 1rem clamp(1rem, 2.4vw, 2rem);
+  background: rgba(11, 10, 8, 0.7);
+  border-bottom-color: var(--cl-line);
+}
+body.client-detail-page header.site.scrolled {
+  background: rgba(11, 10, 8, 0.94);
+  border-bottom-color: var(--cl-gold-line);
+}
+body.client-detail-page .logo {
+  color: var(--cream);
+  font-size: 1.12rem;
+  letter-spacing: 0.36em;
+}
+body.client-detail-page nav.primary a {
+  color: var(--cream);
+}
+body.client-detail-page .mobile-menu-toggle {
+  color: var(--cream);
+}
+body.client-detail-page .mobile-menu-toggle span {
+  background: currentColor;
+}
+
+/* --------------------------- Shell and sidebar ------------------------- */
+body.client-detail-page .cl-shell {
+  min-height: 100vh;
+  padding: 4.75rem clamp(0.75rem, 2vw, 1.5rem) 1.5rem;
+}
+body.client-detail-page .cl-dash {
+  grid-template-columns: 232px minmax(0, 1fr);
+  min-height: calc(100vh - 6.25rem);
+  background: rgba(16, 15, 13, 0.96);
+  border: 1px solid var(--cl-line);
+  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.24);
+}
+body.client-detail-page .cl-side {
+  min-width: 0;
+  padding: 1.4rem 1rem 1rem;
+  background:
+    radial-gradient(circle at 0% 0%, rgba(214, 179, 106, 0.09), transparent 17rem),
+    #14120f;
+  border-right: 1px solid var(--cl-line);
+}
+body.client-detail-page .cl-side .mark {
+  margin: 0 0 1.4rem;
+  padding: 0 0.5rem 1.1rem;
+  border-bottom: 1px solid var(--cl-line);
+  color: var(--cream);
+  font-family: var(--font-display);
+  font-size: 1rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+}
+body.client-detail-page .cl-side-label {
+  margin: 0 0 0.75rem;
+  padding: 0 0.55rem;
+  color: var(--cl-gold);
+  font-family: var(--font-mono);
+  font-size: 0.54rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+body.client-detail-page .cl-side .cl-nav {
+  display: grid;
+  gap: 0.3rem;
+}
+body.client-detail-page .cl-nav a,
+body.client-detail-page .cl-nav button {
+  width: 100%;
+  min-height: 42px;
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.6rem 0.7rem;
+  border: 1px solid transparent;
+  border-left: 2px solid transparent;
+  background: transparent;
+  color: var(--cl-muted);
+  font-family: var(--font-body);
+  font-size: 0.73rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-align: left;
+  text-decoration: none;
+  transition:
+    color 0.2s var(--ease),
+    background 0.2s var(--ease),
+    border-color 0.2s var(--ease);
+}
+body.client-detail-page .cl-nav a::before,
+body.client-detail-page .cl-nav button::before {
+  content: "";
+  width: 5px;
+  height: 5px;
+  flex: 0 0 5px;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+  opacity: 0.55;
+}
+body.client-detail-page .cl-nav a:hover,
+body.client-detail-page .cl-nav button:hover {
+  background: rgba(244, 239, 230, 0.04);
+  color: var(--cream);
+}
+body.client-detail-page .cl-nav button.active {
+  background: linear-gradient(90deg, rgba(214, 179, 106, 0.13), rgba(214, 179, 106, 0.02));
+  border-color: transparent;
+  border-left-color: var(--cl-gold);
+  color: var(--cream);
+}
+body.client-detail-page .cl-nav button.active::before {
+  border-color: var(--cl-gold);
+  background: var(--cl-gold);
+  box-shadow: 0 0 8px rgba(214, 179, 106, 0.35);
+  opacity: 1;
+}
+body.client-detail-page .cl-nav-create {
+  margin-top: 0.5rem;
+  border-color: var(--cl-gold-line) !important;
+  color: var(--cl-gold) !important;
+}
+body.client-detail-page .cl-side-foot {
+  margin-top: auto;
+  padding: 0.85rem 0.55rem 0.2rem;
+  border-top: 1px solid var(--cl-line);
+}
+body.client-detail-page .cl-side-status {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  color: var(--cl-muted);
+  font-family: var(--font-mono);
+  font-size: 0.55rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+body.client-detail-page .cl-side-status::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--cl-good);
+  box-shadow: 0 0 9px rgba(125, 206, 160, 0.32);
+}
+body.client-detail-page .cl-side-foot small {
+  display: block;
+  margin-top: 0.35rem;
+  color: var(--cl-muted);
+  font-size: 0.66rem;
+  line-height: 1.4;
+}
+
+/* ------------------------------- Main area ----------------------------- */
+body.client-detail-page .cl-main {
+  min-width: 0;
+  padding: 1.5rem clamp(1rem, 2.4vw, 2rem) 2.5rem;
+  overflow: visible;
+}
+
+/* ------------------------------- Loading ------------------------------- */
+body.client-detail-page .cl-loading {
+  min-height: 22rem;
+  border: 1px solid var(--cl-line);
+  background: rgba(18, 17, 14, 0.75);
+}
+body.client-detail-page .cl-loading .empty-state-icon {
+  border-color: var(--cl-gold-line);
+  color: var(--cl-gold);
+}
+body.client-detail-page .cl-loading .empty-state-icon svg {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+body.client-detail-page .cl-loading h3 {
+  font-family: var(--font-display);
+  font-weight: 400;
+}
+
+/* ----------------------------- Record strip ---------------------------- */
+body.client-detail-page .cl-record-line {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 0.9rem;
+  padding-bottom: 0.7rem;
+  border-bottom: 1px solid var(--cl-line);
+  color: var(--cl-muted);
+  font-family: var(--font-mono);
+  font-size: 0.58rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+body.client-detail-page .cl-record-line span:last-child {
+  color: var(--cl-gold);
+  overflow-wrap: anywhere;
+  text-align: right;
+}
+
+/* --------------------------------- Hero -------------------------------- */
+body.client-detail-page .cl-hero {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 1.5rem;
+  margin-bottom: 1.25rem;
+  padding: 1.6rem 1.7rem;
+  background:
+    linear-gradient(120deg, rgba(214, 179, 106, 0.09), rgba(214, 179, 106, 0.01) 55%),
+    var(--cl-panel);
+  border: 1px solid var(--cl-line);
+  border-left: 3px solid var(--cl-gold);
+  overflow: hidden;
+}
+body.client-detail-page .cl-hero::after {
+  content: "";
+  position: absolute;
+  top: -3rem;
+  right: -4rem;
+  width: 14rem;
+  height: 14rem;
+  border: 1px solid rgba(214, 179, 106, 0.14);
+  border-radius: 50%;
+  pointer-events: none;
+}
+body.client-detail-page .cl-hero-main {
+  min-width: 0;
+}
+body.client-detail-page .cl-hero .kicker {
+  margin-bottom: 0.35rem;
+  color: var(--cl-gold);
+}
+body.client-detail-page .cl-hero h1 {
+  margin: 0 0 0.55rem;
+  color: var(--cream);
+  font-family: var(--font-display);
+  font-size: clamp(1.8rem, 3.8vw, 2.7rem);
+  font-weight: 400;
+  line-height: 1.05;
+  overflow-wrap: anywhere;
+}
+body.client-detail-page .cl-hero .subhead {
+  max-width: 44rem;
+  margin: 0;
+  color: var(--cl-muted);
+  font-size: 0.8rem;
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+}
+body.client-detail-page .cl-hero-side {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.85rem;
+  min-width: 11rem;
+}
+body.client-detail-page .cl-status-block {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.4rem;
+}
+body.client-detail-page .cl-status-label {
+  color: var(--cl-muted);
+  font-family: var(--font-mono);
+  font-size: 0.55rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+body.client-detail-page .cl-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 0.5rem;
+}
+body.client-detail-page .cl-permission-note {
+  max-width: 14rem;
+  color: var(--cl-muted);
+  font-size: 0.65rem;
+  line-height: 1.5;
+  text-align: right;
+}
+
+/* -------------------------------- Badges ------------------------------- */
+body.client-detail-page .cl-badge {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+  padding: 0.2rem 0.55rem;
+  border: 1px solid var(--cl-line-strong);
+  border-radius: var(--radius-sm);
+  background: rgba(244, 239, 230, 0.035);
+  color: var(--cl-muted-strong);
+  font-family: var(--font-mono);
+  font-size: 0.58rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+body.client-detail-page .cl-badge--active,
+body.client-detail-page .cl-badge--completed,
+body.client-detail-page .cl-badge--paid,
+body.client-detail-page .cl-badge--cleared {
+  border-color: rgba(125, 206, 160, 0.4);
+  background: rgba(125, 206, 160, 0.11);
+  color: var(--cl-good);
+}
+body.client-detail-page .cl-badge--review,
+body.client-detail-page .cl-badge--in_progress,
+body.client-detail-page .cl-badge--draft,
+body.client-detail-page .cl-badge--pending,
+body.client-detail-page .cl-badge--sent,
+body.client-detail-page .cl-badge--due {
+  border-color: var(--cl-warning-border);
+  background: var(--cl-warning-bg);
+  color: var(--cl-warn);
+}
+body.client-detail-page .cl-badge--blocked,
+body.client-detail-page .cl-badge--cancelled,
+body.client-detail-page .cl-badge--overdue {
+  border-color: rgba(228, 164, 151, 0.42);
+  background: rgba(228, 164, 151, 0.1);
+  color: var(--cl-danger);
+}
+
+/* -------------------------------- Buttons ------------------------------ */
+body.client-detail-page .cl-btn {
+  min-height: 40px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  padding: 0.55rem 0.9rem;
+  border: 1px solid var(--cl-line-strong);
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--cream);
+  font-family: var(--font-body);
+  font-size: 0.64rem;
+  font-weight: 500;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition:
+    background 0.2s var(--ease),
+    border-color 0.2s var(--ease),
+    color 0.2s var(--ease),
+    transform 0.2s var(--ease);
+}
+body.client-detail-page .cl-btn:hover {
+  border-color: var(--cl-gold);
+  color: var(--cl-gold);
+}
+body.client-detail-page .cl-btn:active {
+  transform: translateY(1px);
+}
+body.client-detail-page .cl-btn:disabled {
+  cursor: wait;
+  opacity: 0.6;
+}
+body.client-detail-page .cl-btn--solid {
+  background: var(--cl-gold);
+  border-color: var(--cl-gold);
+  color: var(--cl-bg);
+  font-weight: 600;
+}
+body.client-detail-page .cl-btn--solid:hover {
+  background: var(--cl-gold-bright);
+  border-color: var(--cl-gold-bright);
+  color: var(--cl-bg);
+}
+body.client-detail-page .cl-btn--danger {
+  border-color: rgba(228, 164, 151, 0.42);
+  color: var(--cl-danger);
+}
+body.client-detail-page .cl-btn--danger:hover {
+  background: rgba(228, 164, 151, 0.12);
+  border-color: var(--cl-danger);
+  color: var(--cl-danger);
+}
+body.client-detail-page .cl-btn--small {
+  min-height: 32px;
+  padding: 0.35rem 0.6rem;
+  font-size: 0.56rem;
+}
+
+/* ------------------------------- Sections ------------------------------ */
+body.client-detail-page .cl-section {
+  margin-bottom: 1.25rem;
+  padding: 1.25rem 1.35rem;
+  background: rgba(18, 17, 14, 0.88);
+  border: 1px solid var(--cl-line);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.16);
+}
+body.client-detail-page .cl-section-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 0.9rem;
+}
+body.client-detail-page .cl-section-head .kicker {
+  margin-bottom: 0.3rem;
+  color: var(--cl-gold);
+}
+body.client-detail-page .cl-section-head h2 {
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  font-weight: 400;
+  line-height: 1.2;
+}
+body.client-detail-page .cl-section-note {
+  max-width: 30rem;
+  margin: -0.25rem 0 0.9rem;
+  color: var(--cl-muted);
+  font-size: 0.68rem;
+  line-height: 1.55;
+}
+body.client-detail-page .cl-section-head + .cl-section-note {
+  margin-top: -0.35rem;
+}
+
+/* -------------------------------- Metrics ------------------------------ */
+body.client-detail-page .cl-metrics {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+body.client-detail-page .cl-metric {
+  position: relative;
+  min-width: 0;
+  padding: 1rem 1.05rem;
+  background: rgba(214, 179, 106, 0.03);
+  border: 1px solid var(--cl-line);
+  overflow: hidden;
+}
+body.client-detail-page .cl-metric::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 2rem;
+  height: 2rem;
+  border-top: 1px solid var(--cl-gold-line);
+  border-left: 1px solid var(--cl-gold-line);
+}
+body.client-detail-page .cl-metric span {
+  color: var(--cl-muted);
+  font-family: var(--font-mono);
+  font-size: 0.55rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+body.client-detail-page .cl-metric strong {
+  display: block;
+  margin-top: 0.45rem;
+  color: var(--cream);
+  font-family: var(--font-display);
+  font-size: 1.45rem;
+  font-weight: 400;
+  line-height: 1.15;
+  overflow-wrap: anywhere;
+}
+body.client-detail-page .cl-metric strong.is-text,
+body.client-detail-page .cl-metric-text {
+  font-size: 1rem;
+  letter-spacing: 0.01em;
+}
+body.client-detail-page .cl-metric small {
+  display: block;
+  margin-top: 0.5rem;
+  color: var(--cl-muted);
+  font-size: 0.6rem;
+  line-height: 1.4;
+}
+
+/* ------------------------------ Two columns ---------------------------- */
+body.client-detail-page .cl-columns {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  gap: 1.25rem;
+  align-items: start;
+}
+body.client-detail-page .cl-columns .cl-section {
+  margin-bottom: 0;
+}
+
+/* --------------------------------- Table ------------------------------- */
+body.client-detail-page .cl-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  border: 1px solid var(--cl-line);
+}
+body.client-detail-page .cl-ledger {
+  width: 100%;
+  min-width: 360px;
+  border-collapse: collapse;
+}
+body.client-detail-page .cl-ledger th,
+body.client-detail-page .cl-ledger td {
+  padding: 0.7rem 0.8rem !important;
+  border-bottom: 1px solid var(--cl-line);
+  text-align: left !important;
+  vertical-align: top;
+}
+body.client-detail-page .cl-ledger thead th {
+  background: rgba(214, 179, 106, 0.05);
+  color: var(--cl-gold);
+  font-family: var(--font-mono);
+  font-size: 0.55rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+body.client-detail-page .cl-ledger tbody th {
+  width: 9.5rem;
+  color: var(--cl-muted);
+  font-family: var(--font-mono);
+  font-size: 0.58rem;
+  font-weight: 400;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+body.client-detail-page .cl-ledger tbody td {
+  color: var(--cl-muted-strong);
+  font-size: 0.74rem;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+body.client-detail-page .cl-ledger tbody tr:last-child th,
+body.client-detail-page .cl-ledger tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+/* --------------------------- Items and queues -------------------------- */
+body.client-detail-page .cl-items {
+  display: grid;
+  gap: 0;
+  margin-top: 0.5rem;
+  border-top: 1px solid var(--cl-line);
+}
+body.client-detail-page .cl-item {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 0.75rem;
+  align-items: center;
+  padding: 0.85rem 0;
+  border-bottom: 1px solid var(--cl-line);
+}
+body.client-detail-page .cl-item:first-child {
+  border-top: 0;
+}
+body.client-detail-page .cl-item:last-child {
+  border-bottom: 0;
+}
+body.client-detail-page .cl-item-main {
+  min-width: 0;
+}
+body.client-detail-page .cl-item-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+body.client-detail-page .cl-item-head b {
+  color: var(--cream);
+  font-size: 0.8rem;
+  font-weight: 500;
+  overflow-wrap: anywhere;
+}
+body.client-detail-page .cl-item-head a {
+  color: var(--cl-gold);
+  text-decoration: none;
+}
+body.client-detail-page .cl-item-head a:hover {
+  text-decoration: underline;
+}
+body.client-detail-page .cl-item p {
+  margin-top: 0.3rem;
+  color: var(--cl-muted);
+  font-size: 0.68rem;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+body.client-detail-page .cl-item-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 0.8rem;
+  margin-top: 0.45rem;
+  color: var(--cl-muted);
+  font-family: var(--font-mono);
+  font-size: 0.55rem;
+  letter-spacing: 0.04em;
+}
+body.client-detail-page .cl-item-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 0.4rem;
+}
+body.client-detail-page .cl-empty-item {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.35rem 0.75rem;
+  padding: 1rem 0.2rem;
+  border-bottom: 1px solid var(--cl-line);
+}
+body.client-detail-page .cl-empty-item b {
+  color: var(--cl-muted-strong);
+  font-size: 0.76rem;
+  font-weight: 500;
+}
+body.client-detail-page .cl-empty-item span {
+  color: var(--cl-muted);
+  font-size: 0.66rem;
+  line-height: 1.5;
+}
+body.client-detail-page .cl-empty-item--error b {
+  color: var(--cl-danger);
+}
+
+/* ------------------------------- Invoices ------------------------------ */
+body.client-detail-page .cl-invoice-list .cl-item-head b {
+  color: var(--cream);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+}
+body.client-detail-page .cl-invoice-list .cl-item-head .cl-badge {
+  margin-left: auto;
+}
+
+/* --------------------------------- Modals ------------------------------ */
+body.client-detail-page .cl-modal-overlay {
+  z-index: 220;
+}
+body.client-detail-page .cl-modal {
+  width: min(38rem, 94vw);
+  max-height: 88vh;
+  padding: 1.5rem;
+  border-color: var(--cl-gold-line);
+  background:
+    linear-gradient(140deg, rgba(214, 179, 106, 0.05), transparent 45%),
+    var(--cl-panel-raised);
+}
+body.client-detail-page .cl-modal .modal-head {
+  align-items: flex-start;
+  margin-bottom: 1.25rem;
+}
+body.client-detail-page .cl-modal .modal-head .kicker {
+  margin-bottom: 0.25rem;
+  color: var(--cl-gold);
+}
+body.client-detail-page .cl-modal .modal-head h3 {
+  font-family: var(--font-display);
+  font-size: 1.45rem;
+  font-weight: 400;
+}
+body.client-detail-page .cl-modal-close {
+  color: var(--cl-muted);
+}
+body.client-detail-page .cl-modal-close:hover {
+  color: var(--cl-gold);
+}
+
+/* --------------------------------- Forms ------------------------------- */
+body.client-detail-page .cl-form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.85rem;
+}
+body.client-detail-page .cl-field {
+  display: grid;
+  gap: 0.35rem;
+  min-width: 0;
+}
+body.client-detail-page .cl-field--wide {
+  grid-column: 1 / -1;
+}
+body.client-detail-page .cl-field > span {
+  color: var(--cl-muted);
+  font-family: var(--font-mono);
+  font-size: 0.55rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+body.client-detail-page .cl-field input,
+body.client-detail-page .cl-field select,
+body.client-detail-page .cl-field textarea {
+  width: 100%;
+  min-height: 42px;
+  padding: 0.6rem 0.7rem;
+  border: 1px solid var(--cl-line-strong);
+  border-radius: var(--radius-sm);
+  background: rgba(11, 10, 8, 0.72);
+  color: var(--cream);
+  font-family: var(--font-body);
+  font-size: 0.76rem;
+  color-scheme: dark;
+  transition:
+    border-color 0.2s var(--ease),
+    background 0.2s var(--ease);
+}
+body.client-detail-page .cl-field textarea {
+  min-height: 92px;
+  resize: vertical;
+  line-height: 1.55;
+}
+body.client-detail-page .cl-field input::placeholder,
+body.client-detail-page .cl-field textarea::placeholder {
+  color: rgba(244, 239, 230, 0.32);
+}
+body.client-detail-page .cl-field input:hover,
+body.client-detail-page .cl-field select:hover,
+body.client-detail-page .cl-field textarea:hover {
+  border-color: var(--cl-gold-line);
+}
+body.client-detail-page .cl-field input:focus,
+body.client-detail-page .cl-field select:focus,
+body.client-detail-page .cl-field textarea:focus {
+  border-color: var(--cl-gold);
+  background: rgba(11, 10, 8, 0.9);
+}
+body.client-detail-page .cl-form-hint {
+  margin-top: 0.75rem;
+  color: var(--cl-muted);
+  font-size: 0.64rem;
+  line-height: 1.5;
+}
+body.client-detail-page .cl-modal-actions {
+  margin-top: 1.25rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--cl-line);
+}
+
+/* ------------------------------- Responsive ---------------------------- */
+@media (min-width: 1921px) {
+  body.client-detail-page .cl-main {
+    max-width: 1400px;
+    margin: 0 auto;
+  }
+}
+
+@media (max-width: 1180px) {
+  body.client-detail-page .cl-columns {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  body.client-detail-page .cl-metrics {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 1080px) {
+  body.client-detail-page .cl-shell {
+    padding: 4.4rem 0.8rem 0.8rem;
+  }
+  body.client-detail-page .cl-dash {
+    grid-template-columns: minmax(0, 1fr);
+    min-height: auto;
+  }
+  body.client-detail-page .cl-side {
+    padding: 1rem;
+    border-right: 0;
+    border-bottom: 1px solid var(--cl-line);
+  }
+  body.client-detail-page .cl-side .mark {
+    margin-bottom: 0.85rem;
+    padding-bottom: 0.8rem;
+  }
+  body.client-detail-page .cl-side .cl-nav {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  body.client-detail-page .cl-nav a,
+  body.client-detail-page .cl-nav button {
+    justify-content: center;
+    text-align: center;
+  }
+  body.client-detail-page .cl-side-foot {
+    margin-top: 0.85rem;
+  }
+  body.client-detail-page .cl-main {
+    padding: 1.25rem 1rem 2rem;
+  }
+}
+
+@media (max-width: 800px) {
+  body.client-detail-page header.site {
+    padding: 0.9rem 1rem;
+  }
+  body.client-detail-page .cl-nav a,
+  body.client-detail-page .cl-nav button {
+    font-size: 0.62rem;
+    letter-spacing: 0.05em;
+  }
+  body.client-detail-page .cl-hero {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.1rem;
+    padding: 1.25rem 1.3rem;
+  }
+  body.client-detail-page .cl-hero-side {
+    align-items: flex-start;
+    min-width: 0;
+  }
+  body.client-detail-page .cl-status-block {
+    align-items: flex-start;
+  }
+  body.client-detail-page .cl-actions {
+    justify-content: flex-start;
+  }
+  body.client-detail-page .cl-permission-note {
+    max-width: none;
+    text-align: left;
+  }
+  body.client-detail-page .cl-section {
+    padding: 1.1rem 1rem;
+  }
+  body.client-detail-page .cl-section-head {
+    flex-direction: column;
+    gap: 0.6rem;
+  }
+  body.client-detail-page .cl-section-head + .cl-section-note {
+    margin-top: 0;
+  }
+  body.client-detail-page .cl-modal {
+    width: 95vw;
+    padding: 1.15rem;
+  }
+}
+
+@media (max-width: 560px) {
+  body.client-detail-page .cl-shell {
+    padding: 4.1rem 0.5rem 0.5rem;
+  }
+  body.client-detail-page .cl-side .cl-nav {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  body.client-detail-page .cl-main {
+    padding: 1rem 0.7rem 1.75rem;
+  }
+  body.client-detail-page .cl-record-line {
+    font-size: 0.52rem;
+  }
+  body.client-detail-page .cl-hero {
+    padding: 1.05rem 1rem;
+  }
+  body.client-detail-page .cl-hero h1 {
+    font-size: 1.65rem;
+  }
+  body.client-detail-page .cl-metrics {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  body.client-detail-page .cl-ledger {
+    min-width: 320px;
+  }
+  body.client-detail-page .cl-item {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.6rem;
+  }
+  body.client-detail-page .cl-item-actions {
+    justify-content: flex-start;
+  }
+  body.client-detail-page .cl-form-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  body.client-detail-page .cl-field--wide {
+    grid-column: auto;
+  }
+  body.client-detail-page .cl-modal {
+    width: 100vw;
+    max-height: calc(100vh - 1rem);
+    padding: 1rem;
+    border-radius: 0;
+  }
+  body.client-detail-page .cl-modal-actions .cl-btn {
+    min-width: 0;
+    flex: 1 1 auto;
+  }
+}
+
+@media (max-width: 374px) {
+  body.client-detail-page .cl-hero h1 {
+    font-size: 1.4rem;
+  }
+  body.client-detail-page .cl-section {
+    padding: 0.9rem 0.75rem;
+  }
+  body.client-detail-page .cl-btn {
+    font-size: 0.58rem;
+  }
+  body.client-detail-page .cl-ledger {
+    min-width: 0;
+    display: block;
+    overflow-x: auto;
+  }
+}
+
+@media (hover: none) and (pointer: coarse) {
+  body.client-detail-page .cl-btn,
+  body.client-detail-page .cl-nav a,
+  body.client-detail-page .cl-nav button,
+  body.client-detail-page .cl-field input,
+  body.client-detail-page .cl-field select,
+  body.client-detail-page .cl-field textarea {
+    min-height: 44px;
+    font-size: 16px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body.client-detail-page .cl-skip,
+  body.client-detail-page .cl-nav a,
+  body.client-detail-page .cl-nav button,
+  body.client-detail-page .cl-btn,
+  body.client-detail-page .cl-field input,
+  body.client-detail-page .cl-field select,
+  body.client-detail-page .cl-field textarea {
+    transition: none;
+  }
+}
+
+@media print {
+  body.client-detail-page header.site,
+  body.client-detail-page .cl-side,
+  body.client-detail-page .cl-actions,
+  body.client-detail-page .cl-nav-create {
+    display: none !important;
+  }
+  body.client-detail-page .cl-shell {
+    padding: 0;
+  }
+  body.client-detail-page .cl-dash {
+    border: 0;
+    box-shadow: none;
+  }
+}

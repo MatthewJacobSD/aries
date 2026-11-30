@@ -3,16 +3,24 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Client — Aries</title>
+    <title>Client record — Aries</title>
+    <meta
+      name="description"
+      content="Open a client record to review its contact details, industry, campaigns, and invoices, with commands matched to your workspace role."
+    />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"
       rel="stylesheet"
     />
     <link rel="stylesheet" href="css/aries.css" />
+    <link rel="stylesheet" href="css/client-detail.css" />
   </head>
-  <body class="app" data-protected="true">
+
+  <body class="app client-detail-page" data-protected="true">
+    <a href="#main" class="cl-skip">Skip to client workspace</a>
+
     <header class="site">
       <a class="logo" href="index.html">Aries</a>
       <button class="mobile-menu-toggle" type="button" aria-label="Toggle menu" aria-expanded="false" aria-controls="primary-nav" onclick="window.Aries.toggleSiteNav(this)"><span></span><span></span><span></span></button>
@@ -22,62 +30,159 @@
         <span id="authSlot"><a href="login.html">Sign in</a></span>
       </nav>
     </header>
-    <div class="app-shell" id="main">
-      <div class="dash">
-        <aside class="dash-side">
-          <div class="mark">ARIES</div>
-          <nav class="dash-nav">
+
+    <div class="app-shell cl-shell" id="main">
+      <div class="dash cl-dash">
+        <aside class="dash-side cl-side">
+          <div class="mark">Aries</div>
+          <p class="cl-side-label">Client workspace</p>
+
+          <nav class="dash-nav cl-nav" aria-label="Client workspace">
             <a class="dash-nav-link" href="dashboard.html">Overview</a>
             <a class="dash-nav-link" href="dashboard.html#clients">Clients</a>
-            <button class="active" type="button">Client</button>
+            <button class="active" type="button" aria-current="page">This record</button>
+            <button class="cl-nav-create" id="cl-new-client" type="button" hidden>New client</button>
           </nav>
-        </aside>
-        <div class="dash-main detail-shell">
-          <div id="loading" class="empty-state">
-            <p>Loading client...</p>
+
+          <div class="side-footer cl-side-foot">
+            <span class="cl-side-status" id="cl-access-label">Client access</span>
+            <small id="cl-role-note">Checking role</small>
           </div>
+        </aside>
+
+        <div class="dash-main cl-main detail-shell">
+          <div id="loading" class="empty-state cl-loading">
+            <div class="empty-state-icon">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V6a2 2 0 0 1 2-2h9l5 5v11H4z" /><path d="M15 4v5h5" /><path d="M8 13h8" /><path d="M8 17h5" /></svg>
+            </div>
+            <h3>Opening client</h3>
+            <p>Preparing the record and the work linked to it.</p>
+          </div>
+
           <div id="content" style="display: none">
-            <div class="detail-top">
-              <div>
-                <span class="kicker">Client record</span>
+            <div class="cl-record-line">
+              <span>Client dossier</span>
+              <span id="cl-record-id"></span>
+            </div>
+
+            <section class="cl-hero" aria-labelledby="client-name">
+              <div class="cl-hero-main">
+                <p class="kicker">Client record</p>
                 <h1 id="client-name"></h1>
                 <p id="client-desc" class="subhead"></p>
               </div>
-              <span class="live-dot" id="client-status"></span>
-            </div>
 
-            <section class="detail-section">
-              <div class="detail-section-head">
-                <div>
-                  <span class="kicker">At a glance</span>
-                  <h3>Client information</h3>
+              <div class="cl-hero-side">
+                <div class="cl-status-block">
+                  <span class="cl-status-label">Current state</span>
+                  <span class="cl-badge cl-badge--neutral" id="client-status"></span>
                 </div>
-              </div>
-              <div class="table-wrap">
-                <table class="ledger">
-                  <thead>
-                    <tr><th>Field</th><th>Value</th></tr>
-                  </thead>
-                  <tbody id="client-details"></tbody>
-                </table>
+                <div class="cl-actions">
+                  <button class="cl-btn cl-btn--solid" id="cl-edit-client" type="button" hidden>Edit client</button>
+                  <button class="cl-btn cl-btn--danger" id="cl-delete-client" type="button" hidden>Delete client</button>
+                </div>
+                <p class="cl-permission-note" id="cl-permission-note" hidden>
+                  View-only access. Client records can be changed by administrators.
+                </p>
               </div>
             </section>
 
-            <section class="detail-section">
-              <div class="detail-section-head">
+            <section class="cl-section cl-overview" aria-labelledby="cl-overview-title">
+              <header class="cl-section-head">
                 <div>
-                  <span class="kicker">Campaigns</span>
-                  <h3>Client campaigns</h3>
+                  <p class="kicker">Relationship snapshot</p>
+                  <h2 id="cl-overview-title">Client position</h2>
                 </div>
-                <a class="cta" href="dashboard.html#campaigns">View campaigns</a>
-              </div>
-              <div class="queue" id="client-campaigns"></div>
+                <p class="cl-section-note">Values and linked records as recorded in this workspace.</p>
+              </header>
+              <div class="metrics cl-metrics" id="client-metrics"></div>
+            </section>
+
+            <div class="cl-columns">
+              <section class="cl-section cl-details" aria-labelledby="cl-details-title">
+                <header class="cl-section-head">
+                  <div>
+                    <p class="kicker">Record fields</p>
+                    <h2 id="cl-details-title">Client information</h2>
+                  </div>
+                </header>
+                <div class="table-wrap cl-table-wrap" tabindex="0" role="region" aria-label="Client information">
+                  <table class="ledger cl-ledger">
+                    <thead>
+                      <tr><th scope="col">Field</th><th scope="col">Recorded value</th></tr>
+                    </thead>
+                    <tbody id="client-details"></tbody>
+                  </table>
+                </div>
+              </section>
+
+              <section class="cl-section cl-campaigns" aria-labelledby="cl-campaigns-title">
+                <header class="cl-section-head">
+                  <div>
+                    <p class="kicker">Work</p>
+                    <h2 id="cl-campaigns-title">Linked campaigns</h2>
+                  </div>
+                </header>
+                <p class="cl-section-note">Campaigns attached to this client. Open a campaign record to manage its work.</p>
+                <div class="cl-items queue" id="client-campaigns" aria-live="polite"></div>
+              </section>
+            </div>
+
+            <section class="cl-section cl-invoices" aria-labelledby="cl-invoices-title">
+              <header class="cl-section-head">
+                <div>
+                  <p class="kicker">Billing</p>
+                  <h2 id="cl-invoices-title">Invoices for this client</h2>
+                </div>
+              </header>
+              <p class="cl-section-note">Amounts and states drawn from the billing record. Invoice changes are managed in the invoice workspace.</p>
+              <div class="cl-items cl-invoice-list queue" id="client-invoices" aria-live="polite"></div>
             </section>
           </div>
         </div>
       </div>
     </div>
+
     <div id="toast-region" aria-live="polite" aria-atomic="true" style="position:fixed;top:1rem;right:1rem;z-index:9999;"></div>
+
+    <div class="modal-overlay cl-modal-overlay" id="cl-client-modal" style="display: none" aria-labelledby="cl-client-modal-title">
+      <div class="modal cl-modal" role="document">
+        <div class="modal-head">
+          <div>
+            <p class="kicker" id="cl-client-modal-kicker">Client setup</p>
+            <h3 id="cl-client-modal-title">New client</h3>
+          </div>
+          <button class="modal-close cl-modal-close" type="button" data-close-modal="cl-client-modal" aria-label="Close client form">×</button>
+        </div>
+
+        <form id="cl-client-form">
+          <div class="cl-form-grid">
+            <label class="cl-field cl-field--wide">
+              <span>Client name</span>
+              <input id="cl-client-name" name="name" type="text" maxlength="160" required />
+            </label>
+            <label class="cl-field cl-field--wide">
+              <span>Contact email</span>
+              <input id="cl-client-email" name="contact_email" type="email" maxlength="180" required />
+            </label>
+            <label class="cl-field">
+              <span>Industry</span>
+              <input id="cl-client-industry" name="industry" type="text" maxlength="120" />
+            </label>
+            <label class="cl-field">
+              <span>Status</span>
+              <input id="cl-client-status" name="status" type="text" maxlength="80" placeholder="Workspace default" />
+            </label>
+          </div>
+          <p class="cl-form-hint">Status is a free-text field. Leave it blank to use the workspace default, or to keep the current value when editing.</p>
+          <div class="modal-actions cl-modal-actions">
+            <button class="cl-btn" type="button" data-close-modal="cl-client-modal">Cancel</button>
+            <button class="cl-btn cl-btn--solid" id="cl-client-save" type="submit">Create client</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
     <script src="js/config.js"></script>
     <script src="js/core.js"></script>
     <script src="js/session.js"></script>
@@ -88,44 +193,312 @@
       (function () {
         "use strict";
         const { api, getParam, escapeHtml, showContent } = window.AriesDetail;
+        const { showToast, confirmDialog, openModal, closeModal } = window.Aries;
         const id = getParam("id");
         if (!id) {
           window.location.href = "dashboard.html#clients";
           return;
         }
-        (async () => {
-          const client = await api(`/api/clients/${id}`);
-          if (!client) {
-            document.getElementById("loading").innerHTML = "<p>Client not found.</p>";
+
+        // Mirrors backend/app/auth/policies.py: client writes belong to admins only.
+        const CLIENT_WRITE_ROLES = ["admin"];
+        let sessionUser = null;
+        let client = null;
+        let campaignData = null;
+        let invoiceData = null;
+        let clientMode = "create";
+
+        const asText = (value) => (value === undefined || value === null ? "" : String(value));
+        const esc = (value) => escapeHtml(asText(value));
+        const dash = (value) => asText(value) || "\u2014";
+        const failure = (error, fallback) => (error && error.message) || fallback;
+        const shortId = (value) => {
+          const text = asText(value);
+          return text.length > 8 ? `${text.slice(0, 8)}\u2026` : text || "\u2014";
+        };
+        const badgeClass = (value) =>
+          asText(value).toLowerCase().trim().replace(/[^a-z0-9_-]+/g, "-").replace(/^-+|-+$/g, "") || "neutral";
+        const statusBadge = (value) =>
+          `<span class="cl-badge cl-badge--${badgeClass(value)}">${esc(asText(value) || "not set")}</span>`;
+
+        const formatDate = (value) => {
+          if (!value) {return "Not set";}
+          const parsed = new Date(value);
+          if (Number.isNaN(parsed.getTime())) {return asText(value);}
+          return parsed.toLocaleDateString(undefined, { year: "numeric", month: "short", day: "numeric" });
+        };
+        const formatMoney = (amount, currency) => {
+          const number = Number(amount);
+          const code = asText(currency).toUpperCase() || "USD";
+          if (!Number.isFinite(number)) {return "\u2014";}
+          return `${code} ${number.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+        };
+
+        const currentRole = () => asText(sessionUser && sessionUser.role).toLowerCase();
+        const canManageClients = () => CLIENT_WRITE_ROLES.includes(currentRole());
+        const emptyItem = (title, message) =>
+          `<div class="cl-empty-item"><b>${esc(title)}</b><span>${esc(message)}</span></div>`;
+        const errorItem = (title, message) =>
+          `<div class="cl-empty-item cl-empty-item--error"><b>${esc(title)}</b><span>${esc(message)}</span></div>`;
+
+        function applyPermissions() {
+          const admin = canManageClients();
+          const role = currentRole();
+          const roleLabel = role ? role.charAt(0).toUpperCase() + role.slice(1) : "Viewer";
+
+          ["cl-new-client", "cl-edit-client", "cl-delete-client"].forEach((buttonId) => {
+            const button = document.getElementById(buttonId);
+            if (button) {button.hidden = !admin;}
+          });
+          document.getElementById("cl-permission-note").hidden = admin;
+          document.getElementById("cl-access-label").textContent = admin ? "Client control" : "View access";
+          document.getElementById("cl-role-note").textContent = admin
+            ? "Administrator · client control"
+            : `${roleLabel} · read only`;
+        }
+
+        function renderMetrics() {
+          const campaignCount = campaignData
+            ? Number.isFinite(Number(campaignData.total))
+              ? Number(campaignData.total)
+              : (campaignData.items || []).length
+            : null;
+          const invoiceCount = invoiceData
+            ? Number.isFinite(Number(invoiceData.total))
+              ? Number(invoiceData.total)
+              : (invoiceData.items || []).length
+            : null;
+
+          document.getElementById("client-metrics").innerHTML = `
+            <article class="metric cl-metric"><span>Current state</span><strong class="is-text">${esc(dash(client.status))}</strong><small>Value on the client record</small></article>
+            <article class="metric cl-metric"><span>Industry</span><strong class="is-text">${esc(dash(client.industry))}</strong><small>Category on file</small></article>
+            <article class="metric cl-metric"><span>Campaigns</span><strong>${campaignCount === null ? "\u2014" : esc(campaignCount)}</strong><small>Linked campaign records</small></article>
+            <article class="metric cl-metric"><span>Invoices</span><strong>${invoiceCount === null ? "\u2014" : esc(invoiceCount)}</strong><small>Billing records for this client</small></article>
+          `;
+        }
+
+        function renderClient() {
+          const name = asText(client.name) || "Untitled client";
+          const email = asText(client.contact_email);
+          const status = asText(client.status) || "not set";
+          const statusElement = document.getElementById("client-status");
+
+          document.getElementById("client-name").textContent = name;
+          document.getElementById("client-desc").textContent =
+            email || "No contact email is recorded for this client.";
+          document.getElementById("cl-record-id").textContent = `ID ${shortId(client.id || id)}`;
+          statusElement.textContent = status;
+          statusElement.className = `cl-badge cl-badge--${badgeClass(status)}`;
+
+          const details = [
+            ["Client ID", esc(dash(client.id || id))],
+            ["Contact email", esc(dash(email))],
+            ["Industry", esc(dash(client.industry))],
+            ["Status", esc(dash(client.status))],
+          ];
+          document.getElementById("client-details").innerHTML = details
+            .map(([label, value]) => `<tr><th scope="row">${label}</th><td>${value}</td></tr>`)
+            .join("");
+
+          renderMetrics();
+          document.title = `${name} — Aries`;
+        }
+
+        async function loadClient() {
+          const result = await api(`/api/clients/${encodeURIComponent(id)}`);
+          if (!result) {throw new Error("The client record could not be loaded.");}
+          client = result;
+          renderClient();
+        }
+
+        async function loadCampaigns() {
+          const container = document.getElementById("client-campaigns");
+          try {
+            const data = await api(`/api/campaigns?client_id=${encodeURIComponent(id)}&limit=100`);
+            if (!data) {throw new Error("The linked campaigns could not be loaded.");}
+            campaignData = data;
+            const items = Array.isArray(data.items) ? data.items : [];
+            if (!items.length) {
+              container.innerHTML = emptyItem("No campaigns linked", "Campaigns attached to this client will appear here.");
+              return;
+            }
+            container.innerHTML = items.map((campaign) => {
+              const status = asText(campaign.status) || "not set";
+              const summary = asText(campaign.brief) || "No brief is recorded for this campaign.";
+              return `
+                <article class="cl-item">
+                  <div class="cl-item-main">
+                    <div class="cl-item-head"><b><a href="campaign-detail.html?id=${encodeURIComponent(campaign.id)}">${esc(asText(campaign.name) || "Untitled campaign")}</a></b>${statusBadge(status)}</div>
+                    <p>${esc(summary)}</p>
+                    <div class="cl-item-meta"><span>ID ${esc(shortId(campaign.id))}</span><span>State ${esc(status)}</span></div>
+                  </div>
+                </article>
+              `;
+            }).join("");
+          } catch (error) {
+            campaignData = null;
+            container.innerHTML = errorItem(
+              "Campaigns unavailable",
+              failure(error, "The linked campaigns could not be loaded.")
+            );
+          }
+          renderMetrics();
+        }
+
+        async function loadInvoices() {
+          const container = document.getElementById("client-invoices");
+          try {
+            const data = await api(`/api/payments/invoices?client_id=${encodeURIComponent(id)}&limit=100`);
+            if (!data) {throw new Error("The linked invoices could not be loaded.");}
+            invoiceData = data;
+            const items = Array.isArray(data.items) ? data.items : [];
+            if (!items.length) {
+              container.innerHTML = emptyItem("No invoices recorded", "Invoices attached to this client will appear here.");
+              return;
+            }
+            container.innerHTML = items.map((invoice) => {
+              const status = asText(invoice.status) || "not set";
+              const campaign = asText(invoice.campaign_id);
+              const context = campaign
+                ? `Invoice ${shortId(invoice.id)} · Campaign ${shortId(campaign)}`
+                : `Invoice ${shortId(invoice.id)}`;
+              return `
+                <article class="cl-item">
+                  <div class="cl-item-main">
+                    <div class="cl-item-head"><b class="cl-invoice-amount">${esc(formatMoney(invoice.amount, invoice.currency))}</b>${statusBadge(status)}</div>
+                    <p>${esc(context)}</p>
+                    <div class="cl-item-meta"><span>Due ${esc(formatDate(invoice.due_date))}</span><span>Currency ${esc(asText(invoice.currency).toUpperCase() || "\u2014")}</span></div>
+                  </div>
+                </article>
+              `;
+            }).join("");
+          } catch (error) {
+            invoiceData = null;
+            container.innerHTML = errorItem(
+              "Invoices unavailable",
+              failure(error, "The linked invoices could not be loaded.")
+            );
+          }
+          renderMetrics();
+        }
+
+        function openClientModal(mode) {
+          if (!canManageClients()) {return;}
+          clientMode = mode;
+          const editing = mode === "edit" && client;
+          const form = document.getElementById("cl-client-form");
+          form.reset();
+
+          document.getElementById("cl-client-modal-title").textContent = editing ? "Edit client" : "New client";
+          document.getElementById("cl-client-modal-kicker").textContent = editing ? shortId(client.id) : "Client setup";
+          document.getElementById("cl-client-save").textContent = editing ? "Save changes" : "Create client";
+          document.getElementById("cl-client-name").value = editing ? asText(client.name) : "";
+          document.getElementById("cl-client-email").value = editing ? asText(client.contact_email) : "";
+          document.getElementById("cl-client-industry").value = editing ? asText(client.industry) : "";
+          document.getElementById("cl-client-status").value = editing ? asText(client.status) : "";
+
+          openModal(document.getElementById("cl-client-modal"), {
+            labelledBy: "cl-client-modal-title",
+            initialFocus: document.getElementById("cl-client-name"),
+          });
+        }
+
+        async function submitClientForm(event) {
+          event.preventDefault();
+          if (!canManageClients()) {return;}
+
+          const name = document.getElementById("cl-client-name").value.trim();
+          const email = document.getElementById("cl-client-email").value.trim();
+          const industry = document.getElementById("cl-client-industry").value.trim();
+          const status = document.getElementById("cl-client-status").value.trim();
+          if (!name || !email) {
+            showToast("err", "Missing client details", "Client name and contact email are required.");
             return;
           }
-          document.getElementById("loading").style.display = "none";
-          showContent("content");
-          document.getElementById("client-name").textContent = client.name;
-          document.getElementById("client-desc").textContent = client.contact_email;
-          document.getElementById("client-status").textContent = client.status;
-          document.getElementById("client-details").innerHTML = `<tr><td>Email</td><td>${escapeHtml(client.contact_email)}</td></tr><tr><td>Industry</td><td>${escapeHtml(client.industry || "\u2014")}</td></tr><tr><td>Status</td><td>${escapeHtml(client.status)}</td></tr>`;
-          document.getElementById("client-campaigns").innerHTML = "<div class='queue-item'><b>Loading...</b><span>—</span></div>";
-          document.title = `${client.name} — Aries`;
 
-          // Fetch client's campaigns
-          (async () => {
-            try {
-              const campaigns = await api(`/api/campaigns?client_id=${id}`);
-              if (campaigns && campaigns.items && campaigns.items.length) {
-                document.getElementById("client-campaigns").innerHTML = campaigns.items.map(c =>
-                  `<div class="queue-item"><b><a href="campaign-detail.html?id=${c.id}">${escapeHtml(c.name)}</a></b><span>${escapeHtml(c.status)}</span></div>`
-                ).join("");
-              } else {
-                document.getElementById("client-campaigns").innerHTML = "<div class='queue-item'><b>No campaigns found</b><span>—</span></div>";
-              }
-            } catch {
-              document.getElementById("client-campaigns").innerHTML = "<div class='queue-item'><b>Campaigns unavailable</b><span>—</span></div>";
+          const body = { name, contact_email: email, industry };
+          // Status is free-form in the API. An empty field omits it so the
+          // backend default (create) or the current value (update) is preserved.
+          if (status) {body.status = status;}
+          const editing = clientMode === "edit";
+          const endpoint = editing ? `/api/clients/${encodeURIComponent(id)}` : "/api/clients";
+
+          try {
+            const result = await api(endpoint, {
+              method: editing ? "PUT" : "POST",
+              body: JSON.stringify(body),
+            });
+            if (!result || !result.id) {
+              throw new Error("The client record was not returned.");
             }
-          })();
+            closeModal(document.getElementById("cl-client-modal"));
+            if (!editing && result.id !== id) {
+              showToast("ok", "Client created", `${name} is ready in this workspace.`);
+              window.location.href = `client-detail.html?id=${encodeURIComponent(result.id)}`;
+              return;
+            }
+            client = result;
+            renderClient();
+            showToast("ok", "Client updated", "The record now reflects your changes.");
+          } catch (error) {
+            showToast(
+              "err",
+              editing ? "Update failed" : "Creation failed",
+              failure(error, "The client request could not be completed.")
+            );
+          }
+        }
+
+        function wireEvents() {
+          document.querySelectorAll("[data-close-modal]").forEach((button) => {
+            button.addEventListener("click", () => {
+              closeModal(document.getElementById(button.dataset.closeModal));
+            });
+          });
+
+          document.getElementById("cl-new-client").addEventListener("click", () => openClientModal("create"));
+          document.getElementById("cl-edit-client").addEventListener("click", () => openClientModal("edit"));
+          document.getElementById("cl-client-form").addEventListener("submit", submitClientForm);
+
+          document.getElementById("cl-delete-client").addEventListener("click", async () => {
+            if (!canManageClients()) {return;}
+            const confirmed = await confirmDialog(
+              "Delete this client?",
+              "The client record will be removed from this workspace. This cannot be undone.",
+              { confirmLabel: "Delete client", danger: true }
+            );
+            if (!confirmed) {return;}
+            try {
+              const result = await api(`/api/clients/${encodeURIComponent(id)}`, { method: "DELETE" });
+              if (result === null) {throw new Error("The delete request could not be completed.");}
+              showToast("ok", "Client deleted", "You are returning to the client list.");
+              window.location.href = "dashboard.html#clients";
+            } catch (error) {
+              showToast("err", "Delete failed", failure(error, "The delete request could not be completed."));
+            }
+          });
+        }
+
+        (async () => {
+          wireEvents();
+          sessionUser = await window.Aries.getSession();
+          if (!sessionUser) {return;}
+          applyPermissions();
+          try {
+            await loadClient();
+            document.getElementById("loading").style.display = "none";
+            showContent("content");
+            await Promise.all([loadCampaigns(), loadInvoices()]);
+          } catch (error) {
+            document.getElementById("loading").innerHTML = `
+              <div class="empty-state-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M12 8v5" /><path d="M12 16h.01" /></svg></div>
+              <h3>Client unavailable</h3>
+              <p>${esc(failure(error, "The client record could not be loaded."))}</p>
+            `;
+          }
         })();
       })();
     </script>
-      <script src="js/cookie-consent.js"></script>
+    <script src="js/cookie-consent.js"></script>
   </body>
 </html>
