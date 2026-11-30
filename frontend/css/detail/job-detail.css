@@ -542,8 +542,7 @@ body.job-detail-page .metric {
   border: 1px solid var(--jb-line);
   border-radius: var(--radius-sm);
   background:
-    linear-gradient(145deg, rgba(var(--gold-rgb), 0.05), transparent 70%),
-    var(--jb-panel-raised);
+    linear-gradient(145deg, rgba(var(--gold-rgb), 0.05), transparent 70%), var(--jb-panel-raised);
 }
 body.job-detail-page .metric::after {
   width: 34px;

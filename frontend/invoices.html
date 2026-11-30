@@ -15,13 +15,26 @@
     <link
       href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"
       rel="stylesheet"
-    /><script src="js/components/logo.js" defer></script>
+    />
+    <script src="js/components/logo.js" defer></script>
   </head>
   <body class="app invoices-page" data-protected="true">
     <a href="#main" class="inv-skip">Skip to workspace</a>
     <header class="site">
-      <a class="logo aries-logo-link" href="index.html" aria-label="Aries home"><aries-logo class="aries-logo--site" src="assets/brand/aries-logo.png"><img src="assets/brand/aries-logo.png" alt="" aria-hidden="true" /></aries-logo></a>
-      <button class="mobile-menu-toggle" type="button" aria-label="Toggle menu" aria-expanded="false" aria-controls="primary-nav" onclick="window.Aries.toggleSiteNav(this)"><span></span><span></span><span></span></button>
+      <a class="logo aries-logo-link" href="index.html" aria-label="Aries home"
+        ><aries-logo class="aries-logo--site" src="assets/brand/aries-logo.png"
+          ><img src="assets/brand/aries-logo.png" alt="" aria-hidden="true" /></aries-logo
+      ></a>
+      <button
+        class="mobile-menu-toggle"
+        type="button"
+        aria-label="Toggle menu"
+        aria-expanded="false"
+        aria-controls="primary-nav"
+        onclick="window.Aries.toggleSiteNav(this)"
+      >
+        <span></span><span></span><span></span>
+      </button>
       <nav class="primary" aria-label="Primary" id="primary-nav">
         <a href="index.html">Home</a>
         <a href="about.html">About</a>
@@ -52,7 +65,9 @@
                 Raise client bills, then follow amount, due date, currency, and status in one place.
               </p>
             </div>
-            <button class="cta solid primary-action inv-create" type="button" id="createBtn">New invoice</button>
+            <button class="cta solid primary-action inv-create" type="button" id="createBtn">
+              New invoice
+            </button>
           </div>
           <section class="inv-guide" aria-labelledby="inv-guide-title">
             <div class="inv-guide-head">
@@ -64,7 +79,9 @@
                 <span>01</span>
                 <div>
                   <h5>Client</h5>
-                  <p>Enter the client record ID that owns the bill. Short IDs appear in the ledger.</p>
+                  <p>
+                    Enter the client record ID that owns the bill. Short IDs appear in the ledger.
+                  </p>
                 </div>
               </article>
               <article class="inv-guide-item">
@@ -89,23 +106,62 @@
                 <p class="kicker">Ledger</p>
                 <h4 id="inv-ledger-title">Client billing records</h4>
               </div>
-              <p class="inv-ledger-hint">Search, filter, and sort the invoices already on record.</p>
+              <p class="inv-ledger-hint">
+                Search, filter, and sort the invoices already on record.
+              </p>
             </div>
             <div class="empty-state inv-empty" id="invoices-empty">
               <div class="empty-state-icon">
-                <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+                <svg viewBox="0 0 24 24">
+                  <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                  <polyline points="14 2 14 8 20 8" />
+                  <line x1="16" y1="13" x2="8" y2="13" />
+                  <line x1="16" y1="17" x2="8" y2="17" />
+                </svg>
               </div>
               <h3>No invoices on record</h3>
               <p>Create the first invoice to start a client billing trail.</p>
             </div>
             <div class="filled inv-filled" id="invoices-filled" style="display: none">
               <div class="list-toolbar inv-toolbar" data-list="invoices">
-                <label><span>Find</span><input type="search" data-control="search" placeholder="Short ID or currency" aria-label="Search invoices" /></label>
-                <label><span>State</span><select data-control="status" aria-label="Filter invoices by status"><option value="">Any status</option><option value="pending">Pending</option><option value="paid">Paid</option><option value="cleared">Cleared</option><option value="cancelled">Cancelled</option></select></label>
-                <label><span>Order</span><select data-control="sort" aria-label="Sort invoices"><option value="-created_at">Newest first</option><option value="created_at">Oldest first</option><option value="amount">Amount low to high</option><option value="-amount">Amount high to low</option><option value="due_date">Due soonest</option></select></label>
+                <label
+                  ><span>Find</span
+                  ><input
+                    type="search"
+                    data-control="search"
+                    placeholder="Short ID or currency"
+                    aria-label="Search invoices"
+                /></label>
+                <label
+                  ><span>State</span
+                  ><select data-control="status" aria-label="Filter invoices by status">
+                    <option value="">Any status</option>
+                    <option value="pending">Pending</option>
+                    <option value="paid">Paid</option>
+                    <option value="cleared">Cleared</option>
+                    <option value="cancelled">Cancelled</option>
+                  </select></label
+                >
+                <label
+                  ><span>Order</span
+                  ><select data-control="sort" aria-label="Sort invoices">
+                    <option value="-created_at">Newest first</option>
+                    <option value="created_at">Oldest first</option>
+                    <option value="amount">Amount low to high</option>
+                    <option value="-amount">Amount high to low</option>
+                    <option value="due_date">Due soonest</option>
+                  </select></label
+                >
               </div>
-              <div class="no-results inv-no-results" id="invoices-no-results" hidden>No invoices match those filters.</div>
-              <div class="table-wrap inv-table-wrap" tabindex="0" role="region" aria-label="Invoice records">
+              <div class="no-results inv-no-results" id="invoices-no-results" hidden>
+                No invoices match those filters.
+              </div>
+              <div
+                class="table-wrap inv-table-wrap"
+                tabindex="0"
+                role="region"
+                aria-label="Invoice records"
+              >
                 <table class="ledger inv-ledger">
                   <thead>
                     <tr>
@@ -119,13 +175,24 @@
                   <tbody id="invoices-list"></tbody>
                 </table>
               </div>
-              <div class="list-pager inv-pager" data-pager="invoices" hidden><span data-role="summary" aria-live="polite"></span><div class="pager-actions"><button type="button" data-role="prev">Previous</button><button type="button" data-role="next">Next</button></div></div>
+              <div class="list-pager inv-pager" data-pager="invoices" hidden>
+                <span data-role="summary" aria-live="polite"></span>
+                <div class="pager-actions">
+                  <button type="button" data-role="prev">Previous</button
+                  ><button type="button" data-role="next">Next</button>
+                </div>
+              </div>
             </div>
           </section>
         </div>
       </div>
     </div>
-    <div class="modal-overlay inv-modal-overlay" id="modal-overlay" aria-labelledby="invoice-modal-title" style="display: none">
+    <div
+      class="modal-overlay inv-modal-overlay"
+      id="modal-overlay"
+      aria-labelledby="invoice-modal-title"
+      style="display: none"
+    >
       <div class="modal inv-modal">
         <div class="modal-head inv-modal-head">
           <div>
@@ -149,10 +216,20 @@
               <div class="inv-amount-control">
                 <input id="amount" name="amount" type="number" step="0.01" required />
                 <div class="inv-spinner">
-                  <button class="inv-spin" type="button" data-spin="up" aria-label="Increase amount">
+                  <button
+                    class="inv-spin"
+                    type="button"
+                    data-spin="up"
+                    aria-label="Increase amount"
+                  >
                     <svg viewBox="0 0 12 8" aria-hidden="true"><path d="M1 7l5-5 5 5" /></svg>
                   </button>
-                  <button class="inv-spin" type="button" data-spin="down" aria-label="Decrease amount">
+                  <button
+                    class="inv-spin"
+                    type="button"
+                    data-spin="down"
+                    aria-label="Decrease amount"
+                  >
                     <svg viewBox="0 0 12 8" aria-hidden="true"><path d="M1 1l5 5 5-5" /></svg>
                   </button>
                 </div>
@@ -167,8 +244,19 @@
             <label for="dueDate">Due date</label>
             <div class="inv-date-control">
               <input id="dueDate" name="due_date" type="date" />
-              <button class="inv-date-trigger" type="button" aria-label="Open due date calendar" aria-expanded="false" aria-controls="inv-date-picker">
-                <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2" /><line x1="8" y1="3" x2="8" y2="7" /><line x1="16" y1="3" x2="16" y2="7" /><line x1="3" y1="10" x2="21" y2="10" /></svg>
+              <button
+                class="inv-date-trigger"
+                type="button"
+                aria-label="Open due date calendar"
+                aria-expanded="false"
+                aria-controls="inv-date-picker"
+              >
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <rect x="3" y="5" width="18" height="16" rx="2" />
+                  <line x1="8" y1="3" x2="8" y2="7" />
+                  <line x1="16" y1="3" x2="16" y2="7" />
+                  <line x1="3" y1="10" x2="21" y2="10" />
+                </svg>
               </button>
             </div>
           </div>
@@ -176,7 +264,12 @@
         </form>
       </div>
     </div>
-    <div id="toast-region" aria-live="polite" aria-atomic="true" style="position:fixed;top:1rem;right:1rem;z-index:9999;"></div>
+    <div
+      id="toast-region"
+      aria-live="polite"
+      aria-atomic="true"
+      style="position: fixed; top: 1rem; right: 1rem; z-index: 9999"
+    ></div>
     <script src="js/config/config.js"></script>
     <script src="js/core/services.js"></script>
     <script src="js/core/utils.js"></script>
@@ -189,15 +282,21 @@
     <script>
       (function () {
         "use strict";
-        const { api, showToast, openModal, closeModal } = window.Aries;
-        const listState = { page: 1, search: "", status: "", sort: "-created_at" };
+        const {api, showToast, openModal, closeModal} = window.Aries;
+        const listState = {page: 1, search: "", status: "", sort: "-created_at"};
         let debounceTimer = null;
         const loadInvoices = async () => {
           const params = new URLSearchParams({
-            page: String(listState.page), limit: "50", sort: listState.sort,
+            page: String(listState.page),
+            limit: "50",
+            sort: listState.sort
           });
-          if (listState.search) {params.set("search", listState.search);}
-          if (listState.status) {params.set("status", listState.status);}
+          if (listState.search) {
+            params.set("search", listState.search);
+          }
+          if (listState.status) {
+            params.set("status", listState.status);
+          }
           const empty = document.getElementById("invoices-empty");
           const filled = document.getElementById("invoices-filled");
           const list = document.getElementById("invoices-list");
@@ -228,9 +327,12 @@
             list.hidden = items.length === 0;
             noResults.hidden = items.length > 0;
             noResults.textContent = noResultsText;
-            list.innerHTML = items.map((inv) =>
-              `<tr><td>${inv.id.slice(0, 8)}</td><td>${inv.client_id.slice(0, 8)}</td><td>$${Number(inv.amount).toLocaleString()}</td><td>${inv.due_date || "\u2014"}</td><td><span class="badge">${inv.status}</span></td></tr>`
-            ).join("");
+            list.innerHTML = items
+              .map(
+                (inv) =>
+                  `<tr><td>${inv.id.slice(0, 8)}</td><td>${inv.client_id.slice(0, 8)}</td><td>$${Number(inv.amount).toLocaleString()}</td><td>${inv.due_date || "\u2014"}</td><td><span class="badge">${inv.status}</span></td></tr>`
+              )
+              .join("");
             if (pager) {
               pager.hidden = !data.has_next && !data.has_prev;
               pager.querySelector('[data-role="summary"]').textContent =
@@ -256,10 +358,14 @@
         });
         const invoicesPager = document.querySelector('[data-pager="invoices"]');
         invoicesPager?.querySelector('[data-role="prev"]')?.addEventListener("click", () => {
-          if (listState.page > 1) {listState.page -= 1; loadInvoices();}
+          if (listState.page > 1) {
+            listState.page -= 1;
+            loadInvoices();
+          }
         });
         invoicesPager?.querySelector('[data-role="next"]')?.addEventListener("click", () => {
-          listState.page += 1; loadInvoices();
+          listState.page += 1;
+          loadInvoices();
         });
         const modal = document.getElementById("modal-overlay");
         document.getElementById("createBtn").addEventListener("click", () => openModal(modal));
@@ -269,17 +375,29 @@
           button.addEventListener("click", () => {
             const step = Number.parseFloat(amountInput.step) || 1;
             const current = Number.parseFloat(amountInput.value);
-            const next = (Number.isFinite(current) ? current : 0) + (button.dataset.spin === "up" ? step : -step);
+            const next =
+              (Number.isFinite(current) ? current : 0) +
+              (button.dataset.spin === "up" ? step : -step);
             amountInput.value = next.toFixed(2);
-            amountInput.dispatchEvent(new Event("input", { bubbles: true }));
+            amountInput.dispatchEvent(new Event("input", {bubbles: true}));
           });
         });
         const dateInput = document.getElementById("dueDate");
         const dateTrigger = document.querySelector(".inv-date-trigger");
         const datePicker = document.createElement("div");
         const monthNames = [
-          "January", "February", "March", "April", "May", "June",
-          "July", "August", "September", "October", "November", "December",
+          "January",
+          "February",
+          "March",
+          "April",
+          "May",
+          "June",
+          "July",
+          "August",
+          "September",
+          "October",
+          "November",
+          "December"
         ];
         let viewYear = new Date().getFullYear();
         let viewMonth = new Date().getMonth();
@@ -307,7 +425,7 @@
         const parseDate = (value) => {
           const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(value || "");
           return match
-            ? { year: Number(match[1]), month: Number(match[2]) - 1, day: Number(match[3]) }
+            ? {year: Number(match[1]), month: Number(match[2]) - 1, day: Number(match[3])}
             : null;
         };
         const renderDatePicker = () => {
@@ -318,7 +436,8 @@
           const daysInMonth = new Date(viewYear, viewMonth + 1, 0).getDate();
           const daysInPreviousMonth = new Date(viewYear, viewMonth, 0).getDate();
           const days = datePicker.querySelector(".inv-date-days");
-          datePicker.querySelector(".inv-date-month").textContent = `${monthNames[viewMonth]} ${viewYear}`;
+          datePicker.querySelector(".inv-date-month").textContent =
+            `${monthNames[viewMonth]} ${viewYear}`;
           days.textContent = "";
           for (let index = 0; index < 42; index += 1) {
             let day = index - firstDay + 1;
@@ -331,24 +450,38 @@
               month += 1;
             }
             const cellDate = new Date(viewYear, month, day);
-            const value = dateValue(cellDate.getFullYear(), cellDate.getMonth(), cellDate.getDate());
+            const value = dateValue(
+              cellDate.getFullYear(),
+              cellDate.getMonth(),
+              cellDate.getDate()
+            );
             const button = document.createElement("button");
             button.type = "button";
             button.className = "inv-day";
             button.textContent = String(day);
             button.dataset.date = value;
-            button.setAttribute("aria-label", cellDate.toLocaleDateString(undefined, {
-              weekday: "long", year: "numeric", month: "long", day: "numeric",
-            }));
-            if (month !== viewMonth) {button.classList.add("muted");}
-            if (value === todayValue) {button.classList.add("today");}
+            button.setAttribute(
+              "aria-label",
+              cellDate.toLocaleDateString(undefined, {
+                weekday: "long",
+                year: "numeric",
+                month: "long",
+                day: "numeric"
+              })
+            );
+            if (month !== viewMonth) {
+              button.classList.add("muted");
+            }
+            if (value === todayValue) {
+              button.classList.add("today");
+            }
             if (selected && value === dateValue(selected.year, selected.month, selected.day)) {
               button.classList.add("selected");
             }
             button.addEventListener("click", () => {
               dateInput.value = value;
-              dateInput.dispatchEvent(new Event("input", { bubbles: true }));
-              dateInput.dispatchEvent(new Event("change", { bubbles: true }));
+              dateInput.dispatchEvent(new Event("input", {bubbles: true}));
+              dateInput.dispatchEvent(new Event("change", {bubbles: true}));
               closeDatePicker();
             });
             days.appendChild(button);
@@ -360,21 +493,24 @@
           const height = datePicker.offsetHeight;
           const left = Math.min(Math.max(8, rect.left), Math.max(8, window.innerWidth - width - 8));
           const below = rect.bottom + 8;
-          const top = below + height > window.innerHeight - 8
-            ? Math.max(8, rect.top - height - 8)
-            : below;
+          const top =
+            below + height > window.innerHeight - 8 ? Math.max(8, rect.top - height - 8) : below;
           datePicker.style.left = `${left}px`;
           datePicker.style.top = `${top}px`;
         };
         const openDatePicker = () => {
-          const selected = parseDate(dateInput.value) || { year: viewYear, month: viewMonth };
+          const selected = parseDate(dateInput.value) || {year: viewYear, month: viewMonth};
           viewYear = selected.year;
           viewMonth = selected.month;
           renderDatePicker();
           datePicker.hidden = false;
           dateTrigger.setAttribute("aria-expanded", "true");
           positionDatePicker();
-          (datePicker.querySelector(".selected") || datePicker.querySelector(".today") || datePicker.querySelector(".inv-day:not(.muted)"))?.focus();
+          (
+            datePicker.querySelector(".selected") ||
+            datePicker.querySelector(".today") ||
+            datePicker.querySelector(".inv-day:not(.muted)")
+          )?.focus();
         };
         const closeDatePicker = () => {
           datePicker.hidden = true;
@@ -382,11 +518,19 @@
         };
         dateTrigger.addEventListener("click", (event) => {
           event.stopPropagation();
-          if (datePicker.hidden) {openDatePicker();} else {closeDatePicker();}
+          if (datePicker.hidden) {
+            openDatePicker();
+          } else {
+            closeDatePicker();
+          }
         });
         datePicker.addEventListener("click", (event) => event.stopPropagation());
         document.addEventListener("click", (event) => {
-          if (!datePicker.hidden && !datePicker.contains(event.target) && event.target !== dateTrigger) {
+          if (
+            !datePicker.hidden &&
+            !datePicker.contains(event.target) &&
+            event.target !== dateTrigger
+          ) {
             closeDatePicker();
           }
         });
@@ -397,27 +541,35 @@
           }
         });
         window.addEventListener("resize", () => {
-          if (!datePicker.hidden) {positionDatePicker();}
+          if (!datePicker.hidden) {
+            positionDatePicker();
+          }
         });
         datePicker.querySelector('[data-nav="prev"]').addEventListener("click", () => {
           viewMonth -= 1;
-          if (viewMonth < 0) {viewMonth = 11; viewYear -= 1;}
+          if (viewMonth < 0) {
+            viewMonth = 11;
+            viewYear -= 1;
+          }
           renderDatePicker();
         });
         datePicker.querySelector('[data-nav="next"]').addEventListener("click", () => {
           viewMonth += 1;
-          if (viewMonth > 11) {viewMonth = 0; viewYear += 1;}
+          if (viewMonth > 11) {
+            viewMonth = 0;
+            viewYear += 1;
+          }
           renderDatePicker();
         });
         datePicker.querySelector(".inv-date-today").addEventListener("click", () => {
           const today = new Date();
           dateInput.value = dateValue(today.getFullYear(), today.getMonth(), today.getDate());
-          dateInput.dispatchEvent(new Event("change", { bubbles: true }));
+          dateInput.dispatchEvent(new Event("change", {bubbles: true}));
           closeDatePicker();
         });
         datePicker.querySelector(".inv-date-clear").addEventListener("click", () => {
           dateInput.value = "";
-          dateInput.dispatchEvent(new Event("change", { bubbles: true }));
+          dateInput.dispatchEvent(new Event("change", {bubbles: true}));
           closeDatePicker();
         });
         document.getElementById("invoiceForm").addEventListener("submit", async (e) => {
@@ -425,24 +577,36 @@
           const form = e.currentTarget;
           const submit = form.querySelector('[type="submit"]');
           const originalText = submit?.textContent || "";
-          if (submit) {submit.disabled = true; submit.setAttribute("aria-busy", "true"); submit.textContent = "Recording…";}
+          if (submit) {
+            submit.disabled = true;
+            submit.setAttribute("aria-busy", "true");
+            submit.textContent = "Recording…";
+          }
           const body = {
             client_id: document.getElementById("clientId").value.trim(),
             campaign_id: document.getElementById("campaignId").value.trim(),
             amount: parseFloat(document.getElementById("amount").value),
             currency: document.getElementById("currency").value.trim(),
-            due_date: document.getElementById("dueDate").value,
+            due_date: document.getElementById("dueDate").value
           };
           try {
-            await api("/api/payments/invoices", { method: "POST", body: JSON.stringify(body) });
+            await api("/api/payments/invoices", {method: "POST", body: JSON.stringify(body)});
             closeModal(modal);
             form.reset();
             showToast("ok", "Invoice recorded", "The invoice now appears in the ledger.");
             await loadInvoices();
           } catch (err) {
-            showToast("err", "Invoice not recorded", err.message || "Check the client ID and amount, then try again.");
+            showToast(
+              "err",
+              "Invoice not recorded",
+              err.message || "Check the client ID and amount, then try again."
+            );
           } finally {
-            if (submit) {submit.disabled = false; submit.removeAttribute("aria-busy"); submit.textContent = originalText;}
+            if (submit) {
+              submit.disabled = false;
+              submit.removeAttribute("aria-busy");
+              submit.textContent = originalText;
+            }
           }
         });
         loadInvoices();

@@ -7,30 +7,34 @@
   if (nav) {
     const updateNav = () => nav.classList.toggle("scrolled", window.scrollY > 24);
     updateNav();
-    window.addEventListener("scroll", updateNav, { passive: true });
+    window.addEventListener("scroll", updateNav, {passive: true});
   }
-
 
   const motionImages = document.querySelectorAll(".hero img");
   const markReady = (img) => img.classList.add("is-ready");
   motionImages.forEach((img) => {
-    if (img.complete && img.naturalWidth) {markReady(img);}
-    else {
-      img.addEventListener("load", () => markReady(img), { once: true });
-      img.addEventListener("error", () => markReady(img), { once: true });
+    if (img.complete && img.naturalWidth) {
+      markReady(img);
+    } else {
+      img.addEventListener("load", () => markReady(img), {once: true});
+      img.addEventListener("error", () => markReady(img), {once: true});
     }
   });
 
   if (!prefersReduced && motionImages.length) {
     let ticking = false;
     const onScroll = () => {
-      if (ticking) {return;}
+      if (ticking) {
+        return;
+      }
       ticking = true;
       requestAnimationFrame(() => {
         const vh = window.innerHeight;
         motionImages.forEach((img) => {
           const rect = img.getBoundingClientRect();
-          if (rect.bottom < -80 || rect.top > vh + 80) {return;}
+          if (rect.bottom < -80 || rect.top > vh + 80) {
+            return;
+          }
           const progress = (rect.top + rect.height / 2 - vh / 2) / vh;
           const shift = Math.max(-22, Math.min(22, progress * 36));
           img.style.setProperty("--parallax", `${shift.toFixed(2)}px`);
@@ -38,8 +42,8 @@
         ticking = false;
       });
     };
-    window.addEventListener("scroll", onScroll, { passive: true });
-    window.addEventListener("resize", onScroll, { passive: true });
+    window.addEventListener("scroll", onScroll, {passive: true});
+    window.addEventListener("resize", onScroll, {passive: true});
     onScroll();
   }
 
@@ -51,12 +55,14 @@
       const obs = new IntersectionObserver(
         (entries) => {
           entries.forEach((entry) => {
-            if (!entry.isIntersecting) {return;}
+            if (!entry.isIntersecting) {
+              return;
+            }
             bridge.classList.add("visible");
             obs.unobserve(entry.target);
           });
         },
-        { threshold: 0.35 }
+        {threshold: 0.35}
       );
       obs.observe(bridge);
     }
@@ -69,19 +75,23 @@
     const obs = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
-          if (!entry.isIntersecting) {return;}
+          if (!entry.isIntersecting) {
+            return;
+          }
           const delay = parseInt(entry.target.getAttribute("data-delay") || "0", 10);
           setTimeout(() => entry.target.classList.add("visible"), delay);
           obs.unobserve(entry.target);
         });
       },
-      { threshold: 0.12, rootMargin: "0px 0px -24px 0px" }
+      {threshold: 0.12, rootMargin: "0px 0px -24px 0px"}
     );
     revealEls.forEach((el) => obs.observe(el));
   }
 
   const panel = document.getElementById("livePanel");
-  if (!panel) {return;}
+  if (!panel) {
+    return;
+  }
 
   const openBtn = document.getElementById("openChat");
   const support = window.AriesSupport?.mount(panel, {
@@ -89,7 +99,7 @@
     onClose: () => {
       toggleChat(false);
       openBtn?.focus();
-    },
+    }
   });
 
   const compactQuery = window.matchMedia("(max-width: 800px)");

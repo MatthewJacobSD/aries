@@ -268,7 +268,14 @@ body.campaigns-page .campaigns-bridge .glow {
 body.campaigns-page .campaigns-bridge .line {
   width: 1px;
   height: 0;
-  background: linear-gradient(180deg, transparent, var(--campaigns-gold-bright) 16%, var(--campaigns-gold) 50%, var(--campaigns-gold-bright) 84%, transparent);
+  background: linear-gradient(
+    180deg,
+    transparent,
+    var(--campaigns-gold-bright) 16%,
+    var(--campaigns-gold) 50%,
+    var(--campaigns-gold-bright) 84%,
+    transparent
+  );
 }
 body.campaigns-page .campaigns-bridge.visible .glow,
 body.campaigns-page .campaigns-bridge.visible .line {
@@ -410,7 +417,8 @@ body.campaigns-page .campaigns-desk-visual {
   min-width: 0;
   margin: 0;
   padding: 0.65rem;
-  background: linear-gradient(150deg, rgba(var(--gold-rgb), 0.12), transparent 55%), var(--surface-1b);
+  background:
+    linear-gradient(150deg, rgba(var(--gold-rgb), 0.12), transparent 55%), var(--surface-1b);
   border: 1px solid var(--campaigns-line);
 }
 body.campaigns-page .campaigns-desk-visual img {
@@ -530,7 +538,8 @@ body.campaigns-page .campaigns-connection-card {
   min-width: 0;
   flex-direction: column;
   padding: 2rem;
-  background: linear-gradient(160deg, rgba(var(--gold-rgb), 0.06), transparent 58%), var(--surface-1b);
+  background:
+    linear-gradient(160deg, rgba(var(--gold-rgb), 0.06), transparent 58%), var(--surface-1b);
   border: 1px solid var(--campaigns-line);
 }
 body.campaigns-page .campaigns-connection-card h3 {

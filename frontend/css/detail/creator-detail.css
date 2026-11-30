@@ -730,8 +730,7 @@ body.creator-detail-page .cr-modal {
   padding: 1.5rem;
   border-color: var(--cr-gold-line);
   background:
-    linear-gradient(140deg, rgba(var(--gold-rgb), 0.05), transparent 45%),
-    var(--cr-panel-raised);
+    linear-gradient(140deg, rgba(var(--gold-rgb), 0.05), transparent 45%), var(--cr-panel-raised);
 }
 body.creator-detail-page .cr-modal .modal-head {
   align-items: flex-start;

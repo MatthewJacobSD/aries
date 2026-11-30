@@ -581,8 +581,7 @@ body.dashboard-page .metric {
   border: 1px solid var(--db-line);
   border-radius: var(--radius-sm);
   background:
-    linear-gradient(145deg, rgba(var(--gold-rgb), 0.05), transparent 70%),
-    var(--db-panel-raised);
+    linear-gradient(145deg, rgba(var(--gold-rgb), 0.05), transparent 70%), var(--db-panel-raised);
 }
 body.dashboard-page .metric::after {
   width: 34px;
@@ -591,8 +590,7 @@ body.dashboard-page .metric::after {
 body.dashboard-page .metric:hover {
   border-color: var(--db-gold-line);
   background:
-    linear-gradient(145deg, rgba(var(--gold-rgb), 0.09), transparent 70%),
-    var(--db-panel-raised);
+    linear-gradient(145deg, rgba(var(--gold-rgb), 0.09), transparent 70%), var(--db-panel-raised);
 }
 body.dashboard-page .metric > span,
 body.dashboard-page .card-metric-label {

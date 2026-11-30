@@ -16,7 +16,7 @@
 (function () {
   "use strict";
 
-  var DEFAULT_SRC = "assets/brand/aries-logo.png";
+  const DEFAULT_SRC = "assets/brand/aries-logo.png";
 
   function escapeAttr(value) {
     return String(value)
@@ -27,18 +27,22 @@
   }
 
   function AriesLogo(options) {
-    var config = options || {};
-    var className = config.className || "";
-    var src = config.src || DEFAULT_SRC;
-    var alt = config.alt == null ? "Aries" : config.alt;
-    var monochrome = Boolean(config.monochrome);
-    var classes = "aries-logo" + (className ? " " + className : "") + (monochrome ? " aries-logo--mono" : "");
+    const config = options || {};
+    const className = config.className || "";
+    const src = config.src || DEFAULT_SRC;
+    const alt = config.alt === null || config.alt === undefined ? "Aries" : config.alt;
+    const monochrome = Boolean(config.monochrome);
+    const classes = `aries-logo${className ? ` ${className}` : ""}${monochrome ? " aries-logo--mono" : ""}`;
 
     if (monochrome) {
-      return '<span class="' + escapeAttr(classes) + '" role="img" aria-label="' + escapeAttr(alt) + '"></span>';
+      return `<span class="${escapeAttr(classes)}" role="img" aria-label="${escapeAttr(
+        alt
+      )}"></span>`;
     }
 
-    return '<img class="' + escapeAttr(classes) + '" src="' + escapeAttr(src) + '" alt="' + escapeAttr(alt) + '" />';
+    return `<img class="${escapeAttr(classes)}" src="${escapeAttr(src)}" alt="${escapeAttr(
+      alt
+    )}" />`;
   }
 
   window.AriesLogo = AriesLogo;
@@ -50,17 +54,24 @@
   AriesLogoElement.prototype = Object.create(HTMLElement.prototype);
   AriesLogoElement.prototype.constructor = AriesLogoElement;
   AriesLogoElement.prototype.connectedCallback = function () {
-    if (this.getAttribute("data-logo-rendered") === "true") return;
+    if (this.getAttribute("data-logo-rendered") === "true") {
+      return;
+    }
 
-    var className = this.getAttribute("class") || "";
-    var src = this.getAttribute("src") || DEFAULT_SRC;
-    var alt = this.getAttribute("alt") || "Aries";
-    var monochrome = this.hasAttribute("monochrome");
+    const className = this.getAttribute("class") || "";
+    const src = this.getAttribute("src") || DEFAULT_SRC;
+    const alt = this.getAttribute("alt") || "Aries";
+    const monochrome = this.hasAttribute("monochrome");
 
     try {
-      this.innerHTML = AriesLogo({ className: className, src: src, alt: alt, monochrome: monochrome });
+      this.innerHTML = AriesLogo({
+        className,
+        src,
+        alt,
+        monochrome
+      });
       this.setAttribute("data-logo-rendered", "true");
-    } catch (error) {
+    } catch {
       // Keep the inline <img> fallback if rendering fails.
     }
   };

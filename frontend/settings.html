@@ -15,13 +15,26 @@
     <link
       href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"
       rel="stylesheet"
-    /><script src="js/components/logo.js" defer></script>
+    />
+    <script src="js/components/logo.js" defer></script>
   </head>
   <body class="app settings-page" data-protected="true">
     <a href="#main" class="stg-skip">Skip to settings</a>
     <header class="site">
-      <a class="logo aries-logo-link" href="index.html" aria-label="Aries home"><aries-logo class="aries-logo--site" src="assets/brand/aries-logo.png"><img src="assets/brand/aries-logo.png" alt="" aria-hidden="true" /></aries-logo></a>
-      <button class="mobile-menu-toggle" type="button" aria-label="Toggle menu" aria-expanded="false" aria-controls="primary-nav" onclick="window.Aries.toggleSiteNav(this)"><span></span><span></span><span></span></button>
+      <a class="logo aries-logo-link" href="index.html" aria-label="Aries home"
+        ><aries-logo class="aries-logo--site" src="assets/brand/aries-logo.png"
+          ><img src="assets/brand/aries-logo.png" alt="" aria-hidden="true" /></aries-logo
+      ></a>
+      <button
+        class="mobile-menu-toggle"
+        type="button"
+        aria-label="Toggle menu"
+        aria-expanded="false"
+        aria-controls="primary-nav"
+        onclick="window.Aries.toggleSiteNav(this)"
+      >
+        <span></span><span></span><span></span>
+      </button>
       <nav class="primary" aria-label="Primary" id="primary-nav">
         <a href="index.html">Home</a>
         <a href="about.html">About</a>
@@ -38,7 +51,9 @@
             <a class="dash-nav-link" href="desk.html">Desk Room</a>
             <a class="dash-nav-link active" href="settings.html" aria-current="page">Settings</a>
           </nav>
-          <button class="dash-side-close" type="button" aria-label="Close account navigation">×</button>
+          <button class="dash-side-close" type="button" aria-label="Close account navigation">
+            ×
+          </button>
           <div class="stg-side-note" aria-hidden="true">
             <span>Account workspace</span>
             <span>Settings</span>
@@ -52,7 +67,9 @@
               aria-label="Toggle account navigation"
               aria-expanded="false"
               aria-controls="account-side"
-            >Account menu</button>
+            >
+              Account menu
+            </button>
             <div>
               <p class="kicker">Account workspace</p>
               <h3>Settings</h3>
@@ -71,7 +88,9 @@
             </div>
             <div class="stg-hero-actions" aria-label="Workspace links">
               <a class="cta stg-cta" href="profile.html">View profile</a>
-              <a class="stg-text-link" href="desk.html">Open Desk Room <span aria-hidden="true">→</span></a>
+              <a class="stg-text-link" href="desk.html"
+                >Open Desk Room <span aria-hidden="true">→</span></a
+              >
             </div>
           </section>
           <div class="stg-layout">
@@ -93,10 +112,19 @@
                   <div class="stg-field">
                     <label for="email">Email</label>
                     <input id="email" name="email" type="email" readonly />
-                    <span id="emailVerifiedBadge" class="stg-status stg-status--good" style="margin-top:0.25rem;display:none;">Verified</span>
+                    <span
+                      id="emailVerifiedBadge"
+                      class="stg-status stg-status--good"
+                      style="margin-top: 0.25rem; display: none"
+                      >Verified</span
+                    >
                   </div>
-                  <p class="stg-hint">Email changes require confirmation. Use the Email section below.</p>
-                  <button class="cta stg-cta" type="submit" id="saveProfileBtn" disabled>Save changes</button>
+                  <p class="stg-hint">
+                    Email changes require confirmation. Use the Email section below.
+                  </p>
+                  <button class="cta stg-cta" type="submit" id="saveProfileBtn" disabled>
+                    Save changes
+                  </button>
                 </form>
               </section>
               <!-- 2. Security: Email -->
@@ -114,7 +142,12 @@
                   </div>
                   <div class="stg-field">
                     <label for="emailCurrentPassword">Current password</label>
-                    <input id="emailCurrentPassword" name="current_password" type="password" autocomplete="current-password" />
+                    <input
+                      id="emailCurrentPassword"
+                      name="current_password"
+                      type="password"
+                      autocomplete="current-password"
+                    />
                   </div>
                   <button class="cta stg-cta" type="submit">Request email change</button>
                 </form>
@@ -131,16 +164,31 @@
                 <form id="passwordForm" class="stg-form">
                   <div class="stg-field">
                     <label for="currentPassword">Current password</label>
-                    <input id="currentPassword" name="current_password" type="password" autocomplete="current-password" />
+                    <input
+                      id="currentPassword"
+                      name="current_password"
+                      type="password"
+                      autocomplete="current-password"
+                    />
                   </div>
                   <div class="stg-field">
                     <label for="newPassword">New password</label>
-                    <input id="newPassword" name="new_password" type="password" autocomplete="new-password" />
+                    <input
+                      id="newPassword"
+                      name="new_password"
+                      type="password"
+                      autocomplete="new-password"
+                    />
                     <div id="passwordStrength" class="stg-strength"></div>
                   </div>
                   <div class="stg-field">
                     <label for="confirmPassword">Confirm new password</label>
-                    <input id="confirmPassword" name="confirm_password" type="password" autocomplete="new-password" />
+                    <input
+                      id="confirmPassword"
+                      name="confirm_password"
+                      type="password"
+                      autocomplete="new-password"
+                    />
                   </div>
                   <button class="cta stg-cta" type="submit">Update password</button>
                 </form>
@@ -158,7 +206,9 @@
                 </div>
                 <div id="sessionsList" class="stg-session-list"></div>
                 <div class="stg-action-row">
-                  <button class="cta stg-cta" type="button" id="revokeOthersBtn">Sign out all other sessions</button>
+                  <button class="cta stg-cta" type="button" id="revokeOthersBtn">
+                    Sign out all other sessions
+                  </button>
                   <label class="stg-checkbox">
                     <input type="checkbox" id="showIpToggle" checked /> Show IP address
                   </label>
@@ -177,22 +227,44 @@
                   <div class="stg-provider">
                     <span>Google</span>
                     <div class="stg-provider-actions">
-                      <span id="googleStatus" class="stg-status" data-oauth-status="google" aria-live="polite"></span>
-                      <button class="cta stg-cta" type="button" data-oauth-link="google">Link Google</button>
-                      <button class="cta stg-cta" type="button" data-oauth-unlink="google" style="display:none;">Unlink</button>
+                      <span
+                        id="googleStatus"
+                        class="stg-status"
+                        data-oauth-status="google"
+                        aria-live="polite"
+                      ></span>
+                      <button class="cta stg-cta" type="button" data-oauth-link="google">
+                        Link Google
+                      </button>
+                      <button
+                        class="cta stg-cta"
+                        type="button"
+                        data-oauth-unlink="google"
+                        style="display: none"
+                      >
+                        Unlink
+                      </button>
                     </div>
                   </div>
                   <div class="stg-provider">
                     <span>Facebook</span>
                     <div class="stg-provider-actions">
-                      <span id="facebookStatus" class="stg-status" data-oauth-status="facebook" aria-live="polite"></span>
-                      <button class="cta stg-cta" type="button" data-oauth-link="facebook">Link Facebook</button>
+                      <span
+                        id="facebookStatus"
+                        class="stg-status"
+                        data-oauth-status="facebook"
+                        aria-live="polite"
+                      ></span>
+                      <button class="cta stg-cta" type="button" data-oauth-link="facebook">
+                        Link Facebook
+                      </button>
                     </div>
                   </div>
                 </div>
                 <p class="stg-hint">
-                  Google links a verified matching email automatically. Facebook sign-in is temporarily
-                  unavailable while we finish troubleshooting. You'll see a notice if you try to link it.
+                  Google links a verified matching email automatically. Facebook sign-in is
+                  temporarily unavailable while we finish troubleshooting. You'll see a notice if
+                  you try to link it.
                 </p>
               </section>
               <!-- 4. Preferences -->
@@ -224,15 +296,19 @@
                   </div>
                   <div class="stg-field">
                     <label class="stg-checkbox">
-                      <input type="checkbox" id="emailNotifPref" checked /> Email notifications (security & account)
+                      <input type="checkbox" id="emailNotifPref" checked /> Email notifications
+                      (security & account)
                     </label>
                   </div>
                   <div class="stg-field">
                     <label class="stg-checkbox">
-                      <input type="checkbox" id="showIpPref" checked /> Show IP address in Active sessions
+                      <input type="checkbox" id="showIpPref" checked /> Show IP address in Active
+                      sessions
                     </label>
                   </div>
-                  <button class="cta stg-cta" type="button" id="savePrefsBtn">Save preferences</button>
+                  <button class="cta stg-cta" type="button" id="savePrefsBtn">
+                    Save preferences
+                  </button>
                 </div>
                 <div id="prefsAlert" class="alert" role="status"></div>
               </section>
@@ -245,11 +321,13 @@
                   </div>
                 </div>
                 <p class="stg-copy">
-                  Workspace records and activity logs are retained according to our data retention policy.
-                  Accounts can be recovered for 30 days after deletion.
+                  Workspace records and activity logs are retained according to our data retention
+                  policy. Accounts can be recovered for 30 days after deletion.
                 </p>
                 <div class="stg-inline-links">
-                  <a href="data-deletion.html">View data deletion policy <span aria-hidden="true">→</span></a>
+                  <a href="data-deletion.html"
+                    >View data deletion policy <span aria-hidden="true">→</span></a
+                  >
                   <a href="privacy.html">Read privacy policy <span aria-hidden="true">→</span></a>
                 </div>
               </section>
@@ -267,20 +345,25 @@
                       <strong>Sign out</strong>
                       <span>End your current session on this device.</span>
                     </div>
-                    <button class="cta stg-cta stg-cta--danger" type="button" id="signOutBtn">Sign out</button>
+                    <button class="cta stg-cta stg-cta--danger" type="button" id="signOutBtn">
+                      Sign out
+                    </button>
                   </div>
                   <div class="stg-danger-row">
                     <div>
                       <strong>Delete account</strong>
                       <span>Schedule deletion with a 30-day recovery window.</span>
                     </div>
-                    <button class="cta stg-cta stg-cta--danger" type="button" id="deleteAccountBtn">Delete account</button>
+                    <button class="cta stg-cta stg-cta--danger" type="button" id="deleteAccountBtn">
+                      Delete account
+                    </button>
                   </div>
                 </div>
                 <p class="stg-hint stg-danger-note">
-                  Deleting your account schedules it for deletion with a 30-day recovery window. Your user record,
-                  password-reset tokens, and linked social sign-ins will be removed; task assignments cleared;
-                  workspace records and activity logs retained. This cannot be undone after the recovery window closes.
+                  Deleting your account schedules it for deletion with a 30-day recovery window.
+                  Your user record, password-reset tokens, and linked social sign-ins will be
+                  removed; task assignments cleared; workspace records and activity logs retained.
+                  This cannot be undone after the recovery window closes.
                 </p>
               </section>
             </div>
@@ -290,20 +373,53 @@
                 <h2 id="security-map-heading">Know where to go</h2>
                 <p>Use these documented flows alongside the controls on this page.</p>
                 <nav class="stg-link-list" aria-label="Account security links">
-                  <a class="stg-link" href="#profile-heading"><span><strong>Your account</strong><small>Name and verified email</small></span></a>
-                  <a class="stg-link" href="confirm-email.html"><span><strong>Confirm email</strong><small>Verify a changed address</small></span></a>
-                  <a class="stg-link" href="#password-heading"><span><strong>Change password</strong><small>Update your sign-in credential</small></span></a>
-                  <a class="stg-link" href="forgot-password.html"><span><strong>Forgot password</strong><small>Request a reset link</small></span></a>
-                  <a class="stg-link" href="reset-password.html"><span><strong>Reset password</strong><small>Complete a reset token</small></span></a>
-                  <a class="stg-link" href="#sessions-heading"><span><strong>Active sessions</strong><small>Review and revoke devices</small></span></a>
+                  <a class="stg-link" href="#profile-heading"
+                    ><span
+                      ><strong>Your account</strong><small>Name and verified email</small></span
+                    ></a
+                  >
+                  <a class="stg-link" href="confirm-email.html"
+                    ><span
+                      ><strong>Confirm email</strong><small>Verify a changed address</small></span
+                    ></a
+                  >
+                  <a class="stg-link" href="#password-heading"
+                    ><span
+                      ><strong>Change password</strong
+                      ><small>Update your sign-in credential</small></span
+                    ></a
+                  >
+                  <a class="stg-link" href="forgot-password.html"
+                    ><span
+                      ><strong>Forgot password</strong><small>Request a reset link</small></span
+                    ></a
+                  >
+                  <a class="stg-link" href="reset-password.html"
+                    ><span
+                      ><strong>Reset password</strong><small>Complete a reset token</small></span
+                    ></a
+                  >
+                  <a class="stg-link" href="#sessions-heading"
+                    ><span
+                      ><strong>Active sessions</strong
+                      ><small>Review and revoke devices</small></span
+                    ></a
+                  >
                 </nav>
               </section>
-              <section class="stg-card stg-rail-card stg-note-card" aria-labelledby="data-help-heading">
+              <section
+                class="stg-card stg-rail-card stg-note-card"
+                aria-labelledby="data-help-heading"
+              >
                 <p class="kicker">Data & privacy</p>
                 <h2 id="data-help-heading">Read before you decide</h2>
-                <p>Deletion and privacy policies explain what is removed, retained, and recoverable.</p>
+                <p>
+                  Deletion and privacy policies explain what is removed, retained, and recoverable.
+                </p>
                 <div class="stg-note-links">
-                  <a href="data-deletion.html">Data deletion policy <span aria-hidden="true">→</span></a>
+                  <a href="data-deletion.html"
+                    >Data deletion policy <span aria-hidden="true">→</span></a
+                  >
                   <a href="privacy.html">Privacy policy <span aria-hidden="true">→</span></a>
                 </div>
               </section>
@@ -312,7 +428,12 @@
         </main>
       </div>
     </div>
-    <div id="toast-region" aria-live="polite" aria-atomic="true" style="position:fixed;top:1rem;right:1rem;z-index:9999;"></div>
+    <div
+      id="toast-region"
+      aria-live="polite"
+      aria-atomic="true"
+      style="position: fixed; top: 1rem; right: 1rem; z-index: 9999"
+    ></div>
     <script src="js/config/config.js"></script>
     <script src="js/core/services.js"></script>
     <script src="js/core/utils.js"></script>
@@ -325,19 +446,24 @@
     <script>
       (function () {
         "use strict";
-        const { api, showToast, openModal, closeModal } = window.Aries;
+        const {api, showToast, openModal, closeModal} = window.Aries;
         const showAlert = (el, type, text) => {
           if (!el) return;
           el.className = `alert show ${type}`;
           el.textContent = text;
         };
-        const escapeHtml = (value) => String(value ?? "").replace(/[&<>"']/g, (char) => ({
-          "&": "&amp;",
-          "<": "&lt;",
-          ">": "&gt;",
-          '"': "&quot;",
-          "'": "&#039;",
-        })[char]);
+        const escapeHtml = (value) =>
+          String(value ?? "").replace(
+            /[&<>"']/g,
+            (char) =>
+              ({
+                "&": "&amp;",
+                "<": "&lt;",
+                ">": "&gt;",
+                '"': "&quot;",
+                "'": "&#039;"
+              })[char]
+          );
         const loadProfile = async () => {
           const user = await api("/api/auth/me");
           if (!user) return;
@@ -347,7 +473,11 @@
           document.getElementById("roleBadge").textContent = user.role;
           document.getElementById("profileStatus").textContent = "Active";
           const badge = document.getElementById("emailVerifiedBadge");
-          if (user.email_verified) { badge.style.display = ""; } else { badge.style.display = "none"; }
+          if (user.email_verified) {
+            badge.style.display = "";
+          } else {
+            badge.style.display = "none";
+          }
         };
         // Dirty-state tracking for Save changes button
         const profileForm = document.getElementById("profileForm");
@@ -361,17 +491,23 @@
         document.getElementById("fullName").addEventListener("input", updateDirty);
         profileForm.addEventListener("submit", async (e) => {
           e.preventDefault();
-          const body = { full_name: document.getElementById("fullName").value.trim() };
+          const body = {full_name: document.getElementById("fullName").value.trim()};
           const submit = e.currentTarget.querySelector('[type="submit"]');
           const originalText = submit?.textContent || "";
-          if (submit) {submit.disabled = true; submit.setAttribute("aria-busy", "true"); submit.textContent = "Saving…";}
+          if (submit) {
+            submit.disabled = true;
+            submit.setAttribute("aria-busy", "true");
+            submit.textContent = "Saving…";
+          }
           try {
-            const result = await api("/api/auth/me", { method: "PUT", body: JSON.stringify(body) });
+            const result = await api("/api/auth/me", {method: "PUT", body: JSON.stringify(body)});
             if (result && result.id) {
               baselineName = result.full_name || "";
               updateDirty();
               document.getElementById("profileStatus").textContent = "Saved";
-              setTimeout(() => { document.getElementById("profileStatus").textContent = "Active"; }, 2000);
+              setTimeout(() => {
+                document.getElementById("profileStatus").textContent = "Active";
+              }, 2000);
               showToast("ok", "Profile saved", "Your profile details were updated.");
             } else {
               showToast("err", "Profile not saved", "Please check the details and try again.");
@@ -379,13 +515,21 @@
           } catch (err) {
             showToast("err", "Profile not saved", err.message || "Please try again.");
           } finally {
-            if (submit) {submit.disabled = false; submit.removeAttribute("aria-busy"); submit.textContent = originalText;}
+            if (submit) {
+              submit.disabled = false;
+              submit.removeAttribute("aria-busy");
+              submit.textContent = originalText;
+            }
             updateDirty();
           }
         });
         // Set baseline after load
         const origLoad = loadProfile;
-        const wrappedLoad = async () => { await origLoad(); baselineName = document.getElementById("fullName").value; updateDirty(); };
+        const wrappedLoad = async () => {
+          await origLoad();
+          baselineName = document.getElementById("fullName").value;
+          updateDirty();
+        };
         wrappedLoad();
         document.getElementById("emailChangeForm").addEventListener("submit", async (e) => {
           e.preventDefault();
@@ -394,11 +538,15 @@
           const currentPassword = document.getElementById("emailCurrentPassword").value;
           const submit = e.currentTarget.querySelector('[type="submit"]');
           const originalText = submit?.textContent || "";
-          if (submit) {submit.disabled = true; submit.setAttribute("aria-busy", "true"); submit.textContent = "Requesting…";}
+          if (submit) {
+            submit.disabled = true;
+            submit.setAttribute("aria-busy", "true");
+            submit.textContent = "Requesting…";
+          }
           try {
             const result = await api("/api/auth/email-change/request", {
               method: "POST",
-              body: JSON.stringify({ new_email: newEmail, current_password: currentPassword }),
+              body: JSON.stringify({new_email: newEmail, current_password: currentPassword})
             });
             if (result && result.message) {
               showAlert(alertBox, "ok", "Check the new address for a confirmation link.");
@@ -411,7 +559,11 @@
           } catch (err) {
             showAlert(alertBox, "err", err.message || "Failed to request email change.");
           } finally {
-            if (submit) {submit.disabled = false; submit.removeAttribute("aria-busy"); submit.textContent = originalText;}
+            if (submit) {
+              submit.disabled = false;
+              submit.removeAttribute("aria-busy");
+              submit.textContent = originalText;
+            }
           }
         });
         // Password strength
@@ -425,9 +577,17 @@
           if (/[0-9]/.test(v)) score++;
           if (/[^A-Za-z0-9]/.test(v)) score++;
           const labels = ["Too weak", "Weak", "Fair", "Good", "Strong"];
-          const colors = ["var(--danger-bright)", "var(--danger-bright)", "var(--warning)", "var(--good)", "var(--good)"];
-          strengthEl.textContent = v ? (labels[score - 1] || "Too weak") : "";
-          strengthEl.style.color = v ? (colors[score - 1] || "var(--danger-bright)") : "rgba(var(--cream-rgb),0.5)";
+          const colors = [
+            "var(--danger-bright)",
+            "var(--danger-bright)",
+            "var(--warning)",
+            "var(--good)",
+            "var(--good)"
+          ];
+          strengthEl.textContent = v ? labels[score - 1] || "Too weak" : "";
+          strengthEl.style.color = v
+            ? colors[score - 1] || "var(--danger-bright)"
+            : "rgba(var(--cream-rgb),0.5)";
         });
         document.getElementById("passwordForm").addEventListener("submit", async (e) => {
           e.preventDefault();
@@ -445,11 +605,15 @@
           }
           const submit = e.currentTarget.querySelector('[type="submit"]');
           const originalText = submit?.textContent || "";
-          if (submit) {submit.disabled = true; submit.setAttribute("aria-busy", "true"); submit.textContent = "Changing…";}
+          if (submit) {
+            submit.disabled = true;
+            submit.setAttribute("aria-busy", "true");
+            submit.textContent = "Changing…";
+          }
           try {
             const result = await api("/api/auth/change-password", {
               method: "POST",
-              body: JSON.stringify({ current_password: current, new_password: newPwd }),
+              body: JSON.stringify({current_password: current, new_password: newPwd})
             });
             if (result && result.message) {
               showAlert(alertBox, "ok", "Password changed.");
@@ -464,7 +628,11 @@
           } catch (err) {
             showAlert(alertBox, "err", err.message || "Failed to change password.");
           } finally {
-            if (submit) {submit.disabled = false; submit.removeAttribute("aria-busy"); submit.textContent = originalText;}
+            if (submit) {
+              submit.disabled = false;
+              submit.removeAttribute("aria-busy");
+              submit.textContent = originalText;
+            }
           }
         });
         const loadPrefs = async () => {
@@ -488,17 +656,26 @@
             theme: document.getElementById("themePref").value,
             language: document.getElementById("languagePref").value,
             email_notifications: document.getElementById("emailNotifPref").checked,
-            show_session_ip: document.getElementById("showIpPref").checked,
+            show_session_ip: document.getElementById("showIpPref").checked
           };
           const submit = document.getElementById("savePrefsBtn");
           const originalText = submit?.textContent || "";
-          if (submit) {submit.disabled = true; submit.setAttribute("aria-busy", "true"); submit.textContent = "Saving…";}
+          if (submit) {
+            submit.disabled = true;
+            submit.setAttribute("aria-busy", "true");
+            submit.textContent = "Saving…";
+          }
           try {
-            const result = await api("/api/auth/preferences", { method: "PUT", body: JSON.stringify(body) });
+            const result = await api("/api/auth/preferences", {
+              method: "PUT",
+              body: JSON.stringify(body)
+            });
             if (result) {
               showAlert(alertBox, "ok", "Preferences saved.");
               showToast("ok", "Preferences saved", "Your preferences were updated.");
-              if (result.theme) {window.AriesTheme.apply(result.theme);}
+              if (result.theme) {
+                window.AriesTheme.apply(result.theme);
+              }
               document.getElementById("showIpToggle").checked = result.show_session_ip !== false;
               loadSessions();
             } else {
@@ -507,13 +684,19 @@
           } catch (err) {
             showAlert(alertBox, "err", err.message || "Failed to save preferences.");
           } finally {
-            if (submit) {submit.disabled = false; submit.removeAttribute("aria-busy"); submit.textContent = originalText;}
+            if (submit) {
+              submit.disabled = false;
+              submit.removeAttribute("aria-busy");
+              submit.textContent = originalText;
+            }
           }
         });
         const loadLinkedProviders = async () => {
           const data = await api("/api/auth/oauth/links");
-          if (!data || !Array.isArray(data.linked)) {return;}
-          const labels = { google: "Google", facebook: "Facebook" };
+          if (!data || !Array.isArray(data.linked)) {
+            return;
+          }
+          const labels = {google: "Google", facebook: "Facebook"};
           document.getElementById("oauthStatus").textContent = data.linked.length
             ? `Linked: ${data.linked.map((p) => labels[p] || p).join(", ")}`
             : "No providers linked";
@@ -524,20 +707,28 @@
           document.querySelectorAll("[data-oauth-link]").forEach((btn) => {
             const provider = btn.getAttribute("data-oauth-link");
             const linked = data.linked.includes(provider);
-            btn.textContent = linked ? `${labels[provider] || provider} linked` : `Link ${labels[provider] || provider}`;
+            btn.textContent = linked
+              ? `${labels[provider] || provider} linked`
+              : `Link ${labels[provider] || provider}`;
             btn.disabled = linked;
             // Show unlink for google if linked
             const unlinkBtn = document.querySelector(`[data-oauth-unlink="${provider}"]`);
-            if (unlinkBtn) { unlinkBtn.style.display = linked ? "" : "none"; }
+            if (unlinkBtn) {
+              unlinkBtn.style.display = linked ? "" : "none";
+            }
           });
         };
         document.querySelectorAll("[data-oauth-link]").forEach((btn) => {
           btn.addEventListener("click", () => {
             const provider = btn.getAttribute("data-oauth-link");
             if (provider === "facebook") {
-              const message = "Facebook sign-in is temporarily unavailable while we finish troubleshooting. You'll see a notice if you try to link it.";
+              const message =
+                "Facebook sign-in is temporarily unavailable while we finish troubleshooting. You'll see a notice if you try to link it.";
               if (window.Aries && typeof window.Aries.confirmDialog === "function") {
-                window.Aries.confirmDialog("Facebook sign-in", message, { confirmLabel: "OK", cancelLabel: "Close" });
+                window.Aries.confirmDialog("Facebook sign-in", message, {
+                  confirmLabel: "OK",
+                  cancelLabel: "Close"
+                });
               } else {
                 showToast("err", "Facebook sign-in", message);
               }
@@ -549,26 +740,29 @@
         document.querySelectorAll("[data-oauth-unlink]").forEach((btn) => {
           btn.addEventListener("click", async () => {
             const provider = btn.getAttribute("data-oauth-unlink");
-            const labels = { google: "Google", facebook: "Facebook" };
+            const labels = {google: "Google", facebook: "Facebook"};
             const confirmed = await confirmDialog(
               `Unlink ${labels[provider] || provider}?`,
               "This removes the linked sign-in method from your account.",
-              { confirmLabel: "Unlink", danger: true }
+              {confirmLabel: "Unlink", danger: true}
             );
-            if (!confirmed) {return;}
+            if (!confirmed) {
+              return;
+            }
             try {
               const res = await fetch(`${window.Aries.API_URL}/api/auth/oauth/${provider}`, {
                 method: "DELETE",
-                credentials: "include",
+                credentials: "include"
               });
               const data = await res.json().catch(() => ({}));
               if (res.ok) {
                 showToast("ok", "Unlinked", `${labels[provider] || provider} was unlinked.`);
                 loadLinkedProviders();
               } else {
-                const msg = data.detail === "last_method"
-                  ? "You can't unlink your only sign-in method. Set a password first."
-                  : (data.detail || "Failed to unlink.");
+                const msg =
+                  data.detail === "last_method"
+                    ? "You can't unlink your only sign-in method. Set a password first."
+                    : data.detail || "Failed to unlink.";
                 showToast("err", "Unlink failed", msg);
               }
             } catch {
@@ -594,45 +788,79 @@
           }
           const showIp = document.getElementById("showIpToggle").checked;
           status.textContent = `${data.sessions.length} session${data.sessions.length === 1 ? "" : "s"}`;
-          list.innerHTML = data.sessions.map((s) => {
-            const created = s.created_at ? new Date(s.created_at).toLocaleString() : "—";
-            const ipLine = (showIp && s.ip)
-              ? `<span class="stg-session-ip">${escapeHtml(s.ip)}</span>`
-              : "";
-            const badge = s.current ? '<span class="settings-status">This device</span>' : "";
-            const jti = escapeHtml(s.jti);
-            const revokeBtn = s.current ? "" : `<button class="cta" type="button" data-revoke-session="${jti}">Sign out</button>`;
-            return `<div class="stg-session-row">
+          list.innerHTML = data.sessions
+            .map((s) => {
+              const created = s.created_at ? new Date(s.created_at).toLocaleString() : "—";
+              const ipLine =
+                showIp && s.ip ? `<span class="stg-session-ip">${escapeHtml(s.ip)}</span>` : "";
+              const badge = s.current ? '<span class="settings-status">This device</span>' : "";
+              const jti = escapeHtml(s.jti);
+              const revokeBtn = s.current
+                ? ""
+                : `<button class="cta" type="button" data-revoke-session="${jti}">Sign out</button>`;
+              return `<div class="stg-session-row">
               <div>
                 <div class="stg-session-label">${escapeHtml(s.label || "Unknown device")} ${badge}</div>
                 <div class="stg-session-meta">Created ${escapeHtml(created)}${ipLine}</div>
               </div>
               ${revokeBtn}
             </div>`;
-          }).join("");
+            })
+            .join("");
           list.querySelectorAll("[data-revoke-session]").forEach((btn) => {
             btn.addEventListener("click", async () => {
               const jti = btn.getAttribute("data-revoke-session");
-              const confirmed = await confirmDialog("Sign out this session?", "This device will be signed out.", { confirmLabel: "Sign out", danger: true });
-              if (!confirmed) {return;}
+              const confirmed = await confirmDialog(
+                "Sign out this session?",
+                "This device will be signed out.",
+                {confirmLabel: "Sign out", danger: true}
+              );
+              if (!confirmed) {
+                return;
+              }
               try {
-                const res = await fetch(`${window.Aries.API_URL}/api/auth/sessions/${encodeURIComponent(jti)}`, { method: "DELETE", credentials: "include" });
-                if (res.ok) { showToast("ok", "Session revoked", "The session was signed out."); loadSessions(); }
-                else { const d = await res.json().catch(() => ({})); showToast("err", "Failed", d.detail || "Please try again."); }
-              } catch { showToast("err", "Failed", "Network error."); }
+                const res = await fetch(
+                  `${window.Aries.API_URL}/api/auth/sessions/${encodeURIComponent(jti)}`,
+                  {method: "DELETE", credentials: "include"}
+                );
+                if (res.ok) {
+                  showToast("ok", "Session revoked", "The session was signed out.");
+                  loadSessions();
+                } else {
+                  const d = await res.json().catch(() => ({}));
+                  showToast("err", "Failed", d.detail || "Please try again.");
+                }
+              } catch {
+                showToast("err", "Failed", "Network error.");
+              }
             });
           });
         };
         document.getElementById("showIpToggle").addEventListener("change", loadSessions);
         document.getElementById("revokeOthersBtn").addEventListener("click", async () => {
-          const confirmed = await confirmDialog("Sign out all other sessions?", "All other devices will be signed out.", { confirmLabel: "Sign out all", danger: true });
-          if (!confirmed) {return;}
+          const confirmed = await confirmDialog(
+            "Sign out all other sessions?",
+            "All other devices will be signed out.",
+            {confirmLabel: "Sign out all", danger: true}
+          );
+          if (!confirmed) {
+            return;
+          }
           try {
-            const res = await fetch(`${window.Aries.API_URL}/api/auth/sessions/revoke-others`, { method: "POST", credentials: "include" });
+            const res = await fetch(`${window.Aries.API_URL}/api/auth/sessions/revoke-others`, {
+              method: "POST",
+              credentials: "include"
+            });
             const data = await res.json().catch(() => ({}));
-            if (res.ok) { showToast("ok", "Sessions revoked", data.message || "Other sessions signed out."); loadSessions(); }
-            else { showToast("err", "Failed", data.detail || "Please try again."); }
-          } catch { showToast("err", "Failed", "Network error."); }
+            if (res.ok) {
+              showToast("ok", "Sessions revoked", data.message || "Other sessions signed out.");
+              loadSessions();
+            } else {
+              showToast("err", "Failed", data.detail || "Please try again.");
+            }
+          } catch {
+            showToast("err", "Failed", "Network error.");
+          }
         });
         loadPrefs().then(loadSessions);
         document.getElementById("signOutBtn").addEventListener("click", () => {
@@ -640,7 +868,9 @@
         });
         document.getElementById("deleteAccountBtn").addEventListener("click", async () => {
           const password = prompt("Enter your current password to confirm deletion:");
-          if (password === null) {return;}
+          if (password === null) {
+            return;
+          }
           const confirmation = prompt('Type "DELETE" to confirm account deletion:');
           if (confirmation !== "DELETE") {
             showToast("err", "Account not deleted", "Confirmation did not match.");
@@ -650,11 +880,15 @@
             const res = await fetch(`${window.Aries.API_URL}/api/auth/account/delete/request`, {
               method: "POST",
               credentials: "include",
-              headers: { "Content-Type": "application/json" },
-              body: JSON.stringify({ password, confirmation: "DELETE" }),
+              headers: {"Content-Type": "application/json"},
+              body: JSON.stringify({password, confirmation: "DELETE"})
             });
             if (res.ok) {
-              showToast("ok", "Account scheduled for deletion", "A recovery link was sent to your email. Signing you out…");
+              showToast(
+                "ok",
+                "Account scheduled for deletion",
+                "A recovery link was sent to your email. Signing you out…"
+              );
               window.AriesSession.signOut();
             } else {
               const data = await res.json().catch(() => ({}));

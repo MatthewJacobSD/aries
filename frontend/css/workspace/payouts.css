@@ -159,8 +159,7 @@ body.payouts-page .po-shell .po-main {
   min-width: 0;
   padding: clamp(1.25rem, 3vw, 2rem);
   background:
-    radial-gradient(circle at 92% 0%, rgba(var(--gold-rgb), 0.07), transparent 28rem),
-    var(--po-bg);
+    radial-gradient(circle at 92% 0%, rgba(var(--gold-rgb), 0.07), transparent 28rem), var(--po-bg);
 }
 body.payouts-page .po-top {
   align-items: flex-start;
@@ -229,7 +228,8 @@ body.payouts-page .modal-close:focus-visible {
 body.payouts-page .po-guide {
   margin-bottom: 1.5rem;
   padding: 1.25rem;
-  background: linear-gradient(150deg, rgba(var(--gold-rgb), 0.06), transparent 62%), var(--po-panel);
+  background:
+    linear-gradient(150deg, rgba(var(--gold-rgb), 0.06), transparent 62%), var(--po-panel);
   border: 1px solid var(--po-line);
   border-left: 2px solid var(--po-gold);
 }

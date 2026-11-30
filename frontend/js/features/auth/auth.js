@@ -1,20 +1,24 @@
 (function () {
   "use strict";
 
-  const { api, getSession, showToast, safeNext, getParam, ONBOARD_KEY, DRAFT_KEY } = window.Aries;
+  const {api, getSession, showToast, safeNext, getParam, ONBOARD_KEY, DRAFT_KEY} = window.Aries;
 
   function targetAfterAuth(user) {
     // Server state is the source of truth. A requested next path never skips
     // setup for a brand-new account.
     if (user && typeof user === "object") {
-      if (user.onboarding_completed === false) {return "onboarding.html";}
+      if (user.onboarding_completed === false) {
+        return "onboarding.html";
+      }
       if (user.onboarding_completed === true) {
         return safeNext(getParam("next")) || "dashboard.html";
       }
     }
 
-    return safeNext(getParam("next")) ||
-      (localStorage.getItem(ONBOARD_KEY) === "complete" ? "dashboard.html" : "onboarding.html");
+    return (
+      safeNext(getParam("next")) ||
+      (localStorage.getItem(ONBOARD_KEY) === "complete" ? "dashboard.html" : "onboarding.html")
+    );
   }
 
   const OAUTH_ERRORS = {
@@ -28,18 +32,25 @@
     already_linked: "That provider identity is already linked to another account.",
     link_failed: "Account linking failed. Sign in and try again.",
     conflict: "Account linking could not be completed. Please try again.",
-    facebook_troubleshooting: "Facebook sign-in troubleshooting is still in the making. Please use email and password or Google for now.",
+    facebook_troubleshooting:
+      "Facebook sign-in troubleshooting is still in the making. Please use email and password or Google for now.",
     auth_required: "Sign in before linking a provider.",
-    unsupported_provider: "That sign-in provider is not supported.",
+    unsupported_provider: "That sign-in provider is not supported."
   };
 
   const setSubmitBusy = (form, busy, text) => {
     const submit = form.querySelector('[type="submit"]');
-    if (!submit) {return;}
+    if (!submit) {
+      return;
+    }
     submit.disabled = busy;
     if (busy) {
-      if (!submit.dataset.originalText) {submit.dataset.originalText = submit.textContent;}
-      if (text) {submit.textContent = text;}
+      if (!submit.dataset.originalText) {
+        submit.dataset.originalText = submit.textContent;
+      }
+      if (text) {
+        submit.textContent = text;
+      }
       submit.setAttribute("aria-busy", "true");
     } else {
       submit.removeAttribute("aria-busy");
@@ -52,19 +63,25 @@
 
   function setAuthAlert(type, message) {
     const alert = document.getElementById("authAlert");
-    if (!alert) {return false;}
+    if (!alert) {
+      return false;
+    }
     alert.className = `alert show ${type === "err" ? "err" : "ok"}`;
     alert.textContent = message;
     return true;
   }
 
   function announceAuthError(title, message) {
-    if (!setAuthAlert("err", message)) {showToast("err", title, message);}
+    if (!setAuthAlert("err", message)) {
+      showToast("err", title, message);
+    }
   }
 
   function authErrorMessage(err, fallback) {
     const message = err && typeof err.message === "string" ? err.message.trim() : "";
-    if (!message || message.includes("[object Object]")) {return fallback;}
+    if (!message || message.includes("[object Object]")) {
+      return fallback;
+    }
     return message;
   }
 
@@ -92,7 +109,9 @@
   if (loginForm) {
     loginForm.addEventListener("submit", async (e) => {
       e.preventDefault();
-      if (loginForm.dataset.busy === "true") {return;}
+      if (loginForm.dataset.busy === "true") {
+        return;
+      }
       const email = (document.getElementById("email").value || "").trim().toLowerCase();
       const password = document.getElementById("password").value || "";
 
@@ -105,7 +124,7 @@
         // failures, so a null result must not be treated as a successful login.
         const result = await api("/api/auth/login", {
           method: "POST",
-          body: JSON.stringify({ username: email, password }),
+          body: JSON.stringify({username: email, password})
         });
         if (!result || !result.user) {
           throw new Error("Check your email and password, or try again shortly.");
@@ -131,7 +150,9 @@
         announceAuthError("Sign-in failed", err.message || "Check your email and password.");
       } finally {
         delete loginForm.dataset.busy;
-        if (!succeeded) {setSubmitBusy(loginForm, false);}
+        if (!succeeded) {
+          setSubmitBusy(loginForm, false);
+        }
       }
     });
   }
@@ -141,7 +162,9 @@
   if (registerForm) {
     registerForm.addEventListener("submit", async (e) => {
       e.preventDefault();
-      if (registerForm.dataset.busy === "true") {return;}
+      if (registerForm.dataset.busy === "true") {
+        return;
+      }
       const name = (document.getElementById("name").value || "").trim();
       const email = (document.getElementById("email").value || "").trim().toLowerCase();
       const password = document.getElementById("password").value || "";
@@ -175,7 +198,7 @@
       try {
         const created = await api("/api/auth/register", {
           method: "POST",
-          body: JSON.stringify({ email, password, full_name: name }),
+          body: JSON.stringify({email, password, full_name: name})
         });
         if (!created || !created.id) {
           throw new Error("We couldn't create the account. Check your details or try again.");
@@ -184,7 +207,7 @@
         setAuthAlert("ok", "Account created. Signing you in…");
         const signedIn = await api("/api/auth/login", {
           method: "POST",
-          body: JSON.stringify({ username: email, password }),
+          body: JSON.stringify({username: email, password})
         });
         if (!signedIn || !signedIn.user) {
           throw new Error("We couldn't sign you in after creating the account.");
@@ -211,7 +234,9 @@
         }
       } finally {
         delete registerForm.dataset.busy;
-        if (!succeeded) {setSubmitBusy(registerForm, false);}
+        if (!succeeded) {
+          setSubmitBusy(registerForm, false);
+        }
       }
     });
   }
@@ -227,7 +252,9 @@
         );
         return;
       }
-      if (provider !== "google") {return;}
+      if (provider !== "google") {
+        return;
+      }
       const next = safeNext(getParam("next"));
       const suffix = next ? `?next=${encodeURIComponent(next)}` : "";
       window.location.assign(`${window.Aries.API_URL}/api/auth/oauth/${provider}${suffix}`);

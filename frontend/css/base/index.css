@@ -219,7 +219,6 @@ html[data-theme="light"] {
   --surface-5b: #e1d8c8;
 }
 
-
 /* ------------------------[Base]------------------------ */
 * {
   box-sizing: border-box;
@@ -668,7 +667,9 @@ h2.display {
   animation: ariesSpin 0.7s linear infinite;
 }
 @keyframes ariesSpin {
-  to { transform: rotate(360deg); }
+  to {
+    transform: rotate(360deg);
+  }
 }
 
 /* ------------------------[Hero Bridge]------------------------ */
@@ -923,9 +924,7 @@ h2.display {
   padding: var(--metric-padding);
   border: 1px solid var(--line);
   border-radius: var(--radius-sm);
-  background:
-    linear-gradient(145deg, rgba(var(--white-rgb), 0.025), transparent 70%),
-    var(--panel);
+  background: linear-gradient(145deg, rgba(var(--white-rgb), 0.025), transparent 70%), var(--panel);
   text-align: left;
   transition:
     transform 0.35s var(--spring),
@@ -3094,13 +3093,15 @@ body {
   .hero .hero-copy {
     padding: 0 0.5rem;
   }
-  .hero h1, .hero h2 {
+  .hero h1,
+  .hero h2 {
     font-size: 1.8rem;
   }
   .section {
     padding: 3rem 0.75rem;
   }
-  .grid-2, .grid-3 {
+  .grid-2,
+  .grid-3 {
     gap: 0.75rem;
   }
   .card {
@@ -3272,7 +3273,9 @@ body {
 /* ------------------------[Responsive: iPhone/iOS specific]------------------------ */
 @supports (-webkit-touch-callout: none) {
   /* iOS Safari specific fixes */
-  input, textarea, select {
+  input,
+  textarea,
+  select {
     font-size: 16px; /* Prevents zoom on focus */
   }
   .hero {
@@ -3286,7 +3289,9 @@ body {
 /* ------------------------[Responsive: Android specific]------------------------ */
 @media (hover: none) and (pointer: coarse) {
   /* Touch device optimizations */
-  .cta, button, a {
+  .cta,
+  button,
+  a {
     min-height: 44px;
     min-width: 44px;
   }
@@ -3436,7 +3441,10 @@ body {
 
 /* ------------------------[Responsive: Print]------------------------ */
 @media print {
-  header.site, footer.site, .chat-fab, .live-panel {
+  header.site,
+  footer.site,
+  .chat-fab,
+  .live-panel {
     display: none;
   }
   body {

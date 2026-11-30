@@ -15,13 +15,26 @@
     <link
       href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"
       rel="stylesheet"
-    /><script src="js/components/logo.js" defer></script>
+    />
+    <script src="js/components/logo.js" defer></script>
   </head>
   <body class="app desk-page" data-protected="true">
     <a href="#main" class="dk-skip">Skip to the Aries desk</a>
     <header class="site">
-      <a class="logo aries-logo-link" href="index.html" aria-label="Aries home"><aries-logo class="aries-logo--site" src="assets/brand/aries-logo.png"><img src="assets/brand/aries-logo.png" alt="" aria-hidden="true" /></aries-logo></a>
-      <button class="mobile-menu-toggle" type="button" aria-label="Toggle menu" aria-expanded="false" aria-controls="primary-nav" onclick="window.Aries.toggleSiteNav(this)"><span></span><span></span><span></span></button>
+      <a class="logo aries-logo-link" href="index.html" aria-label="Aries home"
+        ><aries-logo class="aries-logo--site" src="assets/brand/aries-logo.png"
+          ><img src="assets/brand/aries-logo.png" alt="" aria-hidden="true" /></aries-logo
+      ></a>
+      <button
+        class="mobile-menu-toggle"
+        type="button"
+        aria-label="Toggle menu"
+        aria-expanded="false"
+        aria-controls="primary-nav"
+        onclick="window.Aries.toggleSiteNav(this)"
+      >
+        <span></span><span></span><span></span>
+      </button>
       <nav class="primary" aria-label="Primary" id="primary-nav">
         <a href="index.html">Home</a>
         <a href="about.html">About</a>
@@ -38,7 +51,9 @@
             <a class="dash-nav-link active" href="desk.html" aria-current="page">Desk Room</a>
             <a class="dash-nav-link" href="settings.html">Settings</a>
           </nav>
-          <button class="dash-side-close" type="button" aria-label="Close account navigation">×</button>
+          <button class="dash-side-close" type="button" aria-label="Close account navigation">
+            ×
+          </button>
         </aside>
         <main class="dash-main desk-main dk-main">
           <div class="dash-top dk-top">
@@ -48,11 +63,16 @@
               aria-label="Toggle account navigation"
               aria-expanded="false"
               aria-controls="account-side"
-            >Account menu</button>
+            >
+              Account menu
+            </button>
             <div>
               <p class="kicker">Workspace support</p>
               <h3>Aries Desk</h3>
-              <p class="subhead">A documented answer first, and a direct email handoff when the guide reaches its limit.</p>
+              <p class="subhead">
+                A documented answer first, and a direct email handoff when the guide reaches its
+                limit.
+              </p>
             </div>
             <span class="dk-session" id="desk-role">Workspace desk</span>
           </div>
@@ -61,9 +81,9 @@
               <p class="kicker">Automated guide</p>
               <h1 id="desk-heading">Answers from the Aries documentation.</h1>
               <p>
-                Ask about navigation, account basics, integrations, or common workspace tasks. The desk
-                reads a curated Aries knowledge set. It does not open your records, change account data,
-                or connect you to a live agent.
+                Ask about navigation, account basics, integrations, or common workspace tasks. The
+                desk reads a curated Aries knowledge set. It does not open your records, change
+                account data, or connect you to a live agent.
               </p>
             </div>
             <div class="dk-chips" aria-label="Desk boundaries">
@@ -91,12 +111,16 @@
                 </li>
                 <li>
                   <b>Use email when needed</b>
-                  <p>If the answer is not available, the desk offers a direct support email instead of guessing.</p>
+                  <p>
+                    If the answer is not available, the desk offers a direct support email instead
+                    of guessing.
+                  </p>
                 </li>
               </ol>
               <p class="dk-note">
-                <strong>Good to know.</strong> This page does not run a ticket queue or store the conversation.
-                Anything that needs account or record changes belongs in the relevant workspace page.
+                <strong>Good to know.</strong> This page does not run a ticket queue or store the
+                conversation. Anything that needs account or record changes belongs in the relevant
+                workspace page.
               </p>
               <div class="dk-links" aria-label="Related workspace pages">
                 <a class="dk-link" href="dashboard.html">Workspace overview</a>
@@ -118,7 +142,12 @@
         </main>
       </div>
     </div>
-    <div id="toast-region" aria-live="polite" aria-atomic="true" style="position:fixed;top:1rem;right:1rem;z-index:9999;"></div>
+    <div
+      id="toast-region"
+      aria-live="polite"
+      aria-atomic="true"
+      style="position: fixed; top: 1rem; right: 1rem; z-index: 9999"
+    ></div>
     <script src="js/config/config.js"></script>
     <script src="js/core/services.js"></script>
     <script src="js/core/utils.js"></script>
@@ -137,7 +166,7 @@
           try {
             const user = await window.Aries.getSession();
             const role = user && user.role ? String(user.role).toLowerCase() : "";
-            const names = { admin: "Administrator", creator: "Creator", buyer: "Buyer" };
+            const names = {admin: "Administrator", creator: "Creator", buyer: "Buyer"};
             label.textContent = names[role] ? `${names[role]} workspace` : "Workspace desk";
           } catch (error) {
             label.textContent = "Workspace desk";

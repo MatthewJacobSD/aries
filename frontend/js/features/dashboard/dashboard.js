@@ -1,34 +1,43 @@
 (function () {
   "use strict";
 
-  const { api, getSession, formatNum, escapeHtml, setScrollLock } = window.Aries;
+  const {api, getSession, formatNum, escapeHtml, setScrollLock} = window.Aries;
 
   const showFilled = (pane) => {
     const empty = document.getElementById(`${pane}-empty`);
     const filled = document.getElementById(`${pane}-filled`);
-    if (empty) {empty.style.display = "none";}
-    if (filled) {filled.style.display = "";}
+    if (empty) {
+      empty.style.display = "none";
+    }
+    if (filled) {
+      filled.style.display = "";
+    }
   };
 
   const showEmpty = (pane) => {
     const empty = document.getElementById(`${pane}-empty`);
     const filled = document.getElementById(`${pane}-filled`);
-    if (empty) {empty.style.display = "";}
-    if (filled) {filled.style.display = "none";}
+    if (empty) {
+      empty.style.display = "";
+    }
+    if (filled) {
+      filled.style.display = "none";
+    }
   };
 
   const setPaneBusy = (id, busy) => {
     const pane = document.getElementById(`pane-${id}`);
     if (pane) {
-      if (busy) {pane.setAttribute("aria-busy", "true");}
-      else {pane.removeAttribute("aria-busy");}
+      if (busy) {
+        pane.setAttribute("aria-busy", "true");
+      } else {
+        pane.removeAttribute("aria-busy");
+      }
     }
   };
 
-  window.AriesDashboardUI = { showFilled, showEmpty, setPaneBusy };
+  window.AriesDashboardUI = {showFilled, showEmpty, setPaneBusy};
   const createListController = window.AriesListController;
-
-  const SEARCH_DEBOUNCE_MS = 300;
 
   const PANE_LABELS = {
     overview: "Overview",
@@ -40,11 +49,13 @@
     devices: "Devices",
     automation: "Automations",
     integrations: "Integrations",
-    settings: "Settings",
+    settings: "Settings"
   };
 
   const setWorkspaceContext = (id) => {
-    if (!PANE_LABELS[id]) {return;}
+    if (!PANE_LABELS[id]) {
+      return;
+    }
     window.AriesWorkspaceAssistant?.setContext(PANE_LABELS[id]);
   };
 
@@ -58,7 +69,9 @@
     // core.js already redirects unauthenticated visitors using this same
     // backend-verified session; no separate localStorage flag is trusted.
     userData = await getSession();
-    if (!userData) {return;}
+    if (!userData) {
+      return;
+    }
 
     const workspaceName = userData.full_name || "Workspace";
     const userRole = userData.role || "buyer";
@@ -68,10 +81,14 @@
       return ROLE_HIERARCHY.indexOf(userRole) >= ROLE_HIERARCHY.indexOf(required);
     };
 
-    document.querySelectorAll("nav.primary a[data-min-role], .dash-nav-secondary a[data-min-role]").forEach((link) => {
-      const minRole = link.getAttribute("data-min-role");
-      if (minRole && !hasMinRole(minRole)) {link.hidden = true;}
-    });
+    document
+      .querySelectorAll("nav.primary a[data-min-role], .dash-nav-secondary a[data-min-role]")
+      .forEach((link) => {
+        const minRole = link.getAttribute("data-min-role");
+        if (minRole && !hasMinRole(minRole)) {
+          link.hidden = true;
+        }
+      });
 
     const buttons = document.querySelectorAll(".dash-nav button[data-pane]");
     const panes = document.querySelectorAll(".pane");
@@ -84,16 +101,22 @@
       if (minRole && !hasMinRole(minRole)) {
         btn.hidden = true;
         const pane = document.getElementById(`pane-${btn.getAttribute("data-pane")}`);
-        if (pane) {pane.hidden = true;}
+        if (pane) {
+          pane.hidden = true;
+        }
         return;
       }
-      if (!firstVisiblePane) {firstVisiblePane = btn.getAttribute("data-pane");}
+      if (!firstVisiblePane) {
+        firstVisiblePane = btn.getAttribute("data-pane");
+      }
 
       btn.addEventListener("click", () => {
         const id = btn.getAttribute("data-pane");
         buttons.forEach((b) => b.classList.toggle("active", b === btn));
         panes.forEach((p) => p.classList.toggle("on", p.id === `pane-${id}`));
-        if (title) {title.textContent = `${workspaceName} · ${btn.textContent.trim()}`;}
+        if (title) {
+          title.textContent = `${workspaceName} · ${btn.textContent.trim()}`;
+        }
         setWorkspaceContext(id);
         history.pushState(null, "", `#${id}`);
         if (!loaded[id]) {
@@ -107,7 +130,9 @@
       const hasVisibleButton = Boolean(group.querySelector("button[data-pane]:not([hidden])"));
       group.hidden = !hasVisibleButton;
       const label = document.getElementById(group.getAttribute("aria-labelledby"));
-      if (label) {label.hidden = !hasVisibleButton;}
+      if (label) {
+        label.hidden = !hasVisibleButton;
+      }
     });
 
     const openPane = (id) => {
@@ -122,11 +147,15 @@
     // Overview shortcuts only point at panes the current role can actually open.
     document.querySelectorAll("[data-overview-link]").forEach((link) => {
       const required = link.getAttribute("data-min-role");
-      if (required && !hasMinRole(required)) {link.hidden = true;}
+      if (required && !hasMinRole(required)) {
+        link.hidden = true;
+      }
     });
     document.addEventListener("click", (event) => {
       const link = event.target.closest("[data-overview-link]");
-      if (!link || link.hidden) {return;}
+      if (!link || link.hidden) {
+        return;
+      }
       event.preventDefault();
       openPane(link.getAttribute("data-overview-link"));
     });
@@ -139,23 +168,31 @@
     const humanLabel = (value) => escapeHtml(String(value || "—").replace(/_/g, " "));
 
     const displayDate = (value) => {
-      if (!value) {return "—";}
+      if (!value) {
+        return "—";
+      }
       const raw = String(value);
       const date = new Date(raw.length === 10 ? `${raw}T00:00:00` : raw);
-      if (Number.isNaN(date.getTime())) {return escapeHtml(raw);}
-      return date.toLocaleDateString("en-US", { month: "short", day: "numeric" });
+      if (Number.isNaN(date.getTime())) {
+        return escapeHtml(raw);
+      }
+      return date.toLocaleDateString("en-US", {month: "short", day: "numeric"});
     };
 
     const displayTimestamp = (value) => {
-      if (!value) {return "—";}
+      if (!value) {
+        return "—";
+      }
       const raw = String(value);
       const date = new Date(raw);
-      if (Number.isNaN(date.getTime())) {return raw;}
+      if (Number.isNaN(date.getTime())) {
+        return raw;
+      }
       return date.toLocaleString("en-US", {
         month: "short",
         day: "numeric",
         hour: "numeric",
-        minute: "2-digit",
+        minute: "2-digit"
       });
     };
 
@@ -174,7 +211,7 @@
         api("/api/payments/revenue?period=monthly"),
         api("/api/tasks?page=1&limit=20"),
         api("/api/creators?page=1&limit=20"),
-        api("/api/campaigns?page=1&limit=20"),
+        api("/api/campaigns?page=1&limit=20")
       ]);
       const tasks = listFrom(tasksData);
       const creators = listFrom(creatorsData);
@@ -183,28 +220,37 @@
       const hour = new Date().getHours();
       const salutation = hour < 12 ? "Good morning" : hour < 18 ? "Good afternoon" : "Good evening";
       const greeting = document.getElementById("overview-greeting");
-      if (greeting) {greeting.textContent = `${salutation}, ${firstName}`;}
+      if (greeting) {
+        greeting.textContent = `${salutation}, ${firstName}`;
+      }
 
       const hasData = Boolean(
         (revenue && (revenue.gross > 0 || revenue.outstanding > 0)) ||
-          tasks.length ||
-          creators.length ||
-          campaigns.length,
+        tasks.length ||
+        creators.length ||
+        campaigns.length
       );
-      if (!hasData) {return showEmpty("overview");}
+      if (!hasData) {
+        showEmpty("overview");
+      }
       showFilled("overview");
 
       const updated = document.getElementById("overview-updated");
       if (updated) {
-        updated.textContent = `Updated ${new Date().toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit" })}`;
+        updated.textContent = `Updated ${new Date().toLocaleTimeString("en-US", {hour: "numeric", minute: "2-digit"})}`;
       }
 
       const money = (value) => `$${formatNum(value || 0)}`;
-      const activeCampaigns = campaigns.filter((c) => c.status === "active" || c.status === "review").length;
+      const activeCampaigns = campaigns.filter(
+        (c) => c.status === "active" || c.status === "review"
+      ).length;
       const openTasks = tasks.filter((t) => t.status !== "completed" && t.status !== "cancelled");
       const blockedTasks = openTasks.filter((t) => t.status === "blocked").length;
       const activeCreators = creators.filter((c) => c.status === "active").length;
-      const netValue = revenue && revenue.net !== null && revenue.net !== undefined ? money(revenue.net) : "Not calculated";
+      const netValue =
+        revenue && revenue.net !== null && revenue.net !== undefined
+          ? money(revenue.net)
+          : "Not calculated";
       const metrics = document.getElementById("overview-metrics");
       if (metrics) {
         metrics.innerHTML = `
@@ -242,13 +288,13 @@
 
       const focus = document.getElementById("overview-focus");
       if (focus) {
-        const priorityRank = { high: 0, urgent: 0, medium: 1, low: 2 };
+        const priorityRank = {high: 0, urgent: 0, medium: 1, low: 2};
         const rankStatus = (task) => (task.status === "blocked" ? 0 : 1);
         const queue = [...openTasks]
           .sort(
             (a, b) =>
               rankStatus(a) - rankStatus(b) ||
-              (priorityRank[a.priority] ?? 3) - (priorityRank[b.priority] ?? 3),
+              (priorityRank[a.priority] ?? 3) - (priorityRank[b.priority] ?? 3)
           )
           .slice(0, 4);
         focus.innerHTML = queue.length
@@ -261,7 +307,7 @@
                   <span>${statusBadge(task.status)}${task.blocked_reason ? `<span class="overview-note">${escapeHtml(task.blocked_reason)}</span>` : ""}</span>
                 </div>
                 <time>${displayDate(task.due_date)}</time>
-              </div>`,
+              </div>`
               )
               .join("")
           : `<p class="overview-empty-note">No open tasks. The queue is clear.</p>`;
@@ -269,7 +315,8 @@
 
       const pulse = document.getElementById("overview-campaigns");
       if (pulse) {
-        const rankCampaign = (campaign) => (campaign.status === "active" ? 0 : campaign.status === "review" ? 1 : 2);
+        const rankCampaign = (campaign) =>
+          campaign.status === "active" ? 0 : campaign.status === "review" ? 1 : 2;
         const ranked = [...campaigns].sort((a, b) => rankCampaign(a) - rankCampaign(b)).slice(0, 4);
         pulse.innerHTML = ranked.length
           ? ranked
@@ -292,7 +339,8 @@
 
       const activity = document.getElementById("overview-activity");
       if (activity) {
-        const byWhen = (a, b) => new Date(b.sortDate || 0).getTime() - new Date(a.sortDate || 0).getTime();
+        const byWhen = (a, b) =>
+          new Date(b.sortDate || 0).getTime() - new Date(a.sortDate || 0).getTime();
         const rows = [
           ...tasks.map((task) => ({
             area: "Tasks",
@@ -300,7 +348,7 @@
             detail: task.blocked_reason,
             status: task.status,
             when: displayDate(task.due_date),
-            sortDate: task.due_date,
+            sortDate: task.due_date
           })),
           ...campaigns.map((campaign) => ({
             area: "Campaigns",
@@ -308,8 +356,8 @@
             detail: "",
             status: campaign.status,
             when: displayDate(campaign.end_date || campaign.start_date),
-            sortDate: campaign.end_date || campaign.start_date,
-          })),
+            sortDate: campaign.end_date || campaign.start_date
+          }))
         ]
           .sort(byWhen)
           .slice(0, 6);
@@ -321,7 +369,7 @@
               <td>${escapeHtml(row.label)}${row.detail ? ` <span class="overview-note">(${escapeHtml(row.detail)})</span>` : ""}</td>
               <td>${statusBadge(row.status)}</td>
               <td>${row.when}</td>
-            </tr>`,
+            </tr>`
               )
               .join("")
           : `<tr><td colspan="4">No recent activity</td></tr>`;
@@ -332,16 +380,22 @@
       const [data, invoicesData, payoutsData] = await Promise.all([
         api("/api/payments/revenue?period=monthly"),
         api("/api/payments/invoices?page=1&limit=5&sort=-created_at"),
-        api("/api/payments/payouts?page=1&limit=5&sort=-created_at"),
+        api("/api/payments/payouts?page=1&limit=5&sort=-created_at")
       ]);
       const invoices = listFrom(invoicesData);
       const payouts = listFrom(payoutsData);
       const hasData = Boolean(
-        (data && (data.gross > 0 || data.outstanding > 0 || data.invoice_count > 0 || data.payout_count > 0)) ||
-          invoices.length ||
-          payouts.length,
+        (data &&
+          (data.gross > 0 ||
+            data.outstanding > 0 ||
+            data.invoice_count > 0 ||
+            data.payout_count > 0)) ||
+        invoices.length ||
+        payouts.length
       );
-      if (!hasData) {return showEmpty("revenue");}
+      if (!hasData) {
+        showEmpty("revenue");
+      }
       showFilled("revenue");
 
       const timestamp = (value) => {
@@ -352,14 +406,17 @@
       if (updated) {
         updated.textContent = data?.as_of
           ? `As of ${timestamp(data.as_of)}`
-          : `Updated ${new Date().toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit" })}`;
+          : `Updated ${new Date().toLocaleTimeString("en-US", {hour: "numeric", minute: "2-digit"})}`;
       }
 
-      const feesCalculated = Boolean(data?.calculated?.fees) && data.fees !== null && data.fees !== undefined;
-      const netCalculated = Boolean(data?.calculated?.net) && data.net !== null && data.net !== undefined;
+      const feesCalculated =
+        Boolean(data?.calculated?.fees) && data.fees !== null && data.fees !== undefined;
+      const netCalculated =
+        Boolean(data?.calculated?.net) && data.net !== null && data.net !== undefined;
       const feesValue = feesCalculated ? moneyWithCurrency(data.fees, "usd") : "Not calculated";
       const netValue = netCalculated ? moneyWithCurrency(data.net, "usd") : "Not calculated";
-      const invoiceTotal = Number(data?.invoice_count || invoicesData?.total || invoices.length) || 0;
+      const invoiceTotal =
+        Number(data?.invoice_count || invoicesData?.total || invoices.length) || 0;
       const payoutTotal = Number(data?.payout_count || payoutsData?.total || payouts.length) || 0;
 
       const metrics = document.getElementById("revenue-metrics");
@@ -418,7 +475,7 @@
             <td>${moneyWithCurrency(invoice.amount, invoice.currency)}</td>
             <td>${statusBadge(invoice.status)}</td>
             <td>${displayDate(invoice.due_date || invoice.created_at)}</td>
-          </tr>`,
+          </tr>`
               )
               .join("")
           : `<tr><td colspan="4">No invoices recorded</td></tr>`;
@@ -447,7 +504,10 @@
 
       const setCount = (id, shown, total) => {
         const el = document.getElementById(id);
-        if (el) {el.textContent = total > shown ? `Latest ${shown} of ${formatNum(total)}` : `${formatNum(total)} total`;}
+        if (el) {
+          el.textContent =
+            total > shown ? `Latest ${shown} of ${formatNum(total)}` : `${formatNum(total)} total`;
+        }
       };
       setCount("revenue-invoice-count", invoices.length, invoiceTotal);
       setCount("revenue-payout-count", payouts.length, payoutTotal);
@@ -455,19 +515,25 @@
 
     const loadCreatorsSnapshot = async (data, items, state) => {
       const metrics = document.getElementById("creators-metrics");
-      if (!metrics) {return;}
+      if (!metrics) {
+        return;
+      }
 
       const total = Number(data?.total ?? items.length) || 0;
       const statusFiltered = Boolean(state.filters.status);
-      const hasFilters = statusFiltered || Object.keys(state.preset).length > 0 ||
+      const hasFilters =
+        statusFiltered ||
+        Object.keys(state.preset).length > 0 ||
         Object.entries(state.filters).some(([key, value]) => key !== "status" && Boolean(value));
 
       const countQuery = () => {
         const params = new URLSearchParams();
         params.set("page", "1");
         params.set("limit", "1");
-        Object.entries({ ...state.preset, ...state.filters }).forEach(([key, value]) => {
-          if (value && key !== "status") {params.set(key, value);}
+        Object.entries({...state.preset, ...state.filters}).forEach(([key, value]) => {
+          if (value && key !== "status") {
+            params.set(key, value);
+          }
         });
         return params.toString();
       };
@@ -477,26 +543,38 @@
       try {
         const [activeData, inactiveData] = await Promise.all([
           api(`/api/creators?${countQuery()}&status=active`),
-          api(`/api/creators?${countQuery()}&status=inactive`),
+          api(`/api/creators?${countQuery()}&status=inactive`)
         ]);
-        if (activeData && typeof activeData.total === "number") {activeTotal = activeData.total;}
-        if (inactiveData && typeof inactiveData.total === "number") {inactiveTotal = inactiveData.total;}
-      } catch (_) {
+        if (activeData && typeof activeData.total === "number") {
+          activeTotal = activeData.total;
+        }
+        if (inactiveData && typeof inactiveData.total === "number") {
+          inactiveTotal = inactiveData.total;
+        }
+      } catch {
         // Fall back to the loaded page below if count lookups are unavailable.
       }
 
       const fromPage = activeTotal === null || inactiveTotal === null;
-      const activeCount = activeTotal === null ? items.filter((c) => c.status === "active").length : activeTotal;
-      const inactiveCount = inactiveTotal === null ? items.filter((c) => c.status === "inactive").length : inactiveTotal;
+      const activeCount =
+        activeTotal === null ? items.filter((c) => c.status === "active").length : activeTotal;
+      const inactiveCount =
+        inactiveTotal === null
+          ? items.filter((c) => c.status === "inactive").length
+          : inactiveTotal;
       const countNote = (value) => {
-        if (fromPage) {return "Current page";}
-        if (statusFiltered) {return "Across all profiles";}
+        if (fromPage) {
+          return "Current page";
+        }
+        if (statusFiltered) {
+          return "Across all profiles";
+        }
         return total ? `${Math.round((value / total) * 100)}% of total` : "No profiles";
       };
 
       const updated = document.getElementById("creators-updated");
       if (updated) {
-        updated.textContent = `Updated ${new Date().toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit" })}`;
+        updated.textContent = `Updated ${new Date().toLocaleTimeString("en-US", {hour: "numeric", minute: "2-digit"})}`;
       }
       metrics.innerHTML = `
         <div class="metric">
@@ -516,7 +594,9 @@
         </div>`;
 
       const scope = document.getElementById("creators-scope");
-      if (scope) {scope.textContent = hasFilters ? "Filtered view" : "All-time records";}
+      if (scope) {
+        scope.textContent = hasFilters ? "Filtered view" : "All-time records";
+      }
       const count = document.getElementById("creators-count");
       if (count) {
         count.textContent = total
@@ -540,11 +620,15 @@
       },
       render: (items) => {
         const list = document.getElementById("creators-list");
-        if (!list) {return;}
+        if (!list) {
+          return;
+        }
         list.innerHTML = items
           .map((c) => {
             const handle = c.handle
-              ? String(c.handle).startsWith("@") ? String(c.handle) : `@${c.handle}`
+              ? String(c.handle).startsWith("@")
+                ? String(c.handle)
+                : `@${c.handle}`
               : "";
             const secondary = handle || c.email || shortId(c.id);
             const share = Math.round((Number(c.revenue_share) || 0) * 100);
@@ -562,24 +646,30 @@
           </tr>`;
           })
           .join("");
-      },
+      }
     });
 
     const loadCampaignsSnapshot = async (data, items, state) => {
       const metrics = document.getElementById("campaigns-metrics");
-      if (!metrics) {return;}
+      if (!metrics) {
+        return;
+      }
 
       const total = Number(data?.total ?? items.length) || 0;
       const statusFiltered = Boolean(state.filters.status);
-      const hasFilters = statusFiltered || Object.keys(state.preset).length > 0 ||
+      const hasFilters =
+        statusFiltered ||
+        Object.keys(state.preset).length > 0 ||
         Object.entries(state.filters).some(([key, value]) => key !== "status" && Boolean(value));
 
       const countQuery = () => {
         const params = new URLSearchParams();
         params.set("page", "1");
         params.set("limit", "1");
-        Object.entries({ ...state.preset, ...state.filters }).forEach(([key, value]) => {
-          if (value && key !== "status") {params.set(key, value);}
+        Object.entries({...state.preset, ...state.filters}).forEach(([key, value]) => {
+          if (value && key !== "status") {
+            params.set(key, value);
+          }
         });
         return params.toString();
       };
@@ -591,12 +681,18 @@
         const [activeData, reviewData, completedData] = await Promise.all([
           api(`/api/campaigns?${countQuery()}&status=active`),
           api(`/api/campaigns?${countQuery()}&status=review`),
-          api(`/api/campaigns?${countQuery()}&status=completed`),
+          api(`/api/campaigns?${countQuery()}&status=completed`)
         ]);
-        if (activeData && typeof activeData.total === "number") {activeTotal = activeData.total;}
-        if (reviewData && typeof reviewData.total === "number") {reviewTotal = reviewData.total;}
-        if (completedData && typeof completedData.total === "number") {completedTotal = completedData.total;}
-      } catch (_) {
+        if (activeData && typeof activeData.total === "number") {
+          activeTotal = activeData.total;
+        }
+        if (reviewData && typeof reviewData.total === "number") {
+          reviewTotal = reviewData.total;
+        }
+        if (completedData && typeof completedData.total === "number") {
+          completedTotal = completedData.total;
+        }
+      } catch {
         // Fall back to the loaded page below if count lookups are unavailable.
       }
 
@@ -605,14 +701,18 @@
       const inFlightCount = fromPage ? fromItems(["active", "review"]) : activeTotal + reviewTotal;
       const completedCount = fromPage ? fromItems(["completed"]) : completedTotal;
       const countNote = (value) => {
-        if (fromPage) {return "Current page";}
-        if (statusFiltered) {return "Across all campaigns";}
+        if (fromPage) {
+          return "Current page";
+        }
+        if (statusFiltered) {
+          return "Across all campaigns";
+        }
         return total ? `${Math.round((value / total) * 100)}% of total` : "No campaigns";
       };
 
       const updated = document.getElementById("campaigns-updated");
       if (updated) {
-        updated.textContent = `Updated ${new Date().toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit" })}`;
+        updated.textContent = `Updated ${new Date().toLocaleTimeString("en-US", {hour: "numeric", minute: "2-digit"})}`;
       }
       metrics.innerHTML = `
         <div class="metric">
@@ -632,7 +732,9 @@
         </div>`;
 
       const scope = document.getElementById("campaigns-scope");
-      if (scope) {scope.textContent = hasFilters ? "Filtered view" : "Current scope";}
+      if (scope) {
+        scope.textContent = hasFilters ? "Filtered view" : "Current scope";
+      }
       const count = document.getElementById("campaigns-count");
       if (count) {
         count.textContent = total
@@ -656,7 +758,9 @@
       },
       render: (items) => {
         const list = document.getElementById("campaigns-list");
-        if (!list) {return;}
+        if (!list) {
+          return;
+        }
         list.innerHTML = items
           .map((c) => {
             const brief = c.brief ? String(c.brief) : "";
@@ -678,24 +782,30 @@
           </tr>`;
           })
           .join("");
-      },
+      }
     });
 
     const loadTasksSnapshot = async (data, items, state) => {
       const metrics = document.getElementById("tasks-metrics");
-      if (!metrics) {return;}
+      if (!metrics) {
+        return;
+      }
 
       const total = Number(data?.total ?? items.length) || 0;
       const statusFiltered = Boolean(state.filters.status || state.preset.status);
-      const hasFilters = statusFiltered || Object.keys(state.preset).some((key) => key !== "status") ||
+      const hasFilters =
+        statusFiltered ||
+        Object.keys(state.preset).some((key) => key !== "status") ||
         Object.entries(state.filters).some(([key, value]) => key !== "status" && Boolean(value));
 
       const countQuery = () => {
         const params = new URLSearchParams();
         params.set("page", "1");
         params.set("limit", "1");
-        Object.entries({ ...state.preset, ...state.filters }).forEach(([key, value]) => {
-          if (value && key !== "status") {params.set(key, value);}
+        Object.entries({...state.preset, ...state.filters}).forEach(([key, value]) => {
+          if (value && key !== "status") {
+            params.set(key, value);
+          }
         });
         return params.toString();
       };
@@ -709,18 +819,29 @@
           api(`/api/tasks?${countQuery()}&status=pending`),
           api(`/api/tasks?${countQuery()}&status=in_progress`),
           api(`/api/tasks?${countQuery()}&status=blocked`),
-          api(`/api/tasks?${countQuery()}&status=completed`),
+          api(`/api/tasks?${countQuery()}&status=completed`)
         ]);
-        if (pendingData && typeof pendingData.total === "number") {pendingTotal = pendingData.total;}
-        if (inProgressData && typeof inProgressData.total === "number") {inProgressTotal = inProgressData.total;}
-        if (blockedData && typeof blockedData.total === "number") {blockedTotal = blockedData.total;}
-        if (completedData && typeof completedData.total === "number") {completedTotal = completedData.total;}
-      } catch (_) {
+        if (pendingData && typeof pendingData.total === "number") {
+          pendingTotal = pendingData.total;
+        }
+        if (inProgressData && typeof inProgressData.total === "number") {
+          inProgressTotal = inProgressData.total;
+        }
+        if (blockedData && typeof blockedData.total === "number") {
+          blockedTotal = blockedData.total;
+        }
+        if (completedData && typeof completedData.total === "number") {
+          completedTotal = completedData.total;
+        }
+      } catch {
         // Fall back to the loaded page below if count lookups are unavailable.
       }
 
-      const fromPage = pendingTotal === null || inProgressTotal === null ||
-        blockedTotal === null || completedTotal === null;
+      const fromPage =
+        pendingTotal === null ||
+        inProgressTotal === null ||
+        blockedTotal === null ||
+        completedTotal === null;
       const fromItems = (statuses) => items.filter((item) => statuses.includes(item.status)).length;
       const activeCount = fromPage
         ? fromItems(["pending", "in_progress"])
@@ -728,14 +849,18 @@
       const blockedCount = fromPage ? fromItems(["blocked"]) : blockedTotal;
       const completedCount = fromPage ? fromItems(["completed"]) : completedTotal;
       const countNote = (value) => {
-        if (fromPage) {return "Current page";}
-        if (statusFiltered) {return "Across all statuses";}
+        if (fromPage) {
+          return "Current page";
+        }
+        if (statusFiltered) {
+          return "Across all statuses";
+        }
         return total ? `${Math.round((value / total) * 100)}% of total` : "No tasks";
       };
 
       const updated = document.getElementById("tasks-updated");
       if (updated) {
-        updated.textContent = `Updated ${new Date().toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit" })}`;
+        updated.textContent = `Updated ${new Date().toLocaleTimeString("en-US", {hour: "numeric", minute: "2-digit"})}`;
       }
       metrics.innerHTML = `
         <div class="metric">
@@ -760,7 +885,9 @@
         </div>`;
 
       const scope = document.getElementById("tasks-scope");
-      if (scope) {scope.textContent = hasFilters ? "Filtered view" : "Current scope";}
+      if (scope) {
+        scope.textContent = hasFilters ? "Filtered view" : "Current scope";
+      }
       const count = document.getElementById("tasks-count");
       if (count) {
         count.textContent = total
@@ -784,11 +911,14 @@
       },
       render: (items) => {
         const list = document.getElementById("tasks-list");
-        if (!list) {return;}
+        if (!list) {
+          return;
+        }
         list.innerHTML = items
           .map((t) => {
             const description = t.description ? String(t.description) : "";
-            const descriptionNote = description.length > 72 ? `${description.slice(0, 72)}…` : description;
+            const descriptionNote =
+              description.length > 72 ? `${description.slice(0, 72)}…` : description;
             const campaignNote = t.campaign_id
               ? `<a href="campaign-detail.html?id=${encodeURIComponent(t.campaign_id)}">Campaign ${escapeHtml(shortId(t.campaign_id))}</a>`
               : "";
@@ -796,9 +926,10 @@
               .filter(Boolean)
               .join(" · ");
             const owner = t.assigned_to ? shortId(t.assigned_to) : "Unassigned";
-            const blockedNote = t.status === "blocked" && t.blocked_reason
-              ? `<span class="tasks-blocked-note">${escapeHtml(t.blocked_reason)}</span>`
-              : "";
+            const blockedNote =
+              t.status === "blocked" && t.blocked_reason
+                ? `<span class="tasks-blocked-note">${escapeHtml(t.blocked_reason)}</span>`
+                : "";
             return `<tr>
             <td>
               <span class="tasks-task-title">${escapeHtml(t.title) || "—"}</span>
@@ -812,7 +943,7 @@
           </tr>`;
           })
           .join("");
-      },
+      }
     });
 
     const setTaskPreset = (filter) => {
@@ -821,11 +952,17 @@
       });
       const today = new Date().toISOString().split("T")[0];
       let preset = {};
-      if (filter === "mine" && userData?.id) {preset = { assigned_to: userData.id };}
-      else if (filter === "due_today") {preset = { due_after: today, due_before: today };}
-      else if (filter === "upcoming") {preset = { due_after: today };}
-      else if (filter === "blocked") {preset = { status: "blocked" };}
-      else if (filter === "completed") {preset = { status: "completed" };}
+      if (filter === "mine" && userData?.id) {
+        preset = {assigned_to: userData.id};
+      } else if (filter === "due_today") {
+        preset = {due_after: today, due_before: today};
+      } else if (filter === "upcoming") {
+        preset = {due_after: today};
+      } else if (filter === "blocked") {
+        preset = {status: "blocked"};
+      } else if (filter === "completed") {
+        preset = {status: "completed"};
+      }
       tasksList.setPreset(preset);
     };
 
@@ -837,14 +974,16 @@
     let clientsSnapshotSeq = 0;
     const loadClientsSnapshot = async (data, items, state) => {
       const metrics = document.getElementById("clients-metrics");
-      if (!metrics) {return;}
+      if (!metrics) {
+        return;
+      }
       const seq = ++clientsSnapshotSeq;
 
       const total = Number(data?.total ?? items.length) || 0;
       const statusFiltered = Boolean(state.filters.status);
-      const isFilter = ([key, value]) =>
-        value && key !== "status" && key !== "sort";
-      const hasFilters = statusFiltered ||
+      const isFilter = ([key, value]) => value && key !== "status" && key !== "sort";
+      const hasFilters =
+        statusFiltered ||
         Object.entries(state.preset).some(isFilter) ||
         Object.entries(state.filters).some(isFilter);
 
@@ -852,23 +991,31 @@
         const params = new URLSearchParams();
         params.set("page", "1");
         params.set("limit", "1");
-        Object.entries({ ...state.preset, ...state.filters }).forEach(([key, value]) => {
-          if (isFilter([key, value])) {params.set(key, value);}
+        Object.entries({...state.preset, ...state.filters}).forEach(([key, value]) => {
+          if (isFilter([key, value])) {
+            params.set(key, value);
+          }
         });
         return params.toString();
       };
 
       const countNote = (value, fromPage) => {
-        if (value === null) {return "Loading…";}
-        if (fromPage) {return "Current page";}
-        if (statusFiltered) {return "Across all clients";}
+        if (value === null) {
+          return "Loading…";
+        }
+        if (fromPage) {
+          return "Current page";
+        }
+        if (statusFiltered) {
+          return "Across all clients";
+        }
         return total ? `${Math.round((value / total) * 100)}% of total` : "No clients";
       };
 
       const render = (activeValue, inactiveValue, fromPage) => {
         const updated = document.getElementById("clients-updated");
         if (updated) {
-          updated.textContent = `Updated ${new Date().toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit" })}`;
+          updated.textContent = `Updated ${new Date().toLocaleTimeString("en-US", {hour: "numeric", minute: "2-digit"})}`;
         }
         metrics.innerHTML = `
           <div class="metric">
@@ -888,7 +1035,9 @@
           </div>`;
 
         const scope = document.getElementById("clients-scope");
-        if (scope) {scope.textContent = hasFilters ? "Filtered view" : "Current scope";}
+        if (scope) {
+          scope.textContent = hasFilters ? "Filtered view" : "Current scope";
+        }
         const count = document.getElementById("clients-count");
         if (count) {
           count.textContent = total
@@ -897,11 +1046,12 @@
         }
         const note = document.getElementById("clients-note-text");
         if (note) {
-          note.textContent = fromPage === null
-            ? `Counts come from the client records${hasFilters ? " and reflect the current filters" : ""}. Loading full status totals… Contact and industry come from each client record.`
-            : fromPage
-              ? "Counts come from the client records currently loaded. Full status totals were unavailable, so active and inactive numbers reflect this page only. Contact and industry come from each client record."
-              : `Counts come from the client records${hasFilters ? " and reflect the current filters" : ""}. ${statusFiltered ? "Active and inactive totals ignore the status filter so they stay comparable; other statuses remain in the total." : "Other statuses remain in the total."} Contact and industry come from each client record.`;
+          note.textContent =
+            fromPage === null
+              ? `Counts come from the client records${hasFilters ? " and reflect the current filters" : ""}. Loading full status totals… Contact and industry come from each client record.`
+              : fromPage
+                ? "Counts come from the client records currently loaded. Full status totals were unavailable, so active and inactive numbers reflect this page only. Contact and industry come from each client record."
+                : `Counts come from the client records${hasFilters ? " and reflect the current filters" : ""}. ${statusFiltered ? "Active and inactive totals ignore the status filter so they stay comparable; other statuses remain in the total." : "Other statuses remain in the total."} Contact and industry come from each client record.`;
         }
       };
 
@@ -912,19 +1062,31 @@
       try {
         const [activeData, inactiveData] = await Promise.all([
           api(`/api/clients?${countQuery()}&status=active`),
-          api(`/api/clients?${countQuery()}&status=inactive`),
+          api(`/api/clients?${countQuery()}&status=inactive`)
         ]);
-        if (seq !== clientsSnapshotSeq) {return;}
-        if (activeData && typeof activeData.total === "number") {activeTotal = activeData.total;}
-        if (inactiveData && typeof inactiveData.total === "number") {inactiveTotal = inactiveData.total;}
-      } catch (_) {
-        if (seq !== clientsSnapshotSeq) {return;}
+        if (seq !== clientsSnapshotSeq) {
+          return;
+        }
+        if (activeData && typeof activeData.total === "number") {
+          activeTotal = activeData.total;
+        }
+        if (inactiveData && typeof inactiveData.total === "number") {
+          inactiveTotal = inactiveData.total;
+        }
+      } catch {
+        if (seq !== clientsSnapshotSeq) {
+          return;
+        }
         // Fall back to the loaded page below if count lookups are unavailable.
       }
 
       const fromPage = activeTotal === null || inactiveTotal === null;
-      const activeCount = fromPage ? items.filter((c) => c.status === "active").length : activeTotal;
-      const inactiveCount = fromPage ? items.filter((c) => c.status === "inactive").length : inactiveTotal;
+      const activeCount = fromPage
+        ? items.filter((c) => c.status === "active").length
+        : activeTotal;
+      const inactiveCount = fromPage
+        ? items.filter((c) => c.status === "inactive").length
+        : inactiveTotal;
       render(activeCount, inactiveCount, fromPage);
     };
 
@@ -937,7 +1099,9 @@
       },
       render: (items) => {
         const list = document.getElementById("clients-list");
-        if (!list) {return;}
+        if (!list) {
+          return;
+        }
         list.innerHTML = items
           .map((c) => {
             const email = c.contact_email ? String(c.contact_email) : "";
@@ -953,20 +1117,22 @@
           </tr>`;
           })
           .join("");
-      },
+      }
     });
 
     let devicesSnapshotSeq = 0;
     const loadDevicesSnapshot = async (data, items, state) => {
       const metrics = document.getElementById("devices-metrics");
-      if (!metrics) {return;}
+      if (!metrics) {
+        return;
+      }
       const seq = ++devicesSnapshotSeq;
 
       const total = Number(data?.total ?? items.length) || 0;
       const statusFiltered = Boolean(state.filters.status);
-      const isFilter = ([key, value]) =>
-        value && key !== "status" && key !== "sort";
-      const hasFilters = statusFiltered ||
+      const isFilter = ([key, value]) => value && key !== "status" && key !== "sort";
+      const hasFilters =
+        statusFiltered ||
         Object.entries(state.preset).some(isFilter) ||
         Object.entries(state.filters).some(isFilter);
 
@@ -974,23 +1140,31 @@
         const params = new URLSearchParams();
         params.set("page", "1");
         params.set("limit", "1");
-        Object.entries({ ...state.preset, ...state.filters }).forEach(([key, value]) => {
-          if (isFilter([key, value])) {params.set(key, value);}
+        Object.entries({...state.preset, ...state.filters}).forEach(([key, value]) => {
+          if (isFilter([key, value])) {
+            params.set(key, value);
+          }
         });
         return params.toString();
       };
 
       const countNote = (value, fromPage) => {
-        if (value === null) {return "Loading…";}
-        if (fromPage) {return "Current page";}
-        if (statusFiltered) {return "Across all devices";}
+        if (value === null) {
+          return "Loading…";
+        }
+        if (fromPage) {
+          return "Current page";
+        }
+        if (statusFiltered) {
+          return "Across all devices";
+        }
         return total ? `${Math.round((value / total) * 100)}% of total` : "No devices";
       };
 
       const render = (onlineValue, offlineValue, fromPage) => {
         const updated = document.getElementById("devices-updated");
         if (updated) {
-          updated.textContent = `Updated ${new Date().toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit" })}`;
+          updated.textContent = `Updated ${new Date().toLocaleTimeString("en-US", {hour: "numeric", minute: "2-digit"})}`;
         }
         metrics.innerHTML = `
           <div class="metric">
@@ -1010,7 +1184,9 @@
           </div>`;
 
         const scope = document.getElementById("devices-scope");
-        if (scope) {scope.textContent = hasFilters ? "Filtered view" : "Current scope";}
+        if (scope) {
+          scope.textContent = hasFilters ? "Filtered view" : "Current scope";
+        }
         const count = document.getElementById("devices-count");
         if (count) {
           count.textContent = total
@@ -1019,11 +1195,12 @@
         }
         const note = document.getElementById("devices-note-text");
         if (note) {
-          note.textContent = fromPage === null
-            ? `Counts come from the device records${hasFilters ? " and reflect the current filters" : ""}. Loading full status totals… Serial, platform, and last seen come from each device record.`
-            : fromPage
-              ? "Counts come from the device records currently loaded. Full status totals were unavailable, so online and offline numbers reflect this page only. Serial, platform, and last seen come from each device record."
-              : `Counts come from the device records${hasFilters ? " and reflect the current filters" : ""}. ${statusFiltered ? "Online and offline totals ignore the status filter so they stay comparable; other statuses remain in the total." : "Other statuses remain in the total."} Serial, platform, and last seen come from each device record.`;
+          note.textContent =
+            fromPage === null
+              ? `Counts come from the device records${hasFilters ? " and reflect the current filters" : ""}. Loading full status totals… Serial, platform, and last seen come from each device record.`
+              : fromPage
+                ? "Counts come from the device records currently loaded. Full status totals were unavailable, so online and offline numbers reflect this page only. Serial, platform, and last seen come from each device record."
+                : `Counts come from the device records${hasFilters ? " and reflect the current filters" : ""}. ${statusFiltered ? "Online and offline totals ignore the status filter so they stay comparable; other statuses remain in the total." : "Other statuses remain in the total."} Serial, platform, and last seen come from each device record.`;
         }
       };
 
@@ -1034,19 +1211,31 @@
       try {
         const [onlineData, offlineData] = await Promise.all([
           api(`/api/devices?${countQuery()}&status=online`),
-          api(`/api/devices?${countQuery()}&status=offline`),
+          api(`/api/devices?${countQuery()}&status=offline`)
         ]);
-        if (seq !== devicesSnapshotSeq) {return;}
-        if (onlineData && typeof onlineData.total === "number") {onlineTotal = onlineData.total;}
-        if (offlineData && typeof offlineData.total === "number") {offlineTotal = offlineData.total;}
-      } catch (_) {
-        if (seq !== devicesSnapshotSeq) {return;}
+        if (seq !== devicesSnapshotSeq) {
+          return;
+        }
+        if (onlineData && typeof onlineData.total === "number") {
+          onlineTotal = onlineData.total;
+        }
+        if (offlineData && typeof offlineData.total === "number") {
+          offlineTotal = offlineData.total;
+        }
+      } catch {
+        if (seq !== devicesSnapshotSeq) {
+          return;
+        }
         // Fall back to the loaded page below if count lookups are unavailable.
       }
 
       const fromPage = onlineTotal === null || offlineTotal === null;
-      const onlineCount = fromPage ? items.filter((d) => d.status === "online").length : onlineTotal;
-      const offlineCount = fromPage ? items.filter((d) => d.status === "offline").length : offlineTotal;
+      const onlineCount = fromPage
+        ? items.filter((d) => d.status === "online").length
+        : onlineTotal;
+      const offlineCount = fromPage
+        ? items.filter((d) => d.status === "offline").length
+        : offlineTotal;
       render(onlineCount, offlineCount, fromPage);
     };
 
@@ -1059,7 +1248,9 @@
       },
       render: (items) => {
         const list = document.getElementById("devices-list");
-        if (!list) {return;}
+        if (!list) {
+          return;
+        }
         list.innerHTML = items
           .map((d) => {
             const serial = d.serial ? String(d.serial) : "";
@@ -1076,20 +1267,22 @@
             </tr>`;
           })
           .join("");
-      },
+      }
     });
 
     let automationSnapshotSeq = 0;
     const loadAutomationSnapshot = async (data, items, state) => {
       const metrics = document.getElementById("automation-metrics");
-      if (!metrics) {return;}
+      if (!metrics) {
+        return;
+      }
       const seq = ++automationSnapshotSeq;
 
       const total = Number(data?.total ?? items.length) || 0;
       const statusFiltered = Boolean(state.filters.status);
-      const isFilter = ([key, value]) =>
-        value && key !== "status" && key !== "sort";
-      const hasFilters = statusFiltered ||
+      const isFilter = ([key, value]) => value && key !== "status" && key !== "sort";
+      const hasFilters =
+        statusFiltered ||
         Object.entries(state.preset).some(isFilter) ||
         Object.entries(state.filters).some(isFilter);
 
@@ -1097,23 +1290,31 @@
         const params = new URLSearchParams();
         params.set("page", "1");
         params.set("limit", "1");
-        Object.entries({ ...state.preset, ...state.filters }).forEach(([key, value]) => {
-          if (isFilter([key, value])) {params.set(key, value);}
+        Object.entries({...state.preset, ...state.filters}).forEach(([key, value]) => {
+          if (isFilter([key, value])) {
+            params.set(key, value);
+          }
         });
         return params.toString();
       };
 
       const countNote = (value, fromPage) => {
-        if (value === null) {return "Loading…";}
-        if (fromPage) {return "Current page";}
-        if (statusFiltered) {return "Across all jobs";}
+        if (value === null) {
+          return "Loading…";
+        }
+        if (fromPage) {
+          return "Current page";
+        }
+        if (statusFiltered) {
+          return "Across all jobs";
+        }
         return total ? `${Math.round((value / total) * 100)}% of total` : "No jobs";
       };
 
       const render = (runningValue, pausedValue, fromPage) => {
         const updated = document.getElementById("automation-updated");
         if (updated) {
-          updated.textContent = `Updated ${new Date().toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit" })}`;
+          updated.textContent = `Updated ${new Date().toLocaleTimeString("en-US", {hour: "numeric", minute: "2-digit"})}`;
         }
         metrics.innerHTML = `
           <div class="metric">
@@ -1133,7 +1334,9 @@
           </div>`;
 
         const scope = document.getElementById("automation-scope");
-        if (scope) {scope.textContent = hasFilters ? "Filtered view" : "Current scope";}
+        if (scope) {
+          scope.textContent = hasFilters ? "Filtered view" : "Current scope";
+        }
         const count = document.getElementById("automation-count");
         if (count) {
           count.textContent = total
@@ -1142,11 +1345,12 @@
         }
         const note = document.getElementById("automation-note-text");
         if (note) {
-          note.textContent = fromPage === null
-            ? `Counts come from the automation job records${hasFilters ? " and reflect the current filters" : ""}. Loading full status totals… Type, schedule, creator, and device come from each job record; IDs are shortened.`
-            : fromPage
-              ? "Counts come from the automation job records currently loaded. Full status totals were unavailable, so running and paused numbers reflect this page only. Type, schedule, creator, and device come from each job record; IDs are shortened."
-              : `Counts come from the automation job records${hasFilters ? " and reflect the current filters" : ""}. ${statusFiltered ? "Running and paused totals ignore the status filter so they stay comparable; other statuses remain in the total." : "Other statuses remain in the total."} Type, schedule, creator, and device come from each job record; IDs are shortened.`;
+          note.textContent =
+            fromPage === null
+              ? `Counts come from the automation job records${hasFilters ? " and reflect the current filters" : ""}. Loading full status totals… Type, schedule, creator, and device come from each job record; IDs are shortened.`
+              : fromPage
+                ? "Counts come from the automation job records currently loaded. Full status totals were unavailable, so running and paused numbers reflect this page only. Type, schedule, creator, and device come from each job record; IDs are shortened."
+                : `Counts come from the automation job records${hasFilters ? " and reflect the current filters" : ""}. ${statusFiltered ? "Running and paused totals ignore the status filter so they stay comparable; other statuses remain in the total." : "Other statuses remain in the total."} Type, schedule, creator, and device come from each job record; IDs are shortened.`;
         }
       };
 
@@ -1157,19 +1361,31 @@
       try {
         const [runningData, pausedData] = await Promise.all([
           api(`/api/automation/jobs?${countQuery()}&status=running`),
-          api(`/api/automation/jobs?${countQuery()}&status=paused`),
+          api(`/api/automation/jobs?${countQuery()}&status=paused`)
         ]);
-        if (seq !== automationSnapshotSeq) {return;}
-        if (runningData && typeof runningData.total === "number") {runningTotal = runningData.total;}
-        if (pausedData && typeof pausedData.total === "number") {pausedTotal = pausedData.total;}
-      } catch (_) {
-        if (seq !== automationSnapshotSeq) {return;}
+        if (seq !== automationSnapshotSeq) {
+          return;
+        }
+        if (runningData && typeof runningData.total === "number") {
+          runningTotal = runningData.total;
+        }
+        if (pausedData && typeof pausedData.total === "number") {
+          pausedTotal = pausedData.total;
+        }
+      } catch {
+        if (seq !== automationSnapshotSeq) {
+          return;
+        }
         // Fall back to the loaded page below if count lookups are unavailable.
       }
 
       const fromPage = runningTotal === null || pausedTotal === null;
-      const runningCount = fromPage ? items.filter((j) => j.status === "running").length : runningTotal;
-      const pausedCount = fromPage ? items.filter((j) => j.status === "paused").length : pausedTotal;
+      const runningCount = fromPage
+        ? items.filter((j) => j.status === "running").length
+        : runningTotal;
+      const pausedCount = fromPage
+        ? items.filter((j) => j.status === "paused").length
+        : pausedTotal;
       render(runningCount, pausedCount, fromPage);
     };
 
@@ -1182,7 +1398,9 @@
       },
       render: (items) => {
         const list = document.getElementById("automation-list");
-        if (!list) {return;}
+        if (!list) {
+          return;
+        }
         list.innerHTML = items
           .map((j) => {
             const schedule = j.schedule ? String(j.schedule) : "";
@@ -1199,20 +1417,22 @@
             </tr>`;
           })
           .join("");
-      },
+      }
     });
 
     let integrationsSnapshotSeq = 0;
     const loadIntegrationsSnapshot = async (data, items, state) => {
       const metrics = document.getElementById("integrations-metrics");
-      if (!metrics) {return;}
+      if (!metrics) {
+        return;
+      }
       const seq = ++integrationsSnapshotSeq;
 
       const total = Number(data?.total ?? items.length) || 0;
       const statusFiltered = Boolean(state.filters.status);
-      const isFilter = ([key, value]) =>
-        value && key !== "status" && key !== "sort";
-      const hasFilters = statusFiltered ||
+      const isFilter = ([key, value]) => value && key !== "status" && key !== "sort";
+      const hasFilters =
+        statusFiltered ||
         Object.entries(state.preset).some(isFilter) ||
         Object.entries(state.filters).some(isFilter);
 
@@ -1220,23 +1440,31 @@
         const params = new URLSearchParams();
         params.set("page", "1");
         params.set("limit", "1");
-        Object.entries({ ...state.preset, ...state.filters }).forEach(([key, value]) => {
-          if (isFilter([key, value])) {params.set(key, value);}
+        Object.entries({...state.preset, ...state.filters}).forEach(([key, value]) => {
+          if (isFilter([key, value])) {
+            params.set(key, value);
+          }
         });
         return params.toString();
       };
 
       const countNote = (value, fromPage) => {
-        if (value === null) {return "Loading…";}
-        if (fromPage) {return "Current page";}
-        if (statusFiltered) {return "Across all connections";}
+        if (value === null) {
+          return "Loading…";
+        }
+        if (fromPage) {
+          return "Current page";
+        }
+        if (statusFiltered) {
+          return "Across all connections";
+        }
         return total ? `${Math.round((value / total) * 100)}% of total` : "No connections";
       };
 
       const render = (connectedValue, errorValue, fromPage) => {
         const updated = document.getElementById("integrations-updated");
         if (updated) {
-          updated.textContent = `Updated ${new Date().toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit" })}`;
+          updated.textContent = `Updated ${new Date().toLocaleTimeString("en-US", {hour: "numeric", minute: "2-digit"})}`;
         }
         metrics.innerHTML = `
           <div class="metric">
@@ -1256,7 +1484,9 @@
           </div>`;
 
         const scope = document.getElementById("integrations-scope");
-        if (scope) {scope.textContent = hasFilters ? "Filtered view" : "Current scope";}
+        if (scope) {
+          scope.textContent = hasFilters ? "Filtered view" : "Current scope";
+        }
         const count = document.getElementById("integrations-count");
         if (count) {
           count.textContent = total
@@ -1265,11 +1495,12 @@
         }
         const note = document.getElementById("integrations-note-text");
         if (note) {
-          note.textContent = fromPage === null
-            ? `Counts come from the integration records${hasFilters ? " and reflect the current filters" : ""}. Loading full status totals… The table shows the stored type, status, creator, and number of config fields; values are never displayed and IDs are shortened.`
-            : fromPage
-              ? "Counts come from the integration records currently loaded. Full status totals were unavailable, so connected and error numbers reflect this page only. The table shows the stored type, status, creator, and number of config fields; values are never displayed and IDs are shortened."
-              : `Counts come from the integration records${hasFilters ? " and reflect the current filters" : ""}. ${statusFiltered ? "Connected and error totals ignore the status filter so they stay comparable; other statuses remain in the total." : "Other statuses remain in the total."} The table shows the stored type, status, creator, and number of config fields; values are never displayed and IDs are shortened.`;
+          note.textContent =
+            fromPage === null
+              ? `Counts come from the integration records${hasFilters ? " and reflect the current filters" : ""}. Loading full status totals… The table shows the stored type, status, creator, and number of config fields; values are never displayed and IDs are shortened.`
+              : fromPage
+                ? "Counts come from the integration records currently loaded. Full status totals were unavailable, so connected and error numbers reflect this page only. The table shows the stored type, status, creator, and number of config fields; values are never displayed and IDs are shortened."
+                : `Counts come from the integration records${hasFilters ? " and reflect the current filters" : ""}. ${statusFiltered ? "Connected and error totals ignore the status filter so they stay comparable; other statuses remain in the total." : "Other statuses remain in the total."} The table shows the stored type, status, creator, and number of config fields; values are never displayed and IDs are shortened.`;
         }
       };
 
@@ -1280,18 +1511,28 @@
       try {
         const [connectedData, errorData] = await Promise.all([
           api(`/api/integrations?${countQuery()}&status=connected`),
-          api(`/api/integrations?${countQuery()}&status=error`),
+          api(`/api/integrations?${countQuery()}&status=error`)
         ]);
-        if (seq !== integrationsSnapshotSeq) {return;}
-        if (connectedData && typeof connectedData.total === "number") {connectedTotal = connectedData.total;}
-        if (errorData && typeof errorData.total === "number") {errorTotal = errorData.total;}
-      } catch (_) {
-        if (seq !== integrationsSnapshotSeq) {return;}
+        if (seq !== integrationsSnapshotSeq) {
+          return;
+        }
+        if (connectedData && typeof connectedData.total === "number") {
+          connectedTotal = connectedData.total;
+        }
+        if (errorData && typeof errorData.total === "number") {
+          errorTotal = errorData.total;
+        }
+      } catch {
+        if (seq !== integrationsSnapshotSeq) {
+          return;
+        }
         // Fall back to the loaded page below if count lookups are unavailable.
       }
 
       const fromPage = connectedTotal === null || errorTotal === null;
-      const connectedCount = fromPage ? items.filter((i) => i.status === "connected").length : connectedTotal;
+      const connectedCount = fromPage
+        ? items.filter((i) => i.status === "connected").length
+        : connectedTotal;
       const errorCount = fromPage ? items.filter((i) => i.status === "error").length : errorTotal;
       render(connectedCount, errorCount, fromPage);
     };
@@ -1299,11 +1540,12 @@
     const configFieldCount = (config) => {
       try {
         const parsed = JSON.parse(config || "{}");
-        const fields = parsed && typeof parsed === "object" && !Array.isArray(parsed)
-          ? Object.keys(parsed).length
-          : 0;
+        const fields =
+          parsed && typeof parsed === "object" && !Array.isArray(parsed)
+            ? Object.keys(parsed).length
+            : 0;
         return fields ? `${formatNum(fields)} field${fields === 1 ? "" : "s"}` : "—";
-      } catch (_) {
+      } catch {
         return "—";
       }
     };
@@ -1317,9 +1559,12 @@
       },
       render: (items) => {
         const list = document.getElementById("integrations-list");
-        if (!list) {return;}
+        if (!list) {
+          return;
+        }
         list.innerHTML = items
-          .map((i) => `<tr>
+          .map(
+            (i) => `<tr>
             <td>
               <b>${humanLabel(i.type)}</b>
               <span class="integrations-row-note mono">${escapeHtml(shortId(i.id))}</span>
@@ -1327,52 +1572,71 @@
             <td>${statusBadge(i.status)}</td>
             <td><span class="integrations-ref mono">${escapeHtml(shortId(i.creator_id))}</span></td>
             <td><span class="integrations-config">${escapeHtml(configFieldCount(i.config))}</span></td>
-          </tr>`)
+          </tr>`
+          )
           .join("");
-      },
+      }
     });
 
     let integrationDeliverySeq = 0;
     const loadIntegrationDeliveries = async () => {
       const container = document.getElementById("integrations-deliveries");
-      if (!container) {return;}
+      if (!container) {
+        return;
+      }
       const seq = ++integrationDeliverySeq;
       const count = document.getElementById("integrations-delivery-count");
       const note = document.getElementById("integrations-delivery-note");
       container.innerHTML = '<div class="integrations-delivery-empty">Loading deliveries…</div>';
-      if (count) {count.textContent = "Loading…";}
-      if (note) {note.textContent = "";}
+      if (count) {
+        count.textContent = "Loading…";
+      }
+      if (note) {
+        note.textContent = "";
+      }
 
       let deliveries = null;
       try {
         deliveries = await api("/api/integrations/deliveries");
-      } catch (_) {
+      } catch {
         deliveries = null;
       }
-      if (seq !== integrationDeliverySeq) {return;}
+      if (seq !== integrationDeliverySeq) {
+        return;
+      }
 
       if (deliveries === null) {
-        container.innerHTML = '<div class="integrations-delivery-empty">Delivery status not available.</div>';
-        if (count) {count.textContent = "Unavailable";}
-        if (note) {note.textContent = "The delivery endpoint did not return a response.";}
+        container.innerHTML =
+          '<div class="integrations-delivery-empty">Delivery status not available.</div>';
+        if (count) {
+          count.textContent = "Unavailable";
+        }
+        if (note) {
+          note.textContent = "The delivery endpoint did not return a response.";
+        }
         return;
       }
 
       const records = Array.isArray(deliveries) ? deliveries : [];
-      if (count) {count.textContent = `${formatNum(records.length)} recorded`;}
+      if (count) {
+        count.textContent = `${formatNum(records.length)} recorded`;
+      }
       if (note) {
-        note.textContent = "Delivery records come from the integration delivery endpoint. Status, destination, attempt, HTTP result, and time are shown as recorded.";
+        note.textContent =
+          "Delivery records come from the integration delivery endpoint. Status, destination, attempt, HTTP result, and time are shown as recorded.";
       }
       if (!records.length) {
-        container.innerHTML = '<div class="integrations-delivery-empty">No delivery records found.</div>';
+        container.innerHTML =
+          '<div class="integrations-delivery-empty">No delivery records found.</div>';
         return;
       }
 
       container.innerHTML = records
         .map((d) => {
-          const http = d.http_status === null || d.http_status === undefined
-            ? ""
-            : `<span>HTTP ${escapeHtml(String(d.http_status))}</span>`;
+          const http =
+            d.http_status === null || d.http_status === undefined
+              ? ""
+              : `<span>HTTP ${escapeHtml(String(d.http_status))}</span>`;
           return `<div class="integrations-delivery">
             <div class="integrations-delivery-main">
               ${statusBadge(d.status)}
@@ -1392,7 +1656,7 @@
     const refreshIntegrations = async () => {
       await Promise.all([
         Promise.resolve(integrationsList.refresh()),
-        loadIntegrationDeliveries().catch(() => {}),
+        loadIntegrationDeliveries().catch(() => {})
       ]);
     };
 
@@ -1419,16 +1683,22 @@
         devices: devicesList.refresh,
         automation: automationList.refresh,
         integrations: refreshIntegrations,
-        settings: loadSettings,
+        settings: loadSettings
       };
       const loader = map[id];
-      if (!loader) {return;}
+      if (!loader) {
+        return;
+      }
       setPaneBusy(id, true);
       Promise.resolve()
         .then(loader)
         .catch(() => {
-          const notice = document.querySelector(`#pane-${id} .no-results, #pane-${id} .empty-state`);
-          if (notice) {notice.textContent = "Data not available right now.";}
+          const notice = document.querySelector(
+            `#pane-${id} .no-results, #pane-${id} .empty-state`
+          );
+          if (notice) {
+            notice.textContent = "Data not available right now.";
+          }
         })
         .finally(() => setPaneBusy(id, false));
     }
@@ -1437,8 +1707,9 @@
     if (location.hash) {
       const hashPane = location.hash.replace("#", "");
       const hashBtn = document.querySelector(`.dash-nav button[data-pane="${hashPane}"]`);
-      if (hashBtn && !hashBtn.hidden) {openPane(hashPane);}
-      else if (firstVisiblePane) {
+      if (hashBtn && !hashBtn.hidden) {
+        openPane(hashPane);
+      } else if (firstVisiblePane) {
         loaded[firstVisiblePane] = true;
         loadPane(firstVisiblePane);
         setWorkspaceContext(firstVisiblePane);
@@ -1453,13 +1724,15 @@
     if (window.AriesWS) {
       const refreshLoadedPanes = (ids) => {
         ids.forEach((id) => {
-          if (loaded[id]) {loadPane(id);}
+          if (loaded[id]) {
+            loadPane(id);
+          }
         });
       };
       const subscriptions = {
         "device.status": ["devices", "overview"],
         "campaigns.changed": ["campaigns", "overview"],
-        "tasks.changed": ["tasks", "overview"],
+        "tasks.changed": ["tasks", "overview"]
       };
       Object.entries(subscriptions).forEach(([type, ids]) => {
         window.AriesWS.on(type, () => refreshLoadedPanes(ids));
@@ -1469,9 +1742,13 @@
 
     window.addEventListener("hashchange", () => {
       const id = location.hash.replace("#", "");
-      if (openPane(id)) {return;}
-      const active = document.querySelector('.dash-nav button[data-pane].active:not([hidden])');
-      if (active) {setWorkspaceContext(active.getAttribute("data-pane"));}
+      if (openPane(id)) {
+        return;
+      }
+      const active = document.querySelector(".dash-nav button[data-pane].active:not([hidden])");
+      if (active) {
+        setWorkspaceContext(active.getAttribute("data-pane"));
+      }
     });
   }
 
@@ -1508,7 +1785,9 @@
     dashSide?.classList.add("open");
     overlay.classList.add("open");
     setScrollLock("dashboard-nav", true);
-    requestAnimationFrame(() => dashSide?.querySelector(".dash-nav button[data-pane]:not([hidden])")?.focus());
+    requestAnimationFrame(() =>
+      dashSide?.querySelector(".dash-nav button[data-pane]:not([hidden])")?.focus()
+    );
   };
 
   menuToggle?.addEventListener("click", () => {
@@ -1517,21 +1796,29 @@
 
   document.querySelectorAll(".dash-nav button[data-pane]").forEach((btn) => {
     btn.addEventListener("click", () => {
-      if (window.innerWidth <= 800) {closeMobileMenu();}
+      if (window.innerWidth <= 800) {
+        closeMobileMenu();
+      }
     });
   });
 
   document.querySelectorAll(".dash-nav-secondary a").forEach((link) => {
     link.addEventListener("click", () => {
-      if (window.innerWidth <= 800) {closeMobileMenu();}
+      if (window.innerWidth <= 800) {
+        closeMobileMenu();
+      }
     });
   });
 
   window.addEventListener("resize", () => {
-    if (window.innerWidth > 800 && dashSide?.classList.contains("open")) {closeMobileMenu();}
+    if (window.innerWidth > 800 && dashSide?.classList.contains("open")) {
+      closeMobileMenu();
+    }
   });
 
   document.addEventListener("keydown", (e) => {
-    if (e.key === "Escape" && dashSide?.classList.contains("open")) {closeMobileMenu(true);}
+    if (e.key === "Escape" && dashSide?.classList.contains("open")) {
+      closeMobileMenu(true);
+    }
   });
 })();

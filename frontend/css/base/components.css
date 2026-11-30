@@ -30,9 +30,17 @@
   animation: ariesSettle 0.22s var(--ease) both;
 }
 @keyframes ariesSettle {
-  0% { transform: translateY(10px) scale(1.01); opacity: 0.85; }
-  35% { transform: translateY(6px) scale(0.985); }
-  100% { transform: none; opacity: 1; }
+  0% {
+    transform: translateY(10px) scale(1.01);
+    opacity: 0.85;
+  }
+  35% {
+    transform: translateY(6px) scale(0.985);
+  }
+  100% {
+    transform: none;
+    opacity: 1;
+  }
 }
 
 .modal-actions {
@@ -285,7 +293,9 @@
 
 /* ------------------------[Responsive: Touch]------------------------ */
 @media (hover: none) and (pointer: coarse) {
-  .modal-close, .cta, button {
+  .modal-close,
+  .cta,
+  button {
     min-height: 44px;
     min-width: 44px;
   }
@@ -293,7 +303,10 @@
 
 /* ------------------------[Responsive: Print]------------------------ */
 @media print {
-  .modal, .toast, .chat-fab, .live-panel {
+  .modal,
+  .toast,
+  .chat-fab,
+  .live-panel {
     display: none !important;
   }
 }

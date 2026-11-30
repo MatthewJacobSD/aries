@@ -17,8 +17,7 @@ body.revenue-page {
   --rv-bad: var(--danger);
 
   background:
-    radial-gradient(circle at 90% 3%, rgba(var(--gold-rgb), 0.07), transparent 30rem),
-    var(--rv-bg);
+    radial-gradient(circle at 90% 3%, rgba(var(--gold-rgb), 0.07), transparent 30rem), var(--rv-bg);
   color: var(--cream);
   overflow-x: hidden;
 }
@@ -270,7 +269,14 @@ body.revenue-page .rv-bridge .glow {
 body.revenue-page .rv-bridge .line {
   width: 1px;
   height: 0;
-  background: linear-gradient(180deg, transparent, var(--rv-gold-bright) 16%, var(--rv-gold) 50%, var(--rv-gold-bright) 84%, transparent);
+  background: linear-gradient(
+    180deg,
+    transparent,
+    var(--rv-gold-bright) 16%,
+    var(--rv-gold) 50%,
+    var(--rv-gold-bright) 84%,
+    transparent
+  );
 }
 body.revenue-page .rv-bridge.visible .glow,
 body.revenue-page .rv-bridge.visible .line {
@@ -510,7 +516,8 @@ body.revenue-page .rv-ledger-visual {
   min-width: 0;
   margin: 0;
   padding: 0.65rem;
-  background: linear-gradient(150deg, rgba(var(--gold-rgb), 0.12), transparent 55%), var(--surface-1b);
+  background:
+    linear-gradient(150deg, rgba(var(--gold-rgb), 0.12), transparent 55%), var(--surface-1b);
   border: 1px solid var(--rv-line);
 }
 body.revenue-page .rv-ledger-visual img {

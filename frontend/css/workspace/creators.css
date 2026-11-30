@@ -268,7 +268,14 @@ body.creators-page .creators-bridge .glow {
 body.creators-page .creators-bridge .line {
   width: 1px;
   height: 0;
-  background: linear-gradient(180deg, transparent, var(--creators-gold-bright) 16%, var(--creators-gold) 50%, var(--creators-gold-bright) 84%, transparent);
+  background: linear-gradient(
+    180deg,
+    transparent,
+    var(--creators-gold-bright) 16%,
+    var(--creators-gold) 50%,
+    var(--creators-gold-bright) 84%,
+    transparent
+  );
 }
 body.creators-page .creators-bridge.visible .glow,
 body.creators-page .creators-bridge.visible .line {
@@ -354,7 +361,8 @@ body.creators-page .creators-profile-visual {
   min-width: 0;
   margin: 0;
   padding: 0.65rem;
-  background: linear-gradient(150deg, rgba(var(--gold-rgb), 0.12), transparent 55%), var(--surface-1b);
+  background:
+    linear-gradient(150deg, rgba(var(--gold-rgb), 0.12), transparent 55%), var(--surface-1b);
   border: 1px solid var(--creators-line);
 }
 body.creators-page .creators-profile-visual img {
@@ -500,7 +508,8 @@ body.creators-page .creators-privacy-card {
   min-width: 0;
   flex-direction: column;
   padding: 2rem;
-  background: linear-gradient(160deg, rgba(var(--gold-rgb), 0.08), transparent 58%), var(--surface-2);
+  background:
+    linear-gradient(160deg, rgba(var(--gold-rgb), 0.08), transparent 58%), var(--surface-2);
   border: 1px solid var(--creators-line);
   border-top: 1px solid var(--creators-gold);
 }

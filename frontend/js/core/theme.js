@@ -31,6 +31,6 @@
 
   window.AriesTheme = {
     get: () => normalize(document.documentElement.getAttribute("data-theme")),
-    apply,
+    apply
   };
 })();

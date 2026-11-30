@@ -206,13 +206,27 @@ body.auth-checking > .workspace-assistant {
 .queue-item:nth-child(-n + 5) {
   animation: ariesRowIn 0.2s var(--ease) both;
 }
-.queue-item:nth-child(2) { animation-delay: 30ms; }
-.queue-item:nth-child(3) { animation-delay: 60ms; }
-.queue-item:nth-child(4) { animation-delay: 90ms; }
-.queue-item:nth-child(5) { animation-delay: 120ms; }
+.queue-item:nth-child(2) {
+  animation-delay: 30ms;
+}
+.queue-item:nth-child(3) {
+  animation-delay: 60ms;
+}
+.queue-item:nth-child(4) {
+  animation-delay: 90ms;
+}
+.queue-item:nth-child(5) {
+  animation-delay: 120ms;
+}
 @keyframes ariesRowIn {
-  from { opacity: 0; transform: translateY(4px); }
-  to { opacity: 1; transform: none; }
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
 }
 
 .queue-item b {
@@ -3172,7 +3186,9 @@ body.app[data-desk="demo"] .empty-state {
 }
 
 @media (min-width: 2560px) {
-  html { font-size: 18px; }
+  html {
+    font-size: 18px;
+  }
   .app-shell {
     max-width: 2200px;
     padding: 7rem 3rem 3rem;
@@ -3207,7 +3223,8 @@ body.app[data-desk="demo"] .empty-state {
   .queue-item {
     padding: 0.6rem 0.75rem;
   }
-  .pane h2, .pane h3 {
+  .pane h2,
+  .pane h3 {
     font-size: 1rem;
   }
   .detail-top h1 {
@@ -3257,7 +3274,8 @@ body.app[data-desk="demo"] .empty-state {
   .list-toolbar select {
     min-height: 44px;
   }
-  .cta, button {
+  .cta,
+  button {
     min-height: 44px;
   }
 }

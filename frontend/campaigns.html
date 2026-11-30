@@ -16,13 +16,26 @@
       href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"
       rel="stylesheet"
     />
-    <link rel="preload" as="image" href="assets/workspace/campaigns.jpg" /><script src="js/components/logo.js" defer></script>
+    <link rel="preload" as="image" href="assets/workspace/campaigns.jpg" />
+    <script src="js/components/logo.js" defer></script>
   </head>
   <body class="campaigns-page">
     <a href="#main" class="campaigns-skip">Skip to content</a>
     <header class="site">
-      <a class="logo aries-logo-link" href="index.html" aria-label="Aries home"><aries-logo class="aries-logo--site" src="assets/brand/aries-logo.png"><img src="assets/brand/aries-logo.png" alt="" aria-hidden="true" /></aries-logo></a>
-      <button class="mobile-menu-toggle" type="button" aria-label="Toggle menu" aria-expanded="false" aria-controls="primary-nav" onclick="window.Aries.toggleSiteNav(this)"><span></span><span></span><span></span></button>
+      <a class="logo aries-logo-link" href="index.html" aria-label="Aries home"
+        ><aries-logo class="aries-logo--site" src="assets/brand/aries-logo.png"
+          ><img src="assets/brand/aries-logo.png" alt="" aria-hidden="true" /></aries-logo
+      ></a>
+      <button
+        class="mobile-menu-toggle"
+        type="button"
+        aria-label="Toggle menu"
+        aria-expanded="false"
+        aria-controls="primary-nav"
+        onclick="window.Aries.toggleSiteNav(this)"
+      >
+        <span></span><span></span><span></span>
+      </button>
       <nav class="primary" aria-label="Primary" id="primary-nav">
         <a href="index.html">Home</a>
         <a href="about.html">About</a>
@@ -31,7 +44,11 @@
     </header>
     <main id="main">
       <section class="hero campaigns-hero" aria-labelledby="campaigns-title">
-        <img src="assets/workspace/campaigns.jpg" alt="Campaign planning workspace" fetchpriority="high" />
+        <img
+          src="assets/workspace/campaigns.jpg"
+          alt="Campaign planning workspace"
+          fetchpriority="high"
+        />
         <div class="campaigns-wrap campaigns-hero-inner">
           <p class="eyebrow">Campaign operations</p>
           <h1 id="campaigns-title">Every campaign has a <em>clear record.</em></h1>
@@ -72,9 +89,7 @@
             <article class="campaigns-step reveal">
               <span class="campaigns-step-num" aria-hidden="true">01</span>
               <h3>Define the work</h3>
-              <p>
-                Set the objective, deliverables, and definition of done before work starts.
-              </p>
+              <p>Set the objective, deliverables, and definition of done before work starts.</p>
             </article>
             <article class="campaigns-step reveal" data-delay="60">
               <span class="campaigns-step-num" aria-hidden="true">02</span>
@@ -86,9 +101,7 @@
             <article class="campaigns-step reveal" data-delay="120">
               <span class="campaigns-step-num" aria-hidden="true">03</span>
               <h3>Review the work</h3>
-              <p>
-                Keep submissions, revisions, and approvals beside the campaign they affect.
-              </p>
+              <p>Keep submissions, revisions, and approvals beside the campaign they affect.</p>
             </article>
             <article class="campaigns-step reveal" data-delay="180">
               <span class="campaigns-step-num" aria-hidden="true">04</span>
@@ -103,7 +116,11 @@
       <section class="campaigns-section campaigns-desk" id="desk" aria-labelledby="desk-title">
         <div class="campaigns-wrap campaigns-desk-grid">
           <figure class="campaigns-desk-visual reveal">
-            <img src="assets/workspace/dashboard-desk.jpg" alt="Dashboard view of campaign records" loading="lazy" />
+            <img
+              src="assets/workspace/dashboard-desk.jpg"
+              alt="Dashboard view of campaign records"
+              loading="lazy"
+            />
             <figcaption>A working view, not a static brief</figcaption>
           </figure>
           <div class="campaigns-desk-copy">
@@ -127,21 +144,30 @@
                 <span class="campaigns-state-num" aria-hidden="true">02</span>
                 <div>
                   <h3>Ownership</h3>
-                  <p>Give each piece of work a clear owner and keep its history when responsibility changes.</p>
+                  <p>
+                    Give each piece of work a clear owner and keep its history when responsibility
+                    changes.
+                  </p>
                 </div>
               </article>
               <article class="campaigns-state-item reveal" data-delay="120">
                 <span class="campaigns-state-num" aria-hidden="true">03</span>
                 <div>
                   <h3>Context</h3>
-                  <p>Keep clients, creators, tasks, approvals, and revenue connected to the campaign.</p>
+                  <p>
+                    Keep clients, creators, tasks, approvals, and revenue connected to the campaign.
+                  </p>
                 </div>
               </article>
             </div>
           </div>
         </div>
       </section>
-      <section class="campaigns-section campaigns-anatomy" id="anatomy" aria-labelledby="anatomy-title">
+      <section
+        class="campaigns-section campaigns-anatomy"
+        id="anatomy"
+        aria-labelledby="anatomy-title"
+      >
         <div class="campaigns-wrap">
           <header class="campaigns-section-head reveal">
             <p class="kicker">Campaign anatomy</p>
@@ -203,8 +229,8 @@
               <span class="campaigns-role-label">Creator</span>
               <h3>Do the work</h3>
               <p>
-                See the assignments, deliverables, deadlines, and feedback relevant to their role
-                in the campaign.
+                See the assignments, deliverables, deadlines, and feedback relevant to their role in
+                the campaign.
               </p>
               <span class="campaigns-role-scope">Assigned work</span>
             </article>
@@ -220,7 +246,11 @@
           </div>
         </div>
       </section>
-      <section class="campaigns-section campaigns-connection" id="connection" aria-labelledby="connection-title">
+      <section
+        class="campaigns-section campaigns-connection"
+        id="connection"
+        aria-labelledby="connection-title"
+      >
         <div class="campaigns-wrap">
           <header class="campaigns-section-head reveal">
             <p class="kicker">Beyond a status</p>
@@ -236,8 +266,8 @@
               <span class="campaigns-card-label">Work</span>
               <h3>Brief → tasks → approval</h3>
               <p>
-                Each stage should leave enough context behind for the next person to understand
-                what happened and what needs to happen next.
+                Each stage should leave enough context behind for the next person to understand what
+                happened and what needs to happen next.
               </p>
             </article>
             <article class="campaigns-connection-card reveal" data-delay="80">
@@ -269,15 +299,18 @@
     <footer class="site campaigns-footer">
       <span>Aries · Agency Operations</span>
       <span>
-        <a href="privacy.html">Privacy</a> ·
-        <a href="terms.html">Terms</a> ·
-        <a href="cookies.html">Cookies</a> ·
-        <a href="accessibility.html">Accessibility</a> ·
+        <a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a> ·
+        <a href="cookies.html">Cookies</a> · <a href="accessibility.html">Accessibility</a> ·
         <a href="data-deletion.html">Data deletion</a> ·
         <a href="mailto:contact@aries.example">Contact</a>
       </span>
     </footer>
-    <div id="toast-region" aria-live="polite" aria-atomic="true" style="position:fixed;top:1rem;right:1rem;z-index:9999;"></div>
+    <div
+      id="toast-region"
+      aria-live="polite"
+      aria-atomic="true"
+      style="position: fixed; top: 1rem; right: 1rem; z-index: 9999"
+    ></div>
     <script src="js/config/config.js"></script>
     <script src="js/core/services.js"></script>
     <script src="js/core/utils.js"></script>

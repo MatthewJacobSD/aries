@@ -1,22 +1,22 @@
 (function () {
   "use strict";
 
-  const { escapeHtml, setScrollLock, isCompactViewport } = window.AriesUtils || {};
+  const {escapeHtml, setScrollLock, isCompactViewport} = window.AriesUtils || {};
 
   /* ------------------------[Shared root navigation]------------------------ */
   const FEATURE_NAV = [
-    { label: "Integration", file: "integration.html", description: "Connect external tools." },
-    { label: "Tasks", file: "tasks.html", description: "Plan and track work." },
-    { label: "Clients", file: "clients.html", description: "Manage client workspaces." },
-    { label: "Revenue", file: "revenue.html", description: "Review invoices and payouts." },
-    { label: "Campaigns", file: "campaigns.html", description: "Organise campaign work." },
+    {label: "Integration", file: "integration.html", description: "Connect external tools."},
+    {label: "Tasks", file: "tasks.html", description: "Plan and track work."},
+    {label: "Clients", file: "clients.html", description: "Manage client workspaces."},
+    {label: "Revenue", file: "revenue.html", description: "Review invoices and payouts."},
+    {label: "Campaigns", file: "campaigns.html", description: "Organise campaign work."}
   ];
 
   const PRODUCT_NAV = [
-    { label: "Platform", anchor: "platform" },
-    { label: "How it works", anchor: "how" },
-    { label: "Trust", anchor: "trust" },
-    { label: "Partners", anchor: "partners" },
+    {label: "Platform", anchor: "platform"},
+    {label: "How it works", anchor: "how"},
+    {label: "Trust", anchor: "trust"},
+    {label: "Partners", anchor: "partners"}
   ];
 
   function currentPageFile() {
@@ -40,11 +40,13 @@
       `onboarding.html?review=1${focus ? `&focus=${encodeURIComponent(focus)}` : ""}`;
 
     if (!user.onboarding_completed) {
-      return [{
-        title: "Finish first-time setup",
-        detail: "Choose the options that shape your Aries workspace.",
-        href: "onboarding.html",
-      }];
+      return [
+        {
+          title: "Finish first-time setup",
+          detail: "Choose the options that shape your Aries workspace.",
+          href: "onboarding.html"
+        }
+      ];
     }
 
     const suggestions = [];
@@ -52,28 +54,28 @@
       suggestions.push({
         title: "Choose your role",
         detail: "Tell Aries how you plan to use the workspace.",
-        href: reviewHref("role"),
+        href: reviewHref("role")
       });
     }
     if (!user.onboarding_workspace) {
       suggestions.push({
         title: "Name your workspace",
         detail: "Give this desk a name your team will recognize.",
-        href: reviewHref("workspace"),
+        href: reviewHref("workspace")
       });
     }
     if (!Array.isArray(user.onboarding_platforms) || user.onboarding_platforms.length === 0) {
       suggestions.push({
         title: "Add your channels",
         detail: "Mark the channels you already use today.",
-        href: reviewHref("platforms"),
+        href: reviewHref("platforms")
       });
     }
     if (!user.onboarding_team) {
       suggestions.push({
         title: "Set your team size",
         detail: "Help Aries keep your starting desk simple.",
-        href: reviewHref("team"),
+        href: reviewHref("team")
       });
     }
     return suggestions;
@@ -83,11 +85,15 @@
     const suggestions = setupSuggestions(user);
     const count = suggestions.length;
     const items = count
-      ? suggestions.map((item) => `
+      ? suggestions
+          .map(
+            (item) => `
           <a class="nav-notification-item" href="${item.href}">
             <strong>${escapeHtml(item.title)}</strong>
             <span>${escapeHtml(item.detail)}</span>
-          </a>`).join("")
+          </a>`
+          )
+          .join("")
       : `<p class="nav-notification-empty">Nothing is missing right now. Your setup choices are saved.</p>`;
 
     return `
@@ -124,7 +130,9 @@
    */
   function renderSiteNav(user) {
     const nav = document.getElementById("primary-nav");
-    if (!nav) {return;}
+    if (!nav) {
+      return;
+    }
 
     const file = currentPageFile();
     const homeFile = file === "" || file === "index.html";
@@ -135,9 +143,7 @@
       navItem(item, home(`#${item.anchor}`), file)
     ).join("");
 
-    const featureItems = FEATURE_NAV.map((item) =>
-      navItem(item, item.file, file, true)
-    ).join("");
+    const featureItems = FEATURE_NAV.map((item) => navItem(item, item.file, file, true)).join("");
 
     const notifications = user ? renderNotificationBell(user) : "";
 
@@ -171,8 +177,8 @@
                   : ""
               }
             </div>
-            ${navItem({ label: "Profile", file: "profile.html" }, "profile.html", file)}
-            ${navItem({ label: "Settings", file: "settings.html" }, "settings.html", file)}
+            ${navItem({label: "Profile", file: "profile.html"}, "profile.html", file)}
+            ${navItem({label: "Settings", file: "settings.html"}, "settings.html", file)}
             <a href="#" data-sign-out><span class="nav-item-label">Sign out</span></a>
           </div>
         </div>`
@@ -220,7 +226,9 @@
 
   document.addEventListener("click", (event) => {
     const button = event.target.closest?.("[data-sign-out]");
-    if (!button) {return;}
+    if (!button) {
+      return;
+    }
     event.preventDefault();
     signOut();
   });
@@ -230,14 +238,14 @@
 
   const setDropdownOpen = (dropdown, open) => {
     dropdown.classList.toggle("open", open);
-    dropdown
-      .querySelector(".nav-dropdown-trigger")
-      ?.setAttribute("aria-expanded", String(open));
+    dropdown.querySelector(".nav-dropdown-trigger")?.setAttribute("aria-expanded", String(open));
   };
 
   const closeDropdowns = (except = null) => {
     document.querySelectorAll("[data-nav-dropdown]").forEach((dropdown) => {
-      if (dropdown !== except) {setDropdownOpen(dropdown, false);}
+      if (dropdown !== except) {
+        setDropdownOpen(dropdown, false);
+      }
     });
   };
 
@@ -246,7 +254,9 @@
     if (trigger && trigger.tagName === "BUTTON") {
       event.stopPropagation();
       const dropdown = trigger.closest("[data-nav-dropdown]");
-      if (!dropdown) {return;}
+      if (!dropdown) {
+        return;
+      }
       const wasOpen = dropdown.classList.contains("open");
       closeDropdowns(dropdown);
       setDropdownOpen(dropdown, !wasOpen);
@@ -269,9 +279,13 @@
   });
 
   document.addEventListener("keydown", (event) => {
-    if (event.key !== "Escape") {return;}
+    if (event.key !== "Escape") {
+      return;
+    }
     const openDropdown = document.querySelector("[data-nav-dropdown].open");
-    if (!openDropdown) {return;}
+    if (!openDropdown) {
+      return;
+    }
     const focusWasInside = openDropdown.contains(document.activeElement);
     closeDropdowns();
     if (focusWasInside) {
@@ -280,7 +294,9 @@
   });
 
   document.addEventListener("focusin", (event) => {
-    if (!event.target.matches?.(":focus-visible")) {return;}
+    if (!event.target.matches?.(":focus-visible")) {
+      return;
+    }
     const dropdown = event.target.closest?.("[data-nav-dropdown]");
     if (!dropdown) {
       closeDropdowns();
@@ -301,25 +317,31 @@
   if (canHover.matches) {
     document.addEventListener("pointerover", (event) => {
       const dropdown = event.target.closest?.("[data-nav-dropdown]");
-      if (!dropdown) {return;}
+      if (!dropdown) {
+        return;
+      }
       closeDropdowns(dropdown);
       setDropdownOpen(dropdown, true);
     });
 
     document.addEventListener("pointerout", (event) => {
       const dropdown = event.target.closest?.("[data-nav-dropdown]");
-      if (!dropdown) {return;}
-      if (event.relatedTarget && dropdown.contains(event.relatedTarget)) {return;}
+      if (!dropdown) {
+        return;
+      }
+      if (event.relatedTarget && dropdown.contains(event.relatedTarget)) {
+        return;
+      }
       setDropdownOpen(dropdown, false);
     });
   }
 
   /* ------------------------[Shared account sidebar]------------------------ */
   const ACCOUNT_NAV = [
-    { label: "Overview", file: "dashboard.html" },
-    { label: "Profile", file: "profile.html" },
-    { label: "Desk Room", file: "desk.html" },
-    { label: "Settings", file: "settings.html" },
+    {label: "Overview", file: "dashboard.html"},
+    {label: "Profile", file: "profile.html"},
+    {label: "Desk Room", file: "desk.html"},
+    {label: "Settings", file: "settings.html"}
   ];
 
   let accountOverlay = null;
@@ -332,7 +354,9 @@
    */
   function renderAccountSidebar(activeFile = currentPageFile()) {
     const side = document.getElementById("account-side");
-    if (!side) {return;}
+    if (!side) {
+      return;
+    }
 
     const links = ACCOUNT_NAV.map((item) => {
       const active = item.file === activeFile;
@@ -370,7 +394,9 @@
   function openAccountDrawer() {
     const toggle = document.querySelector(".account-drawer-toggle");
     const side = document.getElementById("account-side");
-    if (!toggle || !side) {return;}
+    if (!toggle || !side) {
+      return;
+    }
 
     accountDrawerReturnFocus = document.activeElement;
     if (!accountOverlay) {
@@ -405,7 +431,9 @@
 
   document.addEventListener("keydown", (event) => {
     const side = document.getElementById("account-side");
-    if (!isAccountDrawerOpen() || !side) {return;}
+    if (!isAccountDrawerOpen() || !side) {
+      return;
+    }
 
     if (event.key === "Escape") {
       event.preventDefault();
@@ -413,10 +441,15 @@
       return;
     }
 
-    if (event.key !== "Tab") {return;}
-    const focusables = Array.from(side.querySelectorAll("a[href], button:not([disabled])"))
-      .filter((node) => node.getClientRects().length);
-    if (!focusables.length) {return;}
+    if (event.key !== "Tab") {
+      return;
+    }
+    const focusables = Array.from(side.querySelectorAll("a[href], button:not([disabled])")).filter(
+      (node) => node.getClientRects().length
+    );
+    if (!focusables.length) {
+      return;
+    }
     const first = focusables[0];
     const last = focusables[focusables.length - 1];
     const focusOutside = !side.contains(document.activeElement);
@@ -431,12 +464,13 @@
   });
 
   window.addEventListener("resize", () => {
-    if (!isCompactViewport() && isAccountDrawerOpen()) {closeAccountDrawer();}
+    if (!isCompactViewport() && isAccountDrawerOpen()) {
+      closeAccountDrawer();
+    }
   });
-
 
   window.AriesNavigation = {
     renderSiteNav,
-    renderAccountSidebar,
+    renderAccountSidebar
   };
 })();

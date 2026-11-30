@@ -268,7 +268,14 @@ body.clients-page .clients-bridge .glow {
 body.clients-page .clients-bridge .line {
   width: 1px;
   height: 0;
-  background: linear-gradient(180deg, transparent, var(--clients-gold-bright) 16%, var(--clients-gold) 50%, var(--clients-gold-bright) 84%, transparent);
+  background: linear-gradient(
+    180deg,
+    transparent,
+    var(--clients-gold-bright) 16%,
+    var(--clients-gold) 50%,
+    var(--clients-gold-bright) 84%,
+    transparent
+  );
 }
 body.clients-page .clients-bridge.visible .glow,
 body.clients-page .clients-bridge.visible .line {
@@ -354,7 +361,8 @@ body.clients-page .clients-workspace-visual {
   min-width: 0;
   margin: 0;
   padding: 0.65rem;
-  background: linear-gradient(150deg, rgba(var(--gold-rgb), 0.12), transparent 55%), var(--surface-1b);
+  background:
+    linear-gradient(150deg, rgba(var(--gold-rgb), 0.12), transparent 55%), var(--surface-1b);
   border: 1px solid var(--clients-line);
 }
 body.clients-page .clients-workspace-visual img {
@@ -511,7 +519,8 @@ body.clients-page .clients-boundary-card {
   border: 1px solid var(--clients-line);
 }
 body.clients-page .clients-boundary-card--shared {
-  background: linear-gradient(160deg, rgba(var(--gold-rgb), 0.08), transparent 58%), var(--surface-2);
+  background:
+    linear-gradient(160deg, rgba(var(--gold-rgb), 0.08), transparent 58%), var(--surface-2);
   border-top: 1px solid var(--clients-gold);
 }
 body.clients-page .clients-boundary-card--internal {

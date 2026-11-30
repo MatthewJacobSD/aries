@@ -15,13 +15,26 @@
     <link
       href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"
       rel="stylesheet"
-    /><script src="js/components/logo.js" defer></script>
+    />
+    <script src="js/components/logo.js" defer></script>
   </head>
   <body class="app job-detail-page" data-protected="true">
     <a href="#main" class="jb-skip">Skip to job workspace</a>
     <header class="site">
-      <a class="logo aries-logo-link" href="index.html" aria-label="Aries home"><aries-logo class="aries-logo--site" src="assets/brand/aries-logo.png"><img src="assets/brand/aries-logo.png" alt="" aria-hidden="true" /></aries-logo></a>
-      <button class="mobile-menu-toggle" type="button" aria-label="Toggle menu" aria-expanded="false" aria-controls="primary-nav" onclick="window.Aries.toggleSiteNav(this)"><span></span><span></span><span></span></button>
+      <a class="logo aries-logo-link" href="index.html" aria-label="Aries home"
+        ><aries-logo class="aries-logo--site" src="assets/brand/aries-logo.png"
+          ><img src="assets/brand/aries-logo.png" alt="" aria-hidden="true" /></aries-logo
+      ></a>
+      <button
+        class="mobile-menu-toggle"
+        type="button"
+        aria-label="Toggle menu"
+        aria-expanded="false"
+        aria-controls="primary-nav"
+        onclick="window.Aries.toggleSiteNav(this)"
+      >
+        <span></span><span></span><span></span>
+      </button>
       <nav class="primary" aria-label="Primary" id="primary-nav">
         <a href="index.html">Home</a>
         <a href="about.html">About</a>
@@ -46,7 +59,10 @@
         <div class="dash-main jb-main detail-shell">
           <div id="loading" class="empty-state jb-loading">
             <div class="empty-state-icon">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M12 7v5l3 2" /></svg>
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <circle cx="12" cy="12" r="9" />
+                <path d="M12 7v5l3 2" />
+              </svg>
             </div>
             <h3>Opening job record</h3>
             <p>Reading the schedule, stored setup, and recent run notes.</p>
@@ -69,9 +85,15 @@
                   <span class="live-dot jb-status" id="job-status">Checking</span>
                 </div>
                 <div class="jb-actions">
-                  <button class="cta jb-btn jb-btn--solid" type="button" id="pauseBtn" hidden>Pause job</button>
-                  <button class="cta jb-btn jb-btn--solid" type="button" id="resumeBtn" hidden>Resume job</button>
-                  <button class="cta jb-btn jb-btn--danger" type="button" id="cancelBtn" hidden>Delete job</button>
+                  <button class="cta jb-btn jb-btn--solid" type="button" id="pauseBtn" hidden>
+                    Pause job
+                  </button>
+                  <button class="cta jb-btn jb-btn--solid" type="button" id="resumeBtn" hidden>
+                    Resume job
+                  </button>
+                  <button class="cta jb-btn jb-btn--danger" type="button" id="cancelBtn" hidden>
+                    Delete job
+                  </button>
                 </div>
                 <p class="jb-permission-note" id="jb-permission-note" hidden></p>
               </div>
@@ -94,10 +116,18 @@
                     <h2 id="jb-details-title">Job setup</h2>
                   </div>
                 </header>
-                <div class="table-wrap jb-table-wrap" tabindex="0" role="region" aria-label="Job setup">
+                <div
+                  class="table-wrap jb-table-wrap"
+                  tabindex="0"
+                  role="region"
+                  aria-label="Job setup"
+                >
                   <table class="ledger">
                     <thead>
-                      <tr><th>Setting</th><th>Stored value</th></tr>
+                      <tr>
+                        <th>Setting</th>
+                        <th>Stored value</th>
+                      </tr>
                     </thead>
                     <tbody id="job-details"></tbody>
                   </table>
@@ -109,7 +139,9 @@
                     <p class="kicker">Recent activity</p>
                     <h2 id="jb-logs-title">Run notes</h2>
                   </div>
-                  <p class="jb-section-note">Notes appear as the automation service records them.</p>
+                  <p class="jb-section-note">
+                    Notes appear as the automation service records them.
+                  </p>
                 </header>
                 <div class="queue" id="job-logs"></div>
               </section>
@@ -118,7 +150,12 @@
         </div>
       </div>
     </div>
-    <div id="toast-region" aria-live="polite" aria-atomic="true" style="position:fixed;top:1rem;right:1rem;z-index:9999;"></div>
+    <div
+      id="toast-region"
+      aria-live="polite"
+      aria-atomic="true"
+      style="position: fixed; top: 1rem; right: 1rem; z-index: 9999"
+    ></div>
     <script src="js/config/config.js"></script>
     <script src="js/core/services.js"></script>
     <script src="js/core/utils.js"></script>
@@ -132,8 +169,8 @@
     <script>
       (function () {
         "use strict";
-        const { api, getParam, escapeHtml, showContent, showEmpty } = window.AriesDetail;
-        const { showToast, confirmDialog } = window.Aries;
+        const {api, getParam, escapeHtml, showContent, showEmpty} = window.AriesDetail;
+        const {showToast, confirmDialog} = window.Aries;
         const id = getParam("id");
         if (!id) {
           window.location.href = "dashboard.html#automation";
@@ -153,7 +190,7 @@
           completed: "live",
           failed: "error",
           error: "error",
-          cancelled: "warn",
+          cancelled: "warn"
         };
         let sessionUser = null;
         let jobData = null;
@@ -166,7 +203,11 @@
           return text.length > 8 ? `${text.slice(0, 8)}…` : text || "—";
         };
         const normalize = (value) =>
-          asText(value).toLowerCase().trim().replace(/[^a-z0-9_-]+/g, "-").replace(/^-+|-+$/g, "");
+          asText(value)
+            .toLowerCase()
+            .trim()
+            .replace(/[^a-z0-9_-]+/g, "-")
+            .replace(/^-+|-+$/g, "");
         const statusClass = (value) => STATUS_CLASSES[normalize(value)] || "neutral";
         const currentRole = () => asText(sessionUser && sessionUser.role).toLowerCase();
         const canManage = () => MANAGER_ROLES.includes(currentRole());
@@ -182,7 +223,9 @@
             : `${roleLabel} · automation access restricted`;
           ["pauseBtn", "resumeBtn", "cancelBtn"].forEach((buttonId) => {
             const button = document.getElementById(buttonId);
-            if (button) {button.hidden = !allowed;}
+            if (button) {
+              button.hidden = !allowed;
+            }
           });
           document.getElementById("jb-permission-note").hidden = allowed;
           if (!allowed) {
@@ -251,9 +294,13 @@
             `;
             return;
           }
-          target.innerHTML = entries.map((entry) => `
+          target.innerHTML = entries
+            .map(
+              (entry) => `
             <div class="queue-item"><b>${esc(entry.message || JSON.stringify(entry))}</b><span>${esc(dash(entry.timestamp))}</span></div>
-          `).join("");
+          `
+            )
+            .join("");
         }
         async function loadLogs() {
           try {
@@ -267,7 +314,9 @@
         }
         async function loadJob() {
           jobData = await api(`/api/automation/jobs/${id}`);
-          if (!jobData) {throw new Error("No job record was returned for this reference.");}
+          if (!jobData) {
+            throw new Error("No job record was returned for this reference.");
+          }
           document.getElementById("loading").style.display = "none";
           showContent("content");
           renderIdentity();
@@ -278,20 +327,30 @@
           document.title = `${jobData.name} · Job record — Aries`;
         }
         function guardManagement() {
-          if (canManage()) {return true;}
+          if (canManage()) {
+            return true;
+          }
           showToast("err", "Access restricted", "Your role cannot change automation jobs.");
           return false;
         }
         async function changeJobState(action, button) {
-          if (!guardManagement()) {return;}
+          if (!guardManagement()) {
+            return;
+          }
           const originalText = button.textContent;
           button.disabled = true;
           button.setAttribute("aria-busy", "true");
           button.textContent = action === "pause" ? "Pausing…" : "Resuming…";
           try {
-            const result = await api(`/api/automation/jobs/${id}/${action}`, { method: "POST" });
-            if (!result) {throw new Error("The job state could not be updated.");}
-            showToast("ok", action === "pause" ? "Job paused" : "Job resumed", "The job state was updated.");
+            const result = await api(`/api/automation/jobs/${id}/${action}`, {method: "POST"});
+            if (!result) {
+              throw new Error("The job state could not be updated.");
+            }
+            showToast(
+              "ok",
+              action === "pause" ? "Job paused" : "Job resumed",
+              "The job state was updated."
+            );
             await loadJob();
           } catch (error) {
             showToast("err", "Job not updated", failure(error, "Please try again."));
@@ -308,20 +367,26 @@
             changeJobState("resume", event.currentTarget);
           });
           document.getElementById("cancelBtn").addEventListener("click", async (event) => {
-            if (!guardManagement()) {return;}
+            if (!guardManagement()) {
+              return;
+            }
             const button = event.currentTarget;
             const confirmed = await confirmDialog(
               "Delete this job?",
               "The automation job will be removed. This cannot be undone from this page.",
-              { confirmLabel: "Delete job", danger: true }
+              {confirmLabel: "Delete job", danger: true}
             );
-            if (!confirmed) {return;}
+            if (!confirmed) {
+              return;
+            }
             button.disabled = true;
             button.setAttribute("aria-busy", "true");
             button.textContent = "Deleting…";
             try {
-              const result = await api(`/api/automation/jobs/${id}`, { method: "DELETE" });
-              if (!result) {throw new Error("The delete request could not be completed.");}
+              const result = await api(`/api/automation/jobs/${id}`, {method: "DELETE"});
+              if (!result) {
+                throw new Error("The delete request could not be completed.");
+              }
               document.getElementById("content").style.display = "none";
               document.getElementById("loading").className = "empty-state jb-loading";
               document.getElementById("loading").innerHTML = `
@@ -343,11 +408,14 @@
         (async () => {
           wireEvents();
           sessionUser = await window.Aries.getSession();
-          if (!sessionUser || !applyPermissions()) {return;}
+          if (!sessionUser || !applyPermissions()) {
+            return;
+          }
           try {
             await loadJob();
           } catch (error) {
-            document.getElementById("loading").className = "empty-state jb-loading jb-loading-error";
+            document.getElementById("loading").className =
+              "empty-state jb-loading jb-loading-error";
             document.getElementById("loading").innerHTML = `
               <div class="empty-state-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M12 8v5" /><path d="M12 16h.01" /></svg></div>
               <h3>Job unavailable</h3>

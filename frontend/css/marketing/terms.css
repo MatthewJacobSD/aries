@@ -15,8 +15,7 @@ body.terms-page {
   --tm-max: 1180px;
 
   background:
-    radial-gradient(circle at 94% 2%, rgba(var(--gold-rgb), 0.07), transparent 30rem),
-    var(--tm-bg);
+    radial-gradient(circle at 94% 2%, rgba(var(--gold-rgb), 0.07), transparent 30rem), var(--tm-bg);
   color: var(--cream);
   overflow-x: hidden;
 }

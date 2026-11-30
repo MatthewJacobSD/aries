@@ -259,7 +259,9 @@
     overflow-x: auto;
     -webkit-overflow-scrolling: touch;
   }
-  input, textarea, select {
+  input,
+  textarea,
+  select {
     font-size: 16px;
   }
 }
@@ -273,10 +275,13 @@
 
 /* ------------------------[Responsive: Touch]------------------------ */
 @media (hover: none) and (pointer: coarse) {
-  .cta, button {
+  .cta,
+  button {
     min-height: 44px;
   }
-  input, textarea, select {
+  input,
+  textarea,
+  select {
     min-height: 44px;
     font-size: 16px;
   }
@@ -284,7 +289,10 @@
 
 /* ------------------------[Responsive: Print]------------------------ */
 @media print {
-  header.site, footer.site, .chat-fab, .live-panel {
+  header.site,
+  footer.site,
+  .chat-fab,
+  .live-panel {
     display: none !important;
   }
 }

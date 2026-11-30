@@ -410,7 +410,8 @@ body.accessibility-page .a11y-email {
   max-width: 46rem;
   margin-top: 1.75rem;
   padding: 1.35rem 1.5rem;
-  background: linear-gradient(140deg, rgba(var(--gold-rgb), 0.08), transparent 70%), var(--surface-2);
+  background:
+    linear-gradient(140deg, rgba(var(--gold-rgb), 0.08), transparent 70%), var(--surface-2);
   border: 1px solid var(--a11y-gold-line);
   transition: border-color 0.25s var(--ease);
 }

@@ -15,12 +15,16 @@
     <link
       href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"
       rel="stylesheet"
-    /><script src="js/components/logo.js" defer></script>
+    />
+    <script src="js/components/logo.js" defer></script>
   </head>
   <body class="app dashboard-page" data-protected="true">
     <a href="#main" class="db-skip">Skip to the workspace</a>
     <header class="site">
-      <a class="logo aries-logo-link" href="index.html" aria-label="Aries home"><aries-logo class="aries-logo--site" src="assets/brand/aries-logo.png"><img src="assets/brand/aries-logo.png" alt="" aria-hidden="true" /></aries-logo></a>
+      <a class="logo aries-logo-link" href="index.html" aria-label="Aries home"
+        ><aries-logo class="aries-logo--site" src="assets/brand/aries-logo.png"
+          ><img src="assets/brand/aries-logo.png" alt="" aria-hidden="true" /></aries-logo
+      ></a>
       <button
         class="mobile-menu-toggle"
         type="button"
@@ -59,7 +63,9 @@
             <p class="dash-nav-group-label" id="workspace-group-systems">Platform</p>
             <div class="dash-nav-group" role="group" aria-labelledby="workspace-group-systems">
               <button type="button" data-pane="devices" data-min-role="creator">Fleet</button>
-              <button type="button" data-pane="automation" data-min-role="admin">Automations</button>
+              <button type="button" data-pane="automation" data-min-role="admin">
+                Automations
+              </button>
               <button type="button" data-pane="integrations" data-min-role="admin">
                 Connections
               </button>
@@ -72,7 +78,9 @@
               data-min-role="creator"
               aria-hidden="true"
               tabindex="-1"
-            >Settings</button>
+            >
+              Settings
+            </button>
           </nav>
           <nav class="dash-nav-secondary" aria-label="Related pages">
             <a href="desk.html">Ask the desk</a>
@@ -88,9 +96,13 @@
               aria-label="Toggle workspace sections"
               aria-expanded="false"
               aria-controls="dash-side"
-            >Workspace sections</button>
+            >
+              Workspace sections
+            </button>
             <h3 id="deskTitle">Workspace · Desk pulse</h3>
-            <span class="live-dot connecting" id="wsStatus" role="status" aria-live="polite">Connecting live updates…</span>
+            <span class="live-dot connecting" id="wsStatus" role="status" aria-live="polite"
+              >Connecting live updates…</span
+            >
           </div>
           <div class="pane on overview-pane" id="pane-overview">
             <div class="overview-intro">
@@ -100,8 +112,20 @@
                 <p class="subhead">Money, live work, and the items that need a decision.</p>
               </div>
               <div class="overview-actions" role="group" aria-label="Overview shortcuts">
-                <a class="cta solid" href="#tasks" data-overview-link="tasks" data-min-role="creator">Open task queue</a>
-                <a class="cta" href="#campaigns" data-overview-link="campaigns" data-min-role="creator">View campaigns</a>
+                <a
+                  class="cta solid"
+                  href="#tasks"
+                  data-overview-link="tasks"
+                  data-min-role="creator"
+                  >Open task queue</a
+                >
+                <a
+                  class="cta"
+                  href="#campaigns"
+                  data-overview-link="campaigns"
+                  data-min-role="creator"
+                  >View campaigns</a
+                >
                 <a class="cta" href="desk.html">Ask the desk</a>
               </div>
             </div>
@@ -115,8 +139,20 @@
               <h3>Your desk is ready to fill</h3>
               <p>Add creators and campaigns to see money, live work, and recent activity here.</p>
               <div class="overview-empty-actions">
-                <a class="cta solid" href="#creators" data-overview-link="creators" data-min-role="admin">Add creators</a>
-                <a class="cta" href="#campaigns" data-overview-link="campaigns" data-min-role="creator">Plan campaigns</a>
+                <a
+                  class="cta solid"
+                  href="#creators"
+                  data-overview-link="creators"
+                  data-min-role="admin"
+                  >Add creators</a
+                >
+                <a
+                  class="cta"
+                  href="#campaigns"
+                  data-overview-link="campaigns"
+                  data-min-role="creator"
+                  >Plan campaigns</a
+                >
                 <a class="cta" href="desk.html">Open the desk</a>
               </div>
             </div>
@@ -138,7 +174,9 @@
                       <p class="kicker">Priority</p>
                       <h3 id="overview-focus-title">What needs attention</h3>
                     </div>
-                    <a href="#tasks" data-overview-link="tasks" data-min-role="creator">Open queue</a>
+                    <a href="#tasks" data-overview-link="tasks" data-min-role="creator"
+                      >Open queue</a
+                    >
                   </div>
                   <div class="overview-list" id="overview-focus"></div>
                 </section>
@@ -148,7 +186,9 @@
                       <p class="kicker">Active work</p>
                       <h3 id="overview-campaigns-title">Campaign movement</h3>
                     </div>
-                    <a href="#campaigns" data-overview-link="campaigns" data-min-role="creator">Open pipeline</a>
+                    <a href="#campaigns" data-overview-link="campaigns" data-min-role="creator"
+                      >Open pipeline</a
+                    >
                   </div>
                   <div class="overview-list" id="overview-campaigns"></div>
                 </section>
@@ -268,7 +308,9 @@
               <div>
                 <p class="kicker">People</p>
                 <h2 id="creators-heading">Creator directory</h2>
-                <p class="subhead">Profiles, platforms, and revenue shares saved in this workspace.</p>
+                <p class="subhead">
+                  Profiles, platforms, and revenue shares saved in this workspace.
+                </p>
               </div>
               <span class="creators-updated" id="creators-updated"></span>
             </div>
@@ -312,11 +354,35 @@
                   <span class="creators-count" id="creators-count"></span>
                 </div>
                 <div class="list-toolbar creators-toolbar" data-list="creators">
-                  <label><span>Find</span><input type="search" data-control="search" placeholder="Name, handle, or email" aria-label="Search creators" /></label>
-                  <label><span>State</span><select data-control="status" aria-label="Filter creators by status"><option value="">All states</option><option value="active">Active</option><option value="inactive">Inactive</option></select></label>
-                  <label><span>Order</span><select data-control="sort" aria-label="Sort creators"><option value="-created_at">Newest</option><option value="created_at">Oldest</option><option value="name">Name A–Z</option><option value="-name">Name Z–A</option></select></label>
+                  <label
+                    ><span>Find</span
+                    ><input
+                      type="search"
+                      data-control="search"
+                      placeholder="Name, handle, or email"
+                      aria-label="Search creators"
+                  /></label>
+                  <label
+                    ><span>State</span
+                    ><select data-control="status" aria-label="Filter creators by status">
+                      <option value="">All states</option>
+                      <option value="active">Active</option>
+                      <option value="inactive">Inactive</option>
+                    </select></label
+                  >
+                  <label
+                    ><span>Order</span
+                    ><select data-control="sort" aria-label="Sort creators">
+                      <option value="-created_at">Newest</option>
+                      <option value="created_at">Oldest</option>
+                      <option value="name">Name A–Z</option>
+                      <option value="-name">Name Z–A</option>
+                    </select></label
+                  >
                 </div>
-                <div class="no-results" id="creators-no-results" hidden>Nothing matches that search or filter.</div>
+                <div class="no-results" id="creators-no-results" hidden>
+                  Nothing matches that search or filter.
+                </div>
                 <div class="table-wrap" tabindex="0" role="region" aria-label="Creators">
                   <table class="ledger creators-ledger">
                     <thead>
@@ -330,7 +396,13 @@
                     <tbody id="creators-list"></tbody>
                   </table>
                 </div>
-                <div class="list-pager" data-pager="creators" hidden><span data-role="summary" aria-live="polite"></span><div class="pager-actions"><button type="button" data-role="prev">Previous</button><button type="button" data-role="next">Next</button></div></div>
+                <div class="list-pager" data-pager="creators" hidden>
+                  <span data-role="summary" aria-live="polite"></span>
+                  <div class="pager-actions">
+                    <button type="button" data-role="prev">Previous</button
+                    ><button type="button" data-role="next">Next</button>
+                  </div>
+                </div>
               </section>
             </div>
           </div>
@@ -339,7 +411,9 @@
               <div>
                 <p class="kicker">Pipeline</p>
                 <h2 id="campaigns-heading">Campaign flow</h2>
-                <p class="subhead">Campaign records, budgets, and delivery windows saved in this workspace.</p>
+                <p class="subhead">
+                  Campaign records, budgets, and delivery windows saved in this workspace.
+                </p>
               </div>
               <span class="campaigns-updated" id="campaigns-updated"></span>
             </div>
@@ -384,11 +458,42 @@
                   <span class="campaigns-count" id="campaigns-count"></span>
                 </div>
                 <div class="list-toolbar campaigns-toolbar" data-list="campaigns">
-                  <label><span>Find</span><input type="search" data-control="search" placeholder="Name or short brief" aria-label="Search campaigns" /></label>
-                  <label><span>State</span><select data-control="status" aria-label="Filter campaigns by status"><option value="">All states</option><option value="draft">Draft</option><option value="active">Active</option><option value="review">Review</option><option value="completed">Completed</option><option value="cancelled">Cancelled</option></select></label>
-                  <label><span>Order</span><select data-control="sort" aria-label="Sort campaigns"><option value="-created_at">Newest</option><option value="created_at">Oldest</option><option value="name">Name A–Z</option><option value="-name">Name Z–A</option><option value="-budget">Budget high–low</option><option value="budget">Budget low–high</option><option value="start_date">Start date</option><option value="end_date">End date</option></select></label>
+                  <label
+                    ><span>Find</span
+                    ><input
+                      type="search"
+                      data-control="search"
+                      placeholder="Name or short brief"
+                      aria-label="Search campaigns"
+                  /></label>
+                  <label
+                    ><span>State</span
+                    ><select data-control="status" aria-label="Filter campaigns by status">
+                      <option value="">All states</option>
+                      <option value="draft">Draft</option>
+                      <option value="active">Active</option>
+                      <option value="review">Review</option>
+                      <option value="completed">Completed</option>
+                      <option value="cancelled">Cancelled</option>
+                    </select></label
+                  >
+                  <label
+                    ><span>Order</span
+                    ><select data-control="sort" aria-label="Sort campaigns">
+                      <option value="-created_at">Newest</option>
+                      <option value="created_at">Oldest</option>
+                      <option value="name">Name A–Z</option>
+                      <option value="-name">Name Z–A</option>
+                      <option value="-budget">Budget high–low</option>
+                      <option value="budget">Budget low–high</option>
+                      <option value="start_date">Start date</option>
+                      <option value="end_date">End date</option>
+                    </select></label
+                  >
                 </div>
-                <div class="no-results" id="campaigns-no-results" hidden>Nothing matches that search or filter.</div>
+                <div class="no-results" id="campaigns-no-results" hidden>
+                  Nothing matches that search or filter.
+                </div>
                 <div class="table-wrap" tabindex="0" role="region" aria-label="Campaigns">
                   <table class="ledger campaigns-ledger">
                     <thead>
@@ -402,7 +507,13 @@
                     <tbody id="campaigns-list"></tbody>
                   </table>
                 </div>
-                <div class="list-pager" data-pager="campaigns" hidden><span data-role="summary" aria-live="polite"></span><div class="pager-actions"><button type="button" data-role="prev">Previous</button><button type="button" data-role="next">Next</button></div></div>
+                <div class="list-pager" data-pager="campaigns" hidden>
+                  <span data-role="summary" aria-live="polite"></span>
+                  <div class="pager-actions">
+                    <button type="button" data-role="prev">Previous</button
+                    ><button type="button" data-role="next">Next</button>
+                  </div>
+                </div>
               </section>
             </div>
           </div>
@@ -455,20 +566,67 @@
                   <span class="tasks-count" id="tasks-count"></span>
                 </div>
                 <div class="preset-filters tasks-presets" role="group" aria-label="Task presets">
-                  <button class="task-filter-btn active" type="button" data-preset="all">All</button>
-                  <button class="task-filter-btn" type="button" data-preset="mine">Assigned to me</button>
-                  <button class="task-filter-btn" type="button" data-preset="due_today">Today</button>
+                  <button class="task-filter-btn active" type="button" data-preset="all">
+                    All
+                  </button>
+                  <button class="task-filter-btn" type="button" data-preset="mine">
+                    Assigned to me
+                  </button>
+                  <button class="task-filter-btn" type="button" data-preset="due_today">
+                    Today
+                  </button>
                   <button class="task-filter-btn" type="button" data-preset="upcoming">Soon</button>
-                  <button class="task-filter-btn" type="button" data-preset="blocked">Blocked</button>
-                  <button class="task-filter-btn" type="button" data-preset="completed">Done</button>
+                  <button class="task-filter-btn" type="button" data-preset="blocked">
+                    Blocked
+                  </button>
+                  <button class="task-filter-btn" type="button" data-preset="completed">
+                    Done
+                  </button>
                 </div>
                 <div class="list-toolbar tasks-toolbar" data-list="tasks">
-                  <label><span>Find</span><input type="search" data-control="search" placeholder="Task title or notes" aria-label="Search tasks" /></label>
-                  <label><span>State</span><select data-control="status" aria-label="Filter tasks by status"><option value="">All states</option><option value="pending">Pending</option><option value="in_progress">In progress</option><option value="blocked">Blocked</option><option value="completed">Completed</option><option value="cancelled">Cancelled</option></select></label>
-                  <label><span>Priority</span><select data-control="priority" aria-label="Filter tasks by priority"><option value="">All priorities</option><option value="high">High</option><option value="medium">Medium</option><option value="low">Low</option></select></label>
-                  <label><span>Order</span><select data-control="sort" aria-label="Sort tasks"><option value="-created_at">Newest</option><option value="created_at">Oldest</option><option value="due_date">Due soonest</option><option value="-due_date">Due latest</option><option value="title">Title A–Z</option><option value="-title">Title Z–A</option></select></label>
+                  <label
+                    ><span>Find</span
+                    ><input
+                      type="search"
+                      data-control="search"
+                      placeholder="Task title or notes"
+                      aria-label="Search tasks"
+                  /></label>
+                  <label
+                    ><span>State</span
+                    ><select data-control="status" aria-label="Filter tasks by status">
+                      <option value="">All states</option>
+                      <option value="pending">Pending</option>
+                      <option value="in_progress">In progress</option>
+                      <option value="blocked">Blocked</option>
+                      <option value="completed">Completed</option>
+                      <option value="cancelled">Cancelled</option>
+                    </select></label
+                  >
+                  <label
+                    ><span>Priority</span
+                    ><select data-control="priority" aria-label="Filter tasks by priority">
+                      <option value="">All priorities</option>
+                      <option value="high">High</option>
+                      <option value="medium">Medium</option>
+                      <option value="low">Low</option>
+                    </select></label
+                  >
+                  <label
+                    ><span>Order</span
+                    ><select data-control="sort" aria-label="Sort tasks">
+                      <option value="-created_at">Newest</option>
+                      <option value="created_at">Oldest</option>
+                      <option value="due_date">Due soonest</option>
+                      <option value="-due_date">Due latest</option>
+                      <option value="title">Title A–Z</option>
+                      <option value="-title">Title Z–A</option>
+                    </select></label
+                  >
                 </div>
-                <div class="no-results" id="tasks-no-results" hidden>Nothing matches that search or filter.</div>
+                <div class="no-results" id="tasks-no-results" hidden>
+                  Nothing matches that search or filter.
+                </div>
                 <div class="table-wrap" tabindex="0" role="region" aria-label="Tasks">
                   <table class="ledger tasks-ledger">
                     <thead>
@@ -483,7 +641,13 @@
                     <tbody id="tasks-list"></tbody>
                   </table>
                 </div>
-                <div class="list-pager" data-pager="tasks" hidden><span data-role="summary" aria-live="polite"></span><div class="pager-actions"><button type="button" data-role="prev">Previous</button><button type="button" data-role="next">Next</button></div></div>
+                <div class="list-pager" data-pager="tasks" hidden>
+                  <span data-role="summary" aria-live="polite"></span>
+                  <div class="pager-actions">
+                    <button type="button" data-role="prev">Previous</button
+                    ><button type="button" data-role="next">Next</button>
+                  </div>
+                </div>
               </section>
             </div>
           </div>
@@ -492,7 +656,9 @@
               <div>
                 <p class="kicker">Relationships</p>
                 <h2 id="clients-heading">Client directory</h2>
-                <p class="subhead">Client records, contacts, and account state from this workspace.</p>
+                <p class="subhead">
+                  Client records, contacts, and account state from this workspace.
+                </p>
               </div>
               <span class="clients-updated" id="clients-updated"></span>
             </div>
@@ -535,11 +701,35 @@
                   <span class="clients-count" id="clients-count"></span>
                 </div>
                 <div class="list-toolbar clients-toolbar" data-list="clients">
-                  <label><span>Find</span><input type="search" data-control="search" placeholder="Name, email, or industry" aria-label="Search clients" /></label>
-                  <label><span>State</span><select data-control="status" aria-label="Filter clients by status"><option value="">All states</option><option value="active">Active</option><option value="inactive">Inactive</option></select></label>
-                  <label><span>Order</span><select data-control="sort" aria-label="Sort clients"><option value="-created_at">Newest</option><option value="created_at">Oldest</option><option value="name">Name A–Z</option><option value="-name">Name Z–A</option></select></label>
+                  <label
+                    ><span>Find</span
+                    ><input
+                      type="search"
+                      data-control="search"
+                      placeholder="Name, email, or industry"
+                      aria-label="Search clients"
+                  /></label>
+                  <label
+                    ><span>State</span
+                    ><select data-control="status" aria-label="Filter clients by status">
+                      <option value="">All states</option>
+                      <option value="active">Active</option>
+                      <option value="inactive">Inactive</option>
+                    </select></label
+                  >
+                  <label
+                    ><span>Order</span
+                    ><select data-control="sort" aria-label="Sort clients">
+                      <option value="-created_at">Newest</option>
+                      <option value="created_at">Oldest</option>
+                      <option value="name">Name A–Z</option>
+                      <option value="-name">Name Z–A</option>
+                    </select></label
+                  >
                 </div>
-                <div class="no-results" id="clients-no-results" hidden>Nothing matches that search or filter.</div>
+                <div class="no-results" id="clients-no-results" hidden>
+                  Nothing matches that search or filter.
+                </div>
                 <div class="table-wrap" tabindex="0" role="region" aria-label="Clients">
                   <table class="ledger clients-ledger">
                     <thead>
@@ -553,7 +743,13 @@
                     <tbody id="clients-list"></tbody>
                   </table>
                 </div>
-                <div class="list-pager" data-pager="clients" hidden><span data-role="summary" aria-live="polite"></span><div class="pager-actions"><button type="button" data-role="prev">Previous</button><button type="button" data-role="next">Next</button></div></div>
+                <div class="list-pager" data-pager="clients" hidden>
+                  <span data-role="summary" aria-live="polite"></span>
+                  <div class="pager-actions">
+                    <button type="button" data-role="prev">Previous</button
+                    ><button type="button" data-role="next">Next</button>
+                  </div>
+                </div>
               </section>
             </div>
           </div>
@@ -562,7 +758,9 @@
               <div>
                 <p class="kicker">Fleet</p>
                 <h2 id="devices-heading">Device registry</h2>
-                <p class="subhead">Registered devices, platforms, and last reported state from this workspace.</p>
+                <p class="subhead">
+                  Registered devices, platforms, and last reported state from this workspace.
+                </p>
               </div>
               <span class="devices-updated" id="devices-updated"></span>
             </div>
@@ -606,11 +804,37 @@
                   <span class="devices-count" id="devices-count"></span>
                 </div>
                 <div class="list-toolbar devices-toolbar" data-list="devices">
-                  <label><span>Find</span><input type="search" data-control="search" placeholder="Name, serial, or platform" aria-label="Search devices" /></label>
-                  <label><span>State</span><select data-control="status" aria-label="Filter devices by status"><option value="">All states</option><option value="online">Online</option><option value="offline">Offline</option></select></label>
-                  <label><span>Order</span><select data-control="sort" aria-label="Sort devices"><option value="-last_seen_at">Recently seen</option><option value="last_seen_at">Longest since seen</option><option value="name">Name A–Z</option><option value="-name">Name Z–A</option><option value="platform">Platform A–Z</option><option value="status">Status</option></select></label>
+                  <label
+                    ><span>Find</span
+                    ><input
+                      type="search"
+                      data-control="search"
+                      placeholder="Name, serial, or platform"
+                      aria-label="Search devices"
+                  /></label>
+                  <label
+                    ><span>State</span
+                    ><select data-control="status" aria-label="Filter devices by status">
+                      <option value="">All states</option>
+                      <option value="online">Online</option>
+                      <option value="offline">Offline</option>
+                    </select></label
+                  >
+                  <label
+                    ><span>Order</span
+                    ><select data-control="sort" aria-label="Sort devices">
+                      <option value="-last_seen_at">Recently seen</option>
+                      <option value="last_seen_at">Longest since seen</option>
+                      <option value="name">Name A–Z</option>
+                      <option value="-name">Name Z–A</option>
+                      <option value="platform">Platform A–Z</option>
+                      <option value="status">Status</option>
+                    </select></label
+                  >
                 </div>
-                <div class="no-results" id="devices-no-results" hidden>Nothing matches that search or filter.</div>
+                <div class="no-results" id="devices-no-results" hidden>
+                  Nothing matches that search or filter.
+                </div>
                 <div class="table-wrap" tabindex="0" role="region" aria-label="Devices">
                   <table class="ledger devices-ledger">
                     <thead>
@@ -625,7 +849,13 @@
                     <tbody id="devices-list"></tbody>
                   </table>
                 </div>
-                <div class="list-pager" data-pager="devices" hidden><span data-role="summary" aria-live="polite"></span><div class="pager-actions"><button type="button" data-role="prev">Previous</button><button type="button" data-role="next">Next</button></div></div>
+                <div class="list-pager" data-pager="devices" hidden>
+                  <span data-role="summary" aria-live="polite"></span>
+                  <div class="pager-actions">
+                    <button type="button" data-role="prev">Previous</button
+                    ><button type="button" data-role="next">Next</button>
+                  </div>
+                </div>
               </section>
             </div>
           </div>
@@ -634,7 +864,9 @@
               <div>
                 <p class="kicker">Connections</p>
                 <h2 id="integrations-heading">Service connections</h2>
-                <p class="subhead">Service connections and delivery activity recorded in this workspace.</p>
+                <p class="subhead">
+                  Service connections and delivery activity recorded in this workspace.
+                </p>
               </div>
               <span class="integrations-updated" id="integrations-updated"></span>
             </div>
@@ -680,12 +912,43 @@
                   <span class="integrations-count" id="integrations-count"></span>
                 </div>
                 <div class="list-toolbar integrations-toolbar" data-list="integrations">
-                  <label><span>Find</span><input type="search" data-control="search" placeholder="Type or state" aria-label="Search integrations" /></label>
-                  <label><span>State</span><select data-control="status" aria-label="Filter integrations by status"><option value="">All states</option><option value="connected">Connected</option><option value="disconnected">Disconnected</option><option value="error">Error</option></select></label>
-                  <label><span>Order</span><select data-control="sort" aria-label="Sort integrations"><option value="-created_at">Newest</option><option value="created_at">Oldest</option><option value="type">Type A–Z</option><option value="-type">Type Z–A</option><option value="status">Status</option></select></label>
+                  <label
+                    ><span>Find</span
+                    ><input
+                      type="search"
+                      data-control="search"
+                      placeholder="Type or state"
+                      aria-label="Search integrations"
+                  /></label>
+                  <label
+                    ><span>State</span
+                    ><select data-control="status" aria-label="Filter integrations by status">
+                      <option value="">All states</option>
+                      <option value="connected">Connected</option>
+                      <option value="disconnected">Disconnected</option>
+                      <option value="error">Error</option>
+                    </select></label
+                  >
+                  <label
+                    ><span>Order</span
+                    ><select data-control="sort" aria-label="Sort integrations">
+                      <option value="-created_at">Newest</option>
+                      <option value="created_at">Oldest</option>
+                      <option value="type">Type A–Z</option>
+                      <option value="-type">Type Z–A</option>
+                      <option value="status">Status</option>
+                    </select></label
+                  >
                 </div>
-                <div class="no-results" id="integrations-no-results" hidden>Nothing matches that search or filter.</div>
-                <div class="table-wrap" tabindex="0" role="region" aria-label="Integration connections">
+                <div class="no-results" id="integrations-no-results" hidden>
+                  Nothing matches that search or filter.
+                </div>
+                <div
+                  class="table-wrap"
+                  tabindex="0"
+                  role="region"
+                  aria-label="Integration connections"
+                >
                   <table class="ledger integrations-ledger">
                     <thead>
                       <tr>
@@ -698,9 +961,18 @@
                     <tbody id="integrations-list"></tbody>
                   </table>
                 </div>
-                <div class="list-pager" data-pager="integrations" hidden><span data-role="summary" aria-live="polite"></span><div class="pager-actions"><button type="button" data-role="prev">Previous</button><button type="button" data-role="next">Next</button></div></div>
+                <div class="list-pager" data-pager="integrations" hidden>
+                  <span data-role="summary" aria-live="polite"></span>
+                  <div class="pager-actions">
+                    <button type="button" data-role="prev">Previous</button
+                    ><button type="button" data-role="next">Next</button>
+                  </div>
+                </div>
               </section>
-              <section class="integrations-card integrations-delivery-card" aria-labelledby="integrations-delivery-title">
+              <section
+                class="integrations-card integrations-delivery-card"
+                aria-labelledby="integrations-delivery-title"
+              >
                 <div class="integrations-card-head">
                   <div>
                     <p class="kicker">Deliveries</p>
@@ -761,11 +1033,38 @@
                   <span class="automation-count" id="automation-count"></span>
                 </div>
                 <div class="list-toolbar automation-toolbar" data-list="automation">
-                  <label><span>Find</span><input type="search" data-control="search" placeholder="Name, type, or schedule" aria-label="Search automation jobs" /></label>
-                  <label><span>State</span><select data-control="status" aria-label="Filter automation jobs by status"><option value="">All states</option><option value="pending">Pending</option><option value="running">Running</option><option value="paused">Paused</option></select></label>
-                  <label><span>Order</span><select data-control="sort" aria-label="Sort automation jobs"><option value="-created_at">Newest</option><option value="created_at">Oldest</option><option value="name">Name A–Z</option><option value="-name">Name Z–A</option><option value="type">Type A–Z</option><option value="status">Status</option></select></label>
+                  <label
+                    ><span>Find</span
+                    ><input
+                      type="search"
+                      data-control="search"
+                      placeholder="Name, type, or schedule"
+                      aria-label="Search automation jobs"
+                  /></label>
+                  <label
+                    ><span>State</span
+                    ><select data-control="status" aria-label="Filter automation jobs by status">
+                      <option value="">All states</option>
+                      <option value="pending">Pending</option>
+                      <option value="running">Running</option>
+                      <option value="paused">Paused</option>
+                    </select></label
+                  >
+                  <label
+                    ><span>Order</span
+                    ><select data-control="sort" aria-label="Sort automation jobs">
+                      <option value="-created_at">Newest</option>
+                      <option value="created_at">Oldest</option>
+                      <option value="name">Name A–Z</option>
+                      <option value="-name">Name Z–A</option>
+                      <option value="type">Type A–Z</option>
+                      <option value="status">Status</option>
+                    </select></label
+                  >
                 </div>
-                <div class="no-results" id="automation-no-results" hidden>Nothing matches that search or filter.</div>
+                <div class="no-results" id="automation-no-results" hidden>
+                  Nothing matches that search or filter.
+                </div>
                 <div class="table-wrap" tabindex="0" role="region" aria-label="Automation jobs">
                   <table class="ledger automation-ledger">
                     <thead>
@@ -781,7 +1080,13 @@
                     <tbody id="automation-list"></tbody>
                   </table>
                 </div>
-                <div class="list-pager" data-pager="automation" hidden><span data-role="summary" aria-live="polite"></span><div class="pager-actions"><button type="button" data-role="prev">Previous</button><button type="button" data-role="next">Next</button></div></div>
+                <div class="list-pager" data-pager="automation" hidden>
+                  <span data-role="summary" aria-live="polite"></span>
+                  <div class="pager-actions">
+                    <button type="button" data-role="prev">Previous</button
+                    ><button type="button" data-role="next">Next</button>
+                  </div>
+                </div>
               </section>
             </div>
           </div>
@@ -794,7 +1099,12 @@
         </div>
       </div>
     </div>
-    <div id="toast-region" aria-live="polite" aria-atomic="true" style="position:fixed;top:1rem;right:1rem;z-index:9999;"></div>
+    <div
+      id="toast-region"
+      aria-live="polite"
+      aria-atomic="true"
+      style="position: fixed; top: 1rem; right: 1rem; z-index: 9999"
+    ></div>
     <script src="js/config/config.js"></script>
     <script src="js/core/services.js"></script>
     <script src="js/core/utils.js"></script>

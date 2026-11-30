@@ -31,7 +31,7 @@
     banner.innerHTML =
       '<div style="flex:1;min-width:200px;">' +
       "Aries uses only essential cookies for authentication. " +
-      'No analytics or tracking cookies are used. ' +
+      "No analytics or tracking cookies are used. " +
       '<a href="cookies.html" style="color:var(--gold);">Cookie Policy</a>' +
       "</div>" +
       '<div style="display:flex;gap:0.5rem;flex-shrink:0;">' +
@@ -40,7 +40,7 @@
       "Accept" +
       "</button>" +
       '<button id="cookie-reject" style="background:transparent;color:rgba(var(--cream-rgb),0.62);' +
-      'border:1px solid rgba(var(--cream-rgb),0.12);padding:0.5rem 1rem;cursor:pointer;' +
+      "border:1px solid rgba(var(--cream-rgb),0.12);padding:0.5rem 1rem;cursor:pointer;" +
       'font-size:0.72rem;">' +
       "Reject non-essential" +
       "</button>" +
@@ -48,13 +48,13 @@
 
     document.body.appendChild(banner);
 
-    document.getElementById("cookie-accept").addEventListener("click", function () {
-      setConsent({ necessary: true, analytics: true, marketing: true, timestamp: Date.now() });
+    document.getElementById("cookie-accept").addEventListener("click", () => {
+      setConsent({necessary: true, analytics: true, marketing: true, timestamp: Date.now()});
       banner.remove();
     });
 
-    document.getElementById("cookie-reject").addEventListener("click", function () {
-      setConsent({ necessary: true, analytics: false, marketing: false, timestamp: Date.now() });
+    document.getElementById("cookie-reject").addEventListener("click", () => {
+      setConsent({necessary: true, analytics: false, marketing: false, timestamp: Date.now()});
       banner.remove();
     });
   }

@@ -1,7 +1,7 @@
 (function () {
   "use strict";
 
-  const { api, getParam, formatNum, escapeHtml } = window.Aries;
+  const {api, getParam, formatNum, escapeHtml} = window.Aries;
 
   window.AriesDetail = {
     api,
@@ -14,16 +14,24 @@
     showEmpty: (id) => {
       const el = document.getElementById(id);
       const content = document.getElementById("content");
-      if (el) {el.style.display = "";}
-      if (content && content !== el) {content.style.display = "none";}
+      if (el) {
+        el.style.display = "";
+      }
+      if (content && content !== el) {
+        content.style.display = "none";
+      }
     },
 
     // Loaded state: remove the loading region and reveal the record.
     showContent: (id) => {
       const el = document.getElementById(id);
       const loading = document.getElementById("loading");
-      if (loading) {loading.style.display = "none";}
-      if (el) {el.style.display = "";}
-    },
+      if (loading) {
+        loading.style.display = "none";
+      }
+      if (el) {
+        el.style.display = "";
+      }
+    }
   };
 })();

@@ -16,13 +16,26 @@
       href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"
       rel="stylesheet"
     />
-    <link rel="preload" as="image" href="assets/workspace/ledger.jpg" /><script src="js/components/logo.js" defer></script>
+    <link rel="preload" as="image" href="assets/workspace/ledger.jpg" />
+    <script src="js/components/logo.js" defer></script>
   </head>
   <body class="revenue-page">
     <a href="#main" class="rv-skip">Skip to content</a>
     <header class="site">
-      <a class="logo aries-logo-link" href="index.html" aria-label="Aries home"><aries-logo class="aries-logo--site" src="assets/brand/aries-logo.png"><img src="assets/brand/aries-logo.png" alt="" aria-hidden="true" /></aries-logo></a>
-      <button class="mobile-menu-toggle" type="button" aria-label="Toggle menu" aria-expanded="false" aria-controls="primary-nav" onclick="window.Aries.toggleSiteNav(this)"><span></span><span></span><span></span></button>
+      <a class="logo aries-logo-link" href="index.html" aria-label="Aries home"
+        ><aries-logo class="aries-logo--site" src="assets/brand/aries-logo.png"
+          ><img src="assets/brand/aries-logo.png" alt="" aria-hidden="true" /></aries-logo
+      ></a>
+      <button
+        class="mobile-menu-toggle"
+        type="button"
+        aria-label="Toggle menu"
+        aria-expanded="false"
+        aria-controls="primary-nav"
+        onclick="window.Aries.toggleSiteNav(this)"
+      >
+        <span></span><span></span><span></span>
+      </button>
       <nav class="primary" aria-label="Primary" id="primary-nav">
         <a href="index.html">Home</a>
         <a href="about.html">About</a>
@@ -31,13 +44,17 @@
     </header>
     <main id="main">
       <section class="hero rv-hero" aria-labelledby="rv-title">
-        <img src="assets/workspace/ledger.jpg" alt="Open ledger and fountain pen" fetchpriority="high" />
+        <img
+          src="assets/workspace/ledger.jpg"
+          alt="Open ledger and fountain pen"
+          fetchpriority="high"
+        />
         <div class="rv-wrap rv-hero-inner">
           <p class="eyebrow">Financial workspace · revenue at a glance</p>
           <h1 id="rv-title">Revenue</h1>
           <p class="lede">
-            Follow money from gross intake to fees, splits, and payouts. Every figure stays connected
-            to the creator, campaign, client, and source event it came from.
+            Follow money from gross intake to fees, splits, and payouts. Every figure stays
+            connected to the creator, campaign, client, and source event it came from.
           </p>
           <div class="cta-row">
             <a class="cta solid" href="dashboard.html#revenue">Open the working view</a>
@@ -62,8 +79,8 @@
             <p class="kicker">September · Demo workspace</p>
             <h2 id="book-title">Know what came in, what changed, and what remains.</h2>
             <p class="intro">
-              These figures are sample workspace data for North Atelier. In the working view, the same
-              structure can be filtered by creator, campaign, client, period, or status.
+              These figures are sample workspace data for North Atelier. In the working view, the
+              same structure can be filtered by creator, campaign, client, period, or status.
             </p>
           </header>
           <div class="metrics rv-metrics reveal">
@@ -102,13 +119,17 @@
             <p class="kicker">The ledger</p>
             <h2 id="ledger-title">Every number should be traceable.</h2>
             <p class="intro">
-              A revenue figure is useful only when you can explain where it came from. Aries keeps the
-              source event, related party, fees, split, status, and resulting amount together.
+              A revenue figure is useful only when you can explain where it came from. Aries keeps
+              the source event, related party, fees, split, status, and resulting amount together.
             </p>
           </header>
           <div class="rv-ledger-grid">
             <figure class="rv-ledger-visual reveal">
-              <img src="assets/workspace/dashboard-desk.jpg" alt="Desk with ledger and monitor" loading="lazy" />
+              <img
+                src="assets/workspace/dashboard-desk.jpg"
+                alt="Desk with ledger and monitor"
+                loading="lazy"
+              />
               <figcaption>Revenue workspace · sample period</figcaption>
             </figure>
             <div class="rv-dash-card reveal" data-delay="80">
@@ -130,7 +151,12 @@
                 <i style="height: 88%"></i>
                 <i style="height: 96%"></i>
               </div>
-              <div class="rv-table-wrap" tabindex="0" role="region" aria-label="Revenue sample ledger">
+              <div
+                class="rv-table-wrap"
+                tabindex="0"
+                role="region"
+                aria-label="Revenue sample ledger"
+              >
                 <table class="rv-ledger-table">
                   <thead>
                     <tr>
@@ -190,9 +216,9 @@
             <p class="kicker">The revenue flow</p>
             <h2 id="flow-title">From the original transaction to the final payout.</h2>
             <p class="intro">
-              Aries records the financial events already produced by your connected platforms. It gives
-              operators one place to understand what was received, what was deducted, how the agreement
-              applies, and what still needs attention.
+              Aries records the financial events already produced by your connected platforms. It
+              gives operators one place to understand what was received, what was deducted, how the
+              agreement applies, and what still needs attention.
             </p>
           </header>
           <div class="rv-flow-grid">
@@ -208,8 +234,8 @@
               <span class="rv-step-num" aria-hidden="true">02</span>
               <h3>Fees are recorded</h3>
               <p>
-                Platform, processing, or other applicable deductions are recorded against the original
-                transaction so the resulting net amount is clear.
+                Platform, processing, or other applicable deductions are recorded against the
+                original transaction so the resulting net amount is clear.
               </p>
             </article>
             <article class="rv-step reveal">
@@ -224,8 +250,8 @@
               <span class="rv-step-num" aria-hidden="true">04</span>
               <h3>Payout is tracked</h3>
               <p>
-                A payout can move through ready, held, cleared, or review states. The ledger keeps the
-                reason visible when money cannot move forward.
+                A payout can move through ready, held, cleared, or review states. The ledger keeps
+                the reason visible when money cannot move forward.
               </p>
             </article>
           </div>
@@ -237,8 +263,8 @@
             <p class="kicker">Audit trail</p>
             <h2 id="events-title">The ledger remembers what happened.</h2>
             <p class="intro">
-              Revenue changes should leave a trace. Each event records what happened, when it happened,
-              and whether a connected delivery succeeded or needs another attempt.
+              Revenue changes should leave a trace. Each event records what happened, when it
+              happened, and whether a connected delivery succeeded or needs another attempt.
             </p>
           </header>
           <div class="rv-log-stream reveal">
@@ -281,37 +307,42 @@
               <span class="rv-card-label">revenue</span>
               <h3>Posted</h3>
               <p>
-                New revenue, adjustments, refunds, and other financial events enter with their original
-                source and context.
+                New revenue, adjustments, refunds, and other financial events enter with their
+                original source and context.
               </p>
             </article>
             <article class="rv-card reveal" data-delay="60">
               <span class="rv-card-label">payout</span>
               <h3>Ready / cleared</h3>
               <p>
-                See when a payout is ready for processing and when the connected payment rail confirms
-                that it has cleared.
+                See when a payout is ready for processing and when the connected payment rail
+                confirms that it has cleared.
               </p>
             </article>
             <article class="rv-card reveal" data-delay="120">
               <span class="rv-card-label">split</span>
               <h3>Settled</h3>
               <p>
-                Record the agreed agency and creator shares and keep the resulting allocation attached
-                to the original revenue event.
+                Record the agreed agency and creator shares and keep the resulting allocation
+                attached to the original revenue event.
               </p>
             </article>
           </div>
         </div>
       </section>
-      <section class="rv-section rv-reconciliation" id="reconciliation" aria-labelledby="reconciliation-title">
+      <section
+        class="rv-section rv-reconciliation"
+        id="reconciliation"
+        aria-labelledby="reconciliation-title"
+      >
         <div class="rv-wrap">
           <header class="rv-section-head reveal">
             <p class="kicker">Reconciliation</p>
             <h2 id="reconciliation-title">Find the numbers that still need an explanation.</h2>
             <p class="intro">
               A clean ledger is not only about recording completed payments. Outstanding balances,
-              refunds, failed deliveries, and held payouts should remain visible until they are resolved.
+              refunds, failed deliveries, and held payouts should remain visible until they are
+              resolved.
             </p>
           </header>
           <div class="rv-card-grid rv-reconciliation-grid">
@@ -319,23 +350,24 @@
               <span class="rv-card-label">Outstanding</span>
               <h3>What remains open</h3>
               <p>
-                See revenue or payouts that have been recorded but have not reached their final state.
+                See revenue or payouts that have been recorded but have not reached their final
+                state.
               </p>
             </article>
             <article class="rv-card reveal" data-delay="60">
               <span class="rv-card-label">Exceptions</span>
               <h3>What needs review</h3>
               <p>
-                Refunds, failed rails, missing details, or unexpected amounts stay visible instead of
-                disappearing into the ledger.
+                Refunds, failed rails, missing details, or unexpected amounts stay visible instead
+                of disappearing into the ledger.
               </p>
             </article>
             <article class="rv-card reveal" data-delay="120">
               <span class="rv-card-label">History</span>
               <h3>What changed</h3>
               <p>
-                Keep the underlying event history available so a number can be traced back to the action
-                that created it.
+                Keep the underlying event history available so a number can be traced back to the
+                action that created it.
               </p>
             </article>
           </div>
@@ -352,16 +384,19 @@
       <footer class="site rv-footer">
         <span>Aries · Agency Operations</span>
         <span>
-          <a href="privacy.html">Privacy</a> ·
-          <a href="terms.html">Terms</a> ·
-          <a href="cookies.html">Cookies</a> ·
-          <a href="accessibility.html">Accessibility</a> ·
+          <a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a> ·
+          <a href="cookies.html">Cookies</a> · <a href="accessibility.html">Accessibility</a> ·
           <a href="data-deletion.html">Data deletion</a> ·
           <a href="mailto:contact@aries.example">Contact</a>
         </span>
       </footer>
     </main>
-    <div id="toast-region" aria-live="polite" aria-atomic="true" style="position:fixed;top:1rem;right:1rem;z-index:9999;"></div>
+    <div
+      id="toast-region"
+      aria-live="polite"
+      aria-atomic="true"
+      style="position: fixed; top: 1rem; right: 1rem; z-index: 9999"
+    ></div>
     <script src="js/config/config.js"></script>
     <script src="js/core/services.js"></script>
     <script src="js/core/utils.js"></script>
@@ -371,18 +406,22 @@
     <script src="js/core/session.js"></script>
     <script src="js/ui/main.js"></script>
     <script>
-(function () {
+      (function () {
         "use strict";
-        const { api, formatNum, escapeHtml } = window.Aries;
+        const {api, formatNum, escapeHtml} = window.Aries;
         const markUnavailable = () => {
           document.querySelectorAll(".metrics").forEach((el) => {
-            el.innerHTML = '<div class="metric"><span>Live figures</span><strong class="is-text">Not available</strong></div>';
+            el.innerHTML =
+              '<div class="metric"><span>Live figures</span><strong class="is-text">Not available</strong></div>';
           });
         };
         (async () => {
           try {
             const data = await api("/api/payments/revenue");
-            if (!data) {markUnavailable(); return;}
+            if (!data) {
+              markUnavailable();
+              return;
+            }
             // Update metrics
             const metricsEl = document.querySelector(".metrics");
             if (metricsEl) {

@@ -148,7 +148,9 @@
   vertical-align: middle;
   margin-right: 0.5rem;
   position: relative;
-  transition: border-color 0.2s ease, background 0.2s ease;
+  transition:
+    border-color 0.2s ease,
+    background 0.2s ease;
 }
 .settings-field input[type="checkbox"]:checked,
 .settings-checkbox input[type="checkbox"]:checked {
@@ -440,7 +442,9 @@
     flex-direction: column;
     gap: 0.5rem;
   }
-  input, textarea, select {
+  input,
+  textarea,
+  select {
     font-size: 16px;
   }
 }
@@ -454,7 +458,8 @@
 
 /* ------------------------[Responsive: Touch]------------------------ */
 @media (hover: none) and (pointer: coarse) {
-  .cta, button {
+  .cta,
+  button {
     min-height: 44px;
   }
   .dash-side .dash-nav-link {
@@ -462,7 +467,9 @@
     align-items: center;
     min-height: 44px;
   }
-  input, textarea, select {
+  input,
+  textarea,
+  select {
     min-height: 44px;
     font-size: 16px;
   }
@@ -766,7 +773,10 @@
 
 /* ------------------------[Responsive: Print]------------------------ */
 @media print {
-  header.site, footer.site, .chat-fab, .live-panel {
+  header.site,
+  footer.site,
+  .chat-fab,
+  .live-panel {
     display: none !important;
   }
 }

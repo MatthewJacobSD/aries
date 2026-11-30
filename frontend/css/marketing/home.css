@@ -256,7 +256,14 @@ body.home-page .home-bridge .glow {
 body.home-page .home-bridge .line {
   width: 1px;
   height: 0;
-  background: linear-gradient(180deg, transparent, var(--home-gold-bright) 16%, var(--home-gold) 50%, var(--home-gold-bright) 84%, transparent);
+  background: linear-gradient(
+    180deg,
+    transparent,
+    var(--home-gold-bright) 16%,
+    var(--home-gold) 50%,
+    var(--home-gold-bright) 84%,
+    transparent
+  );
 }
 body.home-page .home-bridge.visible .glow,
 body.home-page .home-bridge.visible .line {
@@ -670,7 +677,8 @@ body.home-page .home-support h3 {
 body.home-page .home-role {
   min-width: 0;
   padding: 1.6rem;
-  background: linear-gradient(160deg, rgba(var(--gold-rgb), 0.07), transparent 60%), var(--surface-1b);
+  background:
+    linear-gradient(160deg, rgba(var(--gold-rgb), 0.07), transparent 60%), var(--surface-1b);
   border: 1px solid var(--home-line);
   border-left: 1px solid var(--home-gold-line);
 }
@@ -694,7 +702,9 @@ body.home-page .home-integrations-layout {
 body.home-page .home-network {
   min-width: 0;
   padding: 1rem;
-  background: radial-gradient(circle at 50% 50%, rgba(var(--gold-rgb), 0.08), transparent 58%), var(--surface-1);
+  background:
+    radial-gradient(circle at 50% 50%, rgba(var(--gold-rgb), 0.08), transparent 58%),
+    var(--surface-1);
   border: 1px solid var(--home-line);
 }
 body.home-page .home-network svg {

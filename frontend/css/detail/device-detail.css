@@ -738,8 +738,7 @@ body.device-detail-page .dv-modal {
   padding: 1.5rem;
   border-color: var(--dv-gold-line);
   background:
-    linear-gradient(140deg, rgba(var(--gold-rgb), 0.05), transparent 45%),
-    var(--dv-panel-raised);
+    linear-gradient(140deg, rgba(var(--gold-rgb), 0.05), transparent 45%), var(--dv-panel-raised);
 }
 body.device-detail-page .dv-modal .modal-head {
   align-items: flex-start;

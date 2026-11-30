@@ -1,20 +1,12 @@
 (function () {
   "use strict";
 
-  const {
-    api,
-    getSession,
-    safeNext,
-    getParam,
-    showToast,
-    ONBOARD_KEY,
-    DRAFT_KEY,
-  } = window.Aries;
+  const {api, getSession, safeNext, getParam, showToast, ONBOARD_KEY, DRAFT_KEY} = window.Aries;
 
   const ROLE_VALUES = ["admin", "creator", "buyer"];
   const PLATFORM_VALUES = ["fanvue", "telegram", "whatsapp", "payments"];
   const TEAM_VALUES = ["solo", "small", "mid", "large"];
-  const FOCUS_STEP = { role: 0, workspace: 1, platforms: 2, team: 3 };
+  const FOCUS_STEP = {role: 0, workspace: 1, platforms: 2, team: 3};
 
   const review = getParam("review") === "1";
   const afterOnboarding = () => safeNext(getParam("next")) || "dashboard.html";
@@ -24,11 +16,13 @@
   }
 
   function emptyDraft() {
-    return { role: "", workspace: "", platforms: [], team: "" };
+    return {role: "", workspace: "", platforms: [], team: ""};
   }
 
   function mergeDraft(target, source) {
-    if (!source || typeof source !== "object") {return target;}
+    if (!source || typeof source !== "object") {
+      return target;
+    }
 
     target.role = allowed(source.role, ROLE_VALUES) || target.role;
 
@@ -57,7 +51,7 @@
   }
 
   function draftFromUser(user, fallback) {
-    const draft = { ...fallback, platforms: [...fallback.platforms] };
+    const draft = {...fallback, platforms: [...fallback.platforms]};
 
     if (typeof user.onboarding_role === "string" && user.onboarding_role.trim()) {
       draft.role = allowed(user.onboarding_role, ROLE_VALUES);
@@ -67,9 +61,7 @@
     }
     if (Array.isArray(user.onboarding_platforms)) {
       draft.platforms = Array.from(
-        new Set(
-          user.onboarding_platforms.filter((value) => PLATFORM_VALUES.includes(value))
-        )
+        new Set(user.onboarding_platforms.filter((value) => PLATFORM_VALUES.includes(value)))
       );
     }
     if (typeof user.onboarding_team === "string" && user.onboarding_team.trim()) {
@@ -81,7 +73,9 @@
 
   async function init() {
     const user = await getSession();
-    if (!user) {return;}
+    if (!user) {
+      return;
+    }
 
     const completed =
       typeof user.onboarding_completed === "boolean"
@@ -105,7 +99,9 @@
     let index = 0;
 
     function setAlert(message, type = "err") {
-      if (!alertEl) {return;}
+      if (!alertEl) {
+        return;
+      }
       alertEl.textContent = message;
       alertEl.className = `alert show ${type === "ok" ? "ok" : "err"}`;
       alertEl.hidden = false;
@@ -113,7 +109,9 @@
     }
 
     function clearAlert() {
-      if (!alertEl) {return;}
+      if (!alertEl) {
+        return;
+      }
       alertEl.hidden = true;
       alertEl.textContent = "";
       alertEl.className = "alert";
@@ -130,7 +128,9 @@
 
     function syncWorkspaceFromInput() {
       draft.workspace = ((workspace && workspace.value) || "").trim().slice(0, 255);
-      if (workspace) {workspace.value = draft.workspace;}
+      if (workspace) {
+        workspace.value = draft.workspace;
+      }
     }
 
     function syncChoices() {
@@ -154,11 +154,15 @@
     }
 
     function show(i, options = {}) {
-      if (i < 0 || i >= stepEls.length) {return;}
+      if (i < 0 || i >= stepEls.length) {
+        return;
+      }
       index = i;
       clearAlert();
 
-      stepEls.forEach((el, n) => {el.hidden = n !== i;});
+      stepEls.forEach((el, n) => {
+        el.hidden = n !== i;
+      });
       progressEls.forEach((el, n) => {
         el.classList.toggle("done", n < i);
         if (n === i) {
@@ -170,14 +174,20 @@
       asideEls.forEach((el, n) => el.classList.toggle("on", n === i));
 
       const isLast = i === stepEls.length - 1;
-      if (nextBtn) {nextBtn.hidden = isLast;}
-      if (finishBtn) {finishBtn.hidden = !isLast;}
-      if (backBtn) {backBtn.disabled = i === 0;}
+      if (nextBtn) {
+        nextBtn.hidden = isLast;
+      }
+      if (finishBtn) {
+        finishBtn.hidden = !isLast;
+      }
+      if (backBtn) {
+        backBtn.disabled = i === 0;
+      }
 
       if (options.focus) {
         const heading = stepEls[i].querySelector(".ob-step-title") || stepEls[i];
-        heading.focus?.({ preventScroll: true });
-        stepEls[i].scrollIntoView?.({ block: "nearest" });
+        heading.focus?.({preventScroll: true});
+        stepEls[i].scrollIntoView?.({block: "nearest"});
       }
     }
 
@@ -203,7 +213,7 @@
         ".choice[data-role]",
         "#workspace",
         ".choice[data-platform]",
-        ".choice[data-team]",
+        ".choice[data-team]"
       ];
       document.querySelector(selectors[i])?.focus();
     }
@@ -258,20 +268,24 @@
         return;
       }
       persistDraft();
-      show(index + 1, { focus: true });
+      show(index + 1, {focus: true});
     });
 
     backBtn?.addEventListener("click", () => {
-      if (index > 0) {show(index - 1, { focus: true });}
+      if (index > 0) {
+        show(index - 1, {focus: true});
+      }
     });
 
     finishBtn?.addEventListener("click", async () => {
-      if (finishBtn.disabled) {return;}
+      if (finishBtn.disabled) {
+        return;
+      }
 
       for (let i = 0; i < stepEls.length; i += 1) {
         const message = validationMessage(i);
         if (message) {
-          show(i, { focus: true });
+          show(i, {focus: true});
           setAlert(message);
           focusInvalid(i);
           return;
@@ -293,8 +307,8 @@
             role: draft.role,
             workspace: draft.workspace,
             platforms: draft.platforms,
-            team: draft.team,
-          }),
+            team: draft.team
+          })
         });
         if (!result || result.onboarding_completed !== true) {
           throw new Error("Your choices were not saved. Please try again.");
@@ -327,8 +341,12 @@
     const reviewNotice = document.getElementById("reviewNotice");
     const lede = document.querySelector(".ob-lede");
     if (review) {
-      if (modeLabel) {modeLabel.textContent = "Setup review";}
-      if (reviewNotice) {reviewNotice.hidden = false;}
+      if (modeLabel) {
+        modeLabel.textContent = "Setup review";
+      }
+      if (reviewNotice) {
+        reviewNotice.hidden = false;
+      }
       if (lede) {
         lede.textContent =
           "Your account is already set up. Update only what you missed, then save your choices.";
@@ -337,10 +355,9 @@
 
     syncChoices();
     const focus = getParam("focus");
-    const hasFocus =
-      review && Object.prototype.hasOwnProperty.call(FOCUS_STEP, focus);
+    const hasFocus = review && Object.prototype.hasOwnProperty.call(FOCUS_STEP, focus);
     const start = hasFocus ? FOCUS_STEP[focus] : 0;
-    show(start, { focus: hasFocus });
+    show(start, {focus: hasFocus});
   }
 
   init();

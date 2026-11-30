@@ -27,9 +27,9 @@
 
   async function answerFor(text) {
     if (!window.AriesKnowledge) {
-      return { answer: UNKNOWN_FALLBACK, known: false, id: "fallback.unknown", category: null };
+      return {answer: UNKNOWN_FALLBACK, known: false, id: "fallback.unknown", category: null};
     }
-    return window.AriesKnowledge.answerFor(text, { categories: ["website", "support"] });
+    return window.AriesKnowledge.answerFor(text, {categories: ["website", "support"]});
   }
 
   function addBubble(log, text, type, author) {
@@ -115,7 +115,9 @@
     escalationClose.setAttribute("aria-label", "Close human support");
     escalationClose.addEventListener("click", () => {
       escalation.hidden = true;
-      if (escalateButton?.isConnected) {escalateButton.focus();}
+      if (escalateButton?.isConnected) {
+        escalateButton.focus();
+      }
     });
     escalation.append(escalationClose, element("strong", "", "Human support"));
     escalation.appendChild(
@@ -137,11 +139,13 @@
     async function renderQuick() {
       const version = ++quickVersion;
       await window.AriesKnowledge?.ready();
-      if (version !== quickVersion) {return;}
+      if (version !== quickVersion) {
+        return;
+      }
       const items =
         window.AriesKnowledge?.questions({
           categories: ["website", "support"],
-          limit: compact ? 4 : 6,
+          limit: compact ? 4 : 6
         }) || [];
       quick.replaceChildren();
       items.forEach((item) => {
@@ -154,7 +158,7 @@
       escalateButton.type = "button";
       escalateButton.addEventListener("click", () => {
         showEscalation();
-        escalation.scrollIntoView?.({ block: "nearest" });
+        escalation.scrollIntoView?.({block: "nearest"});
       });
       quick.appendChild(escalateButton);
     }
@@ -177,8 +181,8 @@
     }
 
     renderQuick();
-    return { ask, showEscalation, focus: () => input.focus() };
+    return {ask, showEscalation, focus: () => input.focus()};
   }
 
-  window.AriesSupport = { answerFor, mount, SUPPORT_EMAIL };
+  window.AriesSupport = {answerFor, mount, SUPPORT_EMAIL};
 })();

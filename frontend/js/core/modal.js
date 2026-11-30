@@ -1,15 +1,12 @@
 (function () {
   "use strict";
 
-  const { setScrollLock, isCompactViewport, escapeHtml } = window.AriesUtils || {};
-
   /* ------------------------[Modal / Focus]------------------------ */
   const FOCUSABLE =
     'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
   const modalStack = [];
 
-  const prefersReducedMotion = () =>
-    window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const prefersReducedMotion = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   function focusableIn(container) {
     return Array.from(container.querySelectorAll(FOCUSABLE)).filter(
@@ -19,46 +16,56 @@
 
   function openModal(overlay, options = {}) {
     if (modalStack.some((entry) => entry.overlay === overlay)) {
-      return { close: () => closeModal(overlay) };
+      return {close: () => closeModal(overlay)};
     }
     const entry = {
       overlay,
       previousFocus: document.activeElement,
-      options,
+      options
     };
     modalStack.push(entry);
 
     overlay.setAttribute("role", options.role || "dialog");
     overlay.setAttribute("aria-modal", "true");
-    if (options.labelledBy) {overlay.setAttribute("aria-labelledby", options.labelledBy);}
+    if (options.labelledBy) {
+      overlay.setAttribute("aria-labelledby", options.labelledBy);
+    }
     overlay.style.display = "";
     overlay.classList.remove("open");
 
     if (!overlay.dataset.ariesBackdrop) {
       overlay.dataset.ariesBackdrop = "true";
       overlay.addEventListener("click", (event) => {
-        if (event.target === overlay) {closeModal(overlay, "backdrop");}
+        if (event.target === overlay) {
+          closeModal(overlay, "backdrop");
+        }
       });
     }
 
     requestAnimationFrame(() => {
       overlay.classList.add("open");
       const target = options.initialFocus || focusableIn(overlay)[0];
-      if (target) {target.focus();}
+      if (target) {
+        target.focus();
+      }
     });
 
-    return { close: () => closeModal(overlay) };
+    return {close: () => closeModal(overlay)};
   }
 
   function closeModal(overlay, reason = "api") {
     const index = modalStack.findIndex((entry) => entry.overlay === overlay);
-    if (index === -1) {return;}
+    if (index === -1) {
+      return;
+    }
     const [entry] = modalStack.splice(index, 1);
     overlay.classList.remove("open");
 
     const finalize = () => {
       // A rapid re-open cancels the pending hide/remove.
-      if (modalStack.some((entry) => entry.overlay === overlay)) {return;}
+      if (modalStack.some((existing) => existing.overlay === overlay)) {
+        return;
+      }
       overlay.style.display = "none";
       if (entry.options.removeOnClose && overlay.parentNode) {
         overlay.parentNode.removeChild(overlay);
@@ -67,30 +74,44 @@
       if (previous && previous.isConnected && typeof previous.focus === "function") {
         previous.focus();
       }
-      if (entry.options.onClosed) {entry.options.onClosed(reason);}
+      if (entry.options.onClosed) {
+        entry.options.onClosed(reason);
+      }
     };
 
-    if (prefersReducedMotion()) {finalize();}
-    else {setTimeout(finalize, 180);}
+    if (prefersReducedMotion()) {
+      finalize();
+    } else {
+      setTimeout(finalize, 180);
+    }
 
     if (reason === "escape" || reason === "backdrop") {
-      if (entry.options.onDismiss) {entry.options.onDismiss(reason);}
+      if (entry.options.onDismiss) {
+        entry.options.onDismiss(reason);
+      }
     }
   }
 
   document.addEventListener("keydown", (event) => {
     const top = modalStack[modalStack.length - 1];
-    if (!top) {return;}
+    if (!top) {
+      return;
+    }
 
     if (event.key === "Escape") {
       event.preventDefault();
       closeModal(top.overlay, "escape");
       return;
     }
-    if (event.key !== "Tab") {return;}
+    if (event.key !== "Tab") {
+      return;
+    }
 
     const items = focusableIn(top.overlay);
-    if (!items.length) {event.preventDefault(); return;}
+    if (!items.length) {
+      event.preventDefault();
+      return;
+    }
     const first = items[0];
     const last = items[items.length - 1];
     if (event.shiftKey && document.activeElement === first) {
@@ -143,7 +164,9 @@
 
       let settled = false;
       const finish = (value) => {
-        if (settled) {return;}
+        if (settled) {
+          return;
+        }
         settled = true;
         closeModal(overlay);
         resolve(value);
@@ -157,7 +180,7 @@
         initialFocus: cancel,
         labelledBy: heading.id,
         removeOnClose: true,
-        onDismiss: () => finish(false),
+        onDismiss: () => finish(false)
       });
     });
   }
@@ -204,9 +227,13 @@
     let timer = null;
     let closed = false;
     const close = () => {
-      if (closed) {return;}
+      if (closed) {
+        return;
+      }
       closed = true;
-      if (timer) {clearTimeout(timer);}
+      if (timer) {
+        clearTimeout(timer);
+      }
       if (isError) {
         closeModal(overlay);
       } else {
@@ -217,15 +244,19 @@
 
     dismiss.addEventListener("click", close);
     overlay.addEventListener("click", (event) => {
-      if (event.target === overlay) {close();}
+      if (event.target === overlay) {
+        close();
+      }
     });
 
     if (isError) {
-      openModal(overlay, { initialFocus: dismiss, onDismiss: close });
+      openModal(overlay, {initialFocus: dismiss, onDismiss: close});
     } else {
       requestAnimationFrame(() => overlay.classList.add("open"));
     }
-    if (duration > 0) {timer = setTimeout(close, duration);}
+    if (duration > 0) {
+      timer = setTimeout(close, duration);
+    }
 
     // Keep the stack short without wiping unrelated toasts.
     while (root.children.length > 3) {
@@ -233,17 +264,18 @@
       if (oldest.classList.contains("toast-error-overlay")) {
         closeModal(oldest);
         setTimeout(() => oldest.remove(), prefersReducedMotion() ? 0 : 200);
-      } else {oldest.remove();}
+      } else {
+        oldest.remove();
+      }
     }
 
-    return { close };
+    return {close};
   }
-
 
   window.AriesModal = {
     showToast,
     openModal,
     closeModal,
-    confirmDialog,
+    confirmDialog
   };
 })();

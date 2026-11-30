@@ -14,18 +14,12 @@
     loginHref,
     redirectToLogin,
     protectPage,
-    signOut,
+    signOut
   } = window.AriesServices || {};
-  const {
-    formatNum,
-    escapeHtml,
-    getParam,
-    setScrollLock,
-    isCompactViewport,
-    toggleSiteNav,
-  } = window.AriesUtils || {};
-  const { renderSiteNav, renderAccountSidebar } = window.AriesNavigation || {};
-  const { showToast, openModal, closeModal, confirmDialog } = window.AriesModal || {};
+  const {formatNum, escapeHtml, getParam, setScrollLock, isCompactViewport, toggleSiteNav} =
+    window.AriesUtils || {};
+  const {renderSiteNav, renderAccountSidebar} = window.AriesNavigation || {};
+  const {showToast, openModal, closeModal, confirmDialog} = window.AriesModal || {};
 
   /* ------------------------[Public API]------------------------ */
   window.Aries = {
@@ -53,7 +47,7 @@
     getParam,
     toggleSiteNav,
     renderSiteNav,
-    renderAccountSidebar,
+    renderAccountSidebar
   };
 
   // Protected pages opt in with data-protected="true" on <body>.

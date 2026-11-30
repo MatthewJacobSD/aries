@@ -10,14 +10,14 @@
   const API_URL = trimSlash(
     config.API_URL || (isLocalPage ? config.LOCAL_API_URL || "http://localhost:8000" : "")
   );
-  const WS_URL = config.WS_URL || (isLocalPage
-    ? config.LOCAL_WS_URL || "ws://localhost:8000/ws"
-    : `${window.location.protocol === "https:" ? "wss" : "ws"}://${window.location.host}/ws`);
+  const WS_URL =
+    config.WS_URL ||
+    (isLocalPage
+      ? config.LOCAL_WS_URL || "ws://localhost:8000/ws"
+      : `${window.location.protocol === "https:" ? "wss" : "ws"}://${window.location.host}/ws`);
   const ONBOARD_KEY = "aries_onboarding";
   const DRAFT_KEY = "aries_onboarding_draft";
 
-  // One owner can hold a scroll lock without unlocking another owner's lock.
-  const scrollLocks = new Set();
   let sessionPromise = null;
 
   /* ------------------------[API]------------------------ */
@@ -29,9 +29,9 @@
         credentials: "include",
         ...opts,
         headers: {
-          ...(isFormData ? {} : { "Content-Type": "application/json" }),
-          ...opts.headers,
-        },
+          ...(isFormData ? {} : {"Content-Type": "application/json"}),
+          ...opts.headers
+        }
       });
 
       if (response.status === 401) {
@@ -57,10 +57,14 @@
         throw error;
       }
 
-      if (response.status === 204) {return true;}
+      if (response.status === 204) {
+        return true;
+      }
       return response.json();
     } catch (err) {
-      if (err.status) {throw err;} // rethrow API errors
+      if (err.status) {
+        throw err;
+      } // rethrow API errors
       return null; // network failure
     }
   }
@@ -68,9 +72,11 @@
   async function checkSession() {
     try {
       const res = await fetch(`${API_URL}/api/auth/me`, {
-        credentials: "include",
+        credentials: "include"
       });
-      if (res.ok) {return await res.json();}
+      if (res.ok) {
+        return await res.json();
+      }
     } catch {}
     return null;
   }
@@ -93,13 +99,23 @@
    * are rejected to avoid login -> login loops.
    */
   function safeNext(value) {
-    if (!value || typeof value !== "string") {return null;}
-    if (!value.startsWith("/") || value.startsWith("//") || value.includes("\\")) {return null;}
+    if (!value || typeof value !== "string") {
+      return null;
+    }
+    if (!value.startsWith("/") || value.startsWith("//") || value.includes("\\")) {
+      return null;
+    }
     try {
       const url = new URL(value, window.location.origin);
-      if (url.origin !== window.location.origin) {return null;}
+      if (url.origin !== window.location.origin) {
+        return null;
+      }
       const file = url.pathname.split("/").pop();
-      if (["login.html", "register.html", "forgot-password.html", "reset-password.html"].includes(file)) {
+      if (
+        ["login.html", "register.html", "forgot-password.html", "reset-password.html"].includes(
+          file
+        )
+      ) {
         return null;
       }
       return `${url.pathname}${url.search}${url.hash}` || null;
@@ -114,7 +130,9 @@
   }
 
   function redirectToLogin(next) {
-    if (window.location.pathname.endsWith("/login.html")) {return;}
+    if (window.location.pathname.endsWith("/login.html")) {
+      return;
+    }
     window.location.replace(loginHref(next || currentLocation()));
   }
 
@@ -145,7 +163,7 @@
     try {
       await fetch(`${API_URL}/api/auth/logout`, {
         method: "POST",
-        credentials: "include",
+        credentials: "include"
       });
     } catch {}
     localStorage.removeItem(ONBOARD_KEY);
@@ -167,6 +185,6 @@
     loginHref,
     redirectToLogin,
     protectPage,
-    signOut,
+    signOut
   };
 })();

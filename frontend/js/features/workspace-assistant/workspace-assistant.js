@@ -23,7 +23,7 @@
     devices: "Devices",
     automation: "Automations",
     integrations: "Integrations",
-    settings: "Settings",
+    settings: "Settings"
   };
 
   const PAGE_LABELS = {
@@ -37,7 +37,7 @@
     "client-detail.html": "Clients",
     "device-detail.html": "Devices",
     "job-detail.html": "Automations",
-    "onboarding.html": "Settings",
+    "onboarding.html": "Settings"
   };
 
   let context = "Overview";
@@ -45,8 +45,12 @@
 
   function element(tag, className, text) {
     const node = document.createElement(tag);
-    if (className) {node.className = className;}
-    if (text !== undefined) {node.textContent = text;}
+    if (className) {
+      node.className = className;
+    }
+    if (text !== undefined) {
+      node.textContent = text;
+    }
     return node;
   }
 
@@ -55,38 +59,47 @@
   }
 
   function detectContext() {
-    const active = document.querySelector('.dash-nav button[data-pane].active');
+    const active = document.querySelector(".dash-nav button[data-pane].active");
     if (active) {
-      const raw = PANE_LABELS[active.getAttribute("data-pane")] || active.textContent.trim() || "Overview";
+      const raw =
+        PANE_LABELS[active.getAttribute("data-pane")] || active.textContent.trim() || "Overview";
       return resolveContext(raw);
     }
     const hash = window.location.hash.replace("#", "");
-    if (hash && PANE_LABELS[hash]) {return resolveContext(PANE_LABELS[hash]);}
+    if (hash && PANE_LABELS[hash]) {
+      return resolveContext(PANE_LABELS[hash]);
+    }
     const file = window.location.pathname.split("/").pop();
     return resolveContext(PAGE_LABELS[file] || "Overview");
   }
 
   async function answerFor(text, currentContext = context) {
     if (!window.AriesKnowledge) {
-      return { answer: UNKNOWN_FALLBACK, known: false, id: "fallback.unknown", category: null };
+      return {answer: UNKNOWN_FALLBACK, known: false, id: "fallback.unknown", category: null};
     }
     return window.AriesKnowledge.answerFor(text, {
       categories: ["dashboard", "support", "website"],
-      context: currentContext,
+      context: currentContext
     });
   }
 
   function addBubble(log, text, type, author) {
     const bubble = element("div", `bubble ${type}`);
-    if (author) {bubble.appendChild(element("span", "bubble-author", author));}
+    if (author) {
+      bubble.appendChild(element("span", "bubble-author", author));
+    }
     bubble.appendChild(element("p", "bubble-text", text));
     log.appendChild(bubble);
     log.scrollTop = log.scrollHeight;
   }
 
   function mount() {
-    if (api || !document.body) {return api;}
-    if (document.body.dataset.protected !== "true") {return null;}
+    if (api || !document.body) {
+      return api;
+    }
+    if (document.body.dataset.protected !== "true") {
+      return null;
+    }
 
     const root = element("div", "workspace-assistant");
     const backdrop = element("div", "workspace-assistant-backdrop");
@@ -150,7 +163,9 @@
     escalationClose.setAttribute("aria-label", "Close human support");
     escalationClose.addEventListener("click", () => {
       escalation.hidden = true;
-      if (escalateButton?.isConnected) {escalateButton.focus();}
+      if (escalateButton?.isConnected) {
+        escalateButton.focus();
+      }
     });
     escalation.append(escalationClose, element("strong", "", "Human support"));
     escalation.appendChild(
@@ -191,7 +206,9 @@
     async function renderQuick() {
       const version = ++quickVersion;
       await window.AriesKnowledge?.ready();
-      if (version !== quickVersion) {return;}
+      if (version !== quickVersion) {
+        return;
+      }
       const config = window.AriesKnowledge?.contextConfig(context);
       const ids = config?.quickQuestionIds || [];
       const items =
@@ -199,7 +216,7 @@
           categories: ["dashboard", "support", "website"],
           context,
           ids,
-          limit: 2,
+          limit: 2
         }) || [];
       quick.replaceChildren();
       items.forEach((item) => {
@@ -212,7 +229,7 @@
       escalateButton.type = "button";
       escalateButton.addEventListener("click", () => {
         escalation.hidden = false;
-        escalation.scrollIntoView?.({ block: "nearest" });
+        escalation.scrollIntoView?.({block: "nearest"});
       });
       quick.appendChild(escalateButton);
     }
@@ -225,7 +242,9 @@
     }
 
     function open() {
-      if (root.classList.contains("open")) {return;}
+      if (root.classList.contains("open")) {
+        return;
+      }
       lastFocus = document.activeElement;
       root.classList.add("open");
       panel.setAttribute("aria-hidden", "false");
@@ -236,7 +255,9 @@
     }
 
     function close(restoreFocus = true) {
-      if (!root.classList.contains("open")) {return;}
+      if (!root.classList.contains("open")) {
+        return;
+      }
       root.classList.remove("open");
       panel.setAttribute("aria-hidden", "true");
       launcher.setAttribute("aria-expanded", "false");
@@ -249,7 +270,9 @@
 
     async function ask(text) {
       const question = String(text || "").trim();
-      if (!question) {return;}
+      if (!question) {
+        return;
+      }
       addBubble(log, question, "out");
       input.value = "";
       const result = await answerFor(question, context);
@@ -260,7 +283,9 @@
 
     function setContext(label) {
       const next = resolveContext(label);
-      if (next === context) {return;}
+      if (next === context) {
+        return;
+      }
       context = next;
       contextLabel.textContent = `Section: ${context}`;
       renderQuick();
@@ -286,7 +311,15 @@
       compactQuery.addListener?.(updateScrollLock);
     }
 
-    api = { open, close, ask, setContext, get context() {return context;} };
+    api = {
+      open,
+      close,
+      ask,
+      setContext,
+      get context() {
+        return context;
+      }
+    };
     initialize();
     return api;
   }
@@ -298,7 +331,7 @@
     open: () => api?.open(),
     close: () => api?.close(),
     PANE_LABELS,
-    SUPPORT_EMAIL,
+    SUPPORT_EMAIL
   };
   mount();
 })();

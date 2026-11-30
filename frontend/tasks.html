@@ -16,13 +16,26 @@
       href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"
       rel="stylesheet"
     />
-    <link rel="preload" as="image" href="assets/workspace/partners-hall.jpg" /><script src="js/components/logo.js" defer></script>
+    <link rel="preload" as="image" href="assets/workspace/partners-hall.jpg" />
+    <script src="js/components/logo.js" defer></script>
   </head>
   <body class="tasks-page">
     <a href="#main" class="tk-skip">Skip to content</a>
     <header class="site">
-      <a class="logo aries-logo-link" href="index.html" aria-label="Aries home"><aries-logo class="aries-logo--site" src="assets/brand/aries-logo.png"><img src="assets/brand/aries-logo.png" alt="" aria-hidden="true" /></aries-logo></a>
-      <button class="mobile-menu-toggle" type="button" aria-label="Toggle menu" aria-expanded="false" aria-controls="primary-nav" onclick="window.Aries.toggleSiteNav(this)"><span></span><span></span><span></span></button>
+      <a class="logo aries-logo-link" href="index.html" aria-label="Aries home"
+        ><aries-logo class="aries-logo--site" src="assets/brand/aries-logo.png"
+          ><img src="assets/brand/aries-logo.png" alt="" aria-hidden="true" /></aries-logo
+      ></a>
+      <button
+        class="mobile-menu-toggle"
+        type="button"
+        aria-label="Toggle menu"
+        aria-expanded="false"
+        aria-controls="primary-nav"
+        onclick="window.Aries.toggleSiteNav(this)"
+      >
+        <span></span><span></span><span></span>
+      </button>
       <nav class="primary" aria-label="Primary" id="primary-nav">
         <a href="index.html">Home</a>
         <a href="about.html">About</a>
@@ -36,9 +49,9 @@
           <p class="eyebrow">Work that still needs a person</p>
           <h1 id="tk-title">Tasks</h1>
           <p class="lede">
-            A task is a clear piece of work with an owner, a status, and enough context to act on it.
-            Keep it attached to the campaign, creator, or client it belongs to, so the desk can see
-            what needs attention without searching across separate lists.
+            A task is a clear piece of work with an owner, a status, and enough context to act on
+            it. Keep it attached to the campaign, creator, or client it belongs to, so the desk can
+            see what needs attention without searching across separate lists.
           </p>
           <div class="cta-row">
             <a class="cta solid" href="dashboard.html#tasks">Open the working view</a>
@@ -75,8 +88,8 @@
               <span class="tk-card-label">Due</span>
               <h3>When it matters</h3>
               <p>
-                A useful due date turns an open item into something the desk can prioritise. Upcoming
-                work stays visible without forcing every task into the same urgency.
+                A useful due date turns an open item into something the desk can prioritise.
+                Upcoming work stays visible without forcing every task into the same urgency.
               </p>
             </article>
             <article class="tk-card reveal" data-delay="160">
@@ -101,8 +114,8 @@
               <span class="tk-step-num" aria-hidden="true">01</span>
               <h3>Create from the work</h3>
               <p>
-                Start a task from the campaign, creator, or client it belongs to. The relevant context
-                comes with it, so the task does not become another disconnected note.
+                Start a task from the campaign, creator, or client it belongs to. The relevant
+                context comes with it, so the task does not become another disconnected note.
               </p>
             </article>
             <article class="tk-step reveal" data-delay="80">
@@ -125,8 +138,8 @@
               <span class="tk-step-num" aria-hidden="true">04</span>
               <h3>Close when finished</h3>
               <p>
-                When the work is complete, close the task where it lives. The status becomes part of the
-                record instead of requiring a second checklist or private reminder.
+                When the work is complete, close the task where it lives. The status becomes part of
+                the record instead of requiring a second checklist or private reminder.
               </p>
             </article>
           </div>
@@ -138,15 +151,26 @@
             <p class="kicker">The morning view</p>
             <h2 id="queue-title">See the work before it becomes urgent.</h2>
             <p class="intro">
-              The task queue should make the next decision obvious: do it, hand it over, follow up, or
-              leave it alone. Live filters for status, owner, and due date are in the
+              The task queue should make the next decision obvious: do it, hand it over, follow up,
+              or leave it alone. Live filters for status, owner, and due date are in the
               <a href="dashboard.html#tasks">working view</a>.
             </p>
           </header>
           <div class="tk-queue-panel reveal">
             <span class="tk-queue-label">Task queue · sample workspace</span>
             <div class="task-queue" data-delay="80" id="task-queue-live">
-              <div style="background:rgba(var(--warning-rgb),0.12);border:1px solid rgba(var(--warning-rgb),0.3);padding:0.75rem 1rem;font-size:0.72rem;color:var(--warning);"><strong>Demo / Sample data only.</strong> Task examples are illustrative. Live task management is in the dashboard.</div>
+              <div
+                style="
+                  background: rgba(var(--warning-rgb), 0.12);
+                  border: 1px solid rgba(var(--warning-rgb), 0.3);
+                  padding: 0.75rem 1rem;
+                  font-size: 0.72rem;
+                  color: var(--warning);
+                "
+              >
+                <strong>Demo / Sample data only.</strong> Task examples are illustrative. Live task
+                management is in the dashboard.
+              </div>
             </div>
           </div>
         </div>
@@ -168,16 +192,19 @@
       <footer class="site tk-footer">
         <span>Aries · Agency Operations</span>
         <span>
-          <a href="privacy.html">Privacy</a> ·
-          <a href="terms.html">Terms</a> ·
-          <a href="cookies.html">Cookies</a> ·
-          <a href="accessibility.html">Accessibility</a> ·
+          <a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a> ·
+          <a href="cookies.html">Cookies</a> · <a href="accessibility.html">Accessibility</a> ·
           <a href="data-deletion.html">Data deletion</a> ·
           <a href="mailto:contact@aries.example">Contact</a>
         </span>
       </footer>
     </main>
-    <div id="toast-region" aria-live="polite" aria-atomic="true" style="position:fixed;top:1rem;right:1rem;z-index:9999;"></div>
+    <div
+      id="toast-region"
+      aria-live="polite"
+      aria-atomic="true"
+      style="position: fixed; top: 1rem; right: 1rem; z-index: 9999"
+    ></div>
     <script src="js/config/config.js"></script>
     <script src="js/core/services.js"></script>
     <script src="js/core/utils.js"></script>

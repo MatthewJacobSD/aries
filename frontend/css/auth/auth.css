@@ -1,4 +1,4 @@
- /**------------------------[Auth foundation]--------------------**/
+/**------------------------[Auth foundation]--------------------**/
 
 html,
 body {
@@ -64,12 +64,7 @@ body.auth-page .auth-visual-copy .logo {
   content: "";
   position: absolute;
   inset: 0;
-  background:
-    linear-gradient(
-      180deg,
-      rgba(var(--ink-rgb), 0.18),
-      rgba(var(--ink-rgb), 0.84)
-    );
+  background: linear-gradient(180deg, rgba(var(--ink-rgb), 0.18), rgba(var(--ink-rgb), 0.84));
 }
 
 .auth-visual-copy {
@@ -338,12 +333,7 @@ body.auth-page .auth-visual-copy .logo {
   place-items: center;
   padding: 2rem 1.2rem;
   background:
-    radial-gradient(
-      circle at 20% 0%,
-      rgba(var(--gold-rgb), 0.12),
-      transparent 32%
-    ),
-    var(--ink);
+    radial-gradient(circle at 20% 0%, rgba(var(--gold-rgb), 0.12), transparent 32%), var(--ink);
 }
 
 .ob-card {
@@ -494,7 +484,9 @@ body.auth-page .auth-visual-copy .logo {
   .auth-card {
     padding: 1.25rem;
   }
-  input, textarea, select {
+  input,
+  textarea,
+  select {
     font-size: 16px;
     min-height: 44px;
   }
@@ -506,7 +498,11 @@ body.auth-page .auth-visual-copy .logo {
 
 /* ------------------------[Responsive: Touch]------------------------ */
 @media (hover: none) and (pointer: coarse) {
-  input, textarea, select, button, .cta {
+  input,
+  textarea,
+  select,
+  button,
+  .cta {
     min-height: 44px;
     font-size: 16px;
   }
@@ -514,7 +510,10 @@ body.auth-page .auth-visual-copy .logo {
 
 /* ------------------------[Responsive: Print]------------------------ */
 @media print {
-  header.site, footer.site, .chat-fab, .live-panel {
+  header.site,
+  footer.site,
+  .chat-fab,
+  .live-panel {
     display: none !important;
   }
 }

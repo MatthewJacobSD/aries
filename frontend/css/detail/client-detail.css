@@ -708,8 +708,7 @@ body.client-detail-page .cl-modal {
   padding: 1.5rem;
   border-color: var(--cl-gold-line);
   background:
-    linear-gradient(140deg, rgba(var(--gold-rgb), 0.05), transparent 45%),
-    var(--cl-panel-raised);
+    linear-gradient(140deg, rgba(var(--gold-rgb), 0.05), transparent 45%), var(--cl-panel-raised);
 }
 body.client-detail-page .cl-modal .modal-head {
   align-items: flex-start;

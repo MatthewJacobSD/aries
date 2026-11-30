@@ -15,8 +15,7 @@ body.data-deletion-page {
   --dd-max: 1180px;
 
   background:
-    radial-gradient(circle at 94% 2%, rgba(var(--gold-rgb), 0.07), transparent 30rem),
-    var(--dd-bg);
+    radial-gradient(circle at 94% 2%, rgba(var(--gold-rgb), 0.07), transparent 30rem), var(--dd-bg);
   color: var(--cream);
   overflow-x: hidden;
 }

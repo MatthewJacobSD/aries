@@ -17,7 +17,7 @@
     live: "Live updates connected",
     reconnecting: "Reconnecting live updates…",
     offline: "Live updates offline",
-    unavailable: "Live updates unavailable",
+    unavailable: "Live updates unavailable"
   };
 
   const listeners = new Map();
@@ -34,7 +34,7 @@
       indicator.className = next === "live" ? "live-dot" : `live-dot ${next}`;
       indicator.textContent = STATUS_LABELS[next] || next;
     }
-    window.dispatchEvent(new CustomEvent("aries:ws-status", { detail: { status: next } }));
+    window.dispatchEvent(new CustomEvent("aries:ws-status", {detail: {status: next}}));
   }
 
   function emit(type, message) {
@@ -42,14 +42,16 @@
     handlers.forEach((handler) => {
       try {
         handler(message);
-      } catch (error) {
+      } catch {
         console.error("Aries WS listener failed", error);
       }
     });
   }
 
   function scheduleReconnect() {
-    if (stopped || !WS_URL) {return;}
+    if (stopped || !WS_URL) {
+      return;
+    }
     const exponential = Math.min(MAX_DELAY_MS, BASE_DELAY_MS * Math.pow(2, attempt));
     const jitter = Math.floor(Math.random() * 250);
     attempt += 1;
@@ -59,7 +61,9 @@
   }
 
   function connect() {
-    if (stopped) {return;}
+    if (stopped) {
+      return;
+    }
     if (!WS_URL) {
       setStatus("unavailable");
       return;
@@ -70,7 +74,7 @@
     let candidate;
     try {
       candidate = new WebSocket(WS_URL);
-    } catch (error) {
+    } catch {
       console.error("Aries WS could not open", error);
       scheduleReconnect();
       return;
@@ -86,22 +90,28 @@
       let message;
       try {
         message = JSON.parse(event.data);
-      } catch (error) {
+      } catch {
         return;
       }
-      if (!message || typeof message !== "object") {return;}
+      if (!message || typeof message !== "object") {
+        return;
+      }
       if (message.type === "ping") {
         if (candidate.readyState === WebSocket.OPEN) {
-          candidate.send(JSON.stringify({ type: "pong" }));
+          candidate.send(JSON.stringify({type: "pong"}));
         }
         return;
       }
-      if (message.type === "pong") {return;}
+      if (message.type === "pong") {
+        return;
+      }
       emit(message.type || "message", message);
     });
 
     candidate.addEventListener("close", (event) => {
-      if (socket === candidate) {socket = null;}
+      if (socket === candidate) {
+        socket = null;
+      }
       // Auth/origin policy failures cannot be fixed by reconnecting.
       if (event.code === 1008) {
         attempt = 0;
@@ -114,7 +124,7 @@
     candidate.addEventListener("error", () => {
       try {
         candidate.close();
-      } catch (error) {
+      } catch {
         scheduleReconnect();
       }
     });
@@ -137,8 +147,12 @@
   }
 
   function on(type, handler) {
-    if (!type || typeof handler !== "function") {return;}
-    if (!listeners.has(type)) {listeners.set(type, new Set());}
+    if (!type || typeof handler !== "function") {
+      return;
+    }
+    if (!listeners.has(type)) {
+      listeners.set(type, new Set());
+    }
     listeners.get(type).add(handler);
   }
 
@@ -152,7 +166,7 @@
     reconnect,
     on,
     off,
-    getStatus: () => status,
+    getStatus: () => status
   };
 
   window.addEventListener("beforeunload", stop);

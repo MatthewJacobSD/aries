@@ -736,8 +736,7 @@ body.campaign-detail-page .cd-modal {
   padding: 1.5rem;
   border-color: var(--cd-gold-line);
   background:
-    linear-gradient(140deg, rgba(var(--gold-rgb), 0.05), transparent 45%),
-    var(--cd-panel-raised);
+    linear-gradient(140deg, rgba(var(--gold-rgb), 0.05), transparent 45%), var(--cd-panel-raised);
 }
 body.campaign-detail-page .cd-modal .modal-head {
   align-items: flex-start;
