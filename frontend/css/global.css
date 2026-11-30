@@ -17,6 +17,7 @@
 @import url("layout/dashboard-page.css");
 @import url("layout/desk.css");
 @import url("layout/settings-page.css");
+@import url("layout/not-found.css");
 
 /* Auth styles */
 @import url("auth/auth.css");
