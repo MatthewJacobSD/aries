@@ -3,16 +3,24 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Automation Job — Aries</title>
+    <title>Job record — Aries</title>
+    <meta
+      name="description"
+      content="Open an automation job to review its schedule, configuration, and run notes, with controls matched to your workspace role."
+    />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"
       rel="stylesheet"
     />
     <link rel="stylesheet" href="css/aries.css" />
+    <link rel="stylesheet" href="css/job-detail.css" />
   </head>
-  <body class="app" data-protected="true">
+
+  <body class="app job-detail-page" data-protected="true">
+    <a href="#main" class="jb-skip">Skip to job workspace</a>
+
     <header class="site">
       <a class="logo" href="index.html">Aries</a>
       <button class="mobile-menu-toggle" type="button" aria-label="Toggle menu" aria-expanded="false" aria-controls="primary-nav" onclick="window.Aries.toggleSiteNav(this)"><span></span><span></span><span></span></button>
@@ -22,76 +30,109 @@
         <span id="authSlot"><a href="login.html">Sign in</a></span>
       </nav>
     </header>
-    <div class="app-shell" id="main">
-      <div class="dash">
-        <aside class="dash-side">
-          <div class="mark">ARIES</div>
-          <nav class="dash-nav">
-            <a class="dash-nav-link" href="dashboard.html">Overview</a>
-            <a class="dash-nav-link" href="dashboard.html#automation">Automation</a>
-            <button class="active" type="button">Job</button>
+
+    <div class="app-shell jb-shell" id="main">
+      <div class="dash jb-dash">
+        <aside class="dash-side jb-side">
+          <div class="mark">Aries</div>
+          <p class="jb-side-label">Automation workspace</p>
+
+          <nav class="dash-nav jb-nav" aria-label="Automation workspace">
+            <a class="dash-nav-link" href="dashboard.html">Desk overview</a>
+            <a class="dash-nav-link" href="dashboard.html#automation">Job queue</a>
+            <button class="active" type="button" aria-current="page">This job</button>
           </nav>
-        </aside>
-        <div class="dash-main detail-shell">
-          <div id="loading" class="empty-state">
-            <p>Loading job...</p>
+
+          <div class="side-footer jb-side-foot">
+            <span class="jb-side-status" id="jb-access-label">Checking access</span>
+            <small id="jb-role-note">Reading your role</small>
           </div>
+        </aside>
+
+        <div class="dash-main jb-main detail-shell">
+          <div id="loading" class="empty-state jb-loading">
+            <div class="empty-state-icon">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M12 7v5l3 2" /></svg>
+            </div>
+            <h3>Opening job record</h3>
+            <p>Reading the schedule, stored setup, and recent run notes.</p>
+          </div>
+
           <div id="content" style="display: none">
-            <div class="detail-top">
-              <div>
-                <span class="kicker">Automation job</span>
-                <h1 id="job-name"></h1>
-                <p id="job-desc" class="subhead"></p>
-              </div>
-              <span class="live-dot" id="job-status"></span>
+            <div class="jb-record-line">
+              <span>Automation job</span>
+              <span id="jb-record-id">—</span>
             </div>
 
-            <section class="detail-section">
-              <div class="detail-section-head">
-                <div>
-                  <span class="kicker">At a glance</span>
-                  <h3>Job information</h3>
-                </div>
-                <div>
-                  <button class="cta" type="button" id="pauseBtn" style="display: none">Pause</button>
-                  <button class="cta" type="button" id="resumeBtn" style="display: none">Resume</button>
-                  <button class="cta" type="button" id="cancelBtn" style="display: none; border-color: #e55;">Cancel</button>
-                </div>
+            <section class="jb-hero" aria-labelledby="job-name">
+              <div class="jb-hero-main">
+                <p class="kicker">Scheduled work</p>
+                <h1 id="job-name">—</h1>
+                <p id="job-desc" class="subhead">—</p>
+                <div class="jb-meta-row" id="jb-meta"></div>
               </div>
-              <div class="metrics" id="job-metrics"></div>
-            </section>
 
-            <section class="detail-section">
-              <div class="detail-section-head">
-                <div>
-                  <span class="kicker">Details</span>
-                  <h3>Job configuration</h3>
+              <div class="jb-hero-side">
+                <div class="jb-status-block">
+                  <span class="jb-status-label">Current state</span>
+                  <span class="live-dot jb-status" id="job-status">Checking</span>
                 </div>
-              </div>
-              <div class="table-wrap">
-                <table class="ledger">
-                  <thead>
-                    <tr><th>Field</th><th>Value</th></tr>
-                  </thead>
-                  <tbody id="job-details"></tbody>
-                </table>
+                <div class="jb-actions">
+                  <button class="cta jb-btn jb-btn--solid" type="button" id="pauseBtn" hidden>Pause job</button>
+                  <button class="cta jb-btn jb-btn--solid" type="button" id="resumeBtn" hidden>Resume job</button>
+                  <button class="cta jb-btn jb-btn--danger" type="button" id="cancelBtn" hidden>Delete job</button>
+                </div>
+                <p class="jb-permission-note" id="jb-permission-note" hidden></p>
               </div>
             </section>
 
-            <section class="detail-section">
-              <div class="detail-section-head">
+            <section class="jb-section jb-overview" aria-labelledby="jb-overview-title">
+              <header class="jb-section-head">
                 <div>
-                  <span class="kicker">Logs</span>
-                  <h3>Execution logs</h3>
+                  <p class="kicker">Operating snapshot</p>
+                  <h2 id="jb-overview-title">Job position</h2>
                 </div>
-              </div>
-              <div class="queue" id="job-logs"></div>
+                <p class="jb-section-note">Values stored with this automation job.</p>
+              </header>
+              <div class="metrics jb-metrics" id="job-metrics"></div>
             </section>
+
+            <div class="jb-columns">
+              <section class="jb-section jb-details" aria-labelledby="jb-details-title">
+                <header class="jb-section-head">
+                  <div>
+                    <p class="kicker">Record fields</p>
+                    <h2 id="jb-details-title">Job setup</h2>
+                  </div>
+                </header>
+                <div class="table-wrap jb-table-wrap" tabindex="0" role="region" aria-label="Job setup">
+                  <table class="ledger">
+                    <thead>
+                      <tr><th>Setting</th><th>Stored value</th></tr>
+                    </thead>
+                    <tbody id="job-details"></tbody>
+                  </table>
+                </div>
+              </section>
+
+              <section class="jb-section jb-logs" aria-labelledby="jb-logs-title">
+                <header class="jb-section-head">
+                  <div>
+                    <p class="kicker">Recent activity</p>
+                    <h2 id="jb-logs-title">Run notes</h2>
+                  </div>
+                  <p class="jb-section-note">Notes appear as the automation service records them.</p>
+                </header>
+                <div class="queue" id="job-logs"></div>
+              </section>
+            </div>
           </div>
         </div>
       </div>
     </div>
+
     <div id="toast-region" aria-live="polite" aria-atomic="true" style="position:fixed;top:1rem;right:1rem;z-index:9999;"></div>
+
     <script src="js/config.js"></script>
     <script src="js/core.js"></script>
     <script src="js/session.js"></script>
@@ -101,104 +142,248 @@
     <script>
       (function () {
         "use strict";
-        const { api, getParam, escapeHtml, showContent } = window.AriesDetail;
+        const { api, getParam, escapeHtml, showContent, showEmpty } = window.AriesDetail;
         const { showToast, confirmDialog } = window.Aries;
         const id = getParam("id");
         if (!id) {
           window.location.href = "dashboard.html#automation";
           return;
         }
+
+        // Mirrors backend/app/auth/policies.py: automation read, update, and
+        // delete are all manager actions. MANAGER_ROLES is admin plus creator.
+        // Buyers have no automation permission, so they make no job requests.
+        const MANAGER_ROLES = ["admin", "creator"];
+        const STATUS_CLASSES = {
+          running: "live",
+          active: "live",
+          paused: "idle",
+          pending: "idle",
+          scheduled: "idle",
+          queued: "idle",
+          completed: "live",
+          failed: "error",
+          error: "error",
+          cancelled: "warn",
+        };
+        let sessionUser = null;
         let jobData = null;
-        const loadJob = async () => {
-          jobData = await api(`/api/automation/jobs/${id}`);
-          if (!jobData) {
-            document.getElementById("loading").innerHTML = "<p>Job not found.</p>";
+
+        const asText = (value) => (value === undefined || value === null ? "" : String(value));
+        const esc = (value) => escapeHtml(asText(value));
+        const dash = (value) => asText(value) || "—";
+        const failure = (error, fallback) => (error && error.message) || fallback;
+        const shortId = (value) => {
+          const text = asText(value);
+          return text.length > 8 ? `${text.slice(0, 8)}…` : text || "—";
+        };
+        const normalize = (value) =>
+          asText(value).toLowerCase().trim().replace(/[^a-z0-9_-]+/g, "-").replace(/^-+|-+$/g, "");
+        const statusClass = (value) => STATUS_CLASSES[normalize(value)] || "neutral";
+        const currentRole = () => asText(sessionUser && sessionUser.role).toLowerCase();
+        const canManage = () => MANAGER_ROLES.includes(currentRole());
+
+        function applyPermissions() {
+          const role = currentRole();
+          const roleLabel = role ? role.charAt(0).toUpperCase() + role.slice(1) : "Viewer";
+          const allowed = canManage();
+          const access = document.getElementById("jb-access-label");
+          access.textContent = allowed ? "Full control" : "Restricted";
+          access.classList.toggle("jb-side-status--restricted", !allowed);
+          document.getElementById("jb-role-note").textContent = allowed
+            ? `${roleLabel} · automation management`
+            : `${roleLabel} · automation access restricted`;
+
+          ["pauseBtn", "resumeBtn", "cancelBtn"].forEach((buttonId) => {
+            const button = document.getElementById(buttonId);
+            if (button) {button.hidden = !allowed;}
+          });
+          document.getElementById("jb-permission-note").hidden = allowed;
+
+          if (!allowed) {
+            document.getElementById("loading").innerHTML = `
+              <div class="empty-state-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="10" rx="2" /><path d="M8 10V7a4 4 0 0 1 8 0v3" /><path d="M12 14v2" /></svg></div>
+              <h3>Automation access is restricted</h3>
+              <p>Your role does not include automation records. An administrator or creator can open this job for you.</p>
+            `;
+            showEmpty("loading");
+          }
+          return allowed;
+        }
+
+        function renderIdentity() {
+          const name = dash(jobData.name);
+          const type = dash(jobData.type);
+          const schedule = dash(jobData.schedule || "Once");
+          document.getElementById("jb-record-id").textContent = shortId(id);
+          document.getElementById("job-name").textContent = name;
+          document.getElementById("job-desc").textContent = `${type} · ${schedule}`;
+          document.getElementById("jb-meta").innerHTML = `
+            <span class="jb-meta-chip"><span>Job type</span><b>${esc(type)}</b></span>
+            <span class="jb-meta-chip"><span>Schedule</span><b>${esc(schedule)}</b></span>
+            <span class="jb-meta-chip"><span>Device</span><b>${esc(shortId(jobData.device_id))}</b></span>
+          `;
+          const status = document.getElementById("job-status");
+          status.textContent = dash(jobData.status);
+          status.className = `live-dot jb-status jb-status--${statusClass(jobData.status)}`;
+        }
+
+        function renderMetrics() {
+          document.getElementById("job-metrics").innerHTML = `
+            <article class="metric"><span>Current state</span><strong class="is-text">${esc(dash(jobData.status))}</strong><small>Status on the job record</small></article>
+            <article class="metric"><span>Job type</span><strong class="is-text">${esc(dash(jobData.type))}</strong><small>Work this job runs</small></article>
+            <article class="metric"><span>Schedule</span><strong class="is-text">${esc(dash(jobData.schedule || "Once"))}</strong><small>Timing stored with the job</small></article>
+            <article class="metric"><span>Linked creator</span><strong class="is-text">${esc(shortId(jobData.creator_id))}</strong><small>Creator reference on file</small></article>
+          `;
+        }
+
+        function renderDetails() {
+          document.getElementById("job-details").innerHTML = `
+            <tr><th scope="row">Creator</th><td class="mono">${esc(shortId(jobData.creator_id))}</td></tr>
+            <tr><th scope="row">Device</th><td class="mono">${esc(shortId(jobData.device_id))}</td></tr>
+            <tr><th scope="row">Schedule</th><td>${esc(dash(jobData.schedule || "Once"))}</td></tr>
+            <tr><th scope="row">Payload</th><td class="mono">${esc(dash(jobData.payload)).slice(0, 120)}</td></tr>
+          `;
+        }
+
+        function renderControls() {
+          const pause = document.getElementById("pauseBtn");
+          const resume = document.getElementById("resumeBtn");
+          const remove = document.getElementById("cancelBtn");
+          if (!canManage()) {
+            pause.hidden = true;
+            resume.hidden = true;
+            remove.hidden = true;
             return;
           }
+          const state = normalize(jobData.status);
+          pause.hidden = state !== "running";
+          resume.hidden = state !== "paused";
+          remove.hidden = false;
+        }
+
+        function renderLogs(logs) {
+          const entries = Array.isArray(logs && logs.logs) ? logs.logs : [];
+          const target = document.getElementById("job-logs");
+          if (!entries.length) {
+            target.innerHTML = `
+              <div class="jb-empty-item"><b>No run notes recorded</b><span>Notes will appear here when the automation service records them.</span></div>
+            `;
+            return;
+          }
+          target.innerHTML = entries.map((entry) => `
+            <div class="queue-item"><b>${esc(entry.message || JSON.stringify(entry))}</b><span>${esc(dash(entry.timestamp))}</span></div>
+          `).join("");
+        }
+
+        async function loadLogs() {
+          try {
+            const logs = await api(`/api/automation/jobs/${id}/logs?limit=20`);
+            renderLogs(logs);
+          } catch (error) {
+            document.getElementById("job-logs").innerHTML = `
+              <div class="jb-empty-item jb-empty-item--error"><b>Run notes unavailable</b><span>${esc(failure(error, "The notes could not be loaded."))}</span></div>
+            `;
+          }
+        }
+
+        async function loadJob() {
+          jobData = await api(`/api/automation/jobs/${id}`);
+          if (!jobData) {throw new Error("No job record was returned for this reference.");}
           document.getElementById("loading").style.display = "none";
           showContent("content");
-          document.getElementById("job-name").textContent = jobData.name;
-          document.getElementById("job-desc").textContent = `${jobData.type} · ${jobData.schedule || "once"}`;
-          document.getElementById("job-status").textContent = jobData.status;
-          document.getElementById("job-metrics").innerHTML = `<div class="metric"><span>Type</span><strong class="is-text">${escapeHtml(jobData.type)}</strong></div><div class="metric"><span>Status</span><strong class="is-text">${escapeHtml(jobData.status)}</strong></div>`;
-          document.getElementById("job-details").innerHTML = `<tr><td>Creator</td><td>${jobData.creator_id.slice(0, 8)}</td></tr><tr><td>Device</td><td>${jobData.device_id.slice(0, 8)}</td></tr><tr><td>Schedule</td><td>${escapeHtml(jobData.schedule || "Once")}</td></tr><tr><td>Payload</td><td class="mono">${escapeHtml(jobData.payload).slice(0, 80)}</td></tr>`;
-          if (jobData.status === "running") {
-            document.getElementById("pauseBtn").style.display = "";
-          } else if (jobData.status === "paused") {
-            document.getElementById("resumeBtn").style.display = "";
-          }
-          document.getElementById("cancelBtn").style.display = "";
-          const logs = await api(`/api/automation/jobs/${id}/logs?limit=20`);
-          if (logs && logs.logs && logs.logs.length > 0) {
-            let html = "";
-            logs.logs.forEach((l) => {
-              html += `<div class="queue-item"><b>${escapeHtml(l.message || JSON.stringify(l))}</b><span>${escapeHtml(l.timestamp || "")}</span></div>`;
-            });
-            document.getElementById("job-logs").innerHTML = html;
-          } else {
-            document.getElementById("job-logs").innerHTML = "<div class='queue-item'><b>No logs yet</b><span>—</span></div>";
-          }
-          document.title = `${jobData.name} — Aries`;
-        };
-        const changeJobState = async (action, button) => {
+          renderIdentity();
+          renderMetrics();
+          renderDetails();
+          renderControls();
+          await loadLogs();
+          document.title = `${jobData.name} · Job record — Aries`;
+        }
+
+        function guardManagement() {
+          if (canManage()) {return true;}
+          showToast("err", "Access restricted", "Your role cannot change automation jobs.");
+          return false;
+        }
+
+        async function changeJobState(action, button) {
+          if (!guardManagement()) {return;}
           const originalText = button.textContent;
           button.disabled = true;
           button.setAttribute("aria-busy", "true");
           button.textContent = action === "pause" ? "Pausing…" : "Resuming…";
           try {
             const result = await api(`/api/automation/jobs/${id}/${action}`, { method: "POST" });
-            if (!result) {throw new Error("The job could not be updated.");}
+            if (!result) {throw new Error("The job state could not be updated.");}
             showToast("ok", action === "pause" ? "Job paused" : "Job resumed", "The job state was updated.");
             await loadJob();
-          } catch (err) {
-            showToast("err", "Job not updated", err.message || "Please try again.");
-          } finally {
+          } catch (error) {
+            showToast("err", "Job not updated", failure(error, "Please try again."));
             button.disabled = false;
             button.removeAttribute("aria-busy");
             button.textContent = originalText;
           }
-        };
+        }
 
-        document.getElementById("pauseBtn").addEventListener("click", (e) => {
-          changeJobState("pause", e.currentTarget);
-        });
-        document.getElementById("resumeBtn").addEventListener("click", (e) => {
-          changeJobState("resume", e.currentTarget);
-        });
-        document.getElementById("cancelBtn").addEventListener("click", async (e) => {
-          const confirmed = await confirmDialog(
-            "Cancel this job?",
-            "The job will be cancelled and removed from the active list.",
-            { confirmLabel: "Cancel job", danger: true }
-          );
-          if (!confirmed) {return;}
-          const button = e.currentTarget;
-          const originalText = button.textContent;
-          button.disabled = true;
-          button.setAttribute("aria-busy", "true");
-          button.textContent = "Cancelling…";
+        function wireEvents() {
+          document.getElementById("pauseBtn").addEventListener("click", (event) => {
+            changeJobState("pause", event.currentTarget);
+          });
+          document.getElementById("resumeBtn").addEventListener("click", (event) => {
+            changeJobState("resume", event.currentTarget);
+          });
+          document.getElementById("cancelBtn").addEventListener("click", async (event) => {
+            if (!guardManagement()) {return;}
+            const button = event.currentTarget;
+            const confirmed = await confirmDialog(
+              "Delete this job?",
+              "The automation job will be removed. This cannot be undone from this page.",
+              { confirmLabel: "Delete job", danger: true }
+            );
+            if (!confirmed) {return;}
+            button.disabled = true;
+            button.setAttribute("aria-busy", "true");
+            button.textContent = "Deleting…";
+            try {
+              const result = await api(`/api/automation/jobs/${id}`, { method: "DELETE" });
+              if (!result) {throw new Error("The delete request could not be completed.");}
+              document.getElementById("content").style.display = "none";
+              document.getElementById("loading").className = "empty-state jb-loading";
+              document.getElementById("loading").innerHTML = `
+                <div class="empty-state-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7h14" /><path d="M9 7V5h6v2" /><path d="M7 7l1 13h8l1-13" /></svg></div>
+                <h3>Job deleted</h3>
+                <p>The automation job was removed. Return to the job queue to continue.</p>
+                <p><a href="dashboard.html#automation">Back to job queue</a></p>
+              `;
+              showEmpty("loading");
+              showToast("ok", "Job deleted", "The automation job was removed from this workspace.");
+            } catch (error) {
+              showToast("err", "Job not deleted", failure(error, "Please try again."));
+              button.disabled = false;
+              button.removeAttribute("aria-busy");
+              button.textContent = "Delete job";
+            }
+          });
+        }
+
+        (async () => {
+          wireEvents();
+          sessionUser = await window.Aries.getSession();
+          if (!sessionUser || !applyPermissions()) {return;}
           try {
-            const result = await api(`/api/automation/jobs/${id}`, { method: "DELETE" });
-            if (!result) {throw new Error("The job could not be cancelled.");}
-            document.getElementById("job-status").textContent = "cancelled";
-            document.getElementById("job-metrics").innerHTML =
-              `<div class="metric"><span>Type</span><strong class="is-text">${escapeHtml(jobData.type)}</strong></div>` +
-              `<div class="metric"><span>Status</span><strong class="is-text">cancelled</strong></div>`;
-            const status = document.createElement("span");
-            status.className = "badge";
-            status.textContent = "Cancelled";
-            button.parentElement.replaceChildren(status);
-            showToast("ok", "Job cancelled", "You stayed on the job detail page. The job is no longer active.");
-          } catch (err) {
-            showToast("err", "Job not cancelled", err.message || "Please try again.");
-            button.disabled = false;
-            button.removeAttribute("aria-busy");
-            button.textContent = originalText;
+            await loadJob();
+          } catch (error) {
+            document.getElementById("loading").className = "empty-state jb-loading jb-loading-error";
+            document.getElementById("loading").innerHTML = `
+              <div class="empty-state-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M12 8v5" /><path d="M12 16h.01" /></svg></div>
+              <h3>Job unavailable</h3>
+              <p>${esc(failure(error, "The job record could not be loaded."))}</p>
+            `;
+            showEmpty("loading");
           }
-        });
-        loadJob();
+        })();
       })();
     </script>
-      <script src="js/cookie-consent.js"></script>
+    <script src="js/cookie-consent.js"></script>
   </body>
 </html>

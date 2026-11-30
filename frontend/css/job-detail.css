@@ -1,0 +1,850 @@
+/* Aries automation job workspace.
+   Scoped to body.job-detail-page so the shared dashboard foundation stays intact. */
+
+body.job-detail-page {
+  --jb-bg: #0b0a08;
+  --jb-panel: #12110e;
+  --jb-panel-raised: #191612;
+  --jb-line: rgba(244, 239, 230, 0.12);
+  --jb-line-strong: rgba(244, 239, 230, 0.22);
+  --jb-gold: #d6b36a;
+  --jb-gold-bright: #f0c078;
+  --jb-gold-line: rgba(214, 179, 106, 0.32);
+  --jb-muted: rgba(244, 239, 230, 0.66);
+  --jb-strong: rgba(244, 239, 230, 0.86);
+  --jb-good: #7dcea0;
+  --jb-warn: #d8b878;
+  --jb-danger: #e4a497;
+  --jb-warning-border: rgba(216, 184, 120, 0.4);
+  --jb-warning-bg: rgba(216, 184, 120, 0.1);
+
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at 92% -8%, rgba(214, 179, 106, 0.085), transparent 30rem),
+    radial-gradient(circle at -8% 100%, rgba(125, 206, 160, 0.035), transparent 32rem),
+    var(--jb-bg);
+  color: var(--cream);
+  overflow-x: hidden;
+}
+
+body.job-detail-page [hidden] {
+  display: none !important;
+}
+
+body.job-detail-page :focus-visible {
+  outline: 2px solid var(--jb-gold);
+  outline-offset: 2px;
+}
+
+/* ------------------------------ Skip link ------------------------------ */
+body.job-detail-page .jb-skip {
+  position: fixed;
+  top: 0;
+  left: 50%;
+  z-index: 110;
+  padding: 0.7rem 1rem;
+  background: var(--jb-gold);
+  color: var(--jb-bg);
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  transform: translate(-50%, -120%);
+  transition: transform 0.2s var(--ease);
+}
+body.job-detail-page .jb-skip:focus {
+  transform: translate(-50%, 0);
+}
+
+/* ------------------------------ Navigation ----------------------------- */
+body.job-detail-page header.site {
+  padding: 1rem clamp(1rem, 2.4vw, 2rem);
+  background: rgba(11, 10, 8, 0.72);
+  border-bottom-color: var(--jb-line);
+}
+body.job-detail-page header.site.scrolled {
+  background: rgba(11, 10, 8, 0.94);
+  border-bottom-color: var(--jb-gold-line);
+}
+body.job-detail-page .logo {
+  color: var(--cream);
+  font-size: 1.12rem;
+  letter-spacing: 0.36em;
+}
+body.job-detail-page nav.primary a,
+body.job-detail-page .mobile-menu-toggle {
+  color: var(--cream);
+}
+body.job-detail-page .mobile-menu-toggle span {
+  background: currentColor;
+}
+
+/* --------------------------- Shell and sidebar ------------------------- */
+body.job-detail-page .jb-shell {
+  min-height: 100vh;
+  padding: 4.75rem clamp(0.75rem, 2vw, 1.5rem) 1.5rem;
+}
+body.job-detail-page .dash.jb-dash {
+  grid-template-columns: 232px minmax(0, 1fr);
+  min-height: calc(100vh - 6.25rem);
+  background: rgba(16, 15, 13, 0.96);
+  border: 1px solid var(--jb-line);
+  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.24);
+}
+body.job-detail-page .jb-side {
+  min-width: 0;
+  padding: 1.4rem 1rem 1rem;
+  background:
+    radial-gradient(circle at 0% 0%, rgba(214, 179, 106, 0.09), transparent 17rem),
+    #14120f;
+  border-right: 1px solid var(--jb-line);
+}
+body.job-detail-page .jb-side .mark {
+  margin: 0 0 1.4rem;
+  padding: 0 0.5rem 1.1rem;
+  border-bottom: 1px solid var(--jb-line);
+  color: var(--cream);
+  font-family: var(--font-display);
+  font-size: 1rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+}
+body.job-detail-page .jb-side-label {
+  margin: 0 0 0.75rem;
+  padding: 0 0.55rem;
+  color: var(--jb-gold);
+  font-family: var(--font-mono);
+  font-size: 0.54rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+body.job-detail-page .dash-nav.jb-nav {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.25rem;
+}
+body.job-detail-page .jb-nav a,
+body.job-detail-page .jb-nav button {
+  width: 100%;
+  min-height: 40px;
+  display: flex;
+  align-items: center;
+  padding: 0.55rem 0.65rem;
+  border: 1px solid transparent;
+  border-left: 2px solid transparent;
+  background: transparent;
+  color: var(--jb-muted);
+  font-family: var(--font-body);
+  font-size: 0.7rem;
+  letter-spacing: 0.05em;
+  text-align: left;
+  text-decoration: none;
+  transition:
+    background 0.2s var(--ease),
+    border-color 0.2s var(--ease),
+    color 0.2s var(--ease);
+}
+body.job-detail-page .jb-nav a::before,
+body.job-detail-page .jb-nav button::before {
+  content: "";
+  width: 5px;
+  height: 5px;
+  flex: 0 0 5px;
+  margin-right: 0.55rem;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+  opacity: 0.55;
+}
+body.job-detail-page .jb-nav a:hover,
+body.job-detail-page .jb-nav button:hover {
+  background: rgba(244, 239, 230, 0.04);
+  color: var(--cream);
+}
+body.job-detail-page .jb-nav button.active {
+  background: linear-gradient(90deg, rgba(214, 179, 106, 0.13), rgba(214, 179, 106, 0.02));
+  border-left-color: var(--jb-gold);
+  color: var(--cream);
+}
+body.job-detail-page .jb-nav button.active::before {
+  border-color: var(--jb-gold);
+  background: var(--jb-gold);
+  box-shadow: 0 0 8px rgba(214, 179, 106, 0.35);
+  opacity: 1;
+}
+body.job-detail-page .jb-side-foot {
+  margin-top: 1.5rem;
+  padding-top: 1.1rem;
+  border-top: 1px solid var(--jb-line);
+}
+body.job-detail-page .jb-side-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  color: var(--jb-good);
+  font-family: var(--font-mono);
+  font-size: 0.54rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+body.job-detail-page .jb-side-status::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+  box-shadow: 0 0 0 3px rgba(125, 206, 160, 0.14);
+}
+body.job-detail-page .jb-side-status--restricted {
+  color: var(--jb-warn);
+}
+body.job-detail-page .jb-side-status--restricted::before {
+  box-shadow: 0 0 0 3px rgba(216, 184, 120, 0.12);
+}
+body.job-detail-page .jb-side-foot small {
+  display: block;
+  margin-top: 0.4rem;
+  color: var(--jb-muted);
+  font-size: 0.62rem;
+  line-height: 1.45;
+}
+
+/* ------------------------------- Main area ----------------------------- */
+body.job-detail-page .jb-main {
+  min-width: 0;
+  padding: 1.6rem clamp(1rem, 2.4vw, 2rem) 2.5rem;
+  overflow: visible;
+}
+body.job-detail-page .jb-record-line {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1rem;
+  color: var(--jb-muted);
+  font-family: var(--font-mono);
+  font-size: 0.54rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+body.job-detail-page .jb-record-line span:last-child {
+  color: var(--jb-gold);
+  overflow-wrap: anywhere;
+}
+
+/* ---------------------------- Loading states --------------------------- */
+body.job-detail-page .jb-loading {
+  display: grid;
+  justify-items: center;
+  gap: 0.55rem;
+  padding: 3.5rem 1.5rem;
+  border-color: var(--jb-line-strong);
+  background:
+    radial-gradient(circle at 50% 0%, rgba(214, 179, 106, 0.07), transparent 62%),
+    rgba(18, 17, 14, 0.86);
+  text-align: center;
+}
+body.job-detail-page .jb-loading h3 {
+  margin: 0;
+  color: var(--cream);
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  font-weight: 400;
+}
+body.job-detail-page .jb-loading p {
+  max-width: 34rem;
+  margin: 0;
+  color: var(--jb-muted);
+  font-size: 0.7rem;
+  line-height: 1.6;
+}
+body.job-detail-page .empty-state-icon {
+  width: 48px;
+  height: 48px;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--jb-gold-line);
+  border-radius: 50%;
+  background: rgba(214, 179, 106, 0.06);
+  color: var(--jb-gold);
+}
+body.job-detail-page .empty-state-icon svg {
+  width: 23px;
+  height: 23px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+body.job-detail-page .jb-loading-error {
+  border-color: var(--jb-warning-border);
+}
+body.job-detail-page .jb-loading-error .empty-state-icon {
+  border-color: var(--jb-warning-border);
+  background: var(--jb-warning-bg);
+  color: var(--jb-warn);
+}
+
+/* -------------------------------- Hero --------------------------------- */
+body.job-detail-page .jb-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(220px, 260px);
+  gap: 1.5rem;
+  align-items: start;
+  margin-bottom: 1rem;
+  padding: 1.6rem clamp(1.2rem, 2.4vw, 2rem);
+  background:
+    linear-gradient(120deg, rgba(214, 179, 106, 0.09), rgba(214, 179, 106, 0.01) 55%),
+    var(--jb-panel);
+  border: 1px solid var(--jb-line);
+  border-left: 3px solid var(--jb-gold);
+}
+body.job-detail-page .jb-hero-main {
+  min-width: 0;
+}
+body.job-detail-page .kicker {
+  margin: 0 0 0.4rem;
+  color: var(--jb-gold);
+  font-family: var(--font-mono);
+  font-size: 0.54rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+body.job-detail-page .jb-hero h1 {
+  margin: 0;
+  color: var(--cream);
+  font-family: var(--font-display);
+  font-size: clamp(1.7rem, 3vw, 2.3rem);
+  font-weight: 400;
+  line-height: 1.1;
+  overflow-wrap: anywhere;
+}
+body.job-detail-page .subhead {
+  max-width: 44rem;
+  margin: 0.55rem 0 0;
+  color: var(--jb-muted);
+  font-size: 0.72rem;
+  line-height: 1.6;
+}
+body.job-detail-page .jb-meta-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 1.1rem;
+}
+body.job-detail-page .jb-meta-chip {
+  min-width: 0;
+  padding: 0.45rem 0.6rem;
+  border: 1px solid var(--jb-line);
+  background: rgba(244, 239, 230, 0.025);
+  font-family: var(--font-mono);
+  font-size: 0.56rem;
+  letter-spacing: 0.05em;
+}
+body.job-detail-page .jb-meta-chip span {
+  display: block;
+  margin-bottom: 0.2rem;
+  color: var(--jb-gold);
+  font-size: 0.48rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+body.job-detail-page .jb-meta-chip b {
+  color: var(--jb-strong);
+  font-weight: 500;
+  overflow-wrap: anywhere;
+}
+body.job-detail-page .jb-hero-side {
+  min-width: 0;
+  display: grid;
+  gap: 0.85rem;
+  align-content: start;
+}
+body.job-detail-page .jb-status-block {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid var(--jb-line);
+}
+body.job-detail-page .jb-status-label {
+  color: var(--jb-muted);
+  font-family: var(--font-mono);
+  font-size: 0.52rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+body.job-detail-page .jb-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  max-width: 100%;
+  padding: 0.34rem 0.55rem;
+  border: 1px solid var(--jb-line-strong);
+  border-radius: var(--radius-sm);
+  background: rgba(244, 239, 230, 0.04);
+  color: var(--jb-strong);
+  font-family: var(--font-mono);
+  font-size: 0.56rem;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  overflow-wrap: anywhere;
+}
+body.job-detail-page .jb-status::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  flex: 0 0 6px;
+  border-radius: 50%;
+  background: currentColor;
+  box-shadow: 0 0 0 3px rgba(244, 239, 230, 0.08);
+}
+body.job-detail-page .jb-status--live {
+  border-color: rgba(125, 206, 160, 0.32);
+  background: rgba(125, 206, 160, 0.07);
+  color: var(--jb-good);
+}
+body.job-detail-page .jb-status--live::before {
+  box-shadow: 0 0 0 3px rgba(125, 206, 160, 0.14);
+}
+body.job-detail-page .jb-status--idle {
+  border-color: var(--jb-gold-line);
+  background: rgba(214, 179, 106, 0.07);
+  color: var(--jb-gold);
+}
+body.job-detail-page .jb-status--warn,
+body.job-detail-page .jb-status--error {
+  border-color: var(--jb-warning-border);
+  background: var(--jb-warning-bg);
+  color: var(--jb-warn);
+}
+body.job-detail-page .jb-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+body.job-detail-page .jb-btn {
+  min-height: 40px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--jb-line-strong);
+  border-radius: var(--radius-sm);
+  background: rgba(244, 239, 230, 0.035);
+  color: var(--jb-strong);
+  font-family: var(--font-body);
+  font-size: 0.65rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-decoration: none;
+  transition:
+    border-color 0.2s var(--ease),
+    background 0.2s var(--ease),
+    color 0.2s var(--ease);
+}
+body.job-detail-page .jb-btn:hover:not(:disabled) {
+  border-color: var(--jb-gold-line);
+  background: rgba(214, 179, 106, 0.08);
+  color: var(--cream);
+}
+body.job-detail-page .jb-btn--solid {
+  border-color: var(--jb-gold);
+  background: var(--jb-gold);
+  color: var(--jb-bg);
+  font-weight: 600;
+}
+body.job-detail-page .jb-btn--solid:hover:not(:disabled) {
+  border-color: var(--jb-gold-bright);
+  background: var(--jb-gold-bright);
+  color: var(--jb-bg);
+}
+body.job-detail-page .jb-btn--danger {
+  border-color: rgba(228, 164, 151, 0.45);
+  color: var(--jb-danger);
+}
+body.job-detail-page .jb-btn--danger:hover:not(:disabled) {
+  border-color: var(--jb-danger);
+  background: rgba(228, 164, 151, 0.1);
+  color: var(--jb-danger);
+}
+body.job-detail-page .jb-btn[aria-busy="true"] {
+  opacity: 0.7;
+  cursor: wait;
+}
+body.job-detail-page .jb-permission-note {
+  margin: 0;
+  padding: 0.6rem 0.7rem;
+  border: 1px solid var(--jb-warning-border);
+  border-radius: var(--radius-sm);
+  background: var(--jb-warning-bg);
+  color: var(--jb-warn);
+  font-size: 0.62rem;
+  line-height: 1.5;
+}
+
+/* ------------------------------- Sections ------------------------------ */
+body.job-detail-page .jb-section {
+  min-width: 0;
+  padding: 1.25rem 1.35rem;
+  background: rgba(18, 17, 14, 0.9);
+  border: 1px solid var(--jb-line);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.16);
+}
+body.job-detail-page .jb-overview {
+  margin-bottom: 1rem;
+}
+body.job-detail-page .jb-section-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1rem;
+  padding-bottom: 0.8rem;
+  border-bottom: 1px solid var(--jb-line);
+}
+body.job-detail-page .jb-section-head > div {
+  min-width: 0;
+}
+body.job-detail-page .jb-section-head h2 {
+  margin: 0;
+  color: var(--cream);
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  font-weight: 400;
+  line-height: 1.2;
+}
+body.job-detail-page .jb-section-note {
+  max-width: 18rem;
+  margin: 0;
+  color: var(--jb-muted);
+  font-size: 0.62rem;
+  line-height: 1.55;
+  text-align: right;
+}
+body.job-detail-page .jb-columns {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  gap: 1rem;
+  align-items: start;
+}
+
+/* -------------------------------- Metrics ------------------------------ */
+body.job-detail-page .jb-metrics {
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 0.7rem;
+  margin-bottom: 0;
+}
+body.job-detail-page .metric {
+  min-width: 0;
+  height: 100%;
+  padding: 0.9rem 1rem;
+  border: 1px solid var(--jb-line);
+  border-radius: var(--radius-sm);
+  background:
+    linear-gradient(145deg, rgba(214, 179, 106, 0.05), transparent 70%),
+    var(--jb-panel-raised);
+}
+body.job-detail-page .metric::after {
+  width: 34px;
+  height: 34px;
+}
+body.job-detail-page .metric > span {
+  color: var(--jb-gold);
+  font-family: var(--font-mono);
+  font-size: 0.52rem;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+}
+body.job-detail-page .metric > strong {
+  font-size: clamp(1.15rem, 2vw, 1.7rem);
+}
+body.job-detail-page .metric > strong.is-text {
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+body.job-detail-page .metric small {
+  color: var(--jb-muted);
+  font-size: 0.58rem;
+  line-height: 1.45;
+}
+
+/* --------------------------------- Table ------------------------------- */
+body.job-detail-page .jb-table-wrap {
+  border: 1px solid var(--jb-line);
+  border-radius: var(--radius-sm);
+}
+body.job-detail-page table.ledger {
+  width: 100%;
+  border-collapse: collapse;
+  background: rgba(11, 10, 8, 0.3);
+}
+body.job-detail-page table.ledger th {
+  padding: 0.7rem 0.85rem !important;
+  border-bottom: 1px solid var(--jb-line-strong);
+  background: rgba(214, 179, 106, 0.055);
+  color: var(--jb-gold) !important;
+  font-family: var(--font-mono);
+  font-size: 0.52rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-align: left !important;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+body.job-detail-page table.ledger td {
+  padding: 0.7rem 0.85rem !important;
+  border-bottom: 1px solid var(--jb-line);
+  color: var(--jb-strong);
+  font-size: 0.68rem;
+  line-height: 1.5;
+  vertical-align: top !important;
+  overflow-wrap: anywhere;
+}
+body.job-detail-page table.ledger tbody tr:last-child td {
+  border-bottom: 0;
+}
+body.job-detail-page table.ledger tbody tr:hover td {
+  background: rgba(214, 179, 106, 0.035);
+}
+body.job-detail-page table.ledger th[scope="row"] {
+  width: 34%;
+  color: var(--jb-muted);
+  background: transparent;
+  border-bottom: 1px solid var(--jb-line);
+  font-family: var(--font-body);
+  font-size: 0.66rem;
+  letter-spacing: 0.02em;
+  text-transform: none;
+}
+body.job-detail-page .mono {
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.03em;
+}
+
+/* --------------------------------- Logs -------------------------------- */
+body.job-detail-page .jb-logs .queue {
+  display: grid;
+  gap: 0.5rem;
+  min-height: 42px;
+}
+body.job-detail-page .queue-item,
+body.job-detail-page .jb-empty-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  min-width: 0;
+  padding: 0.65rem 0.75rem;
+  border: 1px solid var(--jb-line);
+  border-left: 2px solid var(--jb-gold-line);
+  border-radius: var(--radius-sm);
+  background: rgba(244, 239, 230, 0.025);
+}
+body.job-detail-page .queue-item b,
+body.job-detail-page .jb-empty-item b {
+  min-width: 0;
+  color: var(--cream);
+  font-size: 0.68rem;
+  font-weight: 500;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+body.job-detail-page .queue-item span,
+body.job-detail-page .jb-empty-item span {
+  flex: 0 0 auto;
+  color: var(--jb-muted);
+  font-family: var(--font-mono);
+  font-size: 0.53rem;
+  letter-spacing: 0.05em;
+  text-align: right;
+}
+body.job-detail-page .jb-empty-item span {
+  font-size: 0.58rem;
+  text-align: left;
+}
+body.job-detail-page .jb-empty-item--error {
+  border-color: var(--jb-warning-border);
+  background: var(--jb-warning-bg);
+}
+body.job-detail-page .jb-empty-item--error b,
+body.job-detail-page .jb-empty-item--error span {
+  color: var(--jb-warn);
+}
+
+/* ------------------------------- Responsive ---------------------------- */
+@media (min-width: 1921px) {
+  body.job-detail-page .jb-main {
+    max-width: 1400px;
+    margin: 0 auto;
+  }
+}
+
+@media (max-width: 1180px) {
+  body.job-detail-page .jb-columns {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  body.job-detail-page .jb-metrics {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 1080px) {
+  body.job-detail-page .jb-shell {
+    padding: 4.4rem 0.8rem 0.8rem;
+  }
+  body.job-detail-page .dash.jb-dash {
+    grid-template-columns: minmax(0, 1fr);
+    min-height: auto;
+  }
+  body.job-detail-page .jb-side {
+    padding: 1rem;
+    border-right: 0;
+    border-bottom: 1px solid var(--jb-line);
+  }
+  body.job-detail-page .jb-side .mark {
+    margin-bottom: 0.85rem;
+    padding-bottom: 0.8rem;
+  }
+  body.job-detail-page .jb-nav {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  body.job-detail-page .jb-nav a,
+  body.job-detail-page .jb-nav button {
+    justify-content: center;
+    text-align: center;
+  }
+  body.job-detail-page .jb-nav a::before,
+  body.job-detail-page .jb-nav button::before {
+    display: none;
+  }
+  body.job-detail-page .jb-side-foot {
+    margin-top: 0.85rem;
+  }
+  body.job-detail-page .jb-main {
+    padding: 1.25rem 1rem 2rem;
+  }
+}
+
+@media (max-width: 800px) {
+  body.job-detail-page header.site {
+    padding: 0.9rem 1rem;
+  }
+  body.job-detail-page .jb-side {
+    position: relative;
+    transform: none;
+    width: auto;
+    overflow: visible;
+  }
+  body.job-detail-page .jb-hero {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.1rem;
+    padding: 1.25rem 1.3rem;
+  }
+  body.job-detail-page .jb-hero-side {
+    align-items: flex-start;
+  }
+  body.job-detail-page .jb-status-block {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+  body.job-detail-page .jb-actions {
+    justify-content: flex-start;
+  }
+  body.job-detail-page .jb-section {
+    padding: 1.1rem 1rem;
+  }
+  body.job-detail-page .jb-section-head {
+    flex-direction: column;
+    gap: 0.6rem;
+  }
+  body.job-detail-page .jb-section-note {
+    max-width: none;
+    text-align: left;
+  }
+}
+
+@media (max-width: 560px) {
+  body.job-detail-page .jb-shell {
+    padding: 4.1rem 0.5rem 0.5rem;
+  }
+  body.job-detail-page .jb-nav {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  body.job-detail-page .jb-main {
+    padding: 1rem 0.7rem 1.75rem;
+  }
+  body.job-detail-page .jb-record-line {
+    font-size: 0.5rem;
+  }
+  body.job-detail-page .jb-hero {
+    padding: 1.05rem 1rem;
+  }
+  body.job-detail-page .jb-hero h1 {
+    font-size: 1.65rem;
+  }
+  body.job-detail-page .jb-metrics {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  body.job-detail-page table.ledger {
+    min-width: 320px;
+  }
+  body.job-detail-page .queue-item {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 0.35rem;
+  }
+  body.job-detail-page .queue-item span {
+    text-align: left;
+  }
+}
+
+@media (max-width: 374px) {
+  body.job-detail-page .jb-hero {
+    padding: 0.95rem 0.85rem;
+  }
+  body.job-detail-page .jb-nav a,
+  body.job-detail-page .jb-nav button {
+    min-height: 44px;
+    padding: 0.5rem 0.4rem;
+    font-size: 0.62rem;
+  }
+}
+
+@media (hover: none) and (pointer: coarse) {
+  body.job-detail-page .jb-btn,
+  body.job-detail-page .jb-nav a,
+  body.job-detail-page .jb-nav button {
+    min-height: 44px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body.job-detail-page .jb-skip,
+  body.job-detail-page .jb-nav a,
+  body.job-detail-page .jb-nav button,
+  body.job-detail-page .jb-btn {
+    transition: none;
+  }
+}
+
+@media print {
+  body.job-detail-page header.site,
+  body.job-detail-page .jb-side,
+  body.job-detail-page .jb-actions,
+  body.job-detail-page .workspace-assistant {
+    display: none !important;
+  }
+  body.job-detail-page .jb-shell {
+    padding: 0;
+  }
+  body.job-detail-page .dash.jb-dash {
+    grid-template-columns: minmax(0, 1fr);
+    border: 0;
+    box-shadow: none;
+  }
+}
