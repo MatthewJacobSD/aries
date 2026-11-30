@@ -3,16 +3,23 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Dashboard — Aries</title>
+    <title>Workspace — Aries</title>
+    <meta
+      name="description"
+      content="The Aries workspace: money, campaigns, tasks, clients, devices, integrations, and automation in one protected desk."
+    />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"
       rel="stylesheet"
     />
     <link rel="stylesheet" href="css/aries.css" />
+    <link rel="stylesheet" href="css/dashboard-page.css" />
   </head>
-  <body class="app" data-protected="true">
+  <body class="app dashboard-page" data-protected="true">
+    <a href="#main" class="db-skip">Skip to the workspace</a>
+
     <header class="site">
       <a class="logo" href="index.html">Aries</a>
       <button
@@ -38,24 +45,24 @@
         <aside class="dash-side" id="dash-side">
           <div class="mark">ARIES</div>
           <nav class="dash-nav workspace-nav" aria-label="Workspace sections">
-            <p class="dash-nav-group-label" id="workspace-group-manage">Manage</p>
+            <p class="dash-nav-group-label" id="workspace-group-manage">Core</p>
             <div class="dash-nav-group" role="group" aria-labelledby="workspace-group-manage">
-              <button class="active" type="button" data-pane="overview">Overview</button>
-              <button type="button" data-pane="revenue" data-min-role="creator">Revenue</button>
-              <button type="button" data-pane="creators" data-min-role="admin">Creators</button>
+              <button class="active" type="button" data-pane="overview">Desk pulse</button>
+              <button type="button" data-pane="revenue" data-min-role="creator">Money</button>
+              <button type="button" data-pane="creators" data-min-role="admin">Roster</button>
             </div>
-            <p class="dash-nav-group-label" id="workspace-group-work">Work</p>
+            <p class="dash-nav-group-label" id="workspace-group-work">Delivery</p>
             <div class="dash-nav-group" role="group" aria-labelledby="workspace-group-work">
-              <button type="button" data-pane="campaigns" data-min-role="creator">Campaigns</button>
-              <button type="button" data-pane="tasks" data-min-role="creator">Tasks</button>
-              <button type="button" data-pane="clients" data-min-role="admin">Clients</button>
+              <button type="button" data-pane="campaigns" data-min-role="creator">Pipeline</button>
+              <button type="button" data-pane="tasks" data-min-role="creator">Queue</button>
+              <button type="button" data-pane="clients" data-min-role="admin">Relationships</button>
             </div>
-            <p class="dash-nav-group-label" id="workspace-group-systems">Systems</p>
+            <p class="dash-nav-group-label" id="workspace-group-systems">Platform</p>
             <div class="dash-nav-group" role="group" aria-labelledby="workspace-group-systems">
-              <button type="button" data-pane="devices" data-min-role="creator">Devices</button>
-              <button type="button" data-pane="automation" data-min-role="admin">Automation</button>
+              <button type="button" data-pane="devices" data-min-role="creator">Fleet</button>
+              <button type="button" data-pane="automation" data-min-role="admin">Automations</button>
               <button type="button" data-pane="integrations" data-min-role="admin">
-                Integrations
+                Connections
               </button>
             </div>
             <!-- Legacy hash compatibility only; account Settings is not a dashboard section. -->
@@ -69,7 +76,7 @@
             >Settings</button>
           </nav>
           <nav class="dash-nav-secondary" aria-label="Related pages">
-            <a href="desk.html">Desk Room</a>
+            <a href="desk.html">Ask the desk</a>
             <a href="invoices.html" data-min-role="admin">Invoices</a>
             <a href="payouts.html" data-min-role="admin">Payouts</a>
           </nav>
@@ -79,25 +86,25 @@
             <button
               class="dash-drawer-toggle"
               type="button"
-              aria-label="Toggle workspace navigation"
+              aria-label="Toggle workspace sections"
               aria-expanded="false"
               aria-controls="dash-side"
-            >Workspace menu</button>
-            <h3 id="deskTitle">Workspace · Overview</h3>
+            >Workspace sections</button>
+            <h3 id="deskTitle">Workspace · Desk pulse</h3>
             <span class="live-dot connecting" id="wsStatus" role="status" aria-live="polite">Connecting live updates…</span>
           </div>
 
           <div class="pane on overview-pane" id="pane-overview">
             <div class="overview-intro">
               <div>
-                <p class="kicker">Workspace pulse</p>
-                <h2 id="overview-greeting">Your Aries desk</h2>
-                <p class="subhead">Cash, work in flight, and what needs attention today.</p>
+                <p class="kicker">Today at a glance</p>
+                <h2 id="overview-greeting">Your Aries control desk</h2>
+                <p class="subhead">Money, live work, and the items that need a decision.</p>
               </div>
               <div class="overview-actions" role="group" aria-label="Overview shortcuts">
-                <a class="cta solid" href="#tasks" data-overview-link="tasks" data-min-role="creator">Review tasks</a>
-                <a class="cta" href="#campaigns" data-overview-link="campaigns" data-min-role="creator">Campaigns</a>
-                <a class="cta" href="desk.html">Desk Room</a>
+                <a class="cta solid" href="#tasks" data-overview-link="tasks" data-min-role="creator">Open task queue</a>
+                <a class="cta" href="#campaigns" data-overview-link="campaigns" data-min-role="creator">View campaigns</a>
+                <a class="cta" href="desk.html">Ask the desk</a>
               </div>
             </div>
 
@@ -108,12 +115,12 @@
                   <polyline points="9 22 9 12 15 12 15 22" />
                 </svg>
               </div>
-              <h3>Your desk is ready</h3>
-              <p>Once creators and campaigns are added, this page will show cash, work in flight, and recent activity.</p>
+              <h3>Your desk is ready to fill</h3>
+              <p>Add creators and campaigns to see money, live work, and recent activity here.</p>
               <div class="overview-empty-actions">
-                <a class="cta solid" href="#creators" data-overview-link="creators" data-min-role="admin">Open creators</a>
-                <a class="cta" href="#campaigns" data-overview-link="campaigns" data-min-role="creator">Open campaigns</a>
-                <a class="cta" href="desk.html">Visit Desk Room</a>
+                <a class="cta solid" href="#creators" data-overview-link="creators" data-min-role="admin">Add creators</a>
+                <a class="cta" href="#campaigns" data-overview-link="campaigns" data-min-role="creator">Plan campaigns</a>
+                <a class="cta" href="desk.html">Open the desk</a>
               </div>
             </div>
 
@@ -121,8 +128,8 @@
               <section class="overview-section" aria-labelledby="overview-snapshot-title">
                 <div class="overview-section-head">
                   <div>
-                    <p class="kicker">At a glance</p>
-                    <h3 id="overview-snapshot-title">Workspace snapshot</h3>
+                    <p class="kicker">Snapshot</p>
+                    <h3 id="overview-snapshot-title">Current snapshot</h3>
                   </div>
                   <span class="overview-updated" id="overview-updated"></span>
                 </div>
@@ -133,10 +140,10 @@
                 <section class="overview-card" aria-labelledby="overview-focus-title">
                   <div class="overview-card-head">
                     <div>
-                      <p class="kicker">Needs attention</p>
-                      <h3 id="overview-focus-title">Focus queue</h3>
+                      <p class="kicker">Priority</p>
+                      <h3 id="overview-focus-title">What needs attention</h3>
                     </div>
-                    <a href="#tasks" data-overview-link="tasks" data-min-role="creator">All tasks</a>
+                    <a href="#tasks" data-overview-link="tasks" data-min-role="creator">Open queue</a>
                   </div>
                   <div class="overview-list" id="overview-focus"></div>
                 </section>
@@ -144,10 +151,10 @@
                 <section class="overview-card" aria-labelledby="overview-campaigns-title">
                   <div class="overview-card-head">
                     <div>
-                      <p class="kicker">In flight</p>
-                      <h3 id="overview-campaigns-title">Campaign pulse</h3>
+                      <p class="kicker">Active work</p>
+                      <h3 id="overview-campaigns-title">Campaign movement</h3>
                     </div>
-                    <a href="#campaigns" data-overview-link="campaigns" data-min-role="creator">All campaigns</a>
+                    <a href="#campaigns" data-overview-link="campaigns" data-min-role="creator">Open pipeline</a>
                   </div>
                   <div class="overview-list" id="overview-campaigns"></div>
                 </section>
@@ -156,8 +163,8 @@
               <section class="overview-section" aria-labelledby="overview-activity-title">
                 <div class="overview-section-head">
                   <div>
-                    <p class="kicker">Latest</p>
-                    <h3 id="overview-activity-title">Recent activity</h3>
+                    <p class="kicker">Recent</p>
+                    <h3 id="overview-activity-title">Latest activity</h3>
                   </div>
                 </div>
                 <div class="table-wrap" tabindex="0" role="region" aria-label="Recent activity">
@@ -165,8 +172,8 @@
                     <thead>
                       <tr>
                         <th>Area</th>
-                        <th>Activity</th>
-                        <th>Status</th>
+                        <th>Event</th>
+                        <th>State</th>
                         <th>When</th>
                       </tr>
                     </thead>
@@ -180,9 +187,9 @@
           <div class="pane revenue-pane" id="pane-revenue">
             <div class="revenue-intro">
               <div>
-                <p class="kicker">Payments</p>
-                <h2 id="revenue-heading">Revenue overview</h2>
-                <p class="subhead">Invoice totals and unpaid payouts from your workspace records.</p>
+                <p class="kicker">Money</p>
+                <h2 id="revenue-heading">Revenue ledger</h2>
+                <p class="subhead">Invoice totals and payout amounts recorded in this workspace.</p>
               </div>
               <span class="revenue-updated" id="revenue-updated"></span>
             </div>
@@ -194,10 +201,10 @@
                   <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6" />
                 </svg>
               </div>
-              <h3>No revenue records yet</h3>
-              <p>Invoices and payouts will appear here once they are recorded in this workspace.</p>
+              <h3>No revenue entries yet</h3>
+              <p>Invoice and payout records will appear here after they are saved.</p>
               <div class="revenue-empty-actions">
-                <a class="cta" href="#overview" data-overview-link="overview">Back to overview</a>
+                <a class="cta" href="#overview" data-overview-link="overview">Return to desk</a>
               </div>
             </div>
 
@@ -205,8 +212,8 @@
               <section class="revenue-section" aria-labelledby="revenue-snapshot-title">
                 <div class="revenue-section-head">
                   <div>
-                    <p class="kicker">All records</p>
-                    <h3 id="revenue-snapshot-title">Revenue snapshot</h3>
+                    <p class="kicker">Totals</p>
+                    <h3 id="revenue-snapshot-title">Revenue at a glance</h3>
                   </div>
                 </div>
                 <div class="metrics revenue-metrics" id="revenue-metrics"></div>
@@ -215,7 +222,7 @@
               <section class="revenue-note" aria-labelledby="revenue-note-title">
                 <span class="revenue-note-icon" aria-hidden="true">i</span>
                 <div>
-                  <h3 id="revenue-note-title">How these numbers are calculated</h3>
+                  <h3 id="revenue-note-title">How these totals are built</h3>
                   <p id="revenue-note-text"></p>
                 </div>
               </section>
@@ -224,7 +231,7 @@
                 <section class="revenue-card" aria-labelledby="revenue-invoices-title">
                   <div class="revenue-card-head">
                     <div>
-                      <p class="kicker">Billing</p>
+                      <p class="kicker">Invoices</p>
                       <h3 id="revenue-invoices-title">Invoices</h3>
                     </div>
                     <span class="revenue-count" id="revenue-invoice-count"></span>
@@ -235,7 +242,7 @@
                         <tr>
                           <th>Reference</th>
                           <th>Amount</th>
-                          <th>Status</th>
+                          <th>State</th>
                           <th>When</th>
                         </tr>
                       </thead>
@@ -247,7 +254,7 @@
                 <section class="revenue-card" aria-labelledby="revenue-payouts-title">
                   <div class="revenue-card-head">
                     <div>
-                      <p class="kicker">Creator payments</p>
+                      <p class="kicker">Payments out</p>
                       <h3 id="revenue-payouts-title">Payouts</h3>
                     </div>
                     <span class="revenue-count" id="revenue-payout-count"></span>
@@ -258,7 +265,7 @@
                         <tr>
                           <th>Reference</th>
                           <th>Amount</th>
-                          <th>Status</th>
+                          <th>State</th>
                           <th>When</th>
                         </tr>
                       </thead>
@@ -274,8 +281,8 @@
             <div class="creators-intro">
               <div>
                 <p class="kicker">People</p>
-                <h2 id="creators-heading">Creator roster</h2>
-                <p class="subhead">Profiles, platforms, and revenue shares from the workspace creator records.</p>
+                <h2 id="creators-heading">Creator directory</h2>
+                <p class="subhead">Profiles, platforms, and revenue shares saved in this workspace.</p>
               </div>
               <span class="creators-updated" id="creators-updated"></span>
             </div>
@@ -287,10 +294,10 @@
                   <circle cx="12" cy="7" r="4" />
                 </svg>
               </div>
-              <h3>No creators yet</h3>
-              <p>Creator profiles will appear here once they are added to this workspace.</p>
+              <h3>No creator profiles yet</h3>
+              <p>Creator profiles will appear here once they are added.</p>
               <div class="creators-empty-actions">
-                <a class="cta" href="#overview" data-overview-link="overview">Back to overview</a>
+                <a class="cta" href="#overview" data-overview-link="overview">Return to desk</a>
               </div>
             </div>
 
@@ -298,8 +305,8 @@
               <section class="creators-section" aria-labelledby="creators-snapshot-title">
                 <div class="creators-section-head">
                   <div>
-                    <p class="kicker">At a glance</p>
-                    <h3 id="creators-snapshot-title">Creator snapshot</h3>
+                    <p class="kicker">Snapshot</p>
+                    <h3 id="creators-snapshot-title">Roster snapshot</h3>
                   </div>
                   <span class="creators-scope" id="creators-scope"></span>
                 </div>
@@ -309,7 +316,7 @@
               <section class="creators-note" aria-labelledby="creators-note-title">
                 <span class="creators-note-icon" aria-hidden="true">i</span>
                 <div>
-                  <h3 id="creators-note-title">How this roster is built</h3>
+                  <h3 id="creators-note-title">How the roster is built</h3>
                   <p id="creators-note-text"></p>
                 </div>
               </section>
@@ -318,23 +325,23 @@
                 <div class="creators-card-head">
                   <div>
                     <p class="kicker">Directory</p>
-                    <h3 id="creators-list-title">All creators</h3>
+                    <h3 id="creators-list-title">Creator records</h3>
                   </div>
                   <span class="creators-count" id="creators-count"></span>
                 </div>
                 <div class="list-toolbar creators-toolbar" data-list="creators">
-                  <label><span>Search</span><input type="search" data-control="search" placeholder="Name, handle, email" aria-label="Search creators" /></label>
-                  <label><span>Status</span><select data-control="status" aria-label="Filter creators by status"><option value="">All statuses</option><option value="active">Active</option><option value="inactive">Inactive</option></select></label>
-                  <label><span>Sort</span><select data-control="sort" aria-label="Sort creators"><option value="-created_at">Newest</option><option value="created_at">Oldest</option><option value="name">Name A–Z</option><option value="-name">Name Z–A</option></select></label>
+                  <label><span>Find</span><input type="search" data-control="search" placeholder="Name, handle, or email" aria-label="Search creators" /></label>
+                  <label><span>State</span><select data-control="status" aria-label="Filter creators by status"><option value="">All states</option><option value="active">Active</option><option value="inactive">Inactive</option></select></label>
+                  <label><span>Order</span><select data-control="sort" aria-label="Sort creators"><option value="-created_at">Newest</option><option value="created_at">Oldest</option><option value="name">Name A–Z</option><option value="-name">Name Z–A</option></select></label>
                 </div>
-                <div class="no-results" id="creators-no-results" hidden>No results found. Try a different search or filter.</div>
+                <div class="no-results" id="creators-no-results" hidden>Nothing matches that search or filter.</div>
                 <div class="table-wrap" tabindex="0" role="region" aria-label="Creators">
                   <table class="ledger creators-ledger">
                     <thead>
                       <tr>
                         <th>Creator</th>
                         <th>Platform</th>
-                        <th>Status</th>
+                        <th>State</th>
                         <th>Revenue share</th>
                       </tr>
                     </thead>
@@ -349,9 +356,9 @@
           <div class="pane campaigns-pane" id="pane-campaigns">
             <div class="campaigns-intro">
               <div>
-                <p class="kicker">Work</p>
-                <h2 id="campaigns-heading">Campaign pipeline</h2>
-                <p class="subhead">Campaigns, budgets, and delivery windows from the workspace campaign records.</p>
+                <p class="kicker">Pipeline</p>
+                <h2 id="campaigns-heading">Campaign flow</h2>
+                <p class="subhead">Campaign records, budgets, and delivery windows saved in this workspace.</p>
               </div>
               <span class="campaigns-updated" id="campaigns-updated"></span>
             </div>
@@ -364,10 +371,10 @@
                   />
                 </svg>
               </div>
-              <h3>No campaigns yet</h3>
-              <p>Campaigns will appear here once they are created in this workspace.</p>
+              <h3>No campaigns recorded yet</h3>
+              <p>Campaigns will appear here once they are created.</p>
               <div class="campaigns-empty-actions">
-                <a class="cta" href="#overview" data-overview-link="overview">Back to overview</a>
+                <a class="cta" href="#overview" data-overview-link="overview">Return to desk</a>
               </div>
             </div>
 
@@ -375,8 +382,8 @@
               <section class="campaigns-section" aria-labelledby="campaigns-snapshot-title">
                 <div class="campaigns-section-head">
                   <div>
-                    <p class="kicker">At a glance</p>
-                    <h3 id="campaigns-snapshot-title">Campaign snapshot</h3>
+                    <p class="kicker">Snapshot</p>
+                    <h3 id="campaigns-snapshot-title">Pipeline snapshot</h3>
                   </div>
                   <span class="campaigns-scope" id="campaigns-scope"></span>
                 </div>
@@ -386,7 +393,7 @@
               <section class="campaigns-note" aria-labelledby="campaigns-note-title">
                 <span class="campaigns-note-icon" aria-hidden="true">i</span>
                 <div>
-                  <h3 id="campaigns-note-title">How this pipeline is built</h3>
+                  <h3 id="campaigns-note-title">How the pipeline is built</h3>
                   <p id="campaigns-note-text"></p>
                 </div>
               </section>
@@ -395,22 +402,22 @@
                 <div class="campaigns-card-head">
                   <div>
                     <p class="kicker">Register</p>
-                    <h3 id="campaigns-list-title">All campaigns</h3>
+                    <h3 id="campaigns-list-title">Campaign records</h3>
                   </div>
                   <span class="campaigns-count" id="campaigns-count"></span>
                 </div>
                 <div class="list-toolbar campaigns-toolbar" data-list="campaigns">
-                  <label><span>Search</span><input type="search" data-control="search" placeholder="Name or brief" aria-label="Search campaigns" /></label>
-                  <label><span>Status</span><select data-control="status" aria-label="Filter campaigns by status"><option value="">All statuses</option><option value="draft">Draft</option><option value="active">Active</option><option value="review">Review</option><option value="completed">Completed</option><option value="cancelled">Cancelled</option></select></label>
-                  <label><span>Sort</span><select data-control="sort" aria-label="Sort campaigns"><option value="-created_at">Newest</option><option value="created_at">Oldest</option><option value="name">Name A–Z</option><option value="-name">Name Z–A</option><option value="-budget">Budget high–low</option><option value="budget">Budget low–high</option><option value="start_date">Start date</option><option value="end_date">End date</option></select></label>
+                  <label><span>Find</span><input type="search" data-control="search" placeholder="Name or short brief" aria-label="Search campaigns" /></label>
+                  <label><span>State</span><select data-control="status" aria-label="Filter campaigns by status"><option value="">All states</option><option value="draft">Draft</option><option value="active">Active</option><option value="review">Review</option><option value="completed">Completed</option><option value="cancelled">Cancelled</option></select></label>
+                  <label><span>Order</span><select data-control="sort" aria-label="Sort campaigns"><option value="-created_at">Newest</option><option value="created_at">Oldest</option><option value="name">Name A–Z</option><option value="-name">Name Z–A</option><option value="-budget">Budget high–low</option><option value="budget">Budget low–high</option><option value="start_date">Start date</option><option value="end_date">End date</option></select></label>
                 </div>
-                <div class="no-results" id="campaigns-no-results" hidden>No results found. Try a different search or filter.</div>
+                <div class="no-results" id="campaigns-no-results" hidden>Nothing matches that search or filter.</div>
                 <div class="table-wrap" tabindex="0" role="region" aria-label="Campaigns">
                   <table class="ledger campaigns-ledger">
                     <thead>
                       <tr>
                         <th>Campaign</th>
-                        <th>Status</th>
+                        <th>State</th>
                         <th>Budget</th>
                         <th>Window</th>
                       </tr>
@@ -427,8 +434,8 @@
             <div class="tasks-intro">
               <div>
                 <p class="kicker">Queue</p>
-                <h2 id="tasks-heading">Working queue</h2>
-                <p class="subhead">Ownership, priority, and due dates from the workspace task records.</p>
+                <h2 id="tasks-heading">Task queue</h2>
+                <p class="subhead">Task ownership, priority, and due dates from this workspace.</p>
               </div>
               <span class="tasks-updated" id="tasks-updated"></span>
             </div>
@@ -440,10 +447,10 @@
                   <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11" />
                 </svg>
               </div>
-              <h3>No tasks yet</h3>
-              <p>Tasks will appear here once they are created in this workspace.</p>
+              <h3>No tasks recorded yet</h3>
+              <p>Tasks will appear here once they are added.</p>
               <div class="tasks-empty-actions">
-                <a class="cta" href="#overview" data-overview-link="overview">Back to overview</a>
+                <a class="cta" href="#overview" data-overview-link="overview">Return to desk</a>
               </div>
             </div>
 
@@ -451,8 +458,8 @@
               <section class="tasks-section" aria-labelledby="tasks-snapshot-title">
                 <div class="tasks-section-head">
                   <div>
-                    <p class="kicker">At a glance</p>
-                    <h3 id="tasks-snapshot-title">Task snapshot</h3>
+                    <p class="kicker">Snapshot</p>
+                    <h3 id="tasks-snapshot-title">Queue snapshot</h3>
                   </div>
                   <span class="tasks-scope" id="tasks-scope"></span>
                 </div>
@@ -462,7 +469,7 @@
               <section class="tasks-note" aria-labelledby="tasks-note-title">
                 <span class="tasks-note-icon" aria-hidden="true">i</span>
                 <div>
-                  <h3 id="tasks-note-title">How this queue is built</h3>
+                  <h3 id="tasks-note-title">How the queue is built</h3>
                   <p id="tasks-note-text"></p>
                 </div>
               </section>
@@ -470,32 +477,32 @@
               <section class="tasks-card" aria-labelledby="tasks-list-title">
                 <div class="tasks-card-head">
                   <div>
-                    <p class="kicker">Queue</p>
-                    <h3 id="tasks-list-title">All tasks</h3>
+                    <p class="kicker">Work</p>
+                    <h3 id="tasks-list-title">Task records</h3>
                   </div>
                   <span class="tasks-count" id="tasks-count"></span>
                 </div>
                 <div class="preset-filters tasks-presets" role="group" aria-label="Task presets">
                   <button class="task-filter-btn active" type="button" data-preset="all">All</button>
-                  <button class="task-filter-btn" type="button" data-preset="mine">Mine</button>
-                  <button class="task-filter-btn" type="button" data-preset="due_today">Due today</button>
-                  <button class="task-filter-btn" type="button" data-preset="upcoming">Upcoming</button>
+                  <button class="task-filter-btn" type="button" data-preset="mine">Assigned to me</button>
+                  <button class="task-filter-btn" type="button" data-preset="due_today">Today</button>
+                  <button class="task-filter-btn" type="button" data-preset="upcoming">Soon</button>
                   <button class="task-filter-btn" type="button" data-preset="blocked">Blocked</button>
-                  <button class="task-filter-btn" type="button" data-preset="completed">Completed</button>
+                  <button class="task-filter-btn" type="button" data-preset="completed">Done</button>
                 </div>
                 <div class="list-toolbar tasks-toolbar" data-list="tasks">
-                  <label><span>Search</span><input type="search" data-control="search" placeholder="Title or description" aria-label="Search tasks" /></label>
-                  <label><span>Status</span><select data-control="status" aria-label="Filter tasks by status"><option value="">All statuses</option><option value="pending">Pending</option><option value="in_progress">In progress</option><option value="blocked">Blocked</option><option value="completed">Completed</option><option value="cancelled">Cancelled</option></select></label>
+                  <label><span>Find</span><input type="search" data-control="search" placeholder="Task title or notes" aria-label="Search tasks" /></label>
+                  <label><span>State</span><select data-control="status" aria-label="Filter tasks by status"><option value="">All states</option><option value="pending">Pending</option><option value="in_progress">In progress</option><option value="blocked">Blocked</option><option value="completed">Completed</option><option value="cancelled">Cancelled</option></select></label>
                   <label><span>Priority</span><select data-control="priority" aria-label="Filter tasks by priority"><option value="">All priorities</option><option value="high">High</option><option value="medium">Medium</option><option value="low">Low</option></select></label>
-                  <label><span>Sort</span><select data-control="sort" aria-label="Sort tasks"><option value="-created_at">Newest</option><option value="created_at">Oldest</option><option value="due_date">Due soonest</option><option value="-due_date">Due latest</option><option value="title">Title A–Z</option><option value="-title">Title Z–A</option></select></label>
+                  <label><span>Order</span><select data-control="sort" aria-label="Sort tasks"><option value="-created_at">Newest</option><option value="created_at">Oldest</option><option value="due_date">Due soonest</option><option value="-due_date">Due latest</option><option value="title">Title A–Z</option><option value="-title">Title Z–A</option></select></label>
                 </div>
-                <div class="no-results" id="tasks-no-results" hidden>No results found. Try a different search or filter.</div>
+                <div class="no-results" id="tasks-no-results" hidden>Nothing matches that search or filter.</div>
                 <div class="table-wrap" tabindex="0" role="region" aria-label="Tasks">
                   <table class="ledger tasks-ledger">
                     <thead>
                       <tr>
                         <th>Task</th>
-                        <th>Status</th>
+                        <th>State</th>
                         <th>Owner</th>
                         <th>Priority</th>
                         <th>Due</th>
@@ -513,8 +520,8 @@
             <div class="clients-intro">
               <div>
                 <p class="kicker">Relationships</p>
-                <h2 id="clients-heading">Client roster</h2>
-                <p class="subhead">Client records, contacts, and account status from this workspace.</p>
+                <h2 id="clients-heading">Client directory</h2>
+                <p class="subhead">Client records, contacts, and account state from this workspace.</p>
               </div>
               <span class="clients-updated" id="clients-updated"></span>
             </div>
@@ -525,10 +532,10 @@
                   <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
                 </svg>
               </div>
-              <h3>No clients yet</h3>
-              <p>Client records will appear here once they are added to this workspace.</p>
+              <h3>No client records yet</h3>
+              <p>Client records will appear here once they are added.</p>
               <div class="clients-empty-actions">
-                <a class="cta" href="#overview" data-overview-link="overview">Back to overview</a>
+                <a class="cta" href="#overview" data-overview-link="overview">Return to desk</a>
               </div>
             </div>
 
@@ -536,8 +543,8 @@
               <section class="clients-section" aria-labelledby="clients-snapshot-title">
                 <div class="clients-section-head">
                   <div>
-                    <p class="kicker">At a glance</p>
-                    <h3 id="clients-snapshot-title">Client snapshot</h3>
+                    <p class="kicker">Snapshot</p>
+                    <h3 id="clients-snapshot-title">Roster snapshot</h3>
                   </div>
                   <span class="clients-scope" id="clients-scope"></span>
                 </div>
@@ -547,7 +554,7 @@
               <section class="clients-note" aria-labelledby="clients-note-title">
                 <span class="clients-note-icon" aria-hidden="true">i</span>
                 <div>
-                  <h3 id="clients-note-title">How this roster is built</h3>
+                  <h3 id="clients-note-title">How the roster is built</h3>
                   <p id="clients-note-text"></p>
                 </div>
               </section>
@@ -555,17 +562,17 @@
               <section class="clients-card" aria-labelledby="clients-list-title">
                 <div class="clients-card-head">
                   <div>
-                    <p class="kicker">Roster</p>
-                    <h3 id="clients-list-title">All clients</h3>
+                    <p class="kicker">Directory</p>
+                    <h3 id="clients-list-title">Client records</h3>
                   </div>
                   <span class="clients-count" id="clients-count"></span>
                 </div>
                 <div class="list-toolbar clients-toolbar" data-list="clients">
-                  <label><span>Search</span><input type="search" data-control="search" placeholder="Name, email, industry" aria-label="Search clients" /></label>
-                  <label><span>Status</span><select data-control="status" aria-label="Filter clients by status"><option value="">All statuses</option><option value="active">Active</option><option value="inactive">Inactive</option></select></label>
-                  <label><span>Sort</span><select data-control="sort" aria-label="Sort clients"><option value="-created_at">Newest</option><option value="created_at">Oldest</option><option value="name">Name A–Z</option><option value="-name">Name Z–A</option></select></label>
+                  <label><span>Find</span><input type="search" data-control="search" placeholder="Name, email, or industry" aria-label="Search clients" /></label>
+                  <label><span>State</span><select data-control="status" aria-label="Filter clients by status"><option value="">All states</option><option value="active">Active</option><option value="inactive">Inactive</option></select></label>
+                  <label><span>Order</span><select data-control="sort" aria-label="Sort clients"><option value="-created_at">Newest</option><option value="created_at">Oldest</option><option value="name">Name A–Z</option><option value="-name">Name Z–A</option></select></label>
                 </div>
-                <div class="no-results" id="clients-no-results" hidden>No results found. Try a different search or filter.</div>
+                <div class="no-results" id="clients-no-results" hidden>Nothing matches that search or filter.</div>
                 <div class="table-wrap" tabindex="0" role="region" aria-label="Clients">
                   <table class="ledger clients-ledger">
                     <thead>
@@ -573,7 +580,7 @@
                         <th>Client</th>
                         <th>Contact</th>
                         <th>Industry</th>
-                        <th>Status</th>
+                        <th>State</th>
                       </tr>
                     </thead>
                     <tbody id="clients-list"></tbody>
@@ -588,8 +595,8 @@
             <div class="devices-intro">
               <div>
                 <p class="kicker">Fleet</p>
-                <h2 id="devices-heading">Device fleet</h2>
-                <p class="subhead">Registered devices, their platform, and last reported state from this workspace.</p>
+                <h2 id="devices-heading">Device registry</h2>
+                <p class="subhead">Registered devices, platforms, and last reported state from this workspace.</p>
               </div>
               <span class="devices-updated" id="devices-updated"></span>
             </div>
@@ -601,10 +608,10 @@
                   <path d="M9 18h6" />
                 </svg>
               </div>
-              <h3>No devices yet</h3>
-              <p>Device records will appear here once they are registered in this workspace.</p>
+              <h3>No devices registered</h3>
+              <p>Devices will appear here once they are registered.</p>
               <div class="devices-empty-actions">
-                <a class="cta" href="#overview" data-overview-link="overview">Back to overview</a>
+                <a class="cta" href="#overview" data-overview-link="overview">Return to desk</a>
               </div>
             </div>
 
@@ -612,8 +619,8 @@
               <section class="devices-section" aria-labelledby="devices-snapshot-title">
                 <div class="devices-section-head">
                   <div>
-                    <p class="kicker">At a glance</p>
-                    <h3 id="devices-snapshot-title">Device snapshot</h3>
+                    <p class="kicker">Snapshot</p>
+                    <h3 id="devices-snapshot-title">Fleet snapshot</h3>
                   </div>
                   <span class="devices-scope" id="devices-scope"></span>
                 </div>
@@ -623,7 +630,7 @@
               <section class="devices-note" aria-labelledby="devices-note-title">
                 <span class="devices-note-icon" aria-hidden="true">i</span>
                 <div>
-                  <h3 id="devices-note-title">How this fleet view is built</h3>
+                  <h3 id="devices-note-title">How the fleet view is built</h3>
                   <p id="devices-note-text"></p>
                 </div>
               </section>
@@ -631,17 +638,17 @@
               <section class="devices-card" aria-labelledby="devices-list-title">
                 <div class="devices-card-head">
                   <div>
-                    <p class="kicker">Fleet</p>
-                    <h3 id="devices-list-title">All devices</h3>
+                    <p class="kicker">Devices</p>
+                    <h3 id="devices-list-title">Device records</h3>
                   </div>
                   <span class="devices-count" id="devices-count"></span>
                 </div>
                 <div class="list-toolbar devices-toolbar" data-list="devices">
-                  <label><span>Search</span><input type="search" data-control="search" placeholder="Name, serial, platform" aria-label="Search devices" /></label>
-                  <label><span>Status</span><select data-control="status" aria-label="Filter devices by status"><option value="">All statuses</option><option value="online">Online</option><option value="offline">Offline</option></select></label>
-                  <label><span>Sort</span><select data-control="sort" aria-label="Sort devices"><option value="-last_seen_at">Recently seen</option><option value="last_seen_at">Longest since seen</option><option value="name">Name A–Z</option><option value="-name">Name Z–A</option><option value="platform">Platform A–Z</option><option value="status">Status</option></select></label>
+                  <label><span>Find</span><input type="search" data-control="search" placeholder="Name, serial, or platform" aria-label="Search devices" /></label>
+                  <label><span>State</span><select data-control="status" aria-label="Filter devices by status"><option value="">All states</option><option value="online">Online</option><option value="offline">Offline</option></select></label>
+                  <label><span>Order</span><select data-control="sort" aria-label="Sort devices"><option value="-last_seen_at">Recently seen</option><option value="last_seen_at">Longest since seen</option><option value="name">Name A–Z</option><option value="-name">Name Z–A</option><option value="platform">Platform A–Z</option><option value="status">Status</option></select></label>
                 </div>
-                <div class="no-results" id="devices-no-results" hidden>No results found. Try a different search or filter.</div>
+                <div class="no-results" id="devices-no-results" hidden>Nothing matches that search or filter.</div>
                 <div class="table-wrap" tabindex="0" role="region" aria-label="Devices">
                   <table class="ledger devices-ledger">
                     <thead>
@@ -649,7 +656,7 @@
                         <th>Device</th>
                         <th>Serial</th>
                         <th>Platform</th>
-                        <th>Status</th>
+                        <th>State</th>
                         <th>Last seen</th>
                       </tr>
                     </thead>
@@ -664,9 +671,9 @@
           <div class="pane integrations-pane" id="pane-integrations">
             <div class="integrations-intro">
               <div>
-                <p class="kicker">Integrations</p>
-                <h2 id="integrations-heading">Connected services</h2>
-                <p class="subhead">Service connections and delivery activity recorded for this workspace.</p>
+                <p class="kicker">Connections</p>
+                <h2 id="integrations-heading">Service connections</h2>
+                <p class="subhead">Service connections and delivery activity recorded in this workspace.</p>
               </div>
               <span class="integrations-updated" id="integrations-updated"></span>
             </div>
@@ -680,10 +687,10 @@
                   />
                 </svg>
               </div>
-              <h3>No integrations yet</h3>
-              <p>Service connections will appear here once they are added from the integration workspace.</p>
+              <h3>No connections yet</h3>
+              <p>Service connections will appear here once they are added.</p>
               <div class="integrations-empty-actions">
-                <a class="cta" href="#overview" data-overview-link="overview">Back to overview</a>
+                <a class="cta" href="#overview" data-overview-link="overview">Return to desk</a>
               </div>
             </div>
 
@@ -691,7 +698,7 @@
               <section class="integrations-section" aria-labelledby="integrations-snapshot-title">
                 <div class="integrations-section-head">
                   <div>
-                    <p class="kicker">At a glance</p>
+                    <p class="kicker">Snapshot</p>
                     <h3 id="integrations-snapshot-title">Connection snapshot</h3>
                   </div>
                   <span class="integrations-scope" id="integrations-scope"></span>
@@ -702,7 +709,7 @@
               <section class="integrations-note" aria-labelledby="integrations-note-title">
                 <span class="integrations-note-icon" aria-hidden="true">i</span>
                 <div>
-                  <h3 id="integrations-note-title">How this view is built</h3>
+                  <h3 id="integrations-note-title">How connections are listed</h3>
                   <p id="integrations-note-text"></p>
                 </div>
               </section>
@@ -710,23 +717,23 @@
               <section class="integrations-card" aria-labelledby="integrations-list-title">
                 <div class="integrations-card-head">
                   <div>
-                    <p class="kicker">Connections</p>
-                    <h3 id="integrations-list-title">Service records</h3>
+                    <p class="kicker">Services</p>
+                    <h3 id="integrations-list-title">Connection records</h3>
                   </div>
                   <span class="integrations-count" id="integrations-count"></span>
                 </div>
                 <div class="list-toolbar integrations-toolbar" data-list="integrations">
-                  <label><span>Search</span><input type="search" data-control="search" placeholder="Type or status" aria-label="Search integrations" /></label>
-                  <label><span>Status</span><select data-control="status" aria-label="Filter integrations by status"><option value="">All statuses</option><option value="connected">Connected</option><option value="disconnected">Disconnected</option><option value="error">Error</option></select></label>
-                  <label><span>Sort</span><select data-control="sort" aria-label="Sort integrations"><option value="-created_at">Newest</option><option value="created_at">Oldest</option><option value="type">Type A–Z</option><option value="-type">Type Z–A</option><option value="status">Status</option></select></label>
+                  <label><span>Find</span><input type="search" data-control="search" placeholder="Type or state" aria-label="Search integrations" /></label>
+                  <label><span>State</span><select data-control="status" aria-label="Filter integrations by status"><option value="">All states</option><option value="connected">Connected</option><option value="disconnected">Disconnected</option><option value="error">Error</option></select></label>
+                  <label><span>Order</span><select data-control="sort" aria-label="Sort integrations"><option value="-created_at">Newest</option><option value="created_at">Oldest</option><option value="type">Type A–Z</option><option value="-type">Type Z–A</option><option value="status">Status</option></select></label>
                 </div>
-                <div class="no-results" id="integrations-no-results" hidden>No results found. Try a different search or filter.</div>
+                <div class="no-results" id="integrations-no-results" hidden>Nothing matches that search or filter.</div>
                 <div class="table-wrap" tabindex="0" role="region" aria-label="Integration connections">
                   <table class="ledger integrations-ledger">
                     <thead>
                       <tr>
                         <th>Integration</th>
-                        <th>Status</th>
+                        <th>State</th>
                         <th>Creator</th>
                         <th>Config</th>
                       </tr>
@@ -740,8 +747,8 @@
               <section class="integrations-card integrations-delivery-card" aria-labelledby="integrations-delivery-title">
                 <div class="integrations-card-head">
                   <div>
-                    <p class="kicker">Activity</p>
-                    <h3 id="integrations-delivery-title">Delivery state</h3>
+                    <p class="kicker">Deliveries</p>
+                    <h3 id="integrations-delivery-title">Delivery records</h3>
                   </div>
                   <span class="integrations-count" id="integrations-delivery-count"></span>
                 </div>
@@ -755,8 +762,8 @@
             <div class="automation-intro">
               <div>
                 <p class="kicker">Automation</p>
-                <h2 id="automation-heading">Automation jobs</h2>
-                <p class="subhead">Scheduled and device-run work recorded for this workspace.</p>
+                <h2 id="automation-heading">Automation queue</h2>
+                <p class="subhead">Scheduled and device-run jobs recorded in this workspace.</p>
               </div>
               <span class="automation-updated" id="automation-updated"></span>
             </div>
@@ -767,10 +774,10 @@
                   <path d="M13 2 4 14h7l-1 8 9-12h-7l1-8z" />
                 </svg>
               </div>
-              <h3>No automation jobs yet</h3>
+              <h3>No jobs scheduled</h3>
               <p>Jobs will appear here once they are scheduled from a creator or device.</p>
               <div class="automation-empty-actions">
-                <a class="cta" href="#overview" data-overview-link="overview">Back to overview</a>
+                <a class="cta" href="#overview" data-overview-link="overview">Return to desk</a>
               </div>
             </div>
 
@@ -778,8 +785,8 @@
               <section class="automation-section" aria-labelledby="automation-snapshot-title">
                 <div class="automation-section-head">
                   <div>
-                    <p class="kicker">At a glance</p>
-                    <h3 id="automation-snapshot-title">Job snapshot</h3>
+                    <p class="kicker">Snapshot</p>
+                    <h3 id="automation-snapshot-title">Queue snapshot</h3>
                   </div>
                   <span class="automation-scope" id="automation-scope"></span>
                 </div>
@@ -789,7 +796,7 @@
               <section class="automation-note" aria-labelledby="automation-note-title">
                 <span class="automation-note-icon" aria-hidden="true">i</span>
                 <div>
-                  <h3 id="automation-note-title">How this queue view is built</h3>
+                  <h3 id="automation-note-title">How the job queue is built</h3>
                   <p id="automation-note-text"></p>
                 </div>
               </section>
@@ -797,17 +804,17 @@
               <section class="automation-card" aria-labelledby="automation-list-title">
                 <div class="automation-card-head">
                   <div>
-                    <p class="kicker">Queue</p>
-                    <h3 id="automation-list-title">All jobs</h3>
+                    <p class="kicker">Jobs</p>
+                    <h3 id="automation-list-title">Job records</h3>
                   </div>
                   <span class="automation-count" id="automation-count"></span>
                 </div>
                 <div class="list-toolbar automation-toolbar" data-list="automation">
-                  <label><span>Search</span><input type="search" data-control="search" placeholder="Name, type, schedule" aria-label="Search automation jobs" /></label>
-                  <label><span>Status</span><select data-control="status" aria-label="Filter automation jobs by status"><option value="">All statuses</option><option value="pending">Pending</option><option value="running">Running</option><option value="paused">Paused</option></select></label>
-                  <label><span>Sort</span><select data-control="sort" aria-label="Sort automation jobs"><option value="-created_at">Newest</option><option value="created_at">Oldest</option><option value="name">Name A–Z</option><option value="-name">Name Z–A</option><option value="type">Type A–Z</option><option value="status">Status</option></select></label>
+                  <label><span>Find</span><input type="search" data-control="search" placeholder="Name, type, or schedule" aria-label="Search automation jobs" /></label>
+                  <label><span>State</span><select data-control="status" aria-label="Filter automation jobs by status"><option value="">All states</option><option value="pending">Pending</option><option value="running">Running</option><option value="paused">Paused</option></select></label>
+                  <label><span>Order</span><select data-control="sort" aria-label="Sort automation jobs"><option value="-created_at">Newest</option><option value="created_at">Oldest</option><option value="name">Name A–Z</option><option value="-name">Name Z–A</option><option value="type">Type A–Z</option><option value="status">Status</option></select></label>
                 </div>
-                <div class="no-results" id="automation-no-results" hidden>No results found. Try a different search or filter.</div>
+                <div class="no-results" id="automation-no-results" hidden>Nothing matches that search or filter.</div>
                 <div class="table-wrap" tabindex="0" role="region" aria-label="Automation jobs">
                   <table class="ledger automation-ledger">
                     <thead>
@@ -815,7 +822,7 @@
                         <th>Job</th>
                         <th>Type</th>
                         <th>Schedule</th>
-                        <th>Status</th>
+                        <th>State</th>
                         <th>Creator</th>
                         <th>Device</th>
                       </tr>
@@ -829,7 +836,7 @@
           </div>
 
           <div class="pane" id="pane-settings">
-            <p class="subhead"><a href="settings.html">Open full settings</a></p>
+            <p class="subhead"><a href="settings.html">Open account settings</a></p>
             <div class="filled" id="settings-filled">
               <div class="metrics" id="settings-metrics"></div>
             </div>

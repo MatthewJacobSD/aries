@@ -1,0 +1,1265 @@
+/* Aries workspace dashboard.
+   Scoped to body.dashboard-page so the shared dashboard foundation stays intact. */
+
+body.dashboard-page {
+  --db-bg: #0a0908;
+  --db-panel: #12100d;
+  --db-panel-raised: #191612;
+  --db-line: rgba(244, 239, 230, 0.12);
+  --db-line-strong: rgba(244, 239, 230, 0.22);
+  --db-gold: #d6b36a;
+  --db-gold-bright: #f0c078;
+  --db-gold-line: rgba(214, 179, 106, 0.32);
+  --db-muted: rgba(244, 239, 230, 0.66);
+  --db-strong: rgba(244, 239, 230, 0.86);
+  --db-good: #7dcea0;
+  --db-warn: #d8b878;
+  --db-danger: #e4a497;
+  --db-warning-border: rgba(216, 184, 120, 0.4);
+  --db-warning-bg: rgba(216, 184, 120, 0.09);
+
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at 88% -10%, rgba(214, 179, 106, 0.08), transparent 34rem),
+    radial-gradient(circle at -5% 100%, rgba(125, 206, 160, 0.035), transparent 36rem),
+    var(--db-bg);
+  color: var(--cream);
+  overflow-x: hidden;
+}
+
+body.dashboard-page [hidden] {
+  display: none !important;
+}
+
+body.dashboard-page :focus-visible {
+  outline: 2px solid var(--db-gold);
+  outline-offset: 2px;
+}
+
+/* ------------------------------ Skip link ------------------------------ */
+body.dashboard-page .db-skip {
+  position: fixed;
+  top: 0;
+  left: 50%;
+  z-index: 120;
+  padding: 0.7rem 1rem;
+  background: var(--db-gold);
+  color: var(--db-bg);
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  transform: translate(-50%, -120%);
+  transition: transform 0.2s var(--ease);
+}
+body.dashboard-page .db-skip:focus {
+  transform: translate(-50%, 0);
+}
+
+/* ------------------------------ Navigation ----------------------------- */
+body.dashboard-page header.site {
+  padding: 1rem clamp(1rem, 2.4vw, 2rem);
+  background: rgba(10, 9, 8, 0.72);
+  border-bottom-color: var(--db-line);
+}
+body.dashboard-page header.site.scrolled {
+  background: rgba(10, 9, 8, 0.94);
+  border-bottom-color: var(--db-gold-line);
+}
+body.dashboard-page .logo {
+  color: var(--cream);
+  font-size: 1.12rem;
+  letter-spacing: 0.36em;
+}
+body.dashboard-page nav.primary a,
+body.dashboard-page .mobile-menu-toggle {
+  color: var(--cream);
+}
+body.dashboard-page .mobile-menu-toggle span {
+  background: currentColor;
+}
+
+/* --------------------------- Shell and sidebar ------------------------- */
+body.dashboard-page .app-shell {
+  padding: 4.7rem clamp(0.75rem, 2vw, 1.5rem) 1.5rem;
+}
+body.dashboard-page .app-shell .dash.dashboard-shell {
+  grid-template-columns: 236px minmax(0, 1fr);
+  min-height: calc(100vh - 6.2rem);
+  background: rgba(16, 15, 13, 0.96);
+  border: 1px solid var(--db-line);
+  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.24);
+}
+body.dashboard-page .app-shell .dash-side {
+  min-width: 0;
+  padding: 1.4rem 1rem 1rem;
+  background:
+    radial-gradient(circle at 0% 0%, rgba(214, 179, 106, 0.09), transparent 17rem),
+    #14120f;
+  border-right: 1px solid var(--db-line);
+}
+body.dashboard-page .dash-side .mark {
+  margin: 0 0 1.35rem;
+  padding: 0 0.5rem 1.1rem;
+  border-bottom: 1px solid var(--db-line);
+  color: var(--cream);
+  font-family: var(--font-display);
+  font-size: 1rem;
+  letter-spacing: 0.3em;
+}
+body.dashboard-page .app-shell .dash-nav.workspace-nav {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.2rem;
+}
+body.dashboard-page .app-shell .dash-nav button {
+  width: 100%;
+  min-height: 42px;
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.6rem 0.7rem;
+  border: 1px solid transparent;
+  border-left: 2px solid transparent;
+  background: transparent;
+  color: var(--db-muted);
+  font-family: var(--font-body);
+  font-size: 0.73rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-align: left;
+  transition:
+    color 0.2s var(--ease),
+    background 0.2s var(--ease),
+    border-color 0.2s var(--ease);
+}
+body.dashboard-page .app-shell .dash-nav button::before {
+  content: "";
+  width: 5px;
+  height: 5px;
+  flex: 0 0 5px;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+  opacity: 0.55;
+}
+body.dashboard-page .app-shell .dash-nav button:hover {
+  background: rgba(244, 239, 230, 0.04);
+  color: var(--cream);
+}
+body.dashboard-page .app-shell .dash-nav button.active {
+  background: linear-gradient(90deg, rgba(214, 179, 106, 0.13), rgba(214, 179, 106, 0.02));
+  border-left-color: var(--db-gold);
+  color: var(--cream);
+}
+body.dashboard-page .app-shell .dash-nav button.active::before {
+  border-color: var(--db-gold);
+  background: var(--db-gold);
+  box-shadow: 0 0 8px rgba(214, 179, 106, 0.35);
+  opacity: 1;
+}
+body.dashboard-page .app-shell .dash-nav button.legacy-pane-button {
+  display: none;
+}
+body.dashboard-page .dash-nav-group-label {
+  margin: 1.1rem 0 0.3rem;
+  padding: 0 0.7rem;
+  color: var(--db-gold);
+  font-family: var(--font-mono);
+  font-size: 0.54rem;
+  letter-spacing: 0.16em;
+}
+body.dashboard-page .dash-nav-group-label:first-child {
+  margin-top: 0;
+}
+body.dashboard-page .dash-nav-secondary {
+  margin-top: 1.4rem;
+  padding-top: 1.1rem;
+  border-top: 1px solid var(--db-line);
+}
+body.dashboard-page .dash-nav-secondary a {
+  color: var(--db-muted);
+  font-size: 0.66rem;
+}
+body.dashboard-page .dash-nav-secondary a:hover {
+  color: var(--db-gold);
+}
+
+/* ------------------------------- Main area ----------------------------- */
+body.dashboard-page .app-shell .dash-main {
+  min-width: 0;
+  padding: 1.6rem clamp(1rem, 2.4vw, 2rem) 2.5rem;
+  overflow: visible;
+}
+
+/* --------------------------------- Top --------------------------------- */
+body.dashboard-page .dash-top {
+  align-items: flex-start;
+  gap: 1rem;
+  margin-bottom: 1.35rem;
+  padding-bottom: 1.1rem;
+  border-bottom: 1px solid var(--db-line);
+}
+body.dashboard-page .dash-drawer-toggle {
+  display: none;
+}
+body.dashboard-page .dash-top h3 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.45rem;
+  font-weight: 400;
+  line-height: 1.2;
+}
+body.dashboard-page .live-dot {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  flex: 0 0 auto;
+  max-width: none;
+  margin-left: auto;
+  padding: 0.34rem 0.55rem;
+  border: 1px solid var(--db-line);
+  border-radius: var(--radius-sm);
+  background: rgba(125, 206, 160, 0.06);
+  color: var(--db-good);
+  font-family: var(--font-mono);
+  font-size: 0.53rem;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+body.dashboard-page .live-dot::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+  box-shadow: 0 0 0 3px rgba(125, 206, 160, 0.14);
+}
+body.dashboard-page .live-dot.connecting,
+body.dashboard-page .live-dot.reconnecting,
+body.dashboard-page .live-dot.offline,
+body.dashboard-page .live-dot.unavailable {
+  border-color: var(--db-warning-border);
+  background: var(--db-warning-bg);
+  color: var(--db-warn);
+}
+body.dashboard-page .live-dot.connecting::before,
+body.dashboard-page .live-dot.reconnecting::before,
+body.dashboard-page .live-dot.offline::before,
+body.dashboard-page .live-dot.unavailable::before {
+  box-shadow: 0 0 0 3px rgba(216, 184, 120, 0.12);
+}
+
+/* ------------------------------ Pane intros ---------------------------- */
+body.dashboard-page .overview-intro,
+body.dashboard-page .revenue-intro,
+body.dashboard-page .creators-intro,
+body.dashboard-page .campaigns-intro,
+body.dashboard-page .tasks-intro,
+body.dashboard-page .clients-intro,
+body.dashboard-page .devices-intro,
+body.dashboard-page .integrations-intro,
+body.dashboard-page .automation-intro {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 1.5rem;
+  align-items: end;
+  margin-bottom: 1.25rem;
+  padding: 1.5rem 1.6rem;
+  background:
+    linear-gradient(120deg, rgba(214, 179, 106, 0.09), rgba(214, 179, 106, 0.01) 55%),
+    var(--db-panel);
+  border: 1px solid var(--db-line);
+  border-left: 3px solid var(--db-gold);
+  overflow: hidden;
+}
+body.dashboard-page .overview-intro > div:first-child,
+body.dashboard-page .revenue-intro > div:first-child,
+body.dashboard-page .creators-intro > div:first-child,
+body.dashboard-page .campaigns-intro > div:first-child,
+body.dashboard-page .tasks-intro > div:first-child,
+body.dashboard-page .clients-intro > div:first-child,
+body.dashboard-page .devices-intro > div:first-child,
+body.dashboard-page .integrations-intro > div:first-child,
+body.dashboard-page .automation-intro > div:first-child {
+  min-width: 0;
+}
+body.dashboard-page .pane .kicker {
+  margin: 0 0 0.35rem;
+  color: var(--db-gold);
+  font-family: var(--font-mono);
+  font-size: 0.54rem;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+body.dashboard-page .pane h2 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.55rem, 3vw, 2.15rem);
+  font-weight: 400;
+  line-height: 1.1;
+  overflow-wrap: anywhere;
+}
+body.dashboard-page .pane .subhead,
+body.dashboard-page .pane .overview-updated,
+body.dashboard-page .pane .revenue-updated,
+body.dashboard-page .pane .creators-updated,
+body.dashboard-page .pane .campaigns-updated,
+body.dashboard-page .pane .tasks-updated,
+body.dashboard-page .pane .clients-updated,
+body.dashboard-page .pane .devices-updated,
+body.dashboard-page .pane .integrations-updated,
+body.dashboard-page .pane .automation-updated {
+  max-width: 46rem;
+  margin: 0.45rem 0 0;
+  color: var(--db-muted);
+  font-size: 0.72rem;
+  line-height: 1.6;
+}
+body.dashboard-page .pane .overview-updated,
+body.dashboard-page .pane .revenue-updated,
+body.dashboard-page .pane .creators-updated,
+body.dashboard-page .pane .campaigns-updated,
+body.dashboard-page .pane .tasks-updated,
+body.dashboard-page .pane .clients-updated,
+body.dashboard-page .pane .devices-updated,
+body.dashboard-page .pane .integrations-updated,
+body.dashboard-page .pane .automation-updated {
+  align-self: end;
+  justify-self: end;
+  max-width: 15rem;
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 0.56rem;
+  letter-spacing: 0.06em;
+  text-align: right;
+}
+body.dashboard-page .overview-actions,
+body.dashboard-page .overview-empty-actions,
+body.dashboard-page .revenue-empty-actions,
+body.dashboard-page .creators-empty-actions,
+body.dashboard-page .campaigns-empty-actions,
+body.dashboard-page .tasks-empty-actions,
+body.dashboard-page .clients-empty-actions,
+body.dashboard-page .devices-empty-actions,
+body.dashboard-page .integrations-empty-actions,
+body.dashboard-page .automation-empty-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 0.45rem;
+}
+body.dashboard-page .cta {
+  min-height: 40px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--db-line-strong);
+  border-radius: var(--radius-sm);
+  background: rgba(244, 239, 230, 0.035);
+  color: var(--db-strong);
+  font-family: var(--font-body);
+  font-size: 0.65rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-decoration: none;
+  transition:
+    border-color 0.2s var(--ease),
+    background 0.2s var(--ease),
+    color 0.2s var(--ease);
+}
+body.dashboard-page .cta:hover {
+  border-color: var(--db-gold-line);
+  background: rgba(214, 179, 106, 0.07);
+  color: var(--cream);
+}
+body.dashboard-page .cta.solid {
+  border-color: var(--db-gold);
+  background: var(--db-gold);
+  color: var(--db-bg);
+  font-weight: 600;
+}
+body.dashboard-page .cta.solid:hover {
+  border-color: var(--db-gold-bright);
+  background: var(--db-gold-bright);
+}
+
+/* ---------------------------- Empty states ----------------------------- */
+body.dashboard-page .empty-state {
+  padding: 2.2rem 1.5rem;
+  border: 1px dashed var(--db-line-strong);
+  border-radius: var(--radius-sm);
+  background:
+    radial-gradient(circle at 50% 0%, rgba(214, 179, 106, 0.06), transparent 60%),
+    rgba(18, 16, 13, 0.7);
+  text-align: center;
+}
+body.dashboard-page .empty-state-icon {
+  width: 46px;
+  height: 46px;
+  margin: 0 auto 1rem;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--db-gold-line);
+  border-radius: 50%;
+  background: rgba(214, 179, 106, 0.06);
+  color: var(--db-gold);
+}
+body.dashboard-page .empty-state-icon svg {
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+body.dashboard-page .empty-state h3 {
+  margin: 0 0 0.45rem;
+  color: var(--cream);
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  font-weight: 400;
+}
+body.dashboard-page .empty-state p {
+  max-width: 34rem;
+  margin: 0 auto;
+  color: var(--db-muted);
+  font-size: 0.7rem;
+  line-height: 1.6;
+}
+body.dashboard-page .empty-state .cta-group,
+body.dashboard-page .overview-empty-actions,
+body.dashboard-page .revenue-empty-actions,
+body.dashboard-page .creators-empty-actions,
+body.dashboard-page .campaigns-empty-actions,
+body.dashboard-page .tasks-empty-actions,
+body.dashboard-page .clients-empty-actions,
+body.dashboard-page .devices-empty-actions,
+body.dashboard-page .integrations-empty-actions,
+body.dashboard-page .automation-empty-actions {
+  justify-content: center;
+  margin-top: 1rem;
+}
+
+/* ------------------------- Sections and cards -------------------------- */
+body.dashboard-page .overview-section,
+body.dashboard-page .overview-card,
+body.dashboard-page .revenue-section,
+body.dashboard-page .revenue-card,
+body.dashboard-page .creators-section,
+body.dashboard-page .creators-card,
+body.dashboard-page .campaigns-section,
+body.dashboard-page .campaigns-card,
+body.dashboard-page .tasks-section,
+body.dashboard-page .tasks-card,
+body.dashboard-page .clients-section,
+body.dashboard-page .clients-card,
+body.dashboard-page .devices-section,
+body.dashboard-page .devices-card,
+body.dashboard-page .integrations-section,
+body.dashboard-page .integrations-card,
+body.dashboard-page .automation-section,
+body.dashboard-page .automation-card {
+  min-width: 0;
+  padding: 1.25rem 1.35rem;
+  background: rgba(18, 16, 13, 0.88);
+  border: 1px solid var(--db-line);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.16);
+}
+body.dashboard-page .overview-section,
+body.dashboard-page .revenue-section,
+body.dashboard-page .creators-section,
+body.dashboard-page .campaigns-section,
+body.dashboard-page .tasks-section,
+body.dashboard-page .clients-section,
+body.dashboard-page .devices-section,
+body.dashboard-page .integrations-section,
+body.dashboard-page .automation-section {
+  margin-bottom: 1rem;
+}
+body.dashboard-page .overview-section-head,
+body.dashboard-page .overview-card-head,
+body.dashboard-page .revenue-section-head,
+body.dashboard-page .revenue-card-head,
+body.dashboard-page .creators-section-head,
+body.dashboard-page .creators-card-head,
+body.dashboard-page .campaigns-section-head,
+body.dashboard-page .campaigns-card-head,
+body.dashboard-page .tasks-section-head,
+body.dashboard-page .tasks-card-head,
+body.dashboard-page .clients-section-head,
+body.dashboard-page .clients-card-head,
+body.dashboard-page .devices-section-head,
+body.dashboard-page .devices-card-head,
+body.dashboard-page .integrations-section-head,
+body.dashboard-page .integrations-card-head,
+body.dashboard-page .automation-section-head,
+body.dashboard-page .automation-card-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 0.95rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid var(--db-line);
+}
+body.dashboard-page .overview-section-head > div,
+body.dashboard-page .overview-card-head > div,
+body.dashboard-page .revenue-section-head > div,
+body.dashboard-page .revenue-card-head > div,
+body.dashboard-page .creators-section-head > div,
+body.dashboard-page .creators-card-head > div,
+body.dashboard-page .campaigns-section-head > div,
+body.dashboard-page .campaigns-card-head > div,
+body.dashboard-page .tasks-section-head > div,
+body.dashboard-page .tasks-card-head > div,
+body.dashboard-page .clients-section-head > div,
+body.dashboard-page .clients-card-head > div,
+body.dashboard-page .devices-section-head > div,
+body.dashboard-page .devices-card-head > div,
+body.dashboard-page .integrations-section-head > div,
+body.dashboard-page .integrations-card-head > div,
+body.dashboard-page .automation-section-head > div,
+body.dashboard-page .automation-card-head > div {
+  min-width: 0;
+}
+body.dashboard-page .overview-section-head h3,
+body.dashboard-page .overview-card-head h3,
+body.dashboard-page .revenue-section-head h3,
+body.dashboard-page .revenue-card-head h3,
+body.dashboard-page .creators-section-head h3,
+body.dashboard-page .creators-card-head h3,
+body.dashboard-page .campaigns-section-head h3,
+body.dashboard-page .campaigns-card-head h3,
+body.dashboard-page .tasks-section-head h3,
+body.dashboard-page .tasks-card-head h3,
+body.dashboard-page .clients-section-head h3,
+body.dashboard-page .clients-card-head h3,
+body.dashboard-page .devices-section-head h3,
+body.dashboard-page .devices-card-head h3,
+body.dashboard-page .integrations-section-head h3,
+body.dashboard-page .integrations-card-head h3,
+body.dashboard-page .automation-section-head h3,
+body.dashboard-page .automation-card-head h3 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  font-weight: 400;
+  line-height: 1.2;
+}
+body.dashboard-page .overview-section-head a,
+body.dashboard-page .overview-card-head a {
+  color: var(--db-gold);
+  font-family: var(--font-mono);
+  font-size: 0.56rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+body.dashboard-page .overview-section-head a:hover,
+body.dashboard-page .overview-card-head a:hover {
+  color: var(--db-gold-bright);
+}
+body.dashboard-page .overview-columns,
+body.dashboard-page .revenue-columns {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+/* -------------------------------- Metrics ------------------------------ */
+body.dashboard-page .metrics {
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 0.7rem;
+  margin-bottom: 0;
+}
+body.dashboard-page .metric {
+  padding: 0.9rem 1rem;
+  border: 1px solid var(--db-line);
+  border-radius: var(--radius-sm);
+  background:
+    linear-gradient(145deg, rgba(214, 179, 106, 0.05), transparent 70%),
+    var(--db-panel-raised);
+}
+body.dashboard-page .metric::after {
+  width: 34px;
+  height: 34px;
+}
+body.dashboard-page .metric:hover {
+  border-color: var(--db-gold-line);
+  background:
+    linear-gradient(145deg, rgba(214, 179, 106, 0.09), transparent 70%),
+    var(--db-panel-raised);
+}
+body.dashboard-page .metric > span,
+body.dashboard-page .card-metric-label {
+  color: var(--db-gold);
+  font-family: var(--font-mono);
+  font-size: 0.52rem;
+  letter-spacing: 0.13em;
+}
+body.dashboard-page .metric > strong,
+body.dashboard-page .card-metric-value {
+  font-size: clamp(1.3rem, 2vw, 1.85rem);
+}
+body.dashboard-page .metric small,
+body.dashboard-page .card-metric-change {
+  color: var(--db-muted);
+  font-size: 0.6rem;
+}
+body.dashboard-page .metric small.good,
+body.dashboard-page .card-metric-change.positive {
+  color: var(--db-good);
+}
+body.dashboard-page .metric small.warning,
+body.dashboard-page .metric > small.warning,
+body.dashboard-page .card-metric-change.warning {
+  color: var(--db-warn);
+}
+
+/* ------------------------------- Explanations -------------------------- */
+body.dashboard-page .revenue-note,
+body.dashboard-page .creators-note,
+body.dashboard-page .campaigns-note,
+body.dashboard-page .tasks-note,
+body.dashboard-page .clients-note,
+body.dashboard-page .devices-note,
+body.dashboard-page .integrations-note,
+body.dashboard-page .automation-note {
+  display: flex;
+  gap: 0.85rem;
+  margin-bottom: 1rem;
+  padding: 0.85rem 1rem;
+  border: 1px solid var(--db-warning-border);
+  border-radius: var(--radius-sm);
+  background: var(--db-warning-bg);
+}
+body.dashboard-page .revenue-note-icon,
+body.dashboard-page .creators-note-icon,
+body.dashboard-page .campaigns-note-icon,
+body.dashboard-page .tasks-note-icon,
+body.dashboard-page .clients-note-icon,
+body.dashboard-page .devices-note-icon,
+body.dashboard-page .integrations-note-icon,
+body.dashboard-page .automation-note-icon {
+  flex: 0 0 auto;
+  width: 26px;
+  height: 26px;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--db-gold-line);
+  border-radius: 50%;
+  color: var(--db-warn);
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  font-style: normal;
+}
+body.dashboard-page .revenue-note h3,
+body.dashboard-page .creators-note h3,
+body.dashboard-page .campaigns-note h3,
+body.dashboard-page .tasks-note h3,
+body.dashboard-page .clients-note h3,
+body.dashboard-page .devices-note h3,
+body.dashboard-page .integrations-note h3,
+body.dashboard-page .automation-note h3 {
+  margin: 0 0 0.3rem;
+  color: var(--cream);
+  font-family: var(--font-body);
+  font-size: 0.76rem;
+  font-weight: 600;
+}
+body.dashboard-page .revenue-note p,
+body.dashboard-page .creators-note p,
+body.dashboard-page .campaigns-note p,
+body.dashboard-page .tasks-note p,
+body.dashboard-page .clients-note p,
+body.dashboard-page .devices-note p,
+body.dashboard-page .integrations-note p,
+body.dashboard-page .automation-note p,
+body.dashboard-page .integrations-delivery-note {
+  margin: 0;
+  color: var(--db-muted);
+  font-size: 0.66rem;
+  line-height: 1.55;
+}
+
+/* --------------------------- Lists and queues -------------------------- */
+body.dashboard-page .overview-list,
+body.dashboard-page .integrations-deliveries {
+  display: grid;
+  gap: 0.5rem;
+  min-height: 42px;
+}
+body.dashboard-page .queue-item,
+body.dashboard-page .overview-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  min-width: 0;
+  padding: 0.65rem 0.75rem;
+  border: 1px solid var(--db-line);
+  border-left: 2px solid var(--db-gold-line);
+  border-radius: var(--radius-sm);
+  background: rgba(244, 239, 230, 0.025);
+  transition:
+    border-color 0.2s var(--ease),
+    background 0.2s var(--ease);
+}
+body.dashboard-page .queue-item:hover,
+body.dashboard-page .overview-item:hover {
+  border-color: var(--db-gold-line);
+  background: rgba(214, 179, 106, 0.05);
+}
+body.dashboard-page .queue-item b,
+body.dashboard-page .overview-item-main strong {
+  color: var(--cream);
+  font-size: 0.72rem;
+  font-weight: 500;
+}
+body.dashboard-page .queue-item b a,
+body.dashboard-page .overview-item-main a {
+  color: var(--cream);
+  text-decoration: none;
+}
+body.dashboard-page .queue-item b a:hover,
+body.dashboard-page .overview-item-main a:hover {
+  color: var(--db-gold);
+}
+body.dashboard-page .queue-item span,
+body.dashboard-page .overview-item-main > span,
+body.dashboard-page .overview-item time {
+  color: var(--db-muted);
+  font-family: var(--font-mono);
+  font-size: 0.54rem;
+  letter-spacing: 0.05em;
+  text-align: right;
+}
+
+/* ------------------------------- Toolbars ------------------------------ */
+body.dashboard-page .list-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+  margin-bottom: 0.85rem;
+  padding: 0.75rem;
+  border: 1px solid var(--db-line);
+  border-radius: var(--radius-sm);
+  background: rgba(10, 9, 8, 0.42);
+}
+body.dashboard-page .list-toolbar label {
+  flex: 1 1 11rem;
+  min-width: 0;
+  display: grid;
+  gap: 0.3rem;
+}
+body.dashboard-page .list-toolbar label span {
+  color: var(--db-gold);
+  font-family: var(--font-mono);
+  font-size: 0.5rem;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+}
+body.dashboard-page .list-toolbar input,
+body.dashboard-page .list-toolbar select {
+  width: 100%;
+  min-width: 0;
+  min-height: 40px;
+  padding: 0.5rem 0.6rem;
+  border: 1px solid var(--db-line-strong);
+  border-radius: var(--radius-sm);
+  background: rgba(10, 9, 8, 0.72);
+  color: var(--cream);
+  font-family: var(--font-body);
+  font-size: 0.68rem;
+  color-scheme: dark;
+}
+body.dashboard-page .list-toolbar input::placeholder {
+  color: rgba(244, 239, 230, 0.32);
+}
+body.dashboard-page .list-toolbar input:focus,
+body.dashboard-page .list-toolbar select:focus {
+  border-color: var(--db-gold);
+}
+body.dashboard-page .preset-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-bottom: 0.75rem;
+}
+body.dashboard-page .task-filter-btn {
+  min-height: 36px;
+  padding: 0.4rem 0.65rem;
+  border: 1px solid var(--db-line);
+  border-radius: var(--radius-sm);
+  background: rgba(244, 239, 230, 0.03);
+  color: var(--db-muted);
+  font-family: var(--font-body);
+  font-size: 0.62rem;
+  cursor: pointer;
+  transition:
+    border-color 0.2s var(--ease),
+    background 0.2s var(--ease),
+    color 0.2s var(--ease);
+}
+body.dashboard-page .task-filter-btn:hover {
+  border-color: var(--db-gold-line);
+  color: var(--cream);
+}
+body.dashboard-page .task-filter-btn.active {
+  border-color: var(--db-gold);
+  background: rgba(214, 179, 106, 0.12);
+  color: var(--db-gold);
+}
+body.dashboard-page .no-results {
+  padding: 0.85rem 1rem;
+  border: 1px dashed var(--db-line-strong);
+  border-radius: var(--radius-sm);
+  color: var(--db-muted);
+  font-size: 0.68rem;
+  text-align: center;
+}
+
+/* --------------------------------- Tables ------------------------------ */
+body.dashboard-page .table-wrap {
+  border: 1px solid var(--db-line);
+  border-radius: var(--radius-sm);
+}
+body.dashboard-page table.ledger {
+  width: 100%;
+  border-collapse: collapse;
+  background: rgba(10, 9, 8, 0.28);
+}
+body.dashboard-page table.ledger th {
+  padding: 0.7rem 0.85rem !important;
+  border-bottom: 1px solid var(--db-line-strong);
+  background: rgba(214, 179, 106, 0.055);
+  color: var(--db-gold) !important;
+  font-family: var(--font-mono);
+  font-size: 0.52rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-align: left !important;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+body.dashboard-page table.ledger td {
+  padding: 0.7rem 0.85rem !important;
+  border-bottom: 1px solid var(--db-line);
+  color: var(--db-strong);
+  font-size: 0.68rem;
+  line-height: 1.45;
+  vertical-align: middle !important;
+}
+body.dashboard-page table.ledger tbody tr:last-child td {
+  border-bottom: 0;
+}
+body.dashboard-page table.ledger tbody tr:hover td {
+  background: rgba(214, 179, 106, 0.035);
+}
+body.dashboard-page table.ledger a {
+  color: var(--cream);
+  text-decoration: none;
+}
+body.dashboard-page table.ledger a:hover {
+  color: var(--db-gold);
+}
+body.dashboard-page .list-pager {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-top: 0.85rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--db-line);
+}
+body.dashboard-page .list-pager [data-role="summary"] {
+  color: var(--db-muted);
+  font-family: var(--font-mono);
+  font-size: 0.54rem;
+  letter-spacing: 0.05em;
+}
+body.dashboard-page .pager-actions {
+  display: flex;
+  gap: 0.4rem;
+}
+body.dashboard-page .pager-actions button {
+  min-height: 36px;
+  padding: 0.4rem 0.65rem;
+  border: 1px solid var(--db-line-strong);
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--db-strong);
+  font-family: var(--font-body);
+  font-size: 0.62rem;
+  cursor: pointer;
+}
+body.dashboard-page .pager-actions button:hover:not(:disabled) {
+  border-color: var(--db-gold-line);
+  color: var(--db-gold);
+}
+body.dashboard-page .pager-actions button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+body.dashboard-page .revenue-count,
+body.dashboard-page .creators-count,
+body.dashboard-page .campaigns-count,
+body.dashboard-page .tasks-count,
+body.dashboard-page .clients-count,
+body.dashboard-page .devices-count,
+body.dashboard-page .integrations-count,
+body.dashboard-page .automation-count,
+body.dashboard-page .creators-scope,
+body.dashboard-page .campaigns-scope,
+body.dashboard-page .tasks-scope,
+body.dashboard-page .clients-scope,
+body.dashboard-page .devices-scope,
+body.dashboard-page .integrations-scope,
+body.dashboard-page .automation-scope {
+  color: var(--db-gold);
+  font-family: var(--font-mono);
+  font-size: 0.53rem;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+/* -------------------------- Workspace assistant ------------------------ */
+body.dashboard-page .workspace-assistant-launcher {
+  border: 1px solid var(--db-gold);
+  background: var(--db-gold);
+  color: var(--db-bg);
+  font-family: var(--font-body);
+  font-size: 0.65rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+body.dashboard-page .workspace-assistant-launcher:hover {
+  border-color: var(--db-gold-bright);
+  background: var(--db-gold-bright);
+}
+body.dashboard-page .workspace-assistant-panel {
+  background: var(--db-panel-raised);
+  border-color: var(--db-line-strong);
+}
+body.dashboard-page .workspace-assistant-panel .support-head {
+  border-bottom-color: var(--db-line);
+}
+body.dashboard-page .workspace-assistant-panel .support-title small {
+  color: var(--db-gold);
+}
+body.dashboard-page .workspace-assistant-panel .support-notice,
+body.dashboard-page .workspace-assistant-panel .bubble {
+  color: var(--db-muted);
+}
+body.dashboard-page .workspace-assistant-panel .bubble.in {
+  background: rgba(244, 239, 230, 0.04);
+}
+body.dashboard-page .workspace-assistant-panel .bubble.out {
+  border-color: var(--db-gold-line);
+  background: rgba(214, 179, 106, 0.12);
+  color: var(--cream);
+}
+body.dashboard-page .workspace-assistant-panel .support-composer input {
+  background: rgba(10, 9, 8, 0.72);
+  color: var(--cream);
+  color-scheme: dark;
+}
+body.dashboard-page .workspace-assistant-panel .support-composer button {
+  border-color: var(--db-gold);
+  background: var(--db-gold);
+  color: var(--db-bg);
+}
+body.dashboard-page .workspace-assistant-panel .support-escalation {
+  border-color: var(--db-warning-border);
+  background: var(--db-warning-bg);
+}
+
+/* ------------------------------- Responsive ---------------------------- */
+@media (min-width: 1921px) {
+  body.dashboard-page .app-shell {
+    max-width: 1600px;
+    padding: 5.5rem 1.5rem 1.5rem;
+  }
+  body.dashboard-page .app-shell .dash.dashboard-shell {
+    grid-template-columns: 260px minmax(0, 1fr);
+    gap: 1.25rem;
+  }
+}
+
+@media (min-width: 801px) and (max-width: 1080px) {
+  body.dashboard-page .app-shell {
+    padding: 4.4rem 0.8rem 0.8rem;
+  }
+  body.dashboard-page .app-shell .dash.dashboard-shell {
+    grid-template-columns: 200px minmax(0, 1fr);
+    gap: 0.8rem;
+    min-height: auto;
+  }
+  body.dashboard-page .app-shell .dash-main {
+    grid-column: 2;
+    padding: 1.25rem 1rem 2rem;
+  }
+  body.dashboard-page .app-shell .dash-side {
+    padding: 1rem 0.75rem;
+    border-right: 1px solid var(--db-line);
+  }
+  body.dashboard-page .app-shell .dash-nav button {
+    min-height: 38px;
+    padding: 0.5rem 0.55rem;
+    font-size: 0.66rem;
+  }
+  body.dashboard-page .overview-columns,
+  body.dashboard-page .revenue-columns {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 800px) {
+  body.dashboard-page header.site {
+    padding: 0.9rem 1rem;
+  }
+  body.dashboard-page .app-shell {
+    padding: 4.2rem 0.7rem 0.7rem;
+  }
+  body.dashboard-page .app-shell .dash.dashboard-shell {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
+  body.dashboard-page .app-shell .dash-main {
+    grid-column: auto;
+    padding: 1.25rem 1rem 2rem;
+  }
+  body.dashboard-page .app-shell .dash-side {
+    width: 260px;
+    padding: 4.2rem 1rem 1rem;
+    background:
+      radial-gradient(circle at 0% 0%, rgba(214, 179, 106, 0.09), transparent 17rem),
+      #14120f;
+  }
+  body.dashboard-page .dash-drawer-toggle {
+    display: inline-flex;
+    align-items: center;
+  }
+  body.dashboard-page .dash-top {
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+  body.dashboard-page .dash-top h3 {
+    font-size: 1.25rem;
+  }
+  body.dashboard-page .live-dot {
+    max-width: 100%;
+    margin-left: 0;
+    white-space: normal;
+  }
+  body.dashboard-page .overview-intro,
+  body.dashboard-page .revenue-intro,
+  body.dashboard-page .creators-intro,
+  body.dashboard-page .campaigns-intro,
+  body.dashboard-page .tasks-intro,
+  body.dashboard-page .clients-intro,
+  body.dashboard-page .devices-intro,
+  body.dashboard-page .integrations-intro,
+  body.dashboard-page .automation-intro {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1rem;
+    padding: 1.25rem 1.3rem;
+  }
+  body.dashboard-page .overview-actions,
+  body.dashboard-page .overview-empty-actions,
+  body.dashboard-page .revenue-empty-actions,
+  body.dashboard-page .creators-empty-actions,
+  body.dashboard-page .campaigns-empty-actions,
+  body.dashboard-page .tasks-empty-actions,
+  body.dashboard-page .clients-empty-actions,
+  body.dashboard-page .devices-empty-actions,
+  body.dashboard-page .integrations-empty-actions,
+  body.dashboard-page .automation-empty-actions {
+    justify-content: flex-start;
+  }
+  body.dashboard-page .overview-updated,
+  body.dashboard-page .revenue-updated,
+  body.dashboard-page .creators-updated,
+  body.dashboard-page .campaigns-updated,
+  body.dashboard-page .tasks-updated,
+  body.dashboard-page .clients-updated,
+  body.dashboard-page .devices-updated,
+  body.dashboard-page .integrations-updated,
+  body.dashboard-page .automation-updated {
+    justify-self: start;
+    max-width: none;
+    text-align: left;
+  }
+  body.dashboard-page .overview-columns,
+  body.dashboard-page .revenue-columns {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  body.dashboard-page .overview-section,
+  body.dashboard-page .overview-card,
+  body.dashboard-page .revenue-section,
+  body.dashboard-page .revenue-card,
+  body.dashboard-page .creators-section,
+  body.dashboard-page .creators-card,
+  body.dashboard-page .campaigns-section,
+  body.dashboard-page .campaigns-card,
+  body.dashboard-page .tasks-section,
+  body.dashboard-page .tasks-card,
+  body.dashboard-page .clients-section,
+  body.dashboard-page .clients-card,
+  body.dashboard-page .devices-section,
+  body.dashboard-page .devices-card,
+  body.dashboard-page .integrations-section,
+  body.dashboard-page .integrations-card,
+  body.dashboard-page .automation-section,
+  body.dashboard-page .automation-card {
+    padding: 1.1rem 1rem;
+  }
+}
+
+@media (max-width: 560px) {
+  body.dashboard-page .app-shell {
+    padding: 3.9rem 0.5rem 0.5rem;
+  }
+  body.dashboard-page .app-shell .dash-side {
+    width: min(260px, 88vw);
+    padding: 3.9rem 0.75rem 0.75rem;
+  }
+  body.dashboard-page .app-shell .dash-main {
+    padding: 1rem 0.7rem 1.75rem;
+  }
+  body.dashboard-page .pane h2 {
+    font-size: 1.55rem;
+  }
+  body.dashboard-page .overview-section-head,
+  body.dashboard-page .overview-card-head,
+  body.dashboard-page .revenue-section-head,
+  body.dashboard-page .revenue-card-head,
+  body.dashboard-page .creators-section-head,
+  body.dashboard-page .creators-card-head,
+  body.dashboard-page .campaigns-section-head,
+  body.dashboard-page .campaigns-card-head,
+  body.dashboard-page .tasks-section-head,
+  body.dashboard-page .tasks-card-head,
+  body.dashboard-page .clients-section-head,
+  body.dashboard-page .clients-card-head,
+  body.dashboard-page .devices-section-head,
+  body.dashboard-page .devices-card-head,
+  body.dashboard-page .integrations-section-head,
+  body.dashboard-page .integrations-card-head,
+  body.dashboard-page .automation-section-head,
+  body.dashboard-page .automation-card-head {
+    flex-direction: column;
+    gap: 0.6rem;
+  }
+  body.dashboard-page .list-toolbar label {
+    flex-basis: 100%;
+  }
+  body.dashboard-page .list-toolbar input,
+  body.dashboard-page .list-toolbar select,
+  body.dashboard-page .cta,
+  body.dashboard-page .task-filter-btn,
+  body.dashboard-page .pager-actions button {
+    min-height: 44px;
+  }
+  body.dashboard-page .queue-item,
+  body.dashboard-page .overview-item {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 0.35rem;
+  }
+  body.dashboard-page .queue-item span,
+  body.dashboard-page .overview-item-main > span,
+  body.dashboard-page .overview-item time {
+    text-align: left;
+  }
+  body.dashboard-page .list-pager {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
+
+@media (max-width: 374px) {
+  body.dashboard-page .pane h2 {
+    font-size: 1.4rem;
+  }
+  body.dashboard-page .overview-intro,
+  body.dashboard-page .revenue-intro,
+  body.dashboard-page .creators-intro,
+  body.dashboard-page .campaigns-intro,
+  body.dashboard-page .tasks-intro,
+  body.dashboard-page .clients-intro,
+  body.dashboard-page .devices-intro,
+  body.dashboard-page .integrations-intro,
+  body.dashboard-page .automation-intro {
+    padding: 1.05rem 1rem;
+  }
+  body.dashboard-page .overview-section,
+  body.dashboard-page .overview-card,
+  body.dashboard-page .revenue-section,
+  body.dashboard-page .revenue-card,
+  body.dashboard-page .creators-section,
+  body.dashboard-page .creators-card,
+  body.dashboard-page .campaigns-section,
+  body.dashboard-page .campaigns-card,
+  body.dashboard-page .tasks-section,
+  body.dashboard-page .tasks-card,
+  body.dashboard-page .clients-section,
+  body.dashboard-page .clients-card,
+  body.dashboard-page .devices-section,
+  body.dashboard-page .devices-card,
+  body.dashboard-page .integrations-section,
+  body.dashboard-page .integrations-card,
+  body.dashboard-page .automation-section,
+  body.dashboard-page .automation-card {
+    padding: 0.9rem 0.75rem;
+  }
+}
+
+@media (hover: none) and (pointer: coarse) {
+  body.dashboard-page .app-shell .dash-nav button,
+  body.dashboard-page .cta,
+  body.dashboard-page .task-filter-btn,
+  body.dashboard-page .pager-actions button,
+  body.dashboard-page .list-toolbar input,
+  body.dashboard-page .list-toolbar select {
+    min-height: 44px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body.dashboard-page .db-skip,
+  body.dashboard-page .app-shell .dash-nav button,
+  body.dashboard-page .cta,
+  body.dashboard-page .task-filter-btn,
+  body.dashboard-page .pager-actions button,
+  body.dashboard-page .workspace-assistant-launcher {
+    transition: none;
+  }
+}
+
+@media print {
+  body.dashboard-page header.site,
+  body.dashboard-page .dash-side,
+  body.dashboard-page .dash-drawer-toggle,
+  body.dashboard-page .overview-actions,
+  body.dashboard-page .list-toolbar,
+  body.dashboard-page .preset-filters,
+  body.dashboard-page .list-pager,
+  body.dashboard-page .workspace-assistant {
+    display: none !important;
+  }
+  body.dashboard-page .app-shell {
+    padding: 0;
+  }
+  body.dashboard-page .app-shell .dash.dashboard-shell {
+    grid-template-columns: minmax(0, 1fr);
+    border: 0;
+    box-shadow: none;
+  }
+}
