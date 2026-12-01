@@ -708,7 +708,10 @@ Vercel serves only static files, so `/api/...` would otherwise return 404. The
 repo includes identical rewrite config in `vercel.json` (repository root) and
 `frontend/vercel.json`. Vercel reads only the file at its configured
 **Root Directory**: use `frontend/vercel.json` when Root Directory is
-`frontend`, otherwise use the root file. Keep the two files in sync.
+`frontend`, otherwise use the root file. Keep the two files in sync. Both copies
+also pin static mode (`framework: null`, `buildCommand: ""`, `outputDirectory:
+"."`) so Vercel serves the committed HTML/CSS/JS directly instead of invoking a
+build.
 
 Current rewrites:
 

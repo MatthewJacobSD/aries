@@ -480,6 +480,23 @@ function checkGuestThemeContracts() {
   check("theme toggle has keyboard focus styles", /\.nav-theme-toggle:focus-visible/.test(baseCss));
 }
 
+function checkFaviconContracts() {
+  const frontendRoot = path.resolve(__dirname, "..");
+  const favicon = path.join(frontendRoot, "assets", "brand", "aries-favicon.png");
+  check("favicon asset exists", fs.existsSync(favicon), favicon);
+
+  const htmlFiles = fs
+    .readdirSync(frontendRoot)
+    .filter((file) => file.endsWith(".html"))
+    .sort();
+  const expected = '<link rel="icon" type="image/png" href="assets/brand/aries-favicon.png" />';
+  check("HTML pages exist", htmlFiles.length > 0);
+  for (const file of htmlFiles) {
+    const html = fs.readFileSync(path.join(frontendRoot, file), "utf8");
+    check(`${file}: uses the Aries favicon`, html.includes(expected));
+  }
+}
+
 async function checkCustom404Page(baseUrl) {
   const missingPage = await fetchText(baseUrl, "/__aries_page_that_does_not_exist__");
   check("unknown page returns 404", missingPage.status === 404, `status=${missingPage.status}`);
@@ -570,6 +587,13 @@ async function checkDeploymentInvariants() {
     !rootVercel.buildCommand,
     String(rootVercel.buildCommand)
   );
+  check("vercel.json pins static framework", rootVercel.framework === null, String(rootVercel.framework));
+  check("vercel.json skips the build step", rootVercel.buildCommand === "", String(rootVercel.buildCommand));
+  check(
+    "vercel.json serves the root output directory",
+    rootVercel.outputDirectory === ".",
+    String(rootVercel.outputDirectory)
+  );
 
   const configSource = fs.readFileSync(
     path.resolve(__dirname, "..", "js", "config", "config.js"),
@@ -594,6 +618,7 @@ async function main() {
     await checkCustom404Page(baseUrl);
     checkHomePreviewContracts();
     checkGuestThemeContracts();
+    checkFaviconContracts();
     await checkDeploymentInvariants();
   } finally {
     await close();
