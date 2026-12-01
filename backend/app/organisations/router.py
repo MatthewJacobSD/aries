@@ -178,6 +178,19 @@ async def remove_member(
     await db.commit()
 
 
+@router.post("/{org_id}/activate", response_model=OrganisationResponse)
+async def activate_organisation(
+    org_id: str,
+    user: User = Depends(get_current_user),
+    db: AsyncSession = Depends(get_db),
+):
+    member = await _require_member(db, org_id, user)
+    org = await db.get(Organisation, org_id)
+    user.default_org_id = org_id
+    await db.commit()
+    return _org_response(org, member.role)
+
+
 @router.patch("/{org_id}", response_model=OrganisationResponse)
 async def update_organisation(
     org_id: str,

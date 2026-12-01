@@ -15,6 +15,7 @@ from app.models.file import File
 from app.models.oauth_account import OAuthAccount
 from app.models.workspace_settings import WorkspaceSettings
 from app.models.organisation import Organisation, OrganisationMember
+from app.models.order import Order
 
 __all__ = [
     "Activity",
@@ -35,4 +36,5 @@ __all__ = [
     "WorkspaceSettings",
     "Organisation",
     "OrganisationMember",
+    "Order",
 ]

@@ -125,6 +125,77 @@ class TestOrganisations:
         listing = (await client.get("/api/campaigns")).json()
         assert all(item["name"] != "Branch Campaign" for item in listing["items"])
 
+    async def test_cross_org_order_lifecycle(self, client):
+        await _register(client, "admin@test.com", "Admin1234", "Admin User")
+        await _register(client, "seller@test.com", "Seller1234", "Seller User")
+        await _register(client, "buyer@test.com", "Buyer1234", "Buyer User")
+
+        # Admin creates two branches and adds a seller to one, buyer to another.
+        await _login(client, "admin@test.com", "Admin1234")
+        seller_org = (await client.post("/api/organisations", json={
+            "name": "Seller Agency", "parent_id": "aries-root",
+        })).json()
+        buyer_org = (await client.post("/api/organisations", json={
+            "name": "Buyer Agency", "parent_id": "aries-root",
+        })).json()
+        seller = await _login(client, "seller@test.com", "Seller1234")
+        buyer = await _login(client, "buyer@test.com", "Buyer1234")
+        await _login(client, "admin@test.com", "Admin1234")
+        await client.post(f"/api/organisations/{seller_org['id']}/members", json={
+            "user_id": seller["id"], "role": "member",
+        })
+        await client.post(f"/api/organisations/{buyer_org['id']}/members", json={
+            "user_id": buyer["id"], "role": "member",
+        })
+
+        # Buyer activates their agency and buys from the seller agency.
+        await _login(client, "buyer@test.com", "Buyer1234")
+        activated = await client.post(f"/api/organisations/{buyer_org['id']}/activate")
+        assert activated.status_code == 200
+        order = await client.post("/api/orders", json={
+            "seller_org_id": seller_org["id"],
+            "seller_id": seller["id"],
+            "amount": 250.0,
+            "description": "Campaign assets",
+        })
+        assert order.status_code == 201
+        detail = order.json()
+        assert detail["buyer_org_id"] == buyer_org["id"]
+        assert detail["seller_org_id"] == seller_org["id"]
+
+        # Both sides can see the order.
+        assert len((await client.get("/api/orders?role=buy")).json()) == 1
+        await _login(client, "seller@test.com", "Seller1234")
+        assert len((await client.get("/api/orders?role=sell")).json()) == 1
+
+        # Seller fulfils, buyer cannot cancel a fulfilled order status transition rule still allows cancel by buyer only.
+        fulfilled = await client.patch(f"/api/orders/{detail['id']}/status", json={"status": "fulfilled"})
+        assert fulfilled.status_code == 200
+        assert fulfilled.json()["status"] == "fulfilled"
+
+    async def test_buyer_cannot_fulfil_someone_elses_order(self, client):
+        await _register(client, "admin@test.com", "Admin1234", "Admin User")
+        await _register(client, "seller@test.com", "Seller1234", "Seller User")
+        await _register(client, "buyer@test.com", "Buyer1234", "Buyer User")
+        await _login(client, "admin@test.com", "Admin1234")
+        seller_org = (await client.post("/api/organisations", json={
+            "name": "Seller Agency", "parent_id": "aries-root",
+        })).json()
+        seller = await _login(client, "seller@test.com", "Seller1234")
+        buyer = await _login(client, "buyer@test.com", "Buyer1234")
+        await _login(client, "admin@test.com", "Admin1234")
+        await client.post(f"/api/organisations/{seller_org['id']}/members", json={
+            "user_id": seller["id"], "role": "member",
+        })
+        await _login(client, "buyer@test.com", "Buyer1234")
+        order = (await client.post("/api/orders", json={
+            "seller_org_id": seller_org["id"],
+            "seller_id": seller["id"],
+            "amount": 100.0,
+        })).json()
+        denied = await client.patch(f"/api/orders/{order['id']}/status", json={"status": "fulfilled"})
+        assert denied.status_code == 403
+
     async def test_member_cannot_add_members(self, client):
         await _register(client, "admin@test.com", "Admin1234", "Admin User")
         await _register(client, "buyer@test.com", "Buyer1234", "Buyer User")

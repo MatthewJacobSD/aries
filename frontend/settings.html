@@ -443,6 +443,24 @@
                   </div>
                   <button class="cta" type="button" id="addMemberBtn">Add member</button>
                   <div id="orgMembersList" class="stg-hint"></div>
+                  <div class="stg-field">
+                    <label for="orderSellerOrg">Buy from organisation ID</label>
+                    <input id="orderSellerOrg" type="text" placeholder="Seller organisation ID" />
+                  </div>
+                  <div class="stg-field">
+                    <label for="orderSellerId">Seller user ID</label>
+                    <input id="orderSellerId" type="text" placeholder="Seller user ID" />
+                  </div>
+                  <div class="stg-field">
+                    <label for="orderAmount">Amount</label>
+                    <input id="orderAmount" type="number" min="0.01" step="0.01" />
+                  </div>
+                  <div class="stg-field">
+                    <label for="orderDescription">What are you buying?</label>
+                    <input id="orderDescription" type="text" placeholder="Product or service" />
+                  </div>
+                  <button class="cta stg-cta" type="button" id="placeOrderBtn">Place order</button>
+                  <div id="ordersList" class="stg-hint"></div>
                 </div>
                 <div id="organisationsAlert" class="alert" role="status"></div>
               </section>
@@ -930,7 +948,7 @@
               orgs
                 .map(
                   (org) =>
-                    `<div class="stg-hint"><strong>${escapeHtml(org.name)}</strong> · ${escapeHtml(org.role)} · ${org.is_root ? "root" : `parent ${escapeHtml(org.parent_id || "—")}`} <code>${escapeHtml(org.id)}</code></div>`
+                    `<div class="stg-hint"><strong>${escapeHtml(org.name)}</strong> · ${escapeHtml(org.role)} · ${org.is_root ? "root" : `parent ${escapeHtml(org.parent_id || "—")}`} <code>${escapeHtml(org.id)}</code> <button class="cta" type="button" data-org-activate="${escapeHtml(org.id)}">Use</button></div>`
                 )
                 .join("") || "No organisations yet.";
           } catch (err) {
@@ -1026,7 +1044,74 @@
             showAlert(document.getElementById("organisationsAlert"), "err", err.message);
           }
         });
+        document.getElementById("organisationsList")?.addEventListener("click", async (event) => {
+          const button = event.target.closest("[data-org-activate]");
+          if (!button) return;
+          try {
+            await api(
+              `/api/organisations/${encodeURIComponent(button.dataset.orgActivate)}/activate`,
+              {
+                method: "POST"
+              }
+            );
+            showAlert(
+              document.getElementById("organisationsAlert"),
+              "ok",
+              "Active organisation switched."
+            );
+            await loadOrganisations();
+          } catch (err) {
+            showAlert(document.getElementById("organisationsAlert"), "err", err.message);
+          }
+        });
+        const loadOrders = async () => {
+          const list = document.getElementById("ordersList");
+          try {
+            const orders = await api("/api/orders");
+            list.innerHTML = orders
+              ? orders
+                  .map(
+                    (order) =>
+                      `<div class="stg-hint">${escapeHtml(order.description || "Order")} · $${Number(order.amount).toFixed(2)} · ${escapeHtml(order.status)}</div>`
+                  )
+                  .join("") || "No orders yet."
+              : "Could not load orders.";
+          } catch (err) {
+            list.textContent = err.message || "Could not load orders.";
+          }
+        };
+        document.getElementById("placeOrderBtn")?.addEventListener("click", async () => {
+          const alertBox = document.getElementById("organisationsAlert");
+          const sellerOrg = document.getElementById("orderSellerOrg").value.trim();
+          const sellerId = document.getElementById("orderSellerId").value.trim();
+          const amount = Number(document.getElementById("orderAmount").value);
+          const description = document.getElementById("orderDescription").value.trim();
+          if (!sellerOrg || !sellerId || !(amount > 0)) {
+            showAlert(alertBox, "err", "Enter a seller organisation, seller user ID, and amount.");
+            return;
+          }
+          try {
+            const result = await api("/api/orders", {
+              method: "POST",
+              body: JSON.stringify({
+                seller_org_id: sellerOrg,
+                seller_id: sellerId,
+                amount,
+                description
+              })
+            });
+            if (result && result.id) {
+              showAlert(alertBox, "ok", "Order placed.");
+              await loadOrders();
+            } else {
+              showAlert(alertBox, "err", "Could not place the order.");
+            }
+          } catch (err) {
+            showAlert(alertBox, "err", err.message || "Could not place the order.");
+          }
+        });
         loadOrganisations();
+        loadOrders();
         document.getElementById("themePref").addEventListener("change", (event) => {
           window.AriesTheme.apply(event.target.value);
         });

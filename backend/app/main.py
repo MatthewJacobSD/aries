@@ -20,6 +20,7 @@ from app.payments.router import router as payments_router
 from app.integrations.router import router as integrations_router
 from app.settings.router import router as settings_router
 from app.organisations.router import router as organisations_router
+from app.commerce.router import router as orders_router
 from app.tasks.router import router as tasks_router
 from app.ws.manager import manager
 from app.ws.router import router as ws_router
@@ -84,6 +85,7 @@ app.include_router(payments_router)
 app.include_router(integrations_router)
 app.include_router(settings_router)
 app.include_router(organisations_router)
+app.include_router(orders_router)
 app.include_router(ws_router)
 
 
