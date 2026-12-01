@@ -10,7 +10,6 @@
 /* Features styles */
 @import url("features/campaign.css");
 @import url("features/creator.css");
-@import url("features/demo-sandbox.css");
 
 /* Layout styles */
 @import url("layout/dashboard.css");
@@ -31,6 +30,7 @@
 
 /* Marketing styles */
 @import url("marketing/home.css");
+@import url("features/home-demo.css");
 @import url("marketing/about.css");
 @import url("marketing/accessibility.css");
 @import url("marketing/cookies.css");

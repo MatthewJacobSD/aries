@@ -2,17 +2,29 @@
 (function () {
   "use strict";
   /**
-   * Public workspace sandbox.
+   * Public home-page demo.
    *
-   * Reads a separate sample fixture and keeps every change in memory for the
-   * lifetime of the page. Nothing is written to storage and no backend request
-   * is made, so a refresh restores the fixture exactly as shipped.
+   * Renders a miniature Aries desk from a separate sample fixture. Every change
+   * stays in memory for the lifetime of the page load: no backend calls, no
+   * browser storage, and a refresh restores the fixture exactly as shipped.
    */
-  const DATA_URL = "data/demo-workspace.json";
+  const DATA_URL = "data/home-demo.json";
   const asObject = (value) =>
     value && typeof value === "object" && !Array.isArray(value) ? value : {};
   const asString = (value, fallback = "") => (typeof value === "string" ? value : fallback);
-  function parseRecord(value) {
+  function parseSnapshotMetric(value) {
+    const raw = asObject(value);
+    const label = asString(raw.label).trim();
+    if (!label) {
+      return null;
+    }
+    return {
+      label,
+      value: asString(raw.value),
+      detail: asString(raw.detail)
+    };
+  }
+  function parseItem(value) {
     const raw = asObject(value);
     const id = asString(raw.id).trim();
     if (!id) {
@@ -20,49 +32,59 @@
     }
     return {
       id,
-      title: asString(raw.title, "Untitled sample record"),
-      detail: asString(raw.detail),
-      status: asString(raw.status, "open")
+      title: asString(raw.title, "Untitled sample item"),
+      area: asString(raw.area, "Campaigns"),
+      status: asString(raw.status, "Open")
     };
   }
-  function parseCollection(value) {
+  function parseFlowStep(value) {
     const raw = asObject(value);
-    const id = asString(raw.id).trim();
-    if (!id) {
+    const label = asString(raw.label).trim();
+    if (!label) {
       return null;
     }
-    const records = Array.isArray(raw.records)
-      ? raw.records.map(parseRecord).filter((record) => record !== null)
-      : [];
-    return {id, label: asString(raw.label, id), records};
+    return {label, detail: asString(raw.detail)};
+  }
+  function parseLedgerRow(value) {
+    const raw = asObject(value);
+    const label = asString(raw.label).trim();
+    if (!label) {
+      return null;
+    }
+    return {label, status: asString(raw.status, "Recorded")};
+  }
+  function parseStringList(value) {
+    if (!Array.isArray(value)) {
+      return [];
+    }
+    return value.filter((entry) => typeof entry === "string" && entry.trim() !== "");
   }
   function parseFixture(value) {
     const raw = asObject(value);
-    const statuses = Array.isArray(raw.statuses)
-      ? raw.statuses.filter((entry) => typeof entry === "string")
-      : [];
-    const pagesRaw = asObject(raw.pages);
-    const pages = {};
-    for (const [key, entry] of Object.entries(pagesRaw)) {
-      const page = asObject(entry);
-      const collections = Array.isArray(page.collections)
-        ? page.collections.map(parseCollection).filter((collection) => collection !== null)
-        : [];
-      pages[key] = {title: asString(page.title, key), collections};
-    }
+    const parseList = (entries, parser) =>
+      Array.isArray(entries) ? entries.map(parser).filter((entry) => entry !== null) : [];
     return {
       version: typeof raw.version === "number" ? raw.version : 1,
       notice: asString(raw.notice),
-      statuses,
-      pages
+      snapshot: parseList(raw.snapshot, parseSnapshotMetric),
+      statuses: parseStringList(raw.statuses),
+      areas: parseStringList(raw.areas),
+      items: parseList(raw.items, parseItem),
+      flow: parseList(raw.flow, parseFlowStep),
+      ledger: parseList(raw.ledger, parseLedgerRow)
     };
   }
-  function cloneCollections(collections) {
-    return collections.map((collection) => ({
-      id: collection.id,
-      label: collection.label,
-      records: collection.records.map((record) => ({...record}))
-    }));
+  function cloneFixture(fixture) {
+    return {
+      version: fixture.version,
+      notice: fixture.notice,
+      snapshot: fixture.snapshot.map((metric) => ({...metric})),
+      statuses: [...fixture.statuses],
+      areas: [...fixture.areas],
+      items: fixture.items.map((item) => ({...item})),
+      flow: fixture.flow.map((step) => ({...step})),
+      ledger: fixture.ledger.map((row) => ({...row}))
+    };
   }
   function esc(value) {
     const entities = {
@@ -74,282 +96,256 @@
     };
     return String(value ?? "").replace(/[&<>"']/g, (char) => entities[char] || char);
   }
-  let host = null;
-  let mountPoint = null;
-  let pageKey = "";
-  let title = "Workspace sandbox";
-  let notice = "";
-  let statuses = [];
-  let original = [];
-  let collections = [];
-  let activeCollection = "";
+  let root = null;
+  let original = null;
+  let state = null;
   let query = "";
-  let editing = null;
-  let loading = true;
-  let failed = false;
-  function currentCollection() {
-    return collections.find((collection) => collection.id === activeCollection);
-  }
-  function newId() {
-    return `demo-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 7)}`;
-  }
-  function statusOptions() {
-    const options = [...statuses];
-    for (const collection of collections) {
-      for (const record of collection.records) {
-        if (!options.includes(record.status)) {
-          options.push(record.status);
-        }
-      }
+  function setStatus(message) {
+    const region = root?.querySelector("[data-demo-status]");
+    if (region) {
+      region.textContent = message;
     }
-    return options.length ? options : ["open"];
   }
-  function renderRecords() {
-    const collection = currentCollection();
-    if (!collection) {
-      return '<p class="demo-sandbox__empty">No sample group is available on this page.</p>';
-    }
-    const needle = query.trim().toLowerCase();
-    const records = collection.records.filter((record) =>
-      `${record.title} ${record.detail} ${record.status}`.toLowerCase().includes(needle)
-    );
-    if (!records.length) {
-      return '<p class="demo-sandbox__empty">No sample records match this filter.</p>';
-    }
-    return records
-      .map((record) => {
-        const isEditing = editing?.collection === collection.id && editing.id === record.id;
-        return `
-        <article class="demo-sandbox__record${isEditing ? " is-editing" : ""}">
-          <div class="demo-sandbox__record-body">
-            <strong>${esc(record.title)}</strong>
-            <span>${esc(record.detail)}</span>
-          </div>
-          <span class="demo-sandbox__status" data-status="${esc(record.status)}">${esc(record.status)}</span>
-          <div class="demo-sandbox__record-actions">
-            <button type="button" class="demo-sandbox__action" data-action="edit" data-id="${esc(record.id)}">Edit</button>
-            <button type="button" class="demo-sandbox__action demo-sandbox__action--danger" data-action="delete" data-id="${esc(record.id)}">Delete</button>
-          </div>
-        </article>`;
-      })
-      .join("");
+  function metricValue(index, fallback) {
+    const metric = state?.snapshot[index];
+    return metric && metric.value ? metric.value : fallback;
   }
-  function renderForm() {
-    const collection = currentCollection();
-    const editingId = editing && collection ? editing.id : "";
-    const editingRecord = collection
-      ? collection.records.find((record) => record.id === editingId)
-      : undefined;
-    const options = statusOptions()
+  function renderMetrics() {
+    const container = root?.querySelector("[data-demo-metrics]");
+    if (!container || !state) {
+      return;
+    }
+    const outstanding = state.items.filter((item) => item.status !== "Done").length;
+    const values = [String(state.items.length), String(outstanding), metricValue(2, "—")];
+    container.innerHTML = state.snapshot
       .map(
-        (status) =>
-          `<option value="${esc(status)}"${status === editingRecord?.status ? " selected" : ""}>${esc(status)}</option>`
+        (metric, index) => `
+          <article class="home-demo-metric">
+            <span>${esc(metric.label)}</span>
+            <strong>${esc(values[index] || metric.value || "—")}</strong>
+            <small>${esc(metric.detail)}</small>
+          </article>
+        `
       )
       .join("");
-    return `
-      <form class="demo-sandbox__form" data-demo-form>
-        <label class="demo-sandbox__field">
-          <span>Title</span>
-          <input name="title" type="text" maxlength="120" required placeholder="Sample record title" value="${esc(editingRecord?.title || "")}" />
-        </label>
-        <label class="demo-sandbox__field">
-          <span>Detail</span>
-          <input name="detail" type="text" maxlength="180" placeholder="Owner, client, or amount" value="${esc(editingRecord?.detail || "")}" />
-        </label>
-        <label class="demo-sandbox__field">
-          <span>Status</span>
-          <select name="status">${options}</select>
-        </label>
-        <div class="demo-sandbox__form-actions">
-          <button type="submit" class="demo-sandbox__submit">${editingRecord ? "Save changes" : "Add record"}</button>
-          <button type="button" class="demo-sandbox__action" data-action="cancel-edit"${editingRecord ? "" : " hidden"}>Cancel edit</button>
-        </div>
-      </form>`;
+  }
+  function renderItems() {
+    const list = root?.querySelector("[data-demo-list]");
+    if (!list || !state) {
+      return;
+    }
+    const needle = query.trim().toLowerCase();
+    const visible = state.items.filter((item) =>
+      `${item.title} ${item.area}`.toLowerCase().includes(needle)
+    );
+    list.innerHTML = visible
+      .map((item) => {
+        const isDone = item.status === "Done";
+        return `
+          <li class="home-demo-item">
+            <span class="home-task-mark" aria-hidden="true"></span>
+            <span class="home-task-copy">
+              <strong>${esc(item.title)}</strong>
+              <small>${esc(item.area)}</small>
+            </span>
+            <span class="home-chip" data-demo-chip="${esc(item.status)}">${esc(item.status)}</span>
+            <span class="home-demo-item-actions">
+              <button
+                type="button"
+                class="home-demo-action"
+                data-demo-action="advance"
+                data-id="${esc(item.id)}"
+                ${isDone ? "disabled" : ""}
+              >
+                ${isDone ? "Done" : "Advance"}
+              </button>
+              <button
+                type="button"
+                class="home-demo-action home-demo-action--danger"
+                data-demo-action="delete"
+                data-id="${esc(item.id)}"
+              >
+                Remove
+              </button>
+            </span>
+          </li>
+        `;
+      })
+      .join("");
+    const empty = root?.querySelector("[data-demo-empty]");
+    if (empty) {
+      empty.hidden = visible.length > 0;
+      empty.textContent = needle
+        ? "No sample items match this filter."
+        : "No sample items need attention.";
+    }
+    const count = root?.querySelector("[data-demo-count]");
+    if (count) {
+      count.textContent = `${visible.length} of ${state.items.length} sample items`;
+    }
+  }
+  function renderFlow() {
+    const container = root?.querySelector("[data-demo-flow]");
+    if (!container || !state) {
+      return;
+    }
+    container.innerHTML = state.flow
+      .map(
+        (step) => `
+          <li>
+            <strong>${esc(step.label)}</strong>
+            <small>${esc(step.detail)}</small>
+          </li>
+        `
+      )
+      .join("");
+  }
+  function renderLedger() {
+    const container = root?.querySelector("[data-demo-ledger]");
+    if (!container || !state) {
+      return;
+    }
+    container.innerHTML = state.ledger
+      .map(
+        (row) => `
+          <div class="home-ledger-row">
+            <span>${esc(row.label)}</span>
+            <span class="home-chip${row.status === "Pending" ? " home-chip-wait" : ""}">${esc(row.status)}</span>
+          </div>
+        `
+      )
+      .join("");
+  }
+  function renderAreas() {
+    const select = root?.querySelector("[data-demo-area]");
+    if (!select || !state || state.areas.length === 0) {
+      return;
+    }
+    select.innerHTML = state.areas
+      .map((area) => `<option value="${esc(area)}">${esc(area)}</option>`)
+      .join("");
   }
   function render() {
-    if (!mountPoint) {
-      return;
-    }
-    const collection = currentCollection();
-    const count = collection ? collection.records.length : 0;
-    const panelId = `demo-sandbox-tab-${esc(activeCollection)}`;
-    mountPoint.innerHTML = `
-      <p class="demo-sandbox__notice" role="note"><strong>${esc(title)}</strong> ${esc(notice)}</p>
-      ${
-        failed
-          ? '<p class="demo-sandbox__error" role="alert">The sample dataset could not be loaded. Reload the page to try again.</p>'
-          : ""
-      }
-      ${
-        loading
-          ? `<p class="demo-sandbox__loading">Loading ${esc(title)}…</p>`
-          : `
-        <div class="demo-sandbox__tabs" role="tablist" aria-label="Sample record groups">
-          ${collections
-            .map(
-              (item) =>
-                `<button type="button" id="demo-sandbox-tab-${esc(item.id)}" class="demo-sandbox__tab${item.id === activeCollection ? " is-active" : ""}" role="tab" aria-selected="${item.id === activeCollection}" aria-controls="demo-sandbox-records" data-action="tab" data-id="${esc(item.id)}">${esc(item.label)}</button>`
-            )
-            .join("")}
-        </div>
-        <div class="demo-sandbox__workspace">
-          ${renderForm()}
-          <div class="demo-sandbox__list">
-            <div class="demo-sandbox__list-tools">
-              <input class="demo-sandbox__search" type="search" data-demo-search placeholder="Filter sample records" aria-label="Filter sample records" value="${esc(query)}" />
-              <button type="button" class="demo-sandbox__action" data-action="reset">Reset sample data</button>
-            </div>
-            <p class="demo-sandbox__count" aria-live="polite">${count} sample record${count === 1 ? "" : "s"}</p>
-            <div class="demo-sandbox__records" id="demo-sandbox-records" data-demo-records role="tabpanel" aria-labelledby="${panelId}">${renderRecords()}</div>
-          </div>
-        </div>`
-      }
-    `;
-  }
-  function closestAction(target) {
-    if (!target || typeof target.closest !== "function") {
-      return null;
-    }
-    return target.closest("[data-action]");
+    renderMetrics();
+    renderItems();
+    renderFlow();
+    renderLedger();
   }
   function handleClick(event) {
-    const button = closestAction(event.target);
-    if (!button || !mountPoint || !button.closest("[data-demo-mount]")) {
+    const target = event.target;
+    if (!(target instanceof Element) || !root) {
       return;
     }
-    const action = button.getAttribute("data-action") || "";
+    const button = target.closest("button[data-demo-action]");
+    if (!button || !button.closest("[data-home-demo]") || !state) {
+      return;
+    }
+    const action = button.getAttribute("data-demo-action");
     const id = button.getAttribute("data-id") || "";
-    if (action === "tab" && id) {
-      activeCollection = id;
+    if (action === "reset" && original) {
+      state = cloneFixture(original);
       query = "";
-      editing = null;
-      render();
-      return;
-    }
-    if (action === "reset") {
-      original = cloneCollections(original);
-      collections = cloneCollections(original);
-      activeCollection = collections[0]?.id || "";
-      query = "";
-      editing = null;
-      render();
-      return;
-    }
-    if (action === "cancel-edit") {
-      editing = null;
-      render();
-      return;
-    }
-    const collection = currentCollection();
-    if (!collection) {
-      return;
-    }
-    if (action === "delete" && id) {
-      collection.records = collection.records.filter((record) => record.id !== id);
-      if (editing?.id === id) {
-        editing = null;
+      const filter = root.querySelector("[data-demo-filter]");
+      if (filter) {
+        filter.value = "";
       }
       render();
+      setStatus("Sample data reset. Nothing outside this demo was changed.");
       return;
     }
-    if (action === "edit" && id && collection.records.some((record) => record.id === id)) {
-      editing = {collection: collection.id, id};
+    if (action === "delete") {
+      const removed = state.items.find((item) => item.id === id);
+      state.items = state.items.filter((item) => item.id !== id);
       render();
+      setStatus(
+        removed ? `Removed “${removed.title}” from the sample desk.` : "Sample item removed."
+      );
+      return;
+    }
+    if (action === "advance") {
+      const item = state.items.find((entry) => entry.id === id);
+      if (!item) {
+        return;
+      }
+      const index = state.statuses.indexOf(item.status);
+      if (index >= 0 && index < state.statuses.length - 1) {
+        item.status = state.statuses[index + 1];
+      } else if (index < 0) {
+        item.status = state.statuses[0] || "Done";
+      }
+      render();
+      setStatus(`“${item.title}” moved to ${item.status}.`);
     }
   }
   function handleSubmit(event) {
-    const form = event.target;
-    if (!form || !form.matches("[data-demo-form]")) {
-      return;
-    }
     event.preventDefault();
-    const collection = currentCollection();
-    if (!collection) {
+    const form = event.target;
+    if (!(form instanceof HTMLFormElement) || !root || !state) {
       return;
     }
-    const titleInput = form.elements.namedItem("title");
-    const detailInput = form.elements.namedItem("detail");
-    const statusSelect = form.elements.namedItem("status");
-    const recordTitle = (titleInput?.value || "").trim();
-    if (!recordTitle) {
+    const data = new FormData(form);
+    const title = asString(data.get("title")).trim();
+    const area = asString(data.get("area")).trim() || "Campaigns";
+    if (!title) {
+      setStatus("Enter a sample item name before adding it.");
       return;
     }
-    const detail = (detailInput?.value || "").trim();
-    const status = statusSelect?.value || "open";
-    if (editing && editing.collection === collection.id) {
-      const record = collection.records.find((item) => item.id === editing?.id);
-      if (record) {
-        record.title = recordTitle;
-        record.detail = detail;
-        record.status = status;
-      }
-    } else {
-      collection.records.unshift({id: newId(), title: recordTitle, detail, status});
-    }
-    editing = null;
+    const item = {
+      id: `home-demo-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 7)}`,
+      title: title.slice(0, 80),
+      area,
+      status: state.statuses[0] || "Open"
+    };
+    state.items.unshift(item);
+    form.reset();
     query = "";
+    const filter = root.querySelector("[data-demo-filter]");
+    if (filter) {
+      filter.value = "";
+    }
     render();
+    setStatus(`Added “${item.title}” to the sample desk.`);
   }
-  function handleInput(event) {
+  function handleFilter(event) {
     const input = event.target;
-    if (!input || !input.matches("[data-demo-search]")) {
+    if (!(input instanceof HTMLInputElement) || !input.matches("[data-demo-filter]")) {
       return;
     }
     query = input.value;
-    const container = mountPoint?.querySelector("[data-demo-records]");
-    if (container) {
-      container.innerHTML = renderRecords();
+    renderItems();
+  }
+  function showLoadError() {
+    const list = root?.querySelector("[data-demo-list]");
+    if (list) {
+      list.innerHTML =
+        '<li class="home-demo-error">The sample desk could not be loaded. Reload the page to try again.</li>';
     }
+    setStatus("The sample desk could not be loaded.");
   }
-  function load() {
-    fetch(DATA_URL, {credentials: "same-origin", cache: "no-store"})
-      .then((response) => {
-        if (!response.ok) {
-          throw new Error(`Sample dataset request failed: ${response.status}`);
-        }
-        return response.json();
-      })
-      .then((parsed) => {
-        const fixture = parseFixture(parsed);
-        const page = fixture.pages[pageKey];
-        notice = fixture.notice;
-        statuses = fixture.statuses;
-        if (!page || !page.collections.length) {
-          failed = true;
-          loading = false;
-          render();
-          return;
-        }
-        original = cloneCollections(page.collections);
-        collections = cloneCollections(original);
-        activeCollection = collections[0].id;
-        loading = false;
-        failed = false;
-        render();
-      })
-      .catch(() => {
-        failed = true;
-        loading = false;
-        render();
-      });
-  }
-  function mount() {
-    host = document.querySelector("[data-demo-page]");
-    mountPoint = document.querySelector("[data-demo-mount]");
-    if (!host || !mountPoint) {
+  async function init() {
+    root = document.querySelector("[data-home-demo]");
+    if (!root) {
       return;
     }
-    pageKey = (host.getAttribute("data-demo-page") || "").trim();
-    title = host.getAttribute("aria-label") || "Workspace sandbox";
-    render();
-    mountPoint.addEventListener("click", handleClick);
-    mountPoint.addEventListener("submit", handleSubmit);
-    mountPoint.addEventListener("input", handleInput);
-    load();
+    root.addEventListener("click", handleClick);
+    root.addEventListener("submit", handleSubmit);
+    root.addEventListener("input", handleFilter);
+    try {
+      const response = await fetch(DATA_URL, {cache: "no-store"});
+      if (!response.ok) {
+        throw new Error(`Demo fixture request failed with ${response.status}`);
+      }
+      original = parseFixture(await response.json());
+      state = cloneFixture(original);
+      renderAreas();
+      render();
+    } catch {
+      showLoadError();
+    }
   }
   if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", mount, {once: true});
+    document.addEventListener("DOMContentLoaded", () => void init(), {once: true});
   } else {
-    mount();
+    void init();
   }
 })();

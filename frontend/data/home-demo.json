@@ -1,0 +1,77 @@
+{
+  "version": 1,
+  "notice": "Separate sample dataset for the public home demo. It is never read by the signed-in workspace or the backend.",
+  "snapshot": [
+    {
+      "label": "Sample records",
+      "detail": "in this desk"
+    },
+    {
+      "label": "Needs attention",
+      "detail": "not yet done"
+    },
+    {
+      "label": "Recorded revenue",
+      "value": "$20,600",
+      "detail": "sample period"
+    }
+  ],
+  "statuses": ["Open", "Pending", "Review", "Done"],
+  "areas": ["Campaigns", "Revenue", "Clients", "Tasks"],
+  "items": [
+    {
+      "id": "home-demo-101",
+      "title": "Review Atlas final assets",
+      "area": "Campaigns",
+      "status": "Review"
+    },
+    {
+      "id": "home-demo-102",
+      "title": "Confirm payout rail",
+      "area": "Revenue",
+      "status": "Pending"
+    },
+    {
+      "id": "home-demo-103",
+      "title": "Update client brief",
+      "area": "Clients",
+      "status": "Open"
+    }
+  ],
+  "flow": [
+    {
+      "label": "Brief",
+      "detail": "Defined"
+    },
+    {
+      "label": "Production",
+      "detail": "In progress"
+    },
+    {
+      "label": "Review",
+      "detail": "Waiting on approval"
+    },
+    {
+      "label": "Complete",
+      "detail": "Ready to assess"
+    }
+  ],
+  "ledger": [
+    {
+      "label": "Subscription",
+      "status": "Recorded"
+    },
+    {
+      "label": "Message revenue",
+      "status": "Recorded"
+    },
+    {
+      "label": "Payout",
+      "status": "Pending"
+    },
+    {
+      "label": "Adjustment",
+      "status": "Reconciled"
+    }
+  ]
+}

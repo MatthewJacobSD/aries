@@ -352,39 +352,10 @@ body.creators-page .creators-card-label {
 /* ------------------------------- Profile ------------------------------- */
 body.creators-page .creators-profile-grid {
   display: grid;
-  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  grid-template-columns: minmax(0, 1fr);
+  max-width: 54rem;
   align-items: center;
   gap: clamp(2rem, 5vw, 4rem);
-}
-body.creators-page .creators-profile-visual {
-  position: relative;
-  min-width: 0;
-  margin: 0;
-  padding: 0.65rem;
-  background:
-    linear-gradient(150deg, rgba(var(--gold-rgb), 0.12), transparent 55%), var(--surface-1b);
-  border: 1px solid var(--creators-line);
-}
-body.creators-page .creators-profile-visual img {
-  width: 100%;
-  height: 100%;
-  min-height: 30rem;
-  object-fit: cover;
-  filter: saturate(0.74) contrast(1.06);
-}
-body.creators-page .creators-profile-visual figcaption {
-  position: absolute;
-  left: 1.4rem;
-  bottom: 1.4rem;
-  right: 1.4rem;
-  padding: 0.7rem 0.9rem;
-  background: rgba(var(--surface-0-rgb), 0.88);
-  border: 1px solid var(--creators-gold-line);
-  color: var(--creators-gold);
-  font-family: var(--font-mono);
-  font-size: 0.55rem;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
 }
 body.creators-page .creators-profile-copy {
   min-width: 0;
@@ -629,13 +600,6 @@ body.creators-page .reveal.visible {
 }
 
 @media (max-width: 980px) {
-  body.creators-page .creators-profile-grid {
-    grid-template-columns: 1fr;
-  }
-  body.creators-page .creators-profile-visual img {
-    min-height: 22rem;
-    max-height: 28rem;
-  }
   body.creators-page .creators-hero-index {
     display: none;
   }
@@ -707,9 +671,6 @@ body.creators-page .reveal.visible {
   }
   body.creators-page .creators-hero-note {
     font-size: 0.55rem;
-  }
-  body.creators-page .creators-profile-visual img {
-    min-height: 18rem;
   }
   body.creators-page .creators-state-item,
   body.creators-page .creators-card,

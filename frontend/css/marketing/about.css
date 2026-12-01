@@ -332,39 +332,10 @@ body.about-page .about-card-label {
 /* ------------------------------- Purpose ------------------------------- */
 body.about-page .about-story {
   display: grid;
-  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+  grid-template-columns: minmax(0, 1fr);
+  max-width: 54rem;
   align-items: stretch;
   gap: clamp(1.5rem, 4vw, 3.5rem);
-}
-body.about-page .about-story-visual {
-  position: relative;
-  min-width: 0;
-  margin: 0;
-  padding: 0.65rem;
-  background:
-    linear-gradient(150deg, rgba(var(--gold-rgb), 0.12), transparent 55%), var(--surface-1b);
-  border: 1px solid var(--about-line);
-}
-body.about-page .about-story-visual img {
-  width: 100%;
-  height: 100%;
-  min-height: 28rem;
-  object-fit: cover;
-  filter: saturate(0.72) contrast(1.06);
-}
-body.about-page .about-story-visual figcaption {
-  position: absolute;
-  left: 1.4rem;
-  bottom: 1.4rem;
-  right: 1.4rem;
-  padding: 0.7rem 0.9rem;
-  background: rgba(var(--surface-0-rgb), 0.88);
-  border: 1px solid var(--about-gold-line);
-  color: var(--about-gold);
-  font-family: var(--font-mono);
-  font-size: 0.55rem;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
 }
 body.about-page .about-contrast {
   display: grid;
@@ -658,13 +629,6 @@ body.about-page .reveal.visible {
 }
 
 @media (max-width: 980px) {
-  body.about-page .about-story {
-    grid-template-columns: 1fr;
-  }
-  body.about-page .about-story-visual img {
-    min-height: 22rem;
-    max-height: 28rem;
-  }
   body.about-page .about-hero-index {
     display: none;
   }
@@ -731,9 +695,6 @@ body.about-page .reveal.visible {
   body.about-page .about-direction-grid,
   body.about-page .about-people-grid {
     grid-template-columns: 1fr;
-  }
-  body.about-page .about-story-visual img {
-    min-height: 18rem;
   }
   body.about-page .about-principle,
   body.about-page .about-stack-card,

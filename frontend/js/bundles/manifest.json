@@ -56,10 +56,10 @@
   },
   "demo": {
     "files": [
-      "js/features/demo/demo-sandbox.js"
+      "js/features/demo/home-demo.js"
     ],
-    "sha256": "f4fd4f3d7c3d7c78bc5c396f6e23d170df999d45ef6c7e8f8d821587e6421c09",
-    "bytes": 12604
+    "sha256": "2842287930929944b896c57f86728e399bc87839679e83c0a281fb34627d1316",
+    "bytes": 11031
   },
   "support": {
     "files": [

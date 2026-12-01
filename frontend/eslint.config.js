@@ -249,7 +249,7 @@ module.exports = [
     )
   },
   {
-    // Public workspace sandbox has no Aries facade dependencies.
+    // Public home demo has no Aries facade dependencies.
     files: ["js/features/demo/**/*.js"],
     rules: restrictedWindow([], "js/features/demo/**/*.js may only use browser APIs.")
   },
