@@ -460,6 +460,42 @@ function checkHomeDemoContracts() {
   }
 }
 
+function checkGuestThemeContracts() {
+  const frontendRoot = path.resolve(__dirname, "..");
+  const navSource = fs.readFileSync(
+    path.join(frontendRoot, "src", "core", "navigation.ts"),
+    "utf8"
+  );
+  const compiledNav = fs.readFileSync(
+    path.join(frontendRoot, "js", "core", "navigation.js"),
+    "utf8"
+  );
+  const themeSource = fs.readFileSync(
+    path.join(frontendRoot, "src", "core", "theme.ts"),
+    "utf8"
+  );
+  const baseCss = fs.readFileSync(
+    path.join(frontendRoot, "css", "base", "index.css"),
+    "utf8"
+  );
+
+  check("guest nav defines a theme toggle", /data-theme-toggle/.test(navSource));
+  check(
+    "theme toggle is limited to guests",
+    /const themeToggle = user \? "" : themeToggleMarkup\(\)/.test(navSource)
+  );
+  check(
+    "theme toggle offers both directions",
+    navSource.includes("Switch to ${target} theme") &&
+      /return current === "dark" \? "light" : "dark"/.test(navSource)
+  );
+  check("theme toggle applies the theme facade", /window\.AriesTheme\.apply/.test(navSource));
+  check("compiled nav includes the guest theme toggle", /data-theme-toggle/.test(compiledNav));
+  check("theme defaults to dark", /:\s*"dark"/.test(themeSource));
+  check("theme choice persists locally", /localStorage\.setItem\(STORAGE_KEY, next\)/.test(themeSource));
+  check("theme toggle has keyboard focus styles", /\.nav-theme-toggle:focus-visible/.test(baseCss));
+}
+
 async function checkCustom404Page(baseUrl) {
   const missingPage = await fetchText(baseUrl, "/__aries_page_that_does_not_exist__");
   check("unknown page returns 404", missingPage.status === 404, `status=${missingPage.status}`);
@@ -573,6 +609,7 @@ async function main() {
 
     await checkCustom404Page(baseUrl);
     checkHomeDemoContracts();
+    checkGuestThemeContracts();
     await checkDeploymentInvariants();
   } finally {
     await close();

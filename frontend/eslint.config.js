@@ -188,14 +188,14 @@ module.exports = [
     )
   },
   {
-    // Root navigation consumes shared helpers and the core facade, but must
+    // Root navigation consumes shared helpers and the core facades, but must
     // not depend on feature or UI modules. The deferred sign-out read through
     // the Aries facade happens after core.js has loaded and stays internal to
-    // the core layer.
+    // the core layer; the theme facade drives the guest header toggle.
     files: ["js/core/navigation.js"],
     rules: restrictedWindow(
-      ["Aries", "AriesUtils", "AriesNavigation"],
-      "js/core/navigation.js may use browser helpers, the navigation facade, and the deferred core Aries facade for post-load handlers."
+      ["Aries", "AriesTheme", "AriesUtils", "AriesNavigation"],
+      "js/core/navigation.js may use browser helpers, the navigation and theme facades, and the deferred core Aries facade for post-load handlers."
     )
   },
   {

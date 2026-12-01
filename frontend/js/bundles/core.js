@@ -324,6 +324,48 @@
       : "";
     return `<a href="${href}"${active}><span class="nav-item-label">${escapeHtml(item.label)}</span>${description}</a>`;
   }
+  const THEME_ICONS = {
+    dark: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5Z" /></svg>`,
+    light: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4" /><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41" /></svg>`
+  };
+  function activeTheme() {
+    return window.AriesTheme.get() === "light" ? "light" : "dark";
+  }
+  function targetTheme(current) {
+    return current === "dark" ? "light" : "dark";
+  }
+  function themeToggleMarkup() {
+    const current = activeTheme();
+    const target = targetTheme(current);
+    const label = `Switch to ${target} theme`;
+    return `
+      <button
+        class="nav-theme-toggle"
+        type="button"
+        data-theme-toggle
+        data-theme-target="${target}"
+        aria-label="${label}"
+        title="${label}"
+      >
+        <span class="nav-theme-icon" aria-hidden="true">${THEME_ICONS[target]}</span>
+        <span class="nav-theme-label">${target === "light" ? "Light" : "Dark"}</span>
+      </button>`;
+  }
+  function syncThemeToggle(button) {
+    const target = targetTheme(activeTheme());
+    const label = `Switch to ${target} theme`;
+    button.setAttribute("data-theme-target", target);
+    button.setAttribute("aria-label", label);
+    button.title = label;
+    const icon = button.querySelector(".nav-theme-icon");
+    if (icon) {
+      icon.innerHTML = THEME_ICONS[target];
+    }
+    const text = button.querySelector(".nav-theme-label");
+    if (text) {
+      text.textContent = target === "light" ? "Light" : "Dark";
+    }
+  }
   /**
    * Return setup items an account has not completed. Read-only on purpose:
    * the user decides what to change when they open the setup page.
@@ -430,6 +472,7 @@
     ).join("");
     const featureItems = FEATURE_NAV.map((item) => navItem(item, item.file, file, true)).join("");
     const notifications = user ? renderNotificationBell(user) : "";
+    const themeToggle = user ? "" : themeToggleMarkup();
     const account = user
       ? `
         <div class="nav-dropdown nav-dropdown--account" data-nav-dropdown>
@@ -499,6 +542,7 @@
           ${featureItems}
         </div>
       </div>
+      ${themeToggle}
       ${notifications}
       ${account}
     `;
@@ -511,6 +555,17 @@
     }
     event.preventDefault();
     window.Aries?.signOut?.();
+  });
+  /* Guests can switch themes from the shared header; the choice persists. */
+  document.addEventListener("click", (event) => {
+    const target = event.target;
+    const toggle = target?.closest?.("[data-theme-toggle]");
+    if (!toggle) {
+      return;
+    }
+    event.preventDefault();
+    window.AriesTheme.apply(targetTheme(activeTheme()));
+    document.querySelectorAll("[data-theme-toggle]").forEach(syncThemeToggle);
   });
   /* Root dropdowns use delegation so the shared nav renderer can replace them. */
   const canHover = window.matchMedia("(hover: hover) and (pointer: fine)");

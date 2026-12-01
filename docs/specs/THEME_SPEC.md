@@ -9,8 +9,8 @@
 ## 1. Theme behavior
 
 - **Dark is the default theme.** The existing Aries look is the canonical dark style and has not been redesigned.
-- **Light is opt-in.** Users switch themes from `frontend/settings.html` → Workspace preferences → Theme.
-- The selected theme is applied before CSS loads through `frontend/js/theme.js`, preventing a flash of the wrong theme.
+- **Light is opt-in.** Guests switch themes from the header theme toggle, which is rendered for unauthenticated visitors. Signed-in users can also switch from `frontend/settings.html` → Workspace preferences → Theme.
+- The selected theme is applied before CSS loads through `frontend/js/core/theme.js`, preventing a flash of the wrong theme.
 - The choice is stored in:
   - `localStorage` key `aries_theme`, used by every static page;
   - the user's backend `preferences.theme` value, used to restore it from Settings.
@@ -101,6 +101,7 @@ The light surface scale mirrors the dark scale with warm paper tones. Shadows us
 - Dark theme visuals are unchanged from the original design.
 - Light theme applies across public, auth, dashboard, settings, and detail pages.
 - Switching theme in Settings persists after reload.
+- Switching theme from the guest header toggle persists across pages and reloads.
 - No theme flash occurs on first paint.
 - No horizontal overflow at 390, 768, 1366, and 1920 px.
 - Focus, alert, success, warning, and danger states remain readable in both themes.
