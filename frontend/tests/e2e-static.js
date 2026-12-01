@@ -225,6 +225,41 @@ function isAllowedInlineHandler(code) {
   );
 }
 
+function checkA11yMarkup(label, body) {
+  check(`${label}: has skip link to #main`, /<a[^>]+href="#main"/i.test(body), "missing skip link");
+  check(`${label}: has target for skip link #main`, /id="main"/i.test(body), 'missing element with id="main"');
+  check(
+    `${label}: primary nav has aria-label`,
+    /<nav[^>]*aria-label="Primary"/i.test(body),
+    "missing nav aria-label"
+  );
+  check(`${label}: primary nav has id`, /id="primary-nav"/i.test(body), "missing nav id");
+  check(
+    `${label}: mobile toggle wired`,
+    /aria-controls="primary-nav"/i.test(body),
+    "missing toggle aria-controls"
+  );
+  check(
+    `${label}: mobile toggle has initial aria-expanded false`,
+    /aria-expanded="false"/i.test(body),
+    "missing initial aria-expanded"
+  );
+  check(`${label}: images have alt`, !/<img\b(?![^>]*\balt=)[^>]*>/i.test(body), "img missing alt");
+
+  const ids = body.match(/id="([^"]+)"/gi) || [];
+  const idValues = ids.map((id) => (id || "").replace(/^id="/, "").replace(/"$/, ""));
+  const seenIds = new Set();
+  let duplicate = null;
+  for (const id of idValues) {
+    if (seenIds.has(id)) {
+      duplicate = id;
+      break;
+    }
+    seenIds.add(id);
+  }
+  check(`${label}: no duplicate element ids`, !duplicate, duplicate || "");
+}
+
 async function checkPageAssetIntegrity(baseUrl, file) {
   const pathname = `/${file}`;
   const page = await fetchText(baseUrl, pathname);
@@ -310,50 +345,7 @@ async function checkPageAssetIntegrity(baseUrl, file) {
   }
 
   if (IS_A11Y) {
-    check(
-      `${file}: has skip link to #main`,
-      /<a[^>]+href="#main"/i.test(page.body),
-      "missing skip link"
-    );
-    check(
-      `${file}: has target for skip link #main`,
-      /id="main"/i.test(page.body),
-      'missing element with id="main"'
-    );
-    check(
-      `${file}: primary nav has aria-label`,
-      /<nav[^>]*aria-label="Primary"/i.test(page.body),
-      "missing nav aria-label"
-    );
-    check(`${file}: primary nav has id`, /id="primary-nav"/i.test(page.body), "missing nav id");
-    check(
-      `${file}: mobile toggle wired`,
-      /aria-controls="primary-nav"/i.test(page.body),
-      "missing toggle aria-controls"
-    );
-    check(
-      `${file}: mobile toggle has initial aria-expanded false`,
-      /aria-expanded="false"/i.test(page.body),
-      "missing initial aria-expanded"
-    );
-    check(
-      `${file}: images have alt`,
-      !/<img\b(?![^>]*\balt=)[^>]*>/i.test(page.body),
-      "img missing alt"
-    );
-
-    const ids = page.body.match(/id="([^"]+)"/gi) || [];
-    const idValues = ids.map((id) => (id || "").replace(/^id="/, "").replace(/"$/, ""));
-    const seenIds = new Set();
-    let duplicate = null;
-    for (const id of idValues) {
-      if (seenIds.has(id)) {
-        duplicate = id;
-        break;
-      }
-      seenIds.add(id);
-    }
-    check(`${file}: no duplicate element ids`, !duplicate, duplicate || "");
+    checkA11yMarkup(file, page.body);
   }
 
   if (css.size) {
@@ -373,6 +365,137 @@ async function checkPageAssetIntegrity(baseUrl, file) {
         `status=${asset.status}`
       );
     }
+  }
+}
+
+function checkDemoSandboxContracts() {
+  const frontendRoot = path.resolve(__dirname, "..");
+  const demoPages = {
+    "campaigns.html": "campaigns",
+    "clients.html": "clients",
+    "creators.html": "creators",
+    "integration.html": "integration",
+    "revenue.html": "revenue",
+    "tasks.html": "tasks"
+  };
+
+  for (const [file, key] of Object.entries(demoPages)) {
+    const html = fs.readFileSync(path.join(frontendRoot, file), "utf8");
+    check(`${file}: loads demo sandbox script`, html.includes("js/features/demo/demo-sandbox.js"));
+    check(`${file}: declares sandbox page key`, html.includes(`data-demo-page="${key}"`));
+    check(`${file}: has sandbox mount target`, html.includes("data-demo-mount"));
+    check(
+      `${file}: sandbox section id is unique`,
+      (html.match(/id="demo-sandbox"/g) || []).length === 1
+    );
+    check(
+      `${file}: sandbox explains in-memory reset`,
+      /reset on every refresh/i.test(html) && /nothing here touches your real workspace/i.test(html)
+    );
+  }
+
+  const fixturePath = path.join(frontendRoot, "data", "demo-workspace.json");
+  check("demo fixture exists separately", fs.existsSync(fixturePath), fixturePath);
+  if (!fs.existsSync(fixturePath)) {
+    return;
+  }
+  const fixture = JSON.parse(fs.readFileSync(fixturePath, "utf8"));
+  check("demo fixture is versioned", fixture.version === 1, String(fixture.version));
+  check(
+    "demo fixture is a separate dataset",
+    typeof fixture.notice === "string" &&
+      /never read by the signed-in workspace/i.test(fixture.notice)
+  );
+  for (const key of Object.values(demoPages)) {
+    const page = fixture.pages && fixture.pages[key];
+    check(`demo fixture has ${key} config`, Boolean(page && Array.isArray(page.collections)));
+    if (page && Array.isArray(page.collections)) {
+      const records = page.collections.flatMap((collection) =>
+        Array.isArray(collection.records) ? collection.records : []
+      );
+      check(`demo fixture has ${key} records`, records.length > 0, String(records.length));
+      check(
+        `demo fixture ${key} records are shaped`,
+        records.every((record) => typeof record.id === "string" && typeof record.title === "string")
+      );
+    }
+  }
+
+  const source = fs.readFileSync(
+    path.join(frontendRoot, "src", "features", "demo", "demo-sandbox.ts"),
+    "utf8"
+  );
+  check("demo sandbox loads the separate fixture", source.includes('"data/demo-workspace.json"'));
+  check("demo sandbox re-fetches on every load", /cache:\s*"no-store"/.test(source));
+  check("demo sandbox supports create", /collection\.records\.unshift/.test(source));
+  check("demo sandbox supports read/filter", /data-demo-search/.test(source));
+  check(
+    "demo sandbox supports update",
+    /data-action="edit"/.test(source) && /Save changes/.test(source)
+  );
+  check("demo sandbox supports delete", /data-action="delete"/.test(source));
+  check("demo sandbox supports reset", /data-action="reset"/.test(source));
+  check("demo sandbox never persists state", !/localStorage|sessionStorage|indexedDB/.test(source));
+  check("demo sandbox makes no backend calls", !/\/api\/|API_URL|aries-production/.test(source));
+  check("demo sandbox uses unknown-safe parsing", /parseFixture\(value: unknown\)/.test(source));
+}
+
+async function checkCustom404Page(baseUrl) {
+  const missingPage = await fetchText(baseUrl, "/__aries_page_that_does_not_exist__");
+  check("unknown page returns 404", missingPage.status === 404, `status=${missingPage.status}`);
+  check("unknown page returns html", missingPage.type.includes("text/html"), missingPage.type);
+  check(
+    "unknown page serves the custom 404 document",
+    /<body class="not-found-page">/.test(missingPage.body),
+    "custom 404 document not served"
+  );
+  check(
+    "404 states the page genuinely does not exist",
+    /Error 404/.test(missingPage.body) &&
+      /This page does not exist\./.test(missingPage.body) &&
+      /real\s+404\s+response/.test(missingPage.body)
+  );
+  check(
+    "404 copy is serious, not a joke",
+    !/lost in the workspace|just kidding|oops|404 island/i.test(missingPage.body)
+  );
+  check(
+    "404 copy is direct and human",
+    /The link you followed does not lead to an Aries page\./.test(missingPage.body) &&
+      /Your account and\s+workspace data are safe\./.test(missingPage.body)
+  );
+  check(
+    "404 uses the shared Aries footer",
+    /<footer class="site not-found-footer">/.test(missingPage.body) &&
+      /href="privacy\.html"/.test(missingPage.body) &&
+      /href="terms\.html"/.test(missingPage.body) &&
+      /href="accessibility\.html"/.test(missingPage.body)
+  );
+  check(
+    "404 offers recovery links",
+    /href="index\.html"/.test(missingPage.body) && /href="desk\.html"/.test(missingPage.body)
+  );
+  check(
+    "404 recovery actions use shared hero CTA styling",
+    /class="cta solid"/.test(missingPage.body) && !/class="btn"/.test(missingPage.body)
+  );
+
+  const missingAsset = await fetchText(baseUrl, "/__aries_asset_that_does_not_exist__.js");
+  check(
+    "unknown asset keeps a plain 404",
+    missingAsset.status === 404 && !missingAsset.type.includes("text/html"),
+    `status=${missingAsset.status} type=${missingAsset.type}`
+  );
+
+  const missingApi = await fetchText(baseUrl, "/api/__missing__");
+  check(
+    "unknown api path keeps a plain 404",
+    missingApi.status === 404 && !missingApi.type.includes("text/html"),
+    `status=${missingApi.status} type=${missingApi.type}`
+  );
+
+  if (IS_A11Y) {
+    checkA11yMarkup("404.html", missingPage.body);
   }
 }
 
@@ -428,6 +551,8 @@ async function main() {
       await checkPageAssetIntegrity(baseUrl, file);
     }
 
+    await checkCustom404Page(baseUrl);
+    checkDemoSandboxContracts();
     await checkDeploymentInvariants();
   } finally {
     await close();

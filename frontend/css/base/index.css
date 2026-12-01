@@ -105,6 +105,9 @@
   --font-body: Inter, system-ui, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
 
+  /* High-contrast accent for typography in this theme. */
+  --accent-text: #f0c078;
+
   /* Font sizes */
   --fs-micro: 0.5rem;
   --fs-mono-sm: 0.58rem;
@@ -177,6 +180,7 @@ html[data-theme="light"] {
   --black-rgb: 90, 70, 40;
   --gold-rgb: 138, 101, 36;
   --gold-bright-rgb: 111, 80, 27;
+  --accent-text: #6f501b;
   --good-rgb: 36, 122, 78;
   --warning-rgb: 138, 101, 36;
   --warning-bright-rgb: 167, 101, 24;
@@ -554,7 +558,7 @@ nav.primary a:focus-visible,
   letter-spacing: 0.38em;
   text-transform: uppercase;
   margin-bottom: 1rem;
-  color: var(--gold);
+  color: var(--accent-text);
 }
 h1,
 h2.display,

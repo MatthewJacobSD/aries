@@ -1,0 +1,330 @@
+{
+  "version": 1,
+  "notice": "Separate sample dataset for the public sandbox. It is never read by the signed-in workspace or the backend.",
+  "statuses": [
+    "active",
+    "approved",
+    "open",
+    "in progress",
+    "blocked",
+    "done",
+    "ready",
+    "pending",
+    "paid",
+    "recorded"
+  ],
+  "pages": {
+    "campaigns": {
+      "title": "Campaigns sandbox",
+      "collections": [
+        {
+          "id": "records",
+          "label": "Campaigns",
+          "records": [
+            {
+              "id": "cmp-101",
+              "title": "Atlas · September",
+              "detail": "North Atelier · approved · $12,400",
+              "status": "approved"
+            },
+            {
+              "id": "cmp-102",
+              "title": "Spring launch",
+              "detail": "Meridian · active · $8,200",
+              "status": "active"
+            },
+            {
+              "id": "cmp-103",
+              "title": "Creator shortlist",
+              "detail": "North Atelier · ready for review",
+              "status": "ready"
+            }
+          ]
+        },
+        {
+          "id": "approvals",
+          "label": "Approvals",
+          "records": [
+            {
+              "id": "apr-201",
+              "title": "Final hero assets",
+              "detail": "Atlas · awaiting client sign-off",
+              "status": "pending"
+            },
+            {
+              "id": "apr-202",
+              "title": "Usage rights",
+              "detail": "Spring launch · confirmed",
+              "status": "done"
+            }
+          ]
+        },
+        {
+          "id": "tasks",
+          "label": "Tasks",
+          "records": [
+            {
+              "id": "tsk-301",
+              "title": "Confirm payout rail",
+              "detail": "Finance · campaign closeout",
+              "status": "open"
+            },
+            {
+              "id": "tsk-302",
+              "title": "Review final assets",
+              "detail": "M. Voss · due today",
+              "status": "in progress"
+            }
+          ]
+        }
+      ]
+    },
+    "clients": {
+      "title": "Clients sandbox",
+      "collections": [
+        {
+          "id": "records",
+          "label": "Clients",
+          "records": [
+            {
+              "id": "cli-101",
+              "title": "North Atelier",
+              "detail": "2 campaigns · active",
+              "status": "active"
+            },
+            {
+              "id": "cli-102",
+              "title": "Meridian",
+              "detail": "1 campaign · active",
+              "status": "active"
+            },
+            {
+              "id": "cli-103",
+              "title": "Field Notes Co.",
+              "detail": "Onboarding · documents pending",
+              "status": "pending"
+            }
+          ]
+        },
+        {
+          "id": "campaigns",
+          "label": "Campaigns",
+          "records": [
+            {
+              "id": "cmp-201",
+              "title": "Atlas · September",
+              "detail": "North Atelier · approved",
+              "status": "approved"
+            }
+          ]
+        },
+        {
+          "id": "tasks",
+          "label": "Tasks",
+          "records": [
+            {
+              "id": "tsk-201",
+              "title": "Client brief update",
+              "detail": "North Atelier · completed",
+              "status": "done"
+            }
+          ]
+        }
+      ]
+    },
+    "creators": {
+      "title": "Creators sandbox",
+      "collections": [
+        {
+          "id": "records",
+          "label": "Creators",
+          "records": [
+            {
+              "id": "crt-101",
+              "title": "M. Voss",
+              "detail": "Creator · 3 active campaigns",
+              "status": "active"
+            },
+            {
+              "id": "crt-102",
+              "title": "R. Lane",
+              "detail": "Creator · 2 active campaigns",
+              "status": "active"
+            },
+            {
+              "id": "crt-103",
+              "title": "S. Park",
+              "detail": "Creator · onboarding complete",
+              "status": "ready"
+            }
+          ]
+        },
+        {
+          "id": "campaigns",
+          "label": "Campaigns",
+          "records": [
+            {
+              "id": "cmp-301",
+              "title": "North Atelier launch",
+              "detail": "Creator: R. Lane · $8,200",
+              "status": "active"
+            }
+          ]
+        },
+        {
+          "id": "payouts",
+          "label": "Payouts",
+          "records": [
+            {
+              "id": "pay-401",
+              "title": "M. Voss",
+              "detail": "$4,820 · ready for release",
+              "status": "ready"
+            }
+          ]
+        }
+      ]
+    },
+    "integration": {
+      "title": "Integrations sandbox",
+      "collections": [
+        {
+          "id": "records",
+          "label": "Connections",
+          "records": [
+            {
+              "id": "int-101",
+              "title": "Fanvue",
+              "detail": "Credentials stored · delivery test available",
+              "status": "active"
+            },
+            {
+              "id": "int-102",
+              "title": "Telegram",
+              "detail": "Credentials stored · delivery test available",
+              "status": "active"
+            }
+          ]
+        },
+        {
+          "id": "deliveries",
+          "label": "Deliveries",
+          "records": [
+            {
+              "id": "dlv-201",
+              "title": "campaign.status.changed",
+              "detail": "Sample delivery · recorded locally",
+              "status": "recorded"
+            }
+          ]
+        },
+        {
+          "id": "events",
+          "label": "Events",
+          "records": [
+            {
+              "id": "evt-301",
+              "title": "campaign.updated",
+              "detail": "Sample audit entry · not sent to an external service",
+              "status": "recorded"
+            }
+          ]
+        }
+      ]
+    },
+    "revenue": {
+      "title": "Revenue sandbox",
+      "collections": [
+        {
+          "id": "records",
+          "label": "Ledger",
+          "records": [
+            {
+              "id": "rev-101",
+              "title": "Gross intake",
+              "detail": "Sample period · $20,600",
+              "status": "recorded"
+            },
+            {
+              "id": "rev-102",
+              "title": "Net after fees",
+              "detail": "Sample period · $17,510",
+              "status": "recorded"
+            }
+          ]
+        },
+        {
+          "id": "invoices",
+          "label": "Invoices",
+          "records": [
+            {
+              "id": "inv-201",
+              "title": "INV-1042",
+              "detail": "North Atelier · $12,400",
+              "status": "paid"
+            }
+          ]
+        },
+        {
+          "id": "payouts",
+          "label": "Payouts",
+          "records": [
+            {
+              "id": "pay-301",
+              "title": "M. Voss",
+              "detail": "$4,820 · ready for release",
+              "status": "ready"
+            }
+          ]
+        }
+      ]
+    },
+    "tasks": {
+      "title": "Tasks sandbox",
+      "collections": [
+        {
+          "id": "queue",
+          "label": "Queue",
+          "records": [
+            {
+              "id": "tsk-101",
+              "title": "Confirm Atlas payout rail",
+              "detail": "Finance · campaign closeout",
+              "status": "open"
+            },
+            {
+              "id": "tsk-102",
+              "title": "Review final assets",
+              "detail": "M. Voss · due today",
+              "status": "in progress"
+            }
+          ]
+        },
+        {
+          "id": "blocked",
+          "label": "Blocked",
+          "records": [
+            {
+              "id": "tsk-201",
+              "title": "Client approval",
+              "detail": "Waiting on North Atelier",
+              "status": "blocked"
+            }
+          ]
+        },
+        {
+          "id": "done",
+          "label": "Done",
+          "records": [
+            {
+              "id": "tsk-301",
+              "title": "Brief updated",
+              "detail": "Completed earlier today",
+              "status": "done"
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

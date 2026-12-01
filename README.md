@@ -483,6 +483,17 @@ Aries supports **dark** and **light** themes. Dark remains the canonical/default
 |------|---------|-------|
 | `dashboard.html` | Main workspace | 10 panes (role-filtered) |
 
+### Public Demo Sandbox
+
+The workspace feature pages (`campaigns.html`, `clients.html`, `creators.html`,
+`integration.html`, `revenue.html`, `tasks.html`) each mount an interactive
+sandbox that previews how the signed-in workspace behaves. It supports create,
+read/filter, update, delete, and a manual reset on a completely separate
+fixture in `frontend/data/demo-workspace.json`. Every change is held only in
+memory for the current page load: no backend calls, no browser storage, and a
+refresh restores the shipped fixture. The sandbox never reads or writes real
+workspace records.
+
 ### Detail Pages
 
 | Page | Purpose | API |
@@ -712,6 +723,14 @@ Current rewrites:
 
 The backend Dockerfile starts Uvicorn on `${PORT:-8000}`: Railway injects
 `PORT` for its health checks, while local Docker runs keep port 8000.
+
+`frontend/404.html` is the real custom 404 document. Vercel serves it with a
+404 status for unmatched routes when the Root Directory is `frontend`; no
+catch-all rewrite or build command is needed. The local static test server
+serves the same document for unknown page paths, while missing assets keep a
+plain-text 404 so asset failures are still visible in tests. The copy states
+plainly that the page does not exist and that the response is genuine, without
+joke or placeholder language.
 
 Deployment checklist:
 
@@ -960,6 +979,8 @@ guard, "No results found" states, and prev/next pagers.
 - [x] Marketing pages (landing, features, about)
 - [x] Auth pages (login, register, onboarding, forgot/reset password)
 - [x] Dashboard panes with role-based visibility (automation pane not yet implemented)
+- [x] Interactive public workspace sandbox with separate in-memory fixture (resets on refresh)
+- [x] Serious custom 404 page served for unknown routes
 - [x] Detail pages (creator, campaign, client, device, job)
 - [x] Payment pages (invoices, payouts)
 - [x] Settings page (profile, password, session, account deletion)

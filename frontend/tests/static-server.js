@@ -5,8 +5,10 @@
  *
  * Serves the frontend directory over HTTP so tests can validate asset
  * integrity and page contracts the same way the static host (Vercel) does.
- * Deliberately has no SPA fallback: unknown paths return 404 so tests can
- * assert that no HTML fallback would mask missing assets or API rewrites.
+ * Deliberately has no SPA fallback: unknown paths return a 404 status. Page
+ * requests receive the real 404.html document (the same file Vercel serves
+ * for unmatched routes), while missing assets keep a plain-text 404 so tests
+ * can still detect masked asset failures.
  */
 
 const http = require("node:http");
@@ -33,6 +35,17 @@ const MIME_TYPES = {
   ".txt": "text/plain; charset=utf-8"
 };
 
+function isPageRequest(pathname, req) {
+  if (/^\/(api|ws)(\/|$)/i.test(pathname)) {
+    return false;
+  }
+  const ext = path.extname(pathname).toLowerCase();
+  if (ext === "" || ext === ".html") {
+    return true;
+  }
+  return /text\/html/i.test(String(req.headers.accept || ""));
+}
+
 function createStaticServer({root, port = 0} = {}) {
   const rootDir = path.resolve(root || path.join(__dirname, ".."));
   const server = http.createServer((req, res) => {
@@ -54,6 +67,12 @@ function createStaticServer({root, port = 0} = {}) {
     }
 
     if (!fs.existsSync(resolved) || !fs.statSync(resolved).isFile()) {
+      const notFoundPath = path.join(rootDir, "404.html");
+      if (isPageRequest(pathname, req) && fs.existsSync(notFoundPath)) {
+        res.writeHead(404, {"Content-Type": MIME_TYPES[".html"]});
+        fs.createReadStream(notFoundPath).pipe(res);
+        return;
+      }
       res.writeHead(404, {"Content-Type": "text/plain"});
       res.end("Not Found");
       return;

@@ -295,6 +295,28 @@
           </div>
         </div>
       </section>
+      <section
+        class="demo-sandbox"
+        id="demo-sandbox"
+        aria-label="Campaigns sandbox"
+        data-demo-page="campaigns"
+      >
+        <div class="demo-sandbox__intro">
+          <p class="kicker">Preview the workspace</p>
+          <h2 id="demo-sandbox-title">Try campaign workflows with sample data.</h2>
+          <p>
+            Create, edit, filter, and remove records in a separate sample dataset. Changes stay in
+            this browser tab and reset on every refresh — nothing here touches your real workspace.
+          </p>
+        </div>
+        <div class="demo-sandbox__frame">
+          <div class="demo-sandbox__bar">
+            <span class="demo-sandbox__title">Campaigns sandbox · in-memory preview</span>
+            <span class="demo-sandbox__badge">Sample data · resets on refresh</span>
+          </div>
+          <div data-demo-mount></div>
+        </div>
+      </section>
     </main>
     <footer class="site campaigns-footer">
       <span>Aries · Agency Operations</span>
@@ -319,6 +341,7 @@
     <script src="js/core/core.js"></script>
     <script src="js/core/session.js"></script>
     <script src="js/ui/main.js"></script>
+    <script src="js/features/demo/demo-sandbox.js"></script>
     <script src="js/ui/cookie-consent.js"></script>
   </body>
 </html>
