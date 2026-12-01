@@ -845,14 +845,14 @@ body.home-page .home-footer a:hover {
 
 /* ------------------------------- Live desk ----------------------------- */
 body.home-page .chat-fab {
-  background: var(--home-gold);
-  border: 1px solid var(--home-gold);
-  color: var(--home-bg);
-  font-weight: 600;
+  background: rgba(var(--surface-0-rgb), 0.94);
+  border-color: var(--home-gold-line);
+  color: var(--cream);
 }
-body.home-page .chat-fab:hover {
-  background: var(--home-gold-bright);
-  border-color: var(--home-gold-bright);
+body.home-page .chat-fab:hover,
+body.home-page .chat-fab[aria-expanded="true"] {
+  background: var(--home-gold);
+  border-color: var(--home-gold);
 }
 body.home-page .live-panel {
   border-color: var(--home-gold-line);

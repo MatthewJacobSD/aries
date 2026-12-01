@@ -185,137 +185,88 @@
         </div>
       </section>
       <section
-        class="section home-section home-demo-section"
-        id="demo"
-        aria-labelledby="demo-title"
+        class="section home-section home-preview-section"
+        id="dashboard-preview"
+        aria-labelledby="preview-title"
       >
         <div class="home-wrap">
           <header class="home-section-head reveal">
-            <p class="kicker">Demo</p>
-            <h2 id="demo-title">Try the desk with sample data.</h2>
+            <p class="kicker">Inside the workspace</p>
+            <h2 id="preview-title">A clearer view of what needs attention.</h2>
             <p class="intro">
-              A miniature version of the Aries dashboard. Add an item, move it forward, filter the
-              list, or reset the sample set — nothing here touches a real workspace.
+              An illustrative interface preview. No account data is shown — only the kinds of
+              records and handoffs the workspace brings together.
             </p>
           </header>
           <div
-            class="home-showcase home-demo reveal"
+            class="home-showcase reveal"
             data-delay="80"
-            data-home-demo
-            aria-label="Interactive miniature Aries desk"
+            aria-label="Illustrative Aries workspace interface"
           >
             <div class="home-showcase-bar">
               <span class="home-window-dots" aria-hidden="true"><i></i><i></i><i></i></span>
-              <span>Desk pulse · sample data</span>
-              <span class="home-showcase-badge">Demo · resets on refresh</span>
+              <span>Workspace overview</span>
+              <span class="home-showcase-badge">Illustrative interface</span>
             </div>
-            <div class="home-demo-body">
-              <div
-                class="home-demo-metrics"
-                data-demo-metrics
-                aria-label="Sample desk snapshot"
-              ></div>
-              <div class="home-showcase-grid home-demo-grid">
-                <section
-                  class="home-showcase-panel home-demo-attention"
-                  aria-labelledby="demo-attention-title"
-                >
-                  <div class="home-demo-panel-head">
-                    <div>
-                      <p class="kicker">Priority</p>
-                      <h3 id="demo-attention-title">Needs attention</h3>
-                    </div>
-                    <button type="button" class="home-demo-reset" data-demo-action="reset">
-                      Reset sample data
-                    </button>
+            <div class="home-showcase-grid">
+              <article class="home-showcase-panel">
+                <span class="kicker">Today</span>
+                <h3>Needs attention</h3>
+                <ul class="home-task-list">
+                  <li>
+                    <span class="home-task-mark" aria-hidden="true"></span>
+                    <span class="home-task-copy"
+                      ><strong>Review approval</strong><small>Campaign work</small></span
+                    >
+                    <span class="home-chip">Review</span>
+                  </li>
+                  <li>
+                    <span class="home-task-mark" aria-hidden="true"></span>
+                    <span class="home-task-copy"
+                      ><strong>Confirm payout</strong><small>Finance</small></span
+                    >
+                    <span class="home-chip">Finance</span>
+                  </li>
+                  <li>
+                    <span class="home-task-mark" aria-hidden="true"></span>
+                    <span class="home-task-copy"
+                      ><strong>Update brief</strong><small>Creator onboarding</small></span
+                    >
+                    <span class="home-chip">Planning</span>
+                  </li>
+                </ul>
+              </article>
+              <article class="home-showcase-panel">
+                <span class="kicker">Campaign flow</span>
+                <h3>Work in sequence</h3>
+                <ol class="home-flow">
+                  <li><strong>Brief</strong><small>Defined</small></li>
+                  <li><strong>Production</strong><small>In progress</small></li>
+                  <li><strong>Review</strong><small>Awaiting approval</small></li>
+                  <li><strong>Complete</strong><small>Ready to assess</small></li>
+                </ol>
+              </article>
+              <article class="home-showcase-panel">
+                <span class="kicker">Ledger</span>
+                <h3>Records with context</h3>
+                <div class="home-ledger">
+                  <div class="home-ledger-row">
+                    <span>Subscription</span><span class="home-chip">Recorded</span>
                   </div>
-                  <form class="home-demo-form" data-demo-form>
-                    <input
-                      type="text"
-                      name="title"
-                      maxlength="80"
-                      placeholder="Add a sample item"
-                      aria-label="New sample item"
-                      required
-                    />
-                    <select name="area" aria-label="Sample item area">
-                      <option value="Campaigns">Campaigns</option>
-                      <option value="Revenue">Revenue</option>
-                      <option value="Clients">Clients</option>
-                      <option value="Tasks">Tasks</option>
-                    </select>
-                    <button type="submit">Add</button>
-                  </form>
-                  <div class="home-demo-tools">
-                    <input
-                      type="search"
-                      data-demo-filter
-                      placeholder="Filter sample items"
-                      aria-label="Filter sample items"
-                    />
-                    <span class="home-demo-count" data-demo-count>3 of 3 sample items</span>
+                  <div class="home-ledger-row">
+                    <span>Message revenue</span><span class="home-chip">Recorded</span>
                   </div>
-                  <ul class="home-task-list home-demo-list" data-demo-list>
-                    <li>
-                      <span class="home-task-mark" aria-hidden="true"></span>
-                      <span class="home-task-copy"
-                        ><strong>Review Atlas final assets</strong><small>Campaigns</small></span
-                      >
-                      <span class="home-chip">Review</span>
-                    </li>
-                    <li>
-                      <span class="home-task-mark" aria-hidden="true"></span>
-                      <span class="home-task-copy"
-                        ><strong>Confirm payout rail</strong><small>Revenue</small></span
-                      >
-                      <span class="home-chip">Pending</span>
-                    </li>
-                    <li>
-                      <span class="home-task-mark" aria-hidden="true"></span>
-                      <span class="home-task-copy"
-                        ><strong>Update client brief</strong><small>Clients</small></span
-                      >
-                      <span class="home-chip">Open</span>
-                    </li>
-                  </ul>
-                  <p class="home-demo-empty" data-demo-empty hidden>
-                    No sample items need attention.
-                  </p>
-                </section>
-                <section
-                  class="home-showcase-panel home-demo-context"
-                  aria-labelledby="demo-flow-title"
-                >
-                  <p class="kicker">Connected work</p>
-                  <h3 id="demo-flow-title">Today’s flow</h3>
-                  <ol class="home-flow" data-demo-flow>
-                    <li><strong>Brief</strong><small>Defined</small></li>
-                    <li><strong>Production</strong><small>In progress</small></li>
-                    <li><strong>Review</strong><small>Waiting on approval</small></li>
-                    <li><strong>Complete</strong><small>Ready to assess</small></li>
-                  </ol>
-                  <h3 class="home-demo-ledger-title">Ledger</h3>
-                  <div class="home-ledger" data-demo-ledger>
-                    <div class="home-ledger-row">
-                      <span>Subscription</span><span class="home-chip">Recorded</span>
-                    </div>
-                    <div class="home-ledger-row">
-                      <span>Message revenue</span><span class="home-chip">Recorded</span>
-                    </div>
-                    <div class="home-ledger-row">
-                      <span>Payout</span><span class="home-chip home-chip-wait">Pending</span>
-                    </div>
-                    <div class="home-ledger-row">
-                      <span>Adjustment</span><span class="home-chip">Reconciled</span>
-                    </div>
+                  <div class="home-ledger-row">
+                    <span>Payout</span><span class="home-chip home-chip-wait">Pending</span>
                   </div>
-                </section>
-              </div>
+                  <div class="home-ledger-row">
+                    <span>Adjustment</span><span class="home-chip">Reconciled</span>
+                  </div>
+                </div>
+              </article>
             </div>
-            <p class="home-showcase-note" data-demo-status role="status" aria-live="polite">
-              Sample data only. Changes stay in this tab and reset on refresh.
-            </p>
           </div>
+          <p class="home-showcase-note reveal">Interface preview only. No account data is shown.</p>
           <div class="cta-row home-section-cta reveal">
             <a class="cta solid" href="dashboard.html"> Open the dashboard </a>
           </div>
@@ -572,7 +523,7 @@
       aria-expanded="false"
       aria-label="Open Aries Desk automated support"
     >
-      Aries desk
+      <img src="assets/brand/aries-assistant.png" alt="" aria-hidden="true" />
     </button>
     <div
       id="toast-region"
@@ -590,7 +541,6 @@
     <script src="js/features/support/knowledge.js"></script>
     <script src="js/features/support/support.js"></script>
     <script src="js/ui/main.js"></script>
-    <script src="js/features/demo/home-demo.js"></script>
     <script src="js/ui/cookie-consent.js"></script>
   </body>
 </html>

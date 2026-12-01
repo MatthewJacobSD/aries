@@ -30,7 +30,6 @@
 
 /* Marketing styles */
 @import url("marketing/home.css");
-@import url("features/home-demo.css");
 @import url("marketing/about.css");
 @import url("marketing/accessibility.css");
 @import url("marketing/cookies.css");

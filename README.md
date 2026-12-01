@@ -483,15 +483,13 @@ Aries supports **dark** and **light** themes. Dark remains the canonical/default
 |------|---------|-------|
 | `dashboard.html` | Main workspace | 10 panes (role-filtered) |
 
-### Public Home Demo
+### Public Interface Preview
 
-The home page has a single `Demo` section: a miniature, interactive version of
-the Aries dashboard. It supports create, read/filter, update, delete, and a
-manual reset on a completely separate fixture in `frontend/data/home-demo.json`.
-Every change is held only in memory for the current page load: no backend calls,
-no browser storage, and a refresh restores the shipped fixture. The demo never
-reads or writes real workspace records. Workspace feature pages do not carry
-their own demos.
+The home page restores its illustrative interface preview (`#dashboard-preview`):
+a static miniature Aries workspace built from the shared showcase panels. It
+shows the kinds of records and handoffs the workspace brings together, with no
+account data and no interactive demo. Workspace feature pages do not carry their
+own demos.
 
 ### Detail Pages
 
@@ -978,7 +976,7 @@ guard, "No results found" states, and prev/next pagers.
 - [x] Marketing pages (landing, features, about)
 - [x] Auth pages (login, register, onboarding, forgot/reset password)
 - [x] Dashboard panes with role-based visibility (automation pane not yet implemented)
-- [x] Single interactive home-page dashboard demo with separate in-memory fixture (resets on refresh)
+- [x] Illustrative static interface preview on the home page
 - [x] Serious custom 404 page served for unknown routes
 - [x] Detail pages (creator, campaign, client, device, job)
 - [x] Payment pages (invoices, payouts)

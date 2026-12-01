@@ -114,6 +114,10 @@
     panel.classList.toggle("open", open);
     panel.setAttribute("aria-hidden", open ? "false" : "true");
     openBtn?.setAttribute("aria-expanded", String(open));
+    openBtn?.setAttribute(
+      "aria-label",
+      open ? "Close Aries Desk automated support" : "Open Aries Desk automated support"
+    );
     updateScrollLock();
     if (open) {
       window.setTimeout(() => support?.focus(), 100);

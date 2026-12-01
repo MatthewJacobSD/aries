@@ -25,8 +25,8 @@
       "js/ui/main.js",
       "js/ui/cookie-consent.js"
     ],
-    "sha256": "c05ec08e57bd99148b332ebee2d0dffb790d31ca45ca797b88addc12460421b8",
-    "bytes": 6834
+    "sha256": "291a795dec9775bbde34e121718b7fb5dec89b7e1916321a2ab7518cd539c969",
+    "bytes": 6976
   },
   "dashboard": {
     "files": [
@@ -53,13 +53,6 @@
     ],
     "sha256": "6faacb3a850ce97e58c34f49f565b1e1ebc20567db6f71b02fde84f323a9e001",
     "bytes": 9946
-  },
-  "demo": {
-    "files": [
-      "js/features/demo/home-demo.js"
-    ],
-    "sha256": "2842287930929944b896c57f86728e399bc87839679e83c0a281fb34627d1316",
-    "bytes": 11031
   },
   "support": {
     "files": [

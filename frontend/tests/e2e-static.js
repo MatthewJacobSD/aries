@@ -368,18 +368,23 @@ async function checkPageAssetIntegrity(baseUrl, file) {
   }
 }
 
-function checkHomeDemoContracts() {
+function checkHomePreviewContracts() {
   const frontendRoot = path.resolve(__dirname, "..");
   const home = fs.readFileSync(path.join(frontendRoot, "index.html"), "utf8");
 
-  check("home page has a demo section", /<section[^>]+id="demo"/.test(home));
-  check("home demo section is labelled Demo", /<p class="kicker">Demo<\/p>/.test(home));
-  check("home page loads the single demo script", home.includes("js/features/demo/home-demo.js"));
-  check("home demo has an interactive mount", home.includes("data-home-demo"));
-  check("home demo has metrics, list, flow, and ledger targets", /data-demo-metrics/.test(home) && /data-demo-list/.test(home) && /data-demo-flow/.test(home) && /data-demo-ledger/.test(home));
+  check("home page restores the illustrative preview", /<section[^>]+id="dashboard-preview"/.test(home));
   check(
-    "home demo explains in-memory reset",
-    /resets on refresh/i.test(home) && /nothing here touches a real workspace/i.test(home)
+    "preview is labelled inside the workspace",
+    /<p class="kicker">Inside the workspace<\/p>/.test(home)
+  );
+  check(
+    "preview uses the showcase panels",
+    /class="home-showcase reveal"/.test(home) && /class="home-showcase-grid"/.test(home)
+  );
+  check("preview states no account data is shown", /No account data is shown/i.test(home));
+  check(
+    "home page has no interactive demo",
+    !/data-home-demo|home-demo\.js|data-demo-action|data-demo-metrics/.test(home)
   );
 
   const workspacePages = [
@@ -398,62 +403,41 @@ function checkHomeDemoContracts() {
     );
   }
 
-  const fixturePath = path.join(frontendRoot, "data", "home-demo.json");
-  check("home demo fixture exists separately", fs.existsSync(fixturePath), fixturePath);
-  if (!fs.existsSync(fixturePath)) {
-    return;
-  }
-  const fixture = JSON.parse(fs.readFileSync(fixturePath, "utf8"));
-  check("home demo fixture is versioned", fixture.version === 1, String(fixture.version));
+  const assistantIcon = path.join(frontendRoot, "assets", "brand", "aries-assistant.png");
+  check("assistant icon asset exists", fs.existsSync(assistantIcon), assistantIcon);
+  const chatButtonMatch = home.match(/<button[\s\S]*?id="openChat"[\s\S]*?<\/button>/);
+  const chatButton = chatButtonMatch ? chatButtonMatch[0] : "";
+  check("Aries Desk button uses the assistant icon", chatButton.includes("assets/brand/aries-assistant.png"));
+  check("Aries Desk button has no text label", !/>Aries desk</i.test(chatButton));
   check(
-    "home demo fixture is a separate dataset",
-    typeof fixture.notice === "string" &&
-      /never read by the signed-in workspace/i.test(fixture.notice)
+    "Aries Desk button exposes toggle state",
+    /aria-controls="livePanel"/.test(chatButton) &&
+      /aria-expanded="false"/.test(chatButton) &&
+      /aria-label="Open Aries Desk automated support"/.test(chatButton)
   );
+  const mainSource = fs.readFileSync(path.join(frontendRoot, "src", "ui", "main.ts"), "utf8");
   check(
-    "home demo fixture is dashboard-shaped",
-    Array.isArray(fixture.snapshot) &&
-      fixture.snapshot.length > 0 &&
-      Array.isArray(fixture.items) &&
-      fixture.items.length > 0 &&
-      Array.isArray(fixture.flow) &&
-      fixture.flow.length > 0 &&
-      Array.isArray(fixture.ledger) &&
-      fixture.ledger.length > 0
-  );
-  check(
-    "home demo fixture items are shaped",
-    fixture.items.every(
-      (item) =>
-        typeof item.id === "string" &&
-        typeof item.title === "string" &&
-        typeof item.area === "string" &&
-        typeof item.status === "string"
+    "Aries Desk label follows open and closed state",
+    /open \? "Close Aries Desk automated support" : "Open Aries Desk automated support"/.test(
+      mainSource
     )
   );
 
-  const sourcePath = path.join(frontendRoot, "src", "features", "demo", "home-demo.ts");
-  check("home demo source exists", fs.existsSync(sourcePath), sourcePath);
-  if (!fs.existsSync(sourcePath)) {
-    return;
-  }
-  const source = fs.readFileSync(sourcePath, "utf8");
-  check("home demo loads the separate fixture", source.includes('"data/home-demo.json"'));
-  check("home demo re-fetches on every load", /cache:\s*"no-store"/.test(source));
-  check("home demo supports create", /state\.items\.unshift/.test(source));
-  check("home demo supports read/filter", /data-demo-filter/.test(source));
-  check("home demo supports update", /data-demo-action="advance"/.test(source));
-  check("home demo supports delete", /data-demo-action="delete"/.test(source));
-  check("home demo supports reset", /action === "reset"/.test(source));
-  check("home demo never persists state", !/localStorage|sessionStorage|indexedDB/.test(source));
-  check("home demo makes no backend calls", !/\/api\/|API_URL|aries-production/.test(source));
-  check("home demo uses unknown-safe parsing", /parseFixture\(value: unknown\)/.test(source));
+  const bundleConfig = fs.readFileSync(path.join(frontendRoot, "build", "bundles.json"), "utf8");
+  const manifest = fs.readFileSync(path.join(frontendRoot, "js", "bundles", "manifest.json"), "utf8");
+  check("demo bundle config removed", !/"demo"/.test(bundleConfig));
+  check("demo bundle manifest removed", !/"demo"/.test(manifest));
 
   const stalePaths = [
     "data/demo-workspace.json",
+    "data/home-demo.json",
     "css/features/demo-sandbox.css",
+    "css/features/home-demo.css",
     "src/features/demo/demo-sandbox.ts",
-    "js/features/demo/demo-sandbox.js"
+    "src/features/demo/home-demo.ts",
+    "js/features/demo/demo-sandbox.js",
+    "js/features/demo/home-demo.js",
+    "js/bundles/demo.js"
   ];
   for (const relativePath of stalePaths) {
     check(`stale demo file removed: ${relativePath}`, !fs.existsSync(path.join(frontendRoot, relativePath)));
@@ -608,7 +592,7 @@ async function main() {
     }
 
     await checkCustom404Page(baseUrl);
-    checkHomeDemoContracts();
+    checkHomePreviewContracts();
     checkGuestThemeContracts();
     await checkDeploymentInvariants();
   } finally {
