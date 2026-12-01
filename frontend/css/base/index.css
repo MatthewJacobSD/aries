@@ -3604,3 +3604,40 @@ input[type="date"]::-webkit-calendar-picker-indicator {
   -webkit-appearance: none;
   appearance: none;
 }
+
+/* Small-screen legibility floor: caption-size text never drops below 11px on
+   phones and small tablets, whatever the page-level stylesheet sets. */
+@media (max-width: 800px) {
+  th,
+  .kicker,
+  label,
+  small,
+  .cta,
+  .nav-item-desc,
+  .nav-notifications-kicker,
+  .nav-notifications-footer,
+  .stg-status,
+  .task-filter-btn,
+  .dash-nav-link,
+  .dash-nav-group-label,
+  .dash-drawer-toggle,
+  .role-badge,
+  .nav-dropdown-trigger,
+  .nav-account-trigger,
+  .nav-notification-item span,
+  .overview-updated,
+  .metric > span,
+  label > span {
+    font-size: 0.6875rem !important;
+  }
+}
+
+/* Touch targets: 44px minimum on coarse pointers (phones and tablets). */
+@media (hover: none) and (pointer: coarse) {
+  .dash-nav-link,
+  .dash-drawer-toggle,
+  .nav-dropdown-trigger,
+  .nav-notification-item {
+    min-height: 44px;
+  }
+}
