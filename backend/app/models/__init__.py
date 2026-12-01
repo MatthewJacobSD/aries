@@ -14,6 +14,7 @@ from app.models.invoice import Invoice
 from app.models.file import File
 from app.models.oauth_account import OAuthAccount
 from app.models.workspace_settings import WorkspaceSettings
+from app.models.organisation import Organisation, OrganisationMember
 
 __all__ = [
     "Activity",
@@ -32,4 +33,6 @@ __all__ = [
     "IntegrationEvent",
     "OAuthAccount",
     "WorkspaceSettings",
+    "Organisation",
+    "OrganisationMember",
 ]

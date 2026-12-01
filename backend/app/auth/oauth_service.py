@@ -7,7 +7,7 @@ from sqlalchemy.exc import IntegrityError
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.auth.oauth import OAuthProfile
-from app.auth.service import get_user_by_email, hash_password
+from app.auth.service import ensure_default_org, get_user_by_email, hash_password
 from app.auth.policies import Role
 from app.models.oauth_account import OAuthAccount
 from app.models.user import User
@@ -126,6 +126,7 @@ async def resolve_oauth_user(
         await db.rollback()
         raise OAuthLinkError("conflict") from exc
     await db.refresh(user)
+    await ensure_default_org(db, user)
     return user
 
 

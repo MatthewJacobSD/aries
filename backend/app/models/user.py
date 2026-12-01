@@ -18,6 +18,7 @@ class User(Base):
     hashed_password: Mapped[str] = mapped_column(String(255))
     role: Mapped[str] = mapped_column(String(50), default="creator")
     client_id: Mapped[str] = mapped_column(String(36), default="")
+    default_org_id: Mapped[str] = mapped_column(String(36), nullable=True, default=None)
     email_verified: Mapped[bool] = mapped_column(Boolean, default=False, nullable=False)
     has_password: Mapped[bool] = mapped_column(Boolean, default=True, nullable=False)
     preferences: Mapped[dict] = mapped_column(JSON, default=dict, nullable=False)

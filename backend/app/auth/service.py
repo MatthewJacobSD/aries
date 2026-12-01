@@ -10,6 +10,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from app.common.query import apply_created_range, apply_search, apply_sort, paginate
 from app.config import settings
 from app.models.oauth_account import OAuthAccount
+from app.models.organisation import Organisation, OrganisationMember
 from app.models.password_reset import PasswordResetToken
 from app.models.task import Task
 from app.models.user import User
@@ -86,6 +87,40 @@ async def create_user(
     await db.commit()
     await db.refresh(user)
     return user
+
+
+async def ensure_default_org(db: AsyncSession, user: User) -> None:
+    """Attach a user to the Aries root organisation if they have no default org."""
+    if getattr(user, "default_org_id", None):
+        return
+    root = await db.get(Organisation, "aries-root")
+    if root is None:
+        root = Organisation(
+            id="aries-root",
+            name="Aries",
+            slug="aries",
+            parent_id=None,
+            owner_id=None,
+            is_root=True,
+        )
+        db.add(root)
+        await db.flush()
+    existing = await db.execute(
+        select(OrganisationMember).where(
+            OrganisationMember.org_id == "aries-root",
+            OrganisationMember.user_id == user.id,
+        )
+    )
+    if existing.scalar_one_or_none() is None:
+        db.add(
+            OrganisationMember(
+                org_id="aries-root",
+                user_id=user.id,
+                role="owner" if user.role == "admin" else "member",
+            )
+        )
+    user.default_org_id = "aries-root"
+    await db.commit()
 
 
 async def authenticate_user(db: AsyncSession, email: str, password: str) -> User | None:

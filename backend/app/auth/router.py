@@ -41,6 +41,7 @@ from app.auth.service import (
     create_user,
     decode_access_token,
     delete_user_account,
+    ensure_default_org,
     get_user_by_email,
     soft_delete_user,
     hash_password,
@@ -97,6 +98,7 @@ async def register(
     user_count = result.scalar() or 0
     role = Role.ADMIN.value if user_count == 0 else Role.BUYER.value
     user = await create_user(db, body.email, body.password, body.full_name, role)
+    await ensure_default_org(db, user)
     return user
 
 

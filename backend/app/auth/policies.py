@@ -72,6 +72,12 @@ PERMISSIONS = {
         "update": ADMIN_ROLES,
         "delete": ADMIN_ROLES,
     },
+    "organisations": {
+        "create": READER_ROLES,
+        "read": READER_ROLES,
+        "update": MANAGER_ROLES,
+        "delete": ADMIN_ROLES,
+    },
     "settings": {
         "create": ADMIN_ROLES,
         "read": READER_ROLES,

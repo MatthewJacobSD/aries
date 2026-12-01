@@ -411,6 +411,41 @@
                 </div>
                 <div id="creatorAccessAlert" class="alert" role="status"></div>
               </section>
+              <!-- 5c. Organisations -->
+              <section class="stg-card" aria-labelledby="organisations-heading">
+                <div class="stg-card-head">
+                  <div>
+                    <p class="kicker">Workspace</p>
+                    <h2 id="organisations-heading">Organisations</h2>
+                  </div>
+                  <span class="stg-status" id="organisationsStatus">Loading...</span>
+                </div>
+                <div class="stg-form">
+                  <div id="organisationsList" class="stg-hint">Loading organisations…</div>
+                  <div class="stg-field">
+                    <label for="newOrganisationName">Create a branch organisation</label>
+                    <input id="newOrganisationName" type="text" placeholder="Agency name" />
+                    <p class="stg-hint">
+                      Aries is the root organisation. New branches belong to you as owner; you can
+                      invite members and sell or buy from other branches.
+                    </p>
+                  </div>
+                  <button class="cta stg-cta" type="button" id="createOrganisationBtn">
+                    Create organisation
+                  </button>
+                  <div class="stg-field">
+                    <label for="memberOrgId">Organisation ID</label>
+                    <input id="memberOrgId" type="text" placeholder="Paste an organisation ID" />
+                  </div>
+                  <div class="stg-field">
+                    <label for="newMemberId">User ID to add</label>
+                    <input id="newMemberId" type="text" placeholder="User ID" />
+                  </div>
+                  <button class="cta" type="button" id="addMemberBtn">Add member</button>
+                  <div id="orgMembersList" class="stg-hint"></div>
+                </div>
+                <div id="organisationsAlert" class="alert" role="status"></div>
+              </section>
               <!-- 6. Data & Privacy -->
               <section class="stg-card" aria-labelledby="data-heading">
                 <div class="stg-card-head">
@@ -881,6 +916,117 @@
             }
           }
         });
+        const loadOrganisations = async () => {
+          const list = document.getElementById("organisationsList");
+          const status = document.getElementById("organisationsStatus");
+          try {
+            const orgs = await api("/api/organisations");
+            if (!orgs) {
+              status.textContent = "Unavailable";
+              return;
+            }
+            status.textContent = `${orgs.length} organisation${orgs.length === 1 ? "" : "s"}`;
+            list.innerHTML =
+              orgs
+                .map(
+                  (org) =>
+                    `<div class="stg-hint"><strong>${escapeHtml(org.name)}</strong> · ${escapeHtml(org.role)} · ${org.is_root ? "root" : `parent ${escapeHtml(org.parent_id || "—")}`} <code>${escapeHtml(org.id)}</code></div>`
+                )
+                .join("") || "No organisations yet.";
+          } catch (err) {
+            status.textContent = "Unavailable";
+            list.textContent = err.message || "Could not load organisations.";
+          }
+        };
+        document.getElementById("createOrganisationBtn")?.addEventListener("click", async () => {
+          const alertBox = document.getElementById("organisationsAlert");
+          const name = document.getElementById("newOrganisationName").value.trim();
+          const submit = document.getElementById("createOrganisationBtn");
+          const originalText = submit?.textContent || "";
+          if (submit) submit.disabled = true;
+          try {
+            const result = await api("/api/organisations", {
+              method: "POST",
+              body: JSON.stringify({name, parent_id: "aries-root"})
+            });
+            if (result && result.id) {
+              showAlert(alertBox, "ok", `Created ${result.name}. You are the owner.`);
+              document.getElementById("newOrganisationName").value = "";
+              document.getElementById("memberOrgId").value = result.id;
+              await loadOrganisations();
+              await loadOrgMembers(result.id);
+            } else {
+              showAlert(alertBox, "err", "Could not create the organisation.");
+            }
+          } catch (err) {
+            showAlert(alertBox, "err", err.message || "Could not create the organisation.");
+          } finally {
+            if (submit) submit.disabled = false;
+          }
+        });
+        const loadOrgMembers = async (orgId) => {
+          const list = document.getElementById("orgMembersList");
+          if (!orgId) {
+            list.textContent = "";
+            return;
+          }
+          try {
+            const members = await api(`/api/organisations/${encodeURIComponent(orgId)}/members`);
+            list.innerHTML = members
+              ? members
+                  .map(
+                    (m) =>
+                      `<div class="stg-hint">${escapeHtml(m.full_name || m.email || m.user_id)} · ${escapeHtml(m.role)} <button class="cta" type="button" data-org-remove="${escapeHtml(m.user_id)}">Remove</button></div>`
+                  )
+                  .join("")
+              : "Could not load members.";
+          } catch (err) {
+            list.textContent = err.message || "Could not load members.";
+          }
+        };
+        document.getElementById("memberOrgId")?.addEventListener("change", (event) => {
+          loadOrgMembers(event.target.value.trim());
+        });
+        document.getElementById("addMemberBtn")?.addEventListener("click", async () => {
+          const alertBox = document.getElementById("organisationsAlert");
+          const orgId = document.getElementById("memberOrgId").value.trim();
+          const userId = document.getElementById("newMemberId").value.trim();
+          if (!orgId || !userId) {
+            showAlert(alertBox, "err", "Enter an organisation ID and a user ID.");
+            return;
+          }
+          try {
+            const result = await api(`/api/organisations/${encodeURIComponent(orgId)}/members`, {
+              method: "POST",
+              body: JSON.stringify({user_id: userId, role: "member"})
+            });
+            if (result) {
+              showAlert(alertBox, "ok", "Member added.");
+              document.getElementById("newMemberId").value = "";
+              await loadOrgMembers(orgId);
+            } else {
+              showAlert(alertBox, "err", "Could not add the member.");
+            }
+          } catch (err) {
+            showAlert(alertBox, "err", err.message || "Could not add the member.");
+          }
+        });
+        document.getElementById("orgMembersList")?.addEventListener("click", async (event) => {
+          const button = event.target.closest("[data-org-remove]");
+          if (!button) return;
+          const orgId = document.getElementById("memberOrgId").value.trim();
+          const userId = button.dataset.orgRemove;
+          try {
+            await api(
+              `/api/organisations/${encodeURIComponent(orgId)}/members/${encodeURIComponent(userId)}`,
+              {method: "DELETE"}
+            );
+            await loadOrgMembers(orgId);
+          } catch (err) {
+            showAlert(document.getElementById("organisationsAlert"), "err", err.message);
+          }
+        });
+        loadOrganisations();
         document.getElementById("themePref").addEventListener("change", (event) => {
           window.AriesTheme.apply(event.target.value);
         });
