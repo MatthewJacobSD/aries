@@ -1,0 +1,214 @@
+/**------------------------[Responsive layout system]------------------------**
+  One spacing scale for the workspace, applied at each device class:
+
+  phone        0 – 560px     single column, nav becomes a swipeable strip
+  tablet       561 – 1080px  single column, nav becomes a wrapping strip
+  laptop       1081 – 1199px side navigation beside content
+  desktop      1200 – 1599px full layout, wider gutters
+  wide         1600 – 1919px content capped for readable line lengths
+  large        1920px +      content centred, larger type scale
+  xl           2560px +      content centred at its widest, largest gutters
+
+  Loaded last so it refines the page-level layouts without rewriting them.
+**/
+
+:root {
+  --gutter: 16px;
+  --gap: 1.25rem;
+  --pad-main: 16px;
+  --card-pad: 1rem;
+}
+
+@media (min-width: 561px) {
+  :root {
+    --gutter: 24px;
+    --gap: 1.5rem;
+    --pad-main: 24px;
+    --card-pad: 1.25rem;
+  }
+}
+
+@media (min-width: 1200px) {
+  :root {
+    --gutter: 32px;
+    --gap: 2rem;
+    --pad-main: 28px;
+    --card-pad: 1.5rem;
+  }
+}
+
+@media (min-width: 1600px) {
+  :root {
+    --gutter: 40px;
+    --gap: 2.25rem;
+    --pad-main: 32px;
+    --card-pad: 1.75rem;
+  }
+}
+
+@media (min-width: 2560px) {
+  :root {
+    --gutter: 56px;
+    --gap: 2.5rem;
+    --pad-main: 40px;
+    --card-pad: 2rem;
+  }
+}
+
+/* Shell gutters follow the scale. Page stylesheets wrap the shell with their own
+   classes (for example body.invoices-page .inv-shell), so the scale is enforced
+   with !important on the horizontal and bottom edges only. The top offset is left
+   alone because it clears each page's fixed header. */
+.app-shell {
+  padding-left: var(--gutter) !important;
+  padding-right: var(--gutter) !important;
+  padding-bottom: var(--gutter) !important;
+}
+
+/* Laptops and desktops keep the sidebar beside the content. Phones and tablets
+   stack it above the workspace, matching the page-level breakpoint at 1080px. */
+@media (min-width: 1080px) {
+  .app-shell .dash {
+    grid-template-columns: 220px minmax(0, 1fr);
+  }
+}
+
+@media (min-width: 1600px) {
+  .app-shell {
+    max-width: 1680px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+}
+
+@media (min-width: 2560px) {
+  .app-shell {
+    max-width: 1920px;
+  }
+}
+
+/* Main column: breathing room around each pane and between its sections. */
+.app-shell .dash-main {
+  padding: var(--pad-main) !important;
+}
+
+.app-shell .dash-main > section + section,
+.app-shell .dash-main > .dash-top + * {
+  margin-top: var(--gap);
+}
+
+.app-shell .dash-top {
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 1rem;
+}
+
+/* Long intro copy stops at a readable measure instead of running edge to edge. */
+.app-shell .dash-top .subhead {
+  max-width: 62ch;
+}
+
+/* Cards that the new pages use share one padding step. */
+.org-card,
+.mp-card {
+  padding: var(--card-pad);
+}
+
+/* Phones: the sidebar becomes a horizontal strip that swipes, so the content
+   starts near the top of the screen. */
+@media (max-width: 560px) {
+  /* Horizontal only: the off-canvas drawer keeps its top padding so its first
+     item still clears the fixed site header. */
+  .app-shell .dash-side {
+    padding-left: var(--gutter);
+    padding-right: var(--gutter);
+  }
+
+  /* Invoices and payouts replace the hidden sidebar with a strip above the
+     content. On a phone that strip is one swipeable row instead of four
+     stacked full-width links. Their page stylesheets set the link width, so
+     the shared treatment wins here. */
+  body.invoices-page .app-shell .dash-nav,
+  body.payouts-page .app-shell .dash-nav {
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    gap: 0.5rem;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    padding-bottom: 0.25rem;
+  }
+
+  body.invoices-page .app-shell .dash-nav::-webkit-scrollbar,
+  body.payouts-page .app-shell .dash-nav::-webkit-scrollbar {
+    display: none;
+  }
+
+  body.invoices-page .app-shell .dash-nav > *,
+  body.payouts-page .app-shell .dash-nav > * {
+    flex: 0 0 auto;
+    width: auto !important;
+    min-height: 44px !important;
+    padding-left: 0.9rem;
+    padding-right: 0.9rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    white-space: nowrap;
+  }
+
+  .app-shell .dash-top .cta {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .app-shell .dash-top .context h3 {
+    font-size: clamp(1.5rem, 7vw, 1.9rem);
+  }
+}
+
+/* Tablets: the sidebar is a strip above the content. Let the nav wrap onto a
+   second line instead of scrolling sideways, and keep every target tappable. */
+@media (min-width: 561px) and (max-width: 1080px) {
+  .app-shell .dash-nav {
+    flex-wrap: wrap;
+  }
+
+  .app-shell .dash-nav a,
+  .app-shell .dash-nav button,
+  .app-shell .dash-nav-link {
+    min-height: 44px;
+  }
+}
+
+/* Off-canvas drawers: these pages set a flat 1rem padding in their own
+   stylesheets, which would slide the first item under the fixed site header.
+   Restore the header clearance only while the side is a drawer. */
+@media (max-width: 800px) {
+  body.settings-page .app-shell .dash-side,
+  body.profile-page .app-shell .dash-side,
+  body.desk-page .app-shell .dash-side {
+    padding-top: 4.6rem !important;
+  }
+}
+
+/* Tablets and laptops: headings scale smoothly with the viewport. */
+@media (min-width: 561px) {
+  .app-shell .dash-top .context h3 {
+    font-size: clamp(1.7rem, 2.6vw, 2.5rem);
+  }
+}
+
+/* Large screens: a slightly larger base size keeps proportion at high pixel
+   counts. The 2560px step matches the largest existing type scale. */
+@media (min-width: 1920px) {
+  html {
+    font-size: 17px;
+  }
+}
+
+@media (min-width: 2560px) {
+  html {
+    font-size: 18px;
+  }
+}
