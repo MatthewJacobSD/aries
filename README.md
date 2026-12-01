@@ -700,6 +700,26 @@ same file to the backend container via `env_file`.
 `backend/.env` is gitignored and must never be committed; `.env.example`
 contains placeholders only.
 
+### Continuous integration (GitHub Actions)
+
+Two workflows run on every push to `master` and on pull requests:
+
+- `.github/workflows/backend-tests.yml` — installs `backend/requirements.txt` and runs `pytest -q` against SQLite (`SECRET_KEY=ci-test-secret-key`, `DATABASE_URL=sqlite+aiosqlite:///./ci.db`). 205 tests.
+- `.github/workflows/frontend-checks.yml` — runs `format:check`, `typecheck`, `lint`, `test:refs`, `test:bundles`, `test:static`, and `test:a11y` against the frontend (`node 20`, `npm ci`).
+
+### Vercel CI (frontend deploys)
+
+Vercel is connected to the `master` branch of this repository via the Vercel
+GitHub integration. Every push to `master` triggers an automatic production
+deploy of the `frontend/` directory (Root Directory = `frontend`, framework
+preset `Other`, build command empty, output directory `.`). Preview deployments
+are created for pull requests. The linked project is `osxoal/aries-frontend`
+(`frontend/.vercel/project.json` holds the local link and must not be committed).
+
+Vercel CI is distinct from the GitHub Actions workflows above: GitHub Actions
+runs the test/check gates, Vercel deploys the static frontend. A push that
+fails the GitHub checks can still deploy on Vercel, so keep both green.
+
 ### Vercel and Railway deployment
 
 The deployed frontend origin is `https://aries-frontend-eight.vercel.app`; the
