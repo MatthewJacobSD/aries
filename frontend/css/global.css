@@ -56,6 +56,9 @@
 @import url("detail/device-detail.css");
 @import url("detail/job-detail.css");
 
+/* Loaded last: the responsive layout system refines every page layout. */
+@import url("layout/responsive.css");
+
 /* Shared table spacing. */
 table th,
 table td {
