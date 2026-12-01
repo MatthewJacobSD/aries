@@ -18,6 +18,7 @@ from app.auth.schemas import (
     AccountRecoverConfirmRequest,
     AccountRecoverRequest,
     ChangePasswordRequest,
+    BecomeCreatorRequest,
     CompleteOnboardingRequest,
     DeleteAccountRequest,
     EmailChangeConfirmRequest,
@@ -94,7 +95,7 @@ async def register(
         )
     result = await db.execute(select(func.count(User.id)))
     user_count = result.scalar() or 0
-    role = Role.ADMIN.value if user_count == 0 else Role.CREATOR.value
+    role = Role.ADMIN.value if user_count == 0 else Role.BUYER.value
     user = await create_user(db, body.email, body.password, body.full_name, role)
     return user
 
@@ -807,12 +808,42 @@ async def complete_onboarding(
     user: User = Depends(get_current_user),
     db: AsyncSession = Depends(get_db),
 ):
-    # Onboarding records preferences only. Account roles stay admin-controlled.
+    # Onboarding may promote a buyer to creator when they choose to sell.
+    # Admins keep their role; other roles follow the onboarding choice.
+    if user.role != Role.ADMIN.value and body.role == Role.CREATOR.value:
+        user.role = Role.CREATOR.value
+    elif user.role not in (Role.ADMIN.value, Role.CREATOR.value):
+        user.role = Role.BUYER.value
     user.onboarding_completed = True
     user.onboarding_role = body.role or None
     user.onboarding_workspace = body.workspace or None
     user.onboarding_platforms = body.platforms or []
     user.onboarding_team = body.team or None
+    await db.commit()
+    await db.refresh(user)
+    return user
+
+
+@router.post("/become-creator", response_model=UserResponse)
+async def become_creator(
+    body: BecomeCreatorRequest,
+    user: User = Depends(get_current_user),
+    db: AsyncSession = Depends(get_db),
+):
+    if user.role == Role.ADMIN.value:
+        raise HTTPException(status_code=400, detail="Admins already have full access")
+    if user.role == Role.CREATOR.value:
+        raise HTTPException(status_code=400, detail="You are already a creator")
+    # Security gate: require a substantive reason and product description.
+    if len(body.reason) < 10 or len(body.products) < 3:
+        raise HTTPException(status_code=400, detail="Please answer both questions in detail")
+    user.role = Role.CREATOR.value
+    prefs = dict(getattr(user, "preferences", None) or {})
+    prefs["creator_application"] = {
+        "reason": body.reason,
+        "products": body.products,
+    }
+    user.preferences = prefs
     await db.commit()
     await db.refresh(user)
     return user

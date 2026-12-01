@@ -107,6 +107,13 @@ async def creator_client(client):
         "username": "creator@test.com",
         "password": "Creator1234",
     })
+    # New accounts default to buyer; opt into creator via onboarding.
+    await client.post("/api/auth/complete-onboarding", json={
+        "role": "creator",
+        "workspace": "Creator Workspace",
+        "platforms": ["fanvue"],
+        "team": "solo",
+    })
     return client
 
 

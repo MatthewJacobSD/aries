@@ -99,7 +99,7 @@ async def resolve_oauth_user(
 
     count_result = await db.execute(select(func.count(User.id)))
     user_count = count_result.scalar() or 0
-    role = Role.ADMIN.value if user_count == 0 else Role.CREATOR.value
+    role = Role.ADMIN.value if user_count == 0 else Role.BUYER.value
     full_name = profile.full_name or profile.email.split("@", 1)[0]
     # OAuth-only users get a random, unusable password so password login cannot
     # be used unless the user later sets one through the normal reset flow.

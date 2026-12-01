@@ -85,6 +85,12 @@ class TestCreatorAccess:
             "password": "Creator1234",
         })
         assert login.status_code == 200
+        await admin_client.post("/api/auth/complete-onboarding", json={
+            "role": "creator",
+            "workspace": "Creator Workspace",
+            "platforms": ["fanvue"],
+            "team": "solo",
+        })
 
         campaign = await admin_client.post("/api/campaigns", json={
             "name": "Creator Campaign",

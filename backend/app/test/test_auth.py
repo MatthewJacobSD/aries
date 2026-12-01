@@ -26,7 +26,7 @@ class TestRegistration:
             "full_name": "Second User",
         })
         assert r.status_code == 201
-        assert r.json()["role"] == "creator"
+        assert r.json()["role"] == "buyer"
 
     async def test_register_duplicate_email(self, client):
         await client.post("/api/auth/register", json={

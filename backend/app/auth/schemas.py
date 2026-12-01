@@ -1,4 +1,4 @@
-from pydantic import BaseModel, EmailStr, field_validator
+from pydantic import BaseModel, EmailStr, Field, field_validator
 
 from app.auth.policies import Role
 
@@ -202,3 +202,18 @@ class CompleteOnboardingRequest(BaseModel):
         if v and v not in {"solo", "small", "mid", "large"}:
             raise ValueError("Team size must be one of: solo, small, mid, large")
         return v
+
+
+class BecomeCreatorRequest(BaseModel):
+    reason: str = Field(..., min_length=10, max_length=500)
+    products: str = Field(..., min_length=3, max_length=500)
+
+    @field_validator("reason")
+    @classmethod
+    def validate_reason(cls, v):
+        return v.strip()
+
+    @field_validator("products")
+    @classmethod
+    def validate_products(cls, v):
+        return v.strip()

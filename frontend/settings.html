@@ -374,6 +374,43 @@
                 </div>
                 <div id="revenueSettingsAlert" class="alert" role="status"></div>
               </section>
+              <!-- 5b. Creator access -->
+              <section
+                class="stg-card"
+                id="creatorAccessCard"
+                aria-labelledby="creator-access-heading"
+                hidden
+              >
+                <div class="stg-card-head">
+                  <div>
+                    <p class="kicker">Creator</p>
+                    <h2 id="creator-access-heading">Become a creator</h2>
+                  </div>
+                  <span class="stg-status" id="creatorAccessStatus">Buyer</span>
+                </div>
+                <div class="stg-form">
+                  <div class="stg-field">
+                    <label for="creatorReason">Why do you want to sell on Aries?</label>
+                    <textarea
+                      id="creatorReason"
+                      rows="3"
+                      placeholder="Describe your motivation and what you plan to offer"
+                    ></textarea>
+                  </div>
+                  <div class="stg-field">
+                    <label for="creatorProducts">What do you want to sell?</label>
+                    <textarea
+                      id="creatorProducts"
+                      rows="3"
+                      placeholder="Products, services, content, or campaigns you plan to sell"
+                    ></textarea>
+                  </div>
+                  <button class="cta stg-cta" type="button" id="becomeCreatorBtn">
+                    Apply to become a creator
+                  </button>
+                </div>
+                <div id="creatorAccessAlert" class="alert" role="status"></div>
+              </section>
               <!-- 6. Data & Privacy -->
               <section class="stg-card" aria-labelledby="data-heading">
                 <div class="stg-card-head">
@@ -600,6 +637,13 @@
               loadRevenueSettings();
             }
           }
+          const creatorCard = document.getElementById("creatorAccessCard");
+          if (creatorCard) {
+            const role = document.getElementById("roleBadge").textContent;
+            creatorCard.hidden = role !== "buyer";
+            const status = document.getElementById("creatorAccessStatus");
+            if (status) status.textContent = role === "buyer" ? "Buyer" : role;
+          }
         };
         wrappedLoad();
         document.getElementById("emailChangeForm").addEventListener("submit", async (e) => {
@@ -794,6 +838,41 @@
             }
           } catch (err) {
             showAlert(alertBox, "err", err.message || "Failed to save revenue settings.");
+          } finally {
+            if (submit) {
+              submit.disabled = false;
+              submit.removeAttribute("aria-busy");
+              submit.textContent = originalText;
+            }
+          }
+        });
+        document.getElementById("becomeCreatorBtn")?.addEventListener("click", async () => {
+          const alertBox = document.getElementById("creatorAccessAlert");
+          const reason = document.getElementById("creatorReason").value.trim();
+          const products = document.getElementById("creatorProducts").value.trim();
+          const submit = document.getElementById("becomeCreatorBtn");
+          const originalText = submit?.textContent || "";
+          if (submit) {
+            submit.disabled = true;
+            submit.setAttribute("aria-busy", "true");
+            submit.textContent = "Applying…";
+          }
+          try {
+            const result = await api("/api/auth/become-creator", {
+              method: "POST",
+              body: JSON.stringify({reason, products})
+            });
+            if (result && result.role === "creator") {
+              document.getElementById("roleBadge").textContent = "creator";
+              const card = document.getElementById("creatorAccessCard");
+              if (card) card.hidden = true;
+              showAlert(alertBox, "ok", "You are now a creator. You can sell your products.");
+              showToast("ok", "Creator access granted", "You can now manage and sell products.");
+            } else {
+              showAlert(alertBox, "err", "Could not upgrade to creator. Please try again.");
+            }
+          } catch (err) {
+            showAlert(alertBox, "err", err.message || "Could not upgrade to creator.");
           } finally {
             if (submit) {
               submit.disabled = false;
