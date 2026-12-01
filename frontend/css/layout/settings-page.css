@@ -450,6 +450,63 @@ body.settings-page .stg-field select option {
   background: var(--stg-bg);
   color: var(--cream);
 }
+/* Aries number stepper, matching the invoice and payout amount controls. */
+body.settings-page .stg-amount-control {
+  position: relative;
+  min-width: 0;
+}
+body.settings-page .stg-amount-control input[type="number"] {
+  -moz-appearance: textfield;
+  appearance: textfield;
+  padding-right: 2.6rem;
+}
+body.settings-page .stg-amount-control input[type="number"]::-webkit-inner-spin-button,
+body.settings-page .stg-amount-control input[type="number"]::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  appearance: none;
+  margin: 0;
+}
+body.settings-page .stg-spinner {
+  position: absolute;
+  top: 1px;
+  right: 1px;
+  bottom: 1px;
+  width: 2rem;
+  display: grid;
+  grid-template-rows: repeat(2, minmax(0, 1fr));
+  border-left: 1px solid var(--stg-line-strong);
+  overflow: hidden;
+}
+body.settings-page .stg-spin {
+  display: grid;
+  place-items: center;
+  min-height: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: var(--stg-bg);
+  color: var(--stg-gold);
+  cursor: pointer;
+  transition:
+    background 0.2s var(--ease),
+    color 0.2s var(--ease);
+}
+body.settings-page .stg-spin + .stg-spin {
+  border-top: 1px solid var(--stg-line);
+}
+body.settings-page .stg-spin:hover {
+  background: var(--stg-gold);
+  color: var(--stg-bg);
+}
+body.settings-page .stg-spin svg {
+  width: 0.7rem;
+  height: 0.48rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
 body.settings-page .stg-checkbox {
   display: inline-flex;
   align-items: center;

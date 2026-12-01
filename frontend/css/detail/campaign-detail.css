@@ -1035,3 +1035,198 @@ body.campaign-detail-page .cd-modal-actions {
     box-shadow: none;
   }
 }
+
+/* Aries number stepper for the campaign budget field. */
+body.campaign-detail-page .cd-amount-control {
+  position: relative;
+  min-width: 0;
+}
+body.campaign-detail-page .cd-amount-control input[type="number"] {
+  -moz-appearance: textfield;
+  appearance: textfield;
+  padding-right: 2.6rem;
+}
+body.campaign-detail-page .cd-amount-control input[type="number"]::-webkit-inner-spin-button,
+body.campaign-detail-page .cd-amount-control input[type="number"]::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  appearance: none;
+  margin: 0;
+}
+body.campaign-detail-page .cd-spinner {
+  position: absolute;
+  top: 1px;
+  right: 1px;
+  bottom: 1px;
+  width: 2rem;
+  display: grid;
+  grid-template-rows: repeat(2, minmax(0, 1fr));
+  border-left: 1px solid var(--cd-line-strong);
+  overflow: hidden;
+}
+body.campaign-detail-page .cd-spin {
+  display: grid;
+  place-items: center;
+  min-height: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: rgba(var(--surface-0-rgb), 0.72);
+  color: var(--cd-gold);
+  cursor: pointer;
+  transition:
+    background 0.2s var(--ease),
+    color 0.2s var(--ease);
+}
+body.campaign-detail-page .cd-spin + .cd-spin {
+  border-top: 1px solid var(--cd-line);
+}
+body.campaign-detail-page .cd-spin:hover {
+  background: var(--cd-gold);
+  color: var(--cd-bg);
+}
+body.campaign-detail-page .cd-spin svg {
+  width: 0.7rem;
+  height: 0.48rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* Aries styled date picker for campaign/task date fields. */
+body.campaign-detail-page .cd-date-control {
+  position: relative;
+  display: flex;
+  align-items: stretch;
+}
+body.campaign-detail-page .cd-date-control input[type="date"] {
+  flex: 1 1 auto;
+  min-width: 0;
+  padding-right: 2.6rem;
+}
+body.campaign-detail-page .cd-date-trigger {
+  position: absolute;
+  top: 1px;
+  right: 1px;
+  bottom: 1px;
+  width: 2.2rem;
+  display: grid;
+  place-items: center;
+  border: 0;
+  border-left: 1px solid var(--cd-line-strong);
+  border-radius: 0;
+  background: rgba(var(--surface-0-rgb), 0.72);
+  color: var(--cd-gold);
+  cursor: pointer;
+  transition:
+    background 0.2s var(--ease),
+    color 0.2s var(--ease);
+}
+body.campaign-detail-page .cd-date-trigger:hover {
+  background: var(--cd-gold);
+  color: var(--cd-bg);
+}
+body.campaign-detail-page .cd-date-trigger svg {
+  width: 1rem;
+  height: 1rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+body.campaign-detail-page .cd-date-picker {
+  position: fixed;
+  z-index: 1200;
+  width: 17rem;
+  padding: 0.6rem;
+  border: 1px solid var(--cd-line-strong);
+  border-radius: var(--radius-sm);
+  background: var(--cd-panel, var(--panel));
+  color: var(--cream);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+}
+body.campaign-detail-page .cd-date-picker[hidden] {
+  display: none;
+}
+body.campaign-detail-page .cd-date-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0.5rem;
+}
+body.campaign-detail-page .cd-date-nav {
+  border: 0;
+  background: transparent;
+  color: var(--cd-gold);
+  font-size: 1.1rem;
+  cursor: pointer;
+  padding: 0.2rem 0.5rem;
+}
+body.campaign-detail-page .cd-date-month {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--cream);
+}
+body.campaign-detail-page .cd-date-weekdays {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 0.15rem;
+  margin-bottom: 0.3rem;
+  text-align: center;
+  font-family: var(--font-mono);
+  font-size: 0.55rem;
+  color: var(--cd-muted);
+}
+body.campaign-detail-page .cd-date-days {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 0.15rem;
+}
+body.campaign-detail-page .cd-day {
+  min-height: 2rem;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--cream);
+  font-size: 0.72rem;
+  cursor: pointer;
+  transition:
+    background 0.15s var(--ease),
+    color 0.15s var(--ease);
+}
+body.campaign-detail-page .cd-day:hover {
+  background: rgba(var(--gold-rgb), 0.12);
+}
+body.campaign-detail-page .cd-day.muted {
+  color: rgba(var(--cream-rgb), 0.3);
+}
+body.campaign-detail-page .cd-day.today {
+  outline: 1px solid var(--cd-gold);
+}
+body.campaign-detail-page .cd-day.selected {
+  background: var(--cd-gold);
+  color: var(--cd-bg, var(--ink));
+}
+body.campaign-detail-page .cd-date-actions {
+  display: flex;
+  gap: 0.5rem;
+  margin-top: 0.5rem;
+  justify-content: flex-end;
+}
+body.campaign-detail-page .cd-date-actions button {
+  border: 1px solid var(--cd-line);
+  background: transparent;
+  color: var(--cd-muted-strong, var(--cream));
+  font-size: 0.68rem;
+  padding: 0.25rem 0.6rem;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+}
+body.campaign-detail-page .cd-date-actions button:hover {
+  border-color: var(--cd-gold);
+  color: var(--cd-gold);
+}

@@ -1022,3 +1022,61 @@ body.creator-detail-page .cr-modal-actions {
     box-shadow: none;
   }
 }
+
+/* Aries number stepper for the creator revenue share field. */
+body.creator-detail-page .cr-amount-control {
+  position: relative;
+  min-width: 0;
+}
+body.creator-detail-page .cr-amount-control input[type="number"] {
+  -moz-appearance: textfield;
+  appearance: textfield;
+  padding-right: 2.6rem;
+}
+body.creator-detail-page .cr-amount-control input[type="number"]::-webkit-inner-spin-button,
+body.creator-detail-page .cr-amount-control input[type="number"]::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  appearance: none;
+  margin: 0;
+}
+body.creator-detail-page .cr-spinner {
+  position: absolute;
+  top: 1px;
+  right: 1px;
+  bottom: 1px;
+  width: 2rem;
+  display: grid;
+  grid-template-rows: repeat(2, minmax(0, 1fr));
+  border-left: 1px solid var(--cr-line-strong);
+  overflow: hidden;
+}
+body.creator-detail-page .cr-spin {
+  display: grid;
+  place-items: center;
+  min-height: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: rgba(var(--surface-0-rgb), 0.72);
+  color: var(--cr-gold);
+  cursor: pointer;
+  transition:
+    background 0.2s var(--ease),
+    color 0.2s var(--ease);
+}
+body.creator-detail-page .cr-spin + .cr-spin {
+  border-top: 1px solid var(--cr-line);
+}
+body.creator-detail-page .cr-spin:hover {
+  background: var(--cr-gold);
+  color: var(--cr-bg);
+}
+body.creator-detail-page .cr-spin svg {
+  width: 0.7rem;
+  height: 0.48rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}

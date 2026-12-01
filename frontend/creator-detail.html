@@ -220,15 +220,35 @@
             </label>
             <label class="cr-field">
               <span>Revenue share</span>
-              <input
-                id="cr-creator-share"
-                name="revenue_share"
-                type="number"
-                min="0"
-                max="1"
-                step="0.01"
-                placeholder="Workspace default"
-              />
+              <div class="cr-amount-control">
+                <input
+                  id="cr-creator-share"
+                  name="revenue_share"
+                  type="number"
+                  min="0"
+                  max="1"
+                  step="0.01"
+                  placeholder="Workspace default"
+                />
+                <div class="cr-spinner">
+                  <button
+                    class="cr-spin"
+                    type="button"
+                    data-spin="up"
+                    aria-label="Increase revenue share"
+                  >
+                    <svg viewBox="0 0 12 8" aria-hidden="true"><path d="M1 7l5-5 5 5" /></svg>
+                  </button>
+                  <button
+                    class="cr-spin"
+                    type="button"
+                    data-spin="down"
+                    aria-label="Decrease revenue share"
+                  >
+                    <svg viewBox="0 0 12 8" aria-hidden="true"><path d="M1 1l5 5 5-5" /></svg>
+                  </button>
+                </div>
+              </div>
             </label>
             <label class="cr-field">
               <span>Status</span>
@@ -679,6 +699,23 @@
         }
         (async () => {
           wireEvents();
+          const shareInput = document.getElementById("cr-creator-share");
+          if (shareInput) {
+            document.querySelectorAll(".cr-amount-control [data-spin]").forEach((button) => {
+              button.addEventListener("click", () => {
+                const step = Number.parseFloat(shareInput.step) || 1;
+                const current = Number.parseFloat(shareInput.value);
+                const base = Number.isFinite(current) ? current : 0;
+                const min = Number.parseFloat(shareInput.min);
+                const max = Number.parseFloat(shareInput.max);
+                let next = base + (button.dataset.spin === "up" ? step : -step);
+                if (Number.isFinite(min)) next = Math.max(min, next);
+                if (Number.isFinite(max)) next = Math.min(max, next);
+                shareInput.value = String(Math.round(next * 100) / 100);
+                shareInput.dispatchEvent(new Event("input", {bubbles: true}));
+              });
+            });
+          }
           sessionUser = await window.Aries.getSession();
           if (!sessionUser) {
             return;
