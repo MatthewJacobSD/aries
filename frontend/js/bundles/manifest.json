@@ -17,8 +17,8 @@
       "js/core/core.js",
       "js/core/session.js"
     ],
-    "sha256": "e77b57d7dc50f78aea623899b10545245620f2124d1c6fc37d2016964a3f22f3",
-    "bytes": 41158
+    "sha256": "229e0039c69dfcb8afdb0108939bc787cfc8cac619afbe82efeb0a80217b2a1f",
+    "bytes": 46987
   },
   "ui": {
     "files": [
