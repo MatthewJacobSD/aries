@@ -178,6 +178,40 @@ async def remove_member(
     await db.commit()
 
 
+@router.get("/{org_id}/children", response_model=list[OrganisationResponse])
+async def list_children(
+    org_id: str,
+    user: User = Depends(get_current_user),
+    db: AsyncSession = Depends(get_db),
+):
+    member = await _require_member(db, org_id, user)
+    result = await db.execute(
+        select(Organisation).where(Organisation.parent_id == org_id).order_by(Organisation.name)
+    )
+    return [_org_response(org, member.role) for org in result.scalars().all()]
+
+
+@router.post("/{org_id}/invite", response_model=MemberResponse, status_code=status.HTTP_201_CREATED)
+async def invite_member(
+    org_id: str,
+    email: str,
+    user: User = Depends(get_current_user),
+    db: AsyncSession = Depends(get_db),
+):
+    member = await _require_member(db, org_id, user)
+    if member.role not in ("owner", "admin"):
+        raise HTTPException(status_code=403, detail="Only owners and admins can invite members")
+    result = await db.execute(select(User).where(User.email == email.strip().lower()))
+    target = result.scalar_one_or_none()
+    if target is None:
+        raise HTTPException(status_code=404, detail="No account found with that email")
+    if await _membership(db, org_id, target.id):
+        raise HTTPException(status_code=400, detail="User is already a member")
+    db.add(OrganisationMember(org_id=org_id, user_id=target.id, role="member"))
+    await db.commit()
+    return MemberResponse(user_id=target.id, role="member", email=target.email, full_name=target.full_name)
+
+
 @router.post("/{org_id}/activate", response_model=OrganisationResponse)
 async def activate_organisation(
     org_id: str,

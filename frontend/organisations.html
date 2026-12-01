@@ -1,0 +1,300 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/png" href="assets/brand/aries-favicon.png" />
+    <script src="js/core/theme.js"></script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="css/global.css" />
+    <title>Organisations — Aries</title>
+    <meta
+      name="description"
+      content="Manage your Aries organisations, branches, members, and the workspace you are working as."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <script src="js/components/logo.js" defer></script>
+    <style>
+      .org-wrap {
+        max-width: 960px;
+        margin: 3rem auto;
+        padding: 0 1rem;
+        color: var(--cream);
+      }
+      .org-card {
+        padding: 1.25rem;
+        margin-bottom: 1rem;
+        border: 1px solid var(--line);
+        background: var(--panel);
+      }
+      .org-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.6rem;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0.5rem 0;
+        border-bottom: 1px solid var(--line);
+      }
+      .org-row:last-child {
+        border-bottom: 0;
+      }
+      .org-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 0.6rem;
+        margin: 0.8rem 0;
+      }
+      .org-grid label {
+        display: grid;
+        gap: 0.3rem;
+        font-size: 0.7rem;
+        color: var(--muted);
+      }
+      .org-grid input {
+        min-height: 40px;
+        padding: 0.5rem;
+        border: 1px solid var(--line);
+        background: var(--surface-0);
+        color: var(--cream);
+      }
+      .org-actions {
+        display: flex;
+        gap: 0.5rem;
+        margin-top: 0.8rem;
+      }
+      .org-actions button,
+      .org-row button {
+        min-height: 38px;
+        padding: 0.4rem 0.8rem;
+        border: 1px solid var(--line);
+        background: transparent;
+        color: var(--cream);
+        cursor: pointer;
+      }
+      .org-actions button:hover,
+      .org-row button:hover {
+        border-color: var(--gold);
+        color: var(--gold);
+      }
+      .org-status {
+        min-height: 1.2rem;
+        margin-top: 0.6rem;
+        color: var(--gold);
+      }
+      .org-list {
+        margin-top: 0.6rem;
+      }
+    </style>
+  </head>
+  <body class="app organisations-page" data-protected="true">
+    <a href="#main" class="skip-link">Skip to content</a>
+    <header class="site">
+      <a class="logo aries-logo-link" href="index.html" aria-label="Aries home"
+        ><aries-logo class="aries-logo--site" src="assets/brand/aries-logo.png"
+          ><img src="assets/brand/aries-logo.png" alt="" aria-hidden="true" /></aries-logo
+      ></a>
+      <nav id="primary-nav" class="primary" aria-label="Primary"></nav>
+      <button
+        class="mobile-menu-toggle"
+        type="button"
+        aria-label="Toggle menu"
+        aria-expanded="false"
+        aria-controls="primary-nav"
+        onclick="window.Aries.toggleSiteNav(this)"
+      >
+        <span></span><span></span><span></span>
+      </button>
+    </header>
+    <main id="main" class="org-wrap">
+      <p class="kicker">Workspace</p>
+      <h1>Organisations</h1>
+      <p>
+        Aries is the root organisation. Create a branch to run your own agency, invite members, and
+        switch the workspace you are acting as.
+      </p>
+      <div id="orgAlert" class="org-status" role="status"></div>
+
+      <section class="org-card" aria-labelledby="org-list-heading">
+        <h2 id="org-list-heading">Your organisations</h2>
+        <div id="orgList" class="org-list">Loading…</div>
+      </section>
+
+      <section class="org-card" aria-labelledby="org-create-heading">
+        <h2 id="org-create-heading">Create a branch</h2>
+        <div class="org-grid">
+          <label>Name<input id="orgName" type="text" placeholder="Agency name" /></label>
+          <label>Parent ID<input id="orgParent" type="text" value="aries-root" /></label>
+        </div>
+        <div class="org-actions">
+          <button id="createOrgBtn" type="button">Create organisation</button>
+        </div>
+      </section>
+
+      <section class="org-card" aria-labelledby="org-members-heading">
+        <h2 id="org-members-heading">Members</h2>
+        <div class="org-grid">
+          <label
+            >Organisation ID<input id="memberOrg" type="text" placeholder="Organisation ID"
+          /></label>
+          <label
+            >Invite by email<input id="inviteEmail" type="email" placeholder="teammate@example.com"
+          /></label>
+        </div>
+        <div class="org-actions"><button id="inviteBtn" type="button">Invite member</button></div>
+        <div id="memberList" class="org-list"></div>
+      </section>
+
+      <section class="org-card" aria-labelledby="org-children-heading">
+        <h2 id="org-children-heading">Branches</h2>
+        <div class="org-grid">
+          <label
+            >Parent organisation ID<input id="childrenParent" type="text" value="aries-root"
+          /></label>
+        </div>
+        <div class="org-actions">
+          <button id="loadChildrenBtn" type="button">View branches</button>
+        </div>
+        <div id="childrenList" class="org-list"></div>
+      </section>
+
+      <p><a href="marketplace.html">Go to buy &amp; sell →</a></p>
+    </main>
+    <footer class="site-footer">
+      <p>© Aries · <a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a></p>
+    </footer>
+    <script src="js/config/config.js"></script>
+    <script src="js/core/services.js"></script>
+    <script src="js/core/utils.js"></script>
+    <script src="js/core/navigation.js"></script>
+    <script src="js/core/modal.js"></script>
+    <script src="js/core/core.js"></script>
+    <script src="js/core/session.js"></script>
+    <script src="js/ui/main.js"></script>
+    <script>
+      (function () {
+        "use strict";
+        const {api, escapeHtml} = window.Aries;
+        const alertBox = document.getElementById("orgAlert");
+        const say = (message) => {
+          alertBox.textContent = message;
+        };
+        const loadOrgs = async () => {
+          const list = document.getElementById("orgList");
+          try {
+            const orgs = await api("/api/organisations");
+            list.innerHTML =
+              (orgs || [])
+                .map(
+                  (org) =>
+                    `<div class="org-row"><span><strong>${escapeHtml(org.name)}</strong> · ${escapeHtml(org.role)} · ${org.is_root ? "root" : "branch"} <code>${escapeHtml(org.id)}</code></span><button data-activate="${escapeHtml(org.id)}">Use</button></div>`
+                )
+                .join("") || "No organisations.";
+          } catch (err) {
+            say(err.message);
+          }
+        };
+        const loadMembers = async () => {
+          const id = document.getElementById("memberOrg").value.trim();
+          if (!id) return;
+          try {
+            const members = await api(`/api/organisations/${encodeURIComponent(id)}/members`);
+            document.getElementById("memberList").innerHTML =
+              (members || [])
+                .map(
+                  (m) =>
+                    `<div class="org-row"><span>${escapeHtml(m.full_name || m.email || m.user_id)} · ${escapeHtml(m.role)}</span><button data-remove="${escapeHtml(m.user_id)}">Remove</button></div>`
+                )
+                .join("") || "No members.";
+          } catch (err) {
+            say(err.message);
+          }
+        };
+        document.getElementById("createOrgBtn").addEventListener("click", async () => {
+          const name = document.getElementById("orgName").value.trim();
+          const parent_id = document.getElementById("orgParent").value.trim() || "aries-root";
+          try {
+            const org = await api("/api/organisations", {
+              method: "POST",
+              body: JSON.stringify({name, parent_id})
+            });
+            if (org) {
+              say(`Created ${org.name}. You are the owner.`);
+              await loadOrgs();
+            }
+          } catch (err) {
+            say(err.message);
+          }
+        });
+        document.getElementById("inviteBtn").addEventListener("click", async () => {
+          const id = document.getElementById("memberOrg").value.trim();
+          const email = document.getElementById("inviteEmail").value.trim();
+          if (!id || !email) {
+            say("Enter an organisation ID and an email.");
+            return;
+          }
+          try {
+            await api(
+              `/api/organisations/${encodeURIComponent(id)}/invite?email=${encodeURIComponent(email)}`,
+              {method: "POST"}
+            );
+            say("Member invited.");
+            await loadMembers();
+          } catch (err) {
+            say(err.message);
+          }
+        });
+        document.getElementById("loadChildrenBtn").addEventListener("click", async () => {
+          const id = document.getElementById("childrenParent").value.trim() || "aries-root";
+          try {
+            const children = await api(`/api/organisations/${encodeURIComponent(id)}/children`);
+            document.getElementById("childrenList").innerHTML =
+              (children || [])
+                .map(
+                  (org) =>
+                    `<div class="org-row"><span>${escapeHtml(org.name)} <code>${escapeHtml(org.id)}</code></span></div>`
+                )
+                .join("") || "No branches.";
+          } catch (err) {
+            say(err.message);
+          }
+        });
+        document.getElementById("orgList").addEventListener("click", async (event) => {
+          const button = event.target.closest("[data-activate]");
+          if (!button) return;
+          try {
+            await api(
+              `/api/organisations/${encodeURIComponent(button.dataset.activate)}/activate`,
+              {method: "POST"}
+            );
+            say("Active organisation switched.");
+            await loadOrgs();
+          } catch (err) {
+            say(err.message);
+          }
+        });
+        document.getElementById("memberList").addEventListener("click", async (event) => {
+          const button = event.target.closest("[data-remove]");
+          if (!button) return;
+          const id = document.getElementById("memberOrg").value.trim();
+          try {
+            await api(
+              `/api/organisations/${encodeURIComponent(id)}/members/${encodeURIComponent(button.dataset.remove)}`,
+              {method: "DELETE"}
+            );
+            await loadMembers();
+          } catch (err) {
+            say(err.message);
+          }
+        });
+        document.getElementById("memberOrg").addEventListener("change", loadMembers);
+        loadOrgs();
+      })();
+    </script>
+    <script src="js/ui/cookie-consent.js"></script>
+  </body>
+</html>

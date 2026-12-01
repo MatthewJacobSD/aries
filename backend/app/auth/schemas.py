@@ -49,6 +49,7 @@ class UserResponse(BaseModel):
     onboarding_workspace: str | None = None
     onboarding_platforms: list[str] = []
     onboarding_team: str | None = None
+    default_org_id: str | None = None
 
     model_config = {"from_attributes": True}
 

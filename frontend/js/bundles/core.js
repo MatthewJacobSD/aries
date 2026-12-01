@@ -328,7 +328,13 @@
     {label: "Tasks", file: "tasks.html", description: "Plan and track work."},
     {label: "Clients", file: "clients.html", description: "Manage client workspaces."},
     {label: "Revenue", file: "revenue.html", description: "Review invoices and payouts."},
-    {label: "Campaigns", file: "campaigns.html", description: "Organise campaign work."}
+    {label: "Campaigns", file: "campaigns.html", description: "Organise campaign work."},
+    {
+      label: "Organisations",
+      file: "organisations.html",
+      description: "Manage agencies and members."
+    },
+    {label: "Buy & Sell", file: "marketplace.html", description: "Trade across agencies."}
   ];
   const PRODUCT_NAV = [
     {label: "Platform", anchor: "platform"},
@@ -564,10 +570,80 @@
           ${featureItems}
         </div>
       </div>
+      <div class="nav-dropdown" data-nav-dropdown data-org-switcher hidden>
+        <button
+          class="nav-dropdown-trigger"
+          type="button"
+          id="org-switcher-trigger"
+          aria-haspopup="true"
+          aria-expanded="false"
+          aria-controls="org-switcher-menu"
+        >
+          <span id="org-switcher-label">Organisation</span>
+          <span class="nav-chevron"></span>
+        </button>
+        <div class="nav-dropdown-menu" id="org-switcher-menu" role="group" aria-label="Organisations"></div>
+      </div>
       ${themeToggle}
       ${notifications}
       ${account}
     `;
+    if (user) {
+      void loadOrgSwitcher(user);
+    }
+  }
+  async function loadOrgSwitcher(user) {
+    const dropdown = document.querySelector("[data-org-switcher]");
+    const menu = document.getElementById("org-switcher-menu");
+    const label = document.getElementById("org-switcher-label");
+    if (!dropdown || !menu || !window.Aries?.api) {
+      return;
+    }
+    try {
+      const orgs = await window.Aries.api("/api/organisations");
+      if (!Array.isArray(orgs) || orgs.length === 0) {
+        return;
+      }
+      dropdown.hidden = false;
+      const active = orgs.find((org) => org.id === user.default_org_id) || orgs[0];
+      const activeName = typeof active?.name === "string" ? active.name : "Organisation";
+      if (label) {
+        label.textContent = activeName;
+      }
+      menu.innerHTML = `
+        <div class="nav-notifications-head">
+          <span class="nav-notifications-kicker">Working as</span>
+          <strong class="nav-notifications-title">${escapeHtml(activeName)}</strong>
+        </div>
+        ${orgs
+          .map(
+            (
+              org
+            ) => `<button type="button" class="nav-notification-item" data-org-activate="${escapeHtml(org.id)}">
+              <strong>${escapeHtml(org.name)}</strong>
+              <span>${escapeHtml(org.role)}</span>
+            </button>`
+          )
+          .join("")}
+        <a class="nav-notifications-footer" href="organisations.html">Manage organisations</a>
+        <a class="nav-notifications-footer" href="marketplace.html">Buy &amp; sell</a>
+      `;
+      menu.querySelectorAll("[data-org-activate]").forEach((button) => {
+        button.addEventListener("click", async () => {
+          try {
+            await window.Aries.api(
+              `/api/organisations/${encodeURIComponent(button.dataset.orgActivate || "")}/activate`,
+              {method: "POST"}
+            );
+            window.location.reload();
+          } catch {
+            window.location.href = "organisations.html";
+          }
+        });
+      });
+    } catch {
+      dropdown.hidden = true;
+    }
   }
   document.addEventListener("click", (event) => {
     const target = event.target;

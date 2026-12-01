@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/png" href="assets/brand/aries-favicon.png" />
+    <script src="js/core/theme.js"></script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="css/global.css" />
+    <title>Buy &amp; Sell — Aries</title>
+    <meta
+      name="description"
+      content="Buy from and sell to other Aries organisations. Track your cross-agency orders."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <script src="js/components/logo.js" defer></script>
+    <style>
+      .mp-wrap {
+        max-width: 960px;
+        margin: 3rem auto;
+        padding: 0 1rem;
+        color: var(--cream);
+      }
+      .mp-card {
+        padding: 1.25rem;
+        margin-bottom: 1rem;
+        border: 1px solid var(--line);
+        background: var(--panel);
+      }
+      .mp-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 0.6rem;
+        margin: 0.8rem 0;
+      }
+      .mp-grid label {
+        display: grid;
+        gap: 0.3rem;
+        font-size: 0.7rem;
+        color: var(--muted);
+      }
+      .mp-grid input {
+        min-height: 40px;
+        padding: 0.5rem;
+        border: 1px solid var(--line);
+        background: var(--surface-0);
+        color: var(--cream);
+      }
+      .mp-actions {
+        display: flex;
+        gap: 0.5rem;
+        margin-top: 0.8rem;
+      }
+      .mp-actions button,
+      .mp-row button {
+        min-height: 38px;
+        padding: 0.4rem 0.8rem;
+        border: 1px solid var(--line);
+        background: transparent;
+        color: var(--cream);
+        cursor: pointer;
+      }
+      .mp-actions button:hover,
+      .mp-row button:hover {
+        border-color: var(--gold);
+        color: var(--gold);
+      }
+      .mp-status {
+        min-height: 1.2rem;
+        margin-top: 0.6rem;
+        color: var(--gold);
+      }
+      .mp-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.6rem;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0.5rem 0;
+        border-bottom: 1px solid var(--line);
+      }
+      .mp-row:last-child {
+        border-bottom: 0;
+      }
+      .mp-tabs {
+        display: flex;
+        gap: 0.5rem;
+        margin-bottom: 0.6rem;
+      }
+      .mp-tabs button {
+        padding: 0.4rem 0.8rem;
+        border: 1px solid var(--line);
+        background: transparent;
+        color: var(--cream);
+        cursor: pointer;
+      }
+      .mp-tabs button.active {
+        border-color: var(--gold);
+        color: var(--gold);
+      }
+    </style>
+  </head>
+  <body class="app marketplace-page" data-protected="true">
+    <a href="#main" class="skip-link">Skip to content</a>
+    <header class="site">
+      <a class="logo aries-logo-link" href="index.html" aria-label="Aries home"
+        ><aries-logo class="aries-logo--site" src="assets/brand/aries-logo.png"
+          ><img src="assets/brand/aries-logo.png" alt="" aria-hidden="true" /></aries-logo
+      ></a>
+      <nav id="primary-nav" class="primary" aria-label="Primary"></nav>
+      <button
+        class="mobile-menu-toggle"
+        type="button"
+        aria-label="Toggle menu"
+        aria-expanded="false"
+        aria-controls="primary-nav"
+        onclick="window.Aries.toggleSiteNav(this)"
+      >
+        <span></span><span></span><span></span>
+      </button>
+    </header>
+    <main id="main" class="mp-wrap">
+      <p class="kicker">Commerce</p>
+      <h1>Buy &amp; sell</h1>
+      <p>
+        Purchase products from creators in other organisations, or fulfil orders placed with your
+        agency.
+      </p>
+      <div id="mpAlert" class="mp-status" role="status"></div>
+
+      <section class="mp-card" aria-labelledby="buy-heading">
+        <h2 id="buy-heading">Place an order</h2>
+        <div class="mp-grid">
+          <label
+            >Seller organisation ID<input id="sellerOrg" type="text" placeholder="Organisation ID"
+          /></label>
+          <label
+            >Seller user ID<input id="sellerUser" type="text" placeholder="Creator user ID"
+          /></label>
+          <label>Amount<input id="orderAmount" type="number" min="0.01" step="0.01" /></label>
+          <label
+            >Product or service<input id="orderNote" type="text" placeholder="What are you buying?"
+          /></label>
+        </div>
+        <div class="mp-actions"><button id="buyBtn" type="button">Place order</button></div>
+      </section>
+
+      <section class="mp-card" aria-labelledby="orders-heading">
+        <h2 id="orders-heading">Orders</h2>
+        <div class="mp-tabs" role="group" aria-label="Order filter">
+          <button type="button" data-filter="all" class="active">All</button>
+          <button type="button" data-filter="buy">Buying</button>
+          <button type="button" data-filter="sell">Selling</button>
+        </div>
+        <div id="orderList">Loading…</div>
+      </section>
+
+      <p><a href="organisations.html">Manage organisations →</a></p>
+    </main>
+    <footer class="site-footer">
+      <p>© Aries · <a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a></p>
+    </footer>
+    <script src="js/config/config.js"></script>
+    <script src="js/core/services.js"></script>
+    <script src="js/core/utils.js"></script>
+    <script src="js/core/navigation.js"></script>
+    <script src="js/core/modal.js"></script>
+    <script src="js/core/core.js"></script>
+    <script src="js/core/session.js"></script>
+    <script src="js/ui/main.js"></script>
+    <script>
+      (function () {
+        "use strict";
+        const {api, escapeHtml} = window.Aries;
+        const alertBox = document.getElementById("mpAlert");
+        const say = (message) => {
+          alertBox.textContent = message;
+        };
+        let filter = "all";
+        const loadOrders = async () => {
+          const list = document.getElementById("orderList");
+          try {
+            const query = filter === "all" ? "" : `?role=${filter}`;
+            const orders = await api(`/api/orders${query}`);
+            list.innerHTML =
+              (orders || [])
+                .map(
+                  (order) =>
+                    `<div class="mp-row"><span>${escapeHtml(order.description || "Order")} · $${Number(order.amount).toFixed(2)} · ${escapeHtml(order.status)} · <code>${escapeHtml(order.id)}</code></span><span>
+                <button data-status="${escapeHtml(order.id)}" data-next="cancelled">Cancel</button>
+                <button data-status="${escapeHtml(order.id)}" data-next="fulfilled">Fulfil</button>
+              </span></div>`
+                )
+                .join("") || "No orders yet.";
+          } catch (err) {
+            say(err.message);
+          }
+        };
+        document.getElementById("buyBtn").addEventListener("click", async () => {
+          const seller_org_id = document.getElementById("sellerOrg").value.trim();
+          const seller_id = document.getElementById("sellerUser").value.trim();
+          const amount = Number(document.getElementById("orderAmount").value);
+          const description = document.getElementById("orderNote").value.trim();
+          if (!seller_org_id || !seller_id || !(amount > 0)) {
+            say("Enter a seller org, seller user ID, and amount.");
+            return;
+          }
+          try {
+            const order = await api("/api/orders", {
+              method: "POST",
+              body: JSON.stringify({seller_org_id, seller_id, amount, description})
+            });
+            if (order) {
+              say("Order placed.");
+              await loadOrders();
+            }
+          } catch (err) {
+            say(err.message);
+          }
+        });
+        document.querySelector(".mp-tabs").addEventListener("click", (event) => {
+          const button = event.target.closest("[data-filter]");
+          if (!button) return;
+          filter = button.dataset.filter;
+          document
+            .querySelectorAll(".mp-tabs button")
+            .forEach((b) => b.classList.toggle("active", b === button));
+          loadOrders();
+        });
+        document.getElementById("orderList").addEventListener("click", async (event) => {
+          const button = event.target.closest("[data-status]");
+          if (!button) return;
+          try {
+            await api(`/api/orders/${encodeURIComponent(button.dataset.status)}/status`, {
+              method: "PATCH",
+              body: JSON.stringify({status: button.dataset.next})
+            });
+            await loadOrders();
+          } catch (err) {
+            say(err.message);
+          }
+        });
+        loadOrders();
+      })();
+    </script>
+    <script src="js/ui/cookie-consent.js"></script>
+  </body>
+</html>
