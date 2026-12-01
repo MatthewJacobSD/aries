@@ -52,13 +52,13 @@
             <p class="dash-nav-group-label" id="workspace-group-manage">Core</p>
             <div class="dash-nav-group" role="group" aria-labelledby="workspace-group-manage">
               <button class="active" type="button" data-pane="overview">Desk pulse</button>
-              <button type="button" data-pane="revenue" data-min-role="creator">Money</button>
+              <button type="button" data-pane="revenue" data-min-role="buyer">Money</button>
               <button type="button" data-pane="creators" data-min-role="admin">Roster</button>
             </div>
             <p class="dash-nav-group-label" id="workspace-group-work">Delivery</p>
             <div class="dash-nav-group" role="group" aria-labelledby="workspace-group-work">
-              <button type="button" data-pane="campaigns" data-min-role="creator">Pipeline</button>
-              <button type="button" data-pane="tasks" data-min-role="creator">Queue</button>
+              <button type="button" data-pane="campaigns" data-min-role="buyer">Pipeline</button>
+              <button type="button" data-pane="tasks" data-min-role="buyer">Queue</button>
               <button type="button" data-pane="clients" data-min-role="admin">Relationships</button>
             </div>
             <p class="dash-nav-group-label" id="workspace-group-systems">Platform</p>
@@ -85,8 +85,8 @@
           </nav>
           <nav class="dash-nav-secondary" aria-label="Related pages">
             <a href="desk.html">Ask the desk</a>
-            <a href="invoices.html" data-min-role="creator">Invoices</a>
-            <a href="payouts.html" data-min-role="creator">Payouts</a>
+            <a href="invoices.html" data-min-role="buyer">Invoices</a>
+            <a href="payouts.html" data-min-role="buyer">Payouts</a>
           </nav>
         </aside>
         <div class="dash-main">
@@ -113,18 +113,14 @@
                 <p class="subhead">Money, live work, and the items that need a decision.</p>
               </div>
               <div class="overview-actions" role="group" aria-label="Overview shortcuts">
-                <a
-                  class="cta solid"
-                  href="#tasks"
-                  data-overview-link="tasks"
-                  data-min-role="creator"
+                <a class="cta solid" href="#tasks" data-overview-link="tasks" data-min-role="buyer"
                   >Open task queue</a
                 >
                 <a
                   class="cta"
                   href="#campaigns"
                   data-overview-link="campaigns"
-                  data-min-role="creator"
+                  data-min-role="buyer"
                   >View campaigns</a
                 >
                 <a class="cta" href="desk.html">Ask the desk</a>
@@ -151,7 +147,7 @@
                   class="cta"
                   href="#campaigns"
                   data-overview-link="campaigns"
-                  data-min-role="creator"
+                  data-min-role="buyer"
                   >Plan campaigns</a
                 >
                 <a class="cta" href="desk.html">Open the desk</a>
