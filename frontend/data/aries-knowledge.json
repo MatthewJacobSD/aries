@@ -1,0 +1,396 @@
+{
+  "version": 1,
+  "supportEmail": "contact@aries.example",
+  "fallbacks": {
+    "unknown": "I don't currently have verified information about that Aries feature. I don't want to give you incorrect instructions. Please contact Aries support for further assistance.",
+    "humanSupport": "The Desk Room and workspace guide are automated. There is no live agent or ticket queue connected here. For account-specific help, email Aries support at contact@aries.example.",
+    "loadError": "I don't currently have verified information about that Aries feature. I don't want to give you incorrect instructions. Please contact Aries support for further assistance."
+  },
+  "contexts": {
+    "default": "Overview",
+    "aliases": {
+      "overview": "Overview",
+      "revenue": "Revenue",
+      "creator": "Creators",
+      "creators": "Creators",
+      "campaign": "Campaigns",
+      "campaigns": "Campaigns",
+      "task": "Tasks",
+      "tasks": "Tasks",
+      "client": "Clients",
+      "clients": "Clients",
+      "device": "Devices",
+      "devices": "Devices",
+      "automation": "Automations",
+      "automations": "Automations",
+      "integration": "Integrations",
+      "integrations": "Integrations",
+      "setting": "Settings",
+      "settings": "Settings",
+      "profile": "Profile"
+    },
+    "labels": {
+      "Overview": {
+        "quickQuestionIds": ["dash-overview", "dash-action-limits"]
+      },
+      "Revenue": {
+        "quickQuestionIds": ["dash-revenue", "dash-action-limits"]
+      },
+      "Creators": {
+        "quickQuestionIds": ["dash-creators", "dash-action-limits"]
+      },
+      "Campaigns": {
+        "quickQuestionIds": ["dash-campaigns", "dash-action-limits"]
+      },
+      "Tasks": {
+        "quickQuestionIds": ["dash-tasks", "dash-action-limits"]
+      },
+      "Clients": {
+        "quickQuestionIds": ["dash-clients", "dash-action-limits"]
+      },
+      "Devices": {
+        "quickQuestionIds": ["dash-devices", "dash-action-limits"]
+      },
+      "Automations": {
+        "quickQuestionIds": ["dash-automation", "dash-action-limits"]
+      },
+      "Integrations": {
+        "quickQuestionIds": ["dash-integrations", "dash-action-limits"]
+      },
+      "Settings": {
+        "quickQuestionIds": ["dash-settings", "dash-action-limits"]
+      },
+      "Profile": {
+        "quickQuestionIds": ["dash-profile", "dash-private-records"]
+      }
+    }
+  },
+  "categories": {
+    "website": {
+      "label": "Website knowledge",
+      "questions": [
+        {
+          "id": "website-what-is-aries",
+          "question": "What is Aries?",
+          "answer": "Aries is a management workspace for creator-focused operations. It brings creators, campaigns, tasks, clients, revenue, devices, automation, and integrations into one dashboard. It is not a social media platform.",
+          "keywords": ["what is aries", "about aries", "what does aries do", "platform", "creator management"],
+          "contexts": [],
+          "featured": true
+        },
+        {
+          "id": "website-who-for",
+          "question": "Who is Aries for?",
+          "answer": "Aries is intended for people managing creator-focused businesses and the operational activities around them. Access and available controls depend on the signed-in user's role.",
+          "keywords": ["who is aries for", "designed for", "creator businesses", "target users"],
+          "contexts": [],
+          "featured": false
+        },
+        {
+          "id": "website-what-can-do",
+          "question": "What can I do with Aries?",
+          "answer": "The signed-in dashboard includes areas for Overview, Revenue, Creators, Campaigns, Tasks, Clients, Devices, Automation, Integrations, and Settings. Which areas and actions you can use depends on your role and what is currently implemented.",
+          "keywords": ["what can i do", "features", "dashboard areas", "management areas"],
+          "contexts": [],
+          "featured": false
+        },
+        {
+          "id": "website-not-social",
+          "question": "Is Aries a social media platform?",
+          "answer": "No. Aries is a management workspace, not a social media platform or social network.",
+          "keywords": ["social media platform", "social network", "is aries social"],
+          "contexts": [],
+          "featured": false
+        },
+        {
+          "id": "website-sign-in",
+          "question": "How do I sign in?",
+          "answer": "Open login.html and use email and password, Google, or Facebook. Protected pages require a valid authenticated session.",
+          "keywords": ["sign in", "log in", "login", "authentication", "email and password"],
+          "contexts": [],
+          "featured": true
+        },
+        {
+          "id": "website-public-access",
+          "question": "Can I use Aries without an account?",
+          "answer": "Public website pages are accessible without an account. The dashboard and workspace records require a valid authenticated session.",
+          "keywords": ["without an account", "no account", "public pages", "guest access"],
+          "contexts": [],
+          "featured": false
+        },
+        {
+          "id": "website-social-login",
+          "question": "How do social sign-ins work?",
+          "answer": "Google can link to an existing account when Google reports a verified matching email. Facebook links only through the explicit flow in Settings → Social sign-in while you are signed in. Already linked identities can sign in normally.",
+          "keywords": ["google sign in", "facebook sign in", "oauth", "social sign-in", "link google", "link facebook"],
+          "contexts": [],
+          "featured": false
+        },
+        {
+          "id": "website-footer-pages",
+          "question": "Where are the privacy and terms pages?",
+          "answer": "They are linked in the site footer: privacy.html, terms.html, cookies.html, accessibility.html, and data-deletion.html.",
+          "keywords": ["privacy", "terms", "cookies", "accessibility", "data deletion", "policy"],
+          "contexts": [],
+          "featured": false
+        },
+        {
+          "id": "website-automated-guides",
+          "question": "Are the Aries guides real people?",
+          "answer": "No. The people described on the profile page and the Aries Desk guides are automated navigation or support aids, not live staff.",
+          "keywords": ["real people", "staff", "guides", "live staff", "human guides"],
+          "contexts": [],
+          "featured": false
+        }
+      ]
+    },
+    "dashboard": {
+      "label": "Dashboard knowledge",
+      "questions": [
+        {
+          "id": "dash-current-section",
+          "question": "What does this section show?",
+          "answer": "You are in the {context} section. Use the controls shown on that page; this guide cannot read private records or make changes.",
+          "keywords": ["this section", "current section", "where am i", "what is this pane", "what am i looking at"],
+          "contexts": ["Overview", "Revenue", "Creators", "Campaigns", "Tasks", "Clients", "Devices", "Automations", "Integrations", "Settings", "Profile"],
+          "featured": false
+        },
+        {
+          "id": "dash-overview",
+          "question": "What does Overview show?",
+          "answer": "Overview reads revenue and task records from the signed-in workspace and shows revenue metrics and recent task rows. Creators are checked to show whether records exist. It does not calculate figures or change records on its own; values without backend data may appear as Not calculated or $0 depending on the page.",
+          "keywords": ["overview", "summary", "summarize", "recent activity", "recent tasks"],
+          "contexts": ["Overview"],
+          "featured": true
+        },
+        {
+          "id": "dash-revenue",
+          "question": "Where do revenue figures come from?",
+          "answer": "Revenue figures come from backend invoice and payout records. Gross, fees, net, and outstanding are shown where available; fees and net are marked Not calculated when the backend does not provide them. Public revenue examples use sample data.",
+          "keywords": ["revenue figures", "revenue", "payout", "invoice", "gross", "fees", "outstanding", "money"],
+          "contexts": ["Revenue"],
+          "featured": true
+        },
+        {
+          "id": "dash-creators",
+          "question": "What are creator records?",
+          "answer": "Creator records are loaded from the authenticated API and filtered by the search, status, and sort controls shown in the pane. Reading is available to Admin, Creator, and Buyer roles; creating and deleting creators is Admin-only. This guide does not query or edit records.",
+          "keywords": ["creator records", "who can see creators", "creator search", "creator status", "creator sort", "creators"],
+          "contexts": ["Creators"],
+          "featured": true
+        },
+        {
+          "id": "dash-campaigns",
+          "question": "Where do campaigns come from?",
+          "answer": "Campaigns are loaded from the authenticated campaigns API. Open a campaign row for its detail view. Admin and Creator roles can create, update, or delete campaigns; Buyer can read them. This guide cannot create or brief a campaign.",
+          "keywords": ["campaigns", "campaign rows", "campaign detail", "campaign api"],
+          "contexts": ["Campaigns"],
+          "featured": true
+        },
+        {
+          "id": "dash-tasks",
+          "question": "What do task presets do?",
+          "answer": "Tasks are loaded from the authenticated tasks API. Presets such as Mine, Due today, and Blocked change the request. Admin and Creator roles can create or update tasks; Admin can delete them. This guide cannot assign or close a task.",
+          "keywords": ["task presets", "mine", "due today", "blocked", "tasks", "task filters"],
+          "contexts": ["Tasks"],
+          "featured": true
+        },
+        {
+          "id": "dash-clients",
+          "question": "What are client records?",
+          "answer": "Client records are loaded from the authenticated clients API. Client create, update, and delete actions are Admin-only; reading is available to all three roles. This guide cannot invite a client or read messages outside the records shown on the page.",
+          "keywords": ["client records", "clients", "client api", "invite a client"],
+          "contexts": ["Clients"],
+          "featured": true
+        },
+        {
+          "id": "dash-devices",
+          "question": "Where do device states come from?",
+          "answer": "Device records and status are read through the authenticated devices API, which is available to Admin and Creator roles only. Live status updates arrive over the authenticated WebSocket when the connection is available. This guide cannot register a device.",
+          "keywords": ["device states", "devices", "heartbeat", "device status", "websocket"],
+          "contexts": ["Devices"],
+          "featured": true
+        },
+        {
+          "id": "dash-automation",
+          "question": "Is there an automation list?",
+          "answer": "The dashboard navigation item is labelled Automation. It currently says the workspace-wide list is coming soon. A jobs API and individual job detail pages exist; this guide cannot schedule or pause jobs.",
+          "keywords": ["automation list", "automation", "automations", "jobs", "scheduled job", "job detail"],
+          "contexts": ["Automations"],
+          "featured": true
+        },
+        {
+          "id": "dash-integrations",
+          "question": "What is the integration status?",
+          "answer": "Integrations show recorded connection and delivery state. The integration page labels the current state as Partial; outbound Telegram delivery is not complete. Stripe and Redis values may be configured in the environment, but current application code does not use them for workspace features. This guide cannot connect a service.",
+          "keywords": ["integration status", "integrations", "telegram", "stripe", "redis", "webhook", "delivery"],
+          "contexts": ["Integrations"],
+          "featured": true
+        },
+        {
+          "id": "dash-settings",
+          "question": "What can I change in Settings?",
+          "answer": "Settings provide your own account details, password change, and Google or Facebook sign-in links where available. This guide cannot change settings for you.",
+          "keywords": ["settings", "account details", "change password", "social sign-in links"],
+          "contexts": ["Settings"],
+          "featured": true
+        },
+        {
+          "id": "dash-profile",
+          "question": "Are the profile guides real people?",
+          "answer": "No. The profile page describes automated navigation and support aids. The people shown there are not staff members or live agents.",
+          "keywords": ["profile guides", "real people", "not staff", "live agents", "profile"],
+          "contexts": ["Profile"],
+          "featured": true
+        },
+        {
+          "id": "dash-action-limits",
+          "question": "Can the assistant make changes?",
+          "answer": "I can explain where a control is, but I cannot create, update, assign, send, connect, delete, or otherwise change records. Use the authenticated workspace page or settings screen; the backend saves the change.",
+          "keywords": ["make changes", "perform actions", "do it for me", "change my data", "can you add", "can you create", "can you assign", "can you update", "can you edit", "can you delete", "can you remove", "can you send", "can you connect", "can you pause", "can you resume", "can you close", "can you brief", "can you register", "can you schedule"],
+          "contexts": ["Overview", "Revenue", "Creators", "Campaigns", "Tasks", "Clients", "Devices", "Automations", "Integrations", "Settings", "Profile"],
+          "featured": false,
+          "priority": 90
+        },
+        {
+          "id": "dash-private-records",
+          "question": "Can the assistant see private data?",
+          "answer": "No AI backend or workspace-data integration is connected to this guide. It does not query private records or expose another user's data. The dashboard loads records through authenticated APIs according to role permissions.",
+          "keywords": ["private data", "private records", "my data", "my records", "personal", "another user", "someone else", "other users"],
+          "contexts": ["Overview", "Revenue", "Creators", "Campaigns", "Tasks", "Clients", "Devices", "Automations", "Integrations", "Settings", "Profile"],
+          "featured": false,
+          "priority": 75
+        },
+        {
+          "id": "dash-who-guide",
+          "question": "Who are you?",
+          "answer": "I'm an automated workspace guide, not a live AI model or human. I use documented navigation guidance for the current dashboard section. No AI backend is connected.",
+          "keywords": ["who are you", "what are you", "what can you do", "ai assistant", "language model", "automated guide"],
+          "contexts": ["Overview", "Revenue", "Creators", "Campaigns", "Tasks", "Clients", "Devices", "Automations", "Integrations", "Settings", "Profile"],
+          "featured": false,
+          "priority": 60
+        },
+        {
+          "id": "dash-empty-pane",
+          "question": "Why is a dashboard section empty?",
+          "answer": "An empty pane can mean no records are available yet, a filter is active, or your role cannot access the feature. Check the filters shown on the page and the role-based navigation. If you expected data, contact support.",
+          "keywords": ["empty", "no records", "blank", "nothing shows", "not loading"],
+          "contexts": ["Overview", "Revenue", "Creators", "Campaigns", "Tasks", "Clients", "Devices", "Automations", "Integrations", "Settings", "Profile"],
+          "featured": false
+        }
+      ]
+    },
+    "support": {
+      "label": "Support knowledge",
+      "questions": [
+        {
+          "id": "support-what-help",
+          "question": "What can the assistant help with?",
+          "answer": "This automated assistant can explain Aries features, point to dashboard sections, and provide documented troubleshooting steps. It cannot access private records, run an AI model, or perform account changes.",
+          "keywords": ["what can you help with", "help", "assistant role", "automated assistance"],
+          "contexts": [],
+          "featured": false
+        },
+        {
+          "id": "support-human",
+          "question": "How do I reach a human?",
+          "answer": "The Desk Room and workspace guide are automated. There is no live agent or ticket queue connected here. For account-specific help, email contact@aries.example with the page, what happened, and steps to reproduce it. Do not include passwords or credentials.",
+          "keywords": ["human", "person", "agent", "support", "email", "escalation", "human support"],
+          "contexts": [],
+          "featured": true,
+          "priority": 80
+        },
+        {
+          "id": "support-desk-room",
+          "question": "Is the Desk Room a live chat?",
+          "answer": "No. The Desk Room is automated support based on curated documentation. There is no live agent, ticket queue, or saved conversation. Use the email handoff for human support.",
+          "keywords": ["desk room", "live chat", "message", "client room", "chat", "agent", "ticket", "saved conversation"],
+          "contexts": [],
+          "featured": true,
+          "priority": 70
+        },
+        {
+          "id": "support-can-change",
+          "question": "Can the assistant make changes to my account?",
+          "answer": "No action capability is connected to this assistant. It can provide instructions, but it cannot make changes. Treat a change as complete only when the authenticated backend confirms it.",
+          "keywords": ["ai assistant make changes", "perform an action", "take action", "automatically", "account changes"],
+          "contexts": [],
+          "featured": false,
+          "priority": 85
+        },
+        {
+          "id": "support-private-data",
+          "question": "Can the assistant see my workspace data?",
+          "answer": "No AI backend or workspace-data integration is connected to this assistant. It must not disclose another user's workspace information, and it never needs your password, API keys, or session tokens.",
+          "keywords": ["access my workspace data", "workspace data", "other users", "password", "api keys", "session tokens", "credentials"],
+          "contexts": [],
+          "featured": false,
+          "priority": 75
+        },
+        {
+          "id": "support-reset-password",
+          "question": "How do I reset my password?",
+          "answer": "Use Forgot password on login.html. A reset token is created, but email delivery is skipped unless SMTP is configured. If no message arrives, contact support for the reset process.",
+          "keywords": ["reset password", "forgot password", "lost password", "reset token", "password"],
+          "contexts": [],
+          "featured": true
+        },
+        {
+          "id": "support-cannot-sign-in",
+          "question": "I cannot sign in. What should I do?",
+          "answer": "Check that your details are correct and that you have a working internet connection. Complete the provider's login process when using Google or Facebook. If your session expired, sign in again. If the problem continues, email support.",
+          "keywords": ["cannot sign in", "can't sign in", "login problem", "sign in fails", "expired session"],
+          "contexts": [],
+          "featured": false
+        },
+        {
+          "id": "support-dashboard-not-loading",
+          "question": "The dashboard is not loading. What should I do?",
+          "answer": "Check your connection, refresh the page, and sign in again if needed. Protected pages redirect to login with your intended destination when the session is missing or invalid. If it persists, contact support.",
+          "keywords": ["dashboard not loading", "protected page", "redirect", "cannot access dashboard", "session invalid"],
+          "contexts": [],
+          "featured": false
+        },
+        {
+          "id": "support-integration-issue",
+          "question": "An integration is not working. What should I do?",
+          "answer": "Check whether the integration is connected, whether its permissions are valid, and whether the external service is available. Telegram outbound delivery is still Partial. This assistant cannot connect or test services; email support if the problem continues.",
+          "keywords": ["integration not working", "integration issue", "telegram delivery", "connected service", "external service"],
+          "contexts": [],
+          "featured": false
+        },
+        {
+          "id": "support-bug-report",
+          "question": "How do I report a bug?",
+          "answer": "Email contact@aries.example with a description of the problem, the page where it occurred, and the steps needed to reproduce it. Do not include passwords or sensitive credentials.",
+          "keywords": ["report a bug", "bug", "issue", "reproduce", "problem"],
+          "contexts": [],
+          "featured": false
+        },
+        {
+          "id": "support-unknown",
+          "question": "Why do you not know the answer?",
+          "answer": "This assistant only uses a curated knowledge file verified against Aries documentation. If a feature is unconfirmed or account-specific, it gives a clear unknown response instead of guessing.",
+          "keywords": ["do not know", "don't know", "unknown", "verified information", "cannot answer"],
+          "contexts": [],
+          "featured": false
+        },
+        {
+          "id": "support-delete-account",
+          "question": "How do I delete my account?",
+          "answer": "Use Dashboard → Settings → Account actions → Delete account, or read data-deletion.html. Linked Google and Facebook sign-in records are removed with the account.",
+          "keywords": ["delete my account", "delete account", "deletion", "remove account", "close account"],
+          "contexts": [],
+          "featured": false
+        },
+        {
+          "id": "support-roles",
+          "question": "What roles exist?",
+          "answer": "Aries uses Admin, Creator, and Buyer roles. Roles control which dashboard panes and API actions are available. Your current role is shown in the account navigation.",
+          "keywords": ["roles", "admin", "creator", "buyer", "permission", "permissions"],
+          "contexts": [],
+          "featured": false
+        }
+      ]
+    }
+  }
+}
