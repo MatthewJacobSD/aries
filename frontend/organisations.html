@@ -14,91 +14,101 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"
       rel="stylesheet"
     />
     <script src="js/components/logo.js" defer></script>
     <style>
-      .org-wrap {
-        max-width: 960px;
-        margin: 3rem auto;
-        padding: 0 1rem;
-        color: var(--cream);
-      }
-      .org-card {
+      .org-card,
+      .mp-card {
         padding: 1.25rem;
-        margin-bottom: 1rem;
+        margin-bottom: 1.25rem;
         border: 1px solid var(--line);
         background: var(--panel);
       }
-      .org-row {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 0.6rem;
-        align-items: center;
-        justify-content: space-between;
-        padding: 0.5rem 0;
-        border-bottom: 1px solid var(--line);
+      .org-card-head,
+      .mp-card-head {
+        margin-bottom: 0.8rem;
       }
-      .org-row:last-child {
-        border-bottom: 0;
+      .org-card-head h4,
+      .mp-card-head h4 {
+        margin: 0.2rem 0 0;
+        font-size: 1.05rem;
       }
-      .org-grid {
+      .org-form,
+      .mp-form {
         display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-        gap: 0.6rem;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 0.7rem;
         margin: 0.8rem 0;
       }
-      .org-grid label {
+      .org-form label,
+      .mp-form label {
         display: grid;
         gap: 0.3rem;
         font-size: 0.7rem;
         color: var(--muted);
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
       }
-      .org-grid input {
+      .org-form input,
+      .mp-form input {
         min-height: 40px;
-        padding: 0.5rem;
+        padding: 0.5rem 0.6rem;
         border: 1px solid var(--line);
         background: var(--surface-0);
         color: var(--cream);
+        font: inherit;
       }
-      .org-actions {
+      .org-form input:focus,
+      .mp-form input:focus {
+        border-color: var(--gold);
+        outline: none;
+      }
+      .org-actions,
+      .mp-actions {
         display: flex;
         gap: 0.5rem;
         margin-top: 0.8rem;
+        flex-wrap: wrap;
       }
-      .org-actions button,
-      .org-row button {
-        min-height: 38px;
+      .mp-tabs {
+        display: flex;
+        gap: 0.5rem;
+        margin-bottom: 0.8rem;
+      }
+      .mp-tabs button {
+        min-height: 36px;
         padding: 0.4rem 0.8rem;
         border: 1px solid var(--line);
         background: transparent;
         color: var(--cream);
         cursor: pointer;
       }
-      .org-actions button:hover,
-      .org-row button:hover {
+      .mp-tabs button.active {
         border-color: var(--gold);
         color: var(--gold);
       }
-      .org-status {
-        min-height: 1.2rem;
-        margin-top: 0.6rem;
-        color: var(--gold);
+      .org-skip,
+      .mp-skip {
+        position: absolute;
+        left: -9999px;
       }
-      .org-list {
-        margin-top: 0.6rem;
+      .org-skip:focus,
+      .mp-skip:focus {
+        left: 1rem;
+        top: 1rem;
+        z-index: 1000;
       }
     </style>
   </head>
   <body class="app organisations-page" data-protected="true">
-    <a href="#main" class="skip-link">Skip to content</a>
+    <a href="#main" class="org-skip">Skip to content</a>
     <header class="site">
       <a class="logo aries-logo-link" href="index.html" aria-label="Aries home"
         ><aries-logo class="aries-logo--site" src="assets/brand/aries-logo.png"
           ><img src="assets/brand/aries-logo.png" alt="" aria-hidden="true" /></aries-logo
       ></a>
-      <nav id="primary-nav" class="primary" aria-label="Primary"></nav>
       <button
         class="mobile-menu-toggle"
         type="button"
@@ -109,63 +119,175 @@
       >
         <span></span><span></span><span></span>
       </button>
+      <nav class="primary" aria-label="Primary" id="primary-nav">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <span id="authSlot"><a href="login.html">Sign in</a></span>
+      </nav>
     </header>
-    <main id="main" class="org-wrap">
-      <p class="kicker">Workspace</p>
-      <h1>Organisations</h1>
-      <p>
-        Aries is the root organisation. Create a branch to run your own agency, invite members, and
-        switch the workspace you are acting as.
-      </p>
-      <div id="orgAlert" class="org-status" role="status"></div>
+    <div class="app-shell" id="main">
+      <div class="dash">
+        <aside class="dash-side">
+          <div class="mark">Aries</div>
+          <p class="side-label">Workspace</p>
+          <nav class="dash-nav" aria-label="Workspace">
+            <a class="dash-nav-link" href="dashboard.html">Overview</a>
+            <button class="active" type="button" aria-current="page">Organisations</button>
+            <a class="dash-nav-link" href="marketplace.html">Buy &amp; Sell</a>
+            <a class="dash-nav-link" href="settings.html">Settings</a>
+          </nav>
+          <div class="side-footer">
+            <span class="side-status">Branches</span>
+            <small>Orgs · members · switches</small>
+          </div>
+        </aside>
+        <div class="dash-main">
+          <div class="dash-top">
+            <div class="context">
+              <p class="kicker">Workspace / organisations</p>
+              <h3>Organisations</h3>
+              <p class="subhead">
+                Aries is the root organisation. Create a branch to run your own agency, invite
+                members, and switch the workspace you are acting as.
+              </p>
+            </div>
+          </div>
+          <div id="orgAlert" class="alert" role="status" style="display: none"></div>
 
-      <section class="org-card" aria-labelledby="org-list-heading">
-        <h2 id="org-list-heading">Your organisations</h2>
-        <div id="orgList" class="org-list">Loading…</div>
-      </section>
+          <section class="org-card" aria-labelledby="org-list-title">
+            <div class="org-card-head">
+              <div>
+                <p class="kicker">Directory</p>
+                <h4 id="org-list-title">Your organisations</h4>
+              </div>
+            </div>
+            <div
+              id="orgList"
+              class="table-wrap"
+              tabindex="0"
+              role="region"
+              aria-label="Organisations"
+            >
+              <table class="ledger">
+                <thead>
+                  <tr>
+                    <th>Name</th>
+                    <th>Role</th>
+                    <th>Type</th>
+                    <th>ID</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody id="orgListBody">
+                  <tr>
+                    <td colspan="5">Loading…</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
 
-      <section class="org-card" aria-labelledby="org-create-heading">
-        <h2 id="org-create-heading">Create a branch</h2>
-        <div class="org-grid">
-          <label>Name<input id="orgName" type="text" placeholder="Agency name" /></label>
-          <label>Parent ID<input id="orgParent" type="text" value="aries-root" /></label>
-        </div>
-        <div class="org-actions">
-          <button id="createOrgBtn" type="button">Create organisation</button>
-        </div>
-      </section>
+          <section class="org-card" aria-labelledby="org-create-title">
+            <div class="org-card-head">
+              <div>
+                <p class="kicker">Create</p>
+                <h4 id="org-create-title">Create a branch</h4>
+              </div>
+            </div>
+            <div class="org-form">
+              <label
+                ><span>Name</span><input id="orgName" type="text" placeholder="Agency name"
+              /></label>
+              <label
+                ><span>Parent ID</span><input id="orgParent" type="text" value="aries-root"
+              /></label>
+            </div>
+            <button class="cta solid" type="button" id="createOrgBtn">Create organisation</button>
+          </section>
 
-      <section class="org-card" aria-labelledby="org-members-heading">
-        <h2 id="org-members-heading">Members</h2>
-        <div class="org-grid">
-          <label
-            >Organisation ID<input id="memberOrg" type="text" placeholder="Organisation ID"
-          /></label>
-          <label
-            >Invite by email<input id="inviteEmail" type="email" placeholder="teammate@example.com"
-          /></label>
-        </div>
-        <div class="org-actions"><button id="inviteBtn" type="button">Invite member</button></div>
-        <div id="memberList" class="org-list"></div>
-      </section>
+          <section class="org-card" aria-labelledby="org-members-title">
+            <div class="org-card-head">
+              <div>
+                <p class="kicker">Members</p>
+                <h4 id="org-members-title">Manage members</h4>
+              </div>
+            </div>
+            <div class="org-form">
+              <label
+                ><span>Organisation ID</span
+                ><input id="memberOrg" type="text" placeholder="Organisation ID"
+              /></label>
+              <label
+                ><span>Invite by email</span
+                ><input id="inviteEmail" type="email" placeholder="teammate@example.com"
+              /></label>
+            </div>
+            <div class="org-actions">
+              <button class="cta solid" type="button" id="inviteBtn">Invite member</button>
+              <button class="cta" type="button" id="loadMembersBtn">Load members</button>
+            </div>
+            <div id="memberList" class="table-wrap" tabindex="0" role="region" aria-label="Members">
+              <table class="ledger">
+                <thead>
+                  <tr>
+                    <th>Name</th>
+                    <th>Role</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody id="memberListBody">
+                  <tr>
+                    <td colspan="3">Enter an organisation ID above.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
 
-      <section class="org-card" aria-labelledby="org-children-heading">
-        <h2 id="org-children-heading">Branches</h2>
-        <div class="org-grid">
-          <label
-            >Parent organisation ID<input id="childrenParent" type="text" value="aries-root"
-          /></label>
+          <section class="org-card" aria-labelledby="org-branches-title">
+            <div class="org-card-head">
+              <div>
+                <p class="kicker">Tree</p>
+                <h4 id="org-branches-title">Branches</h4>
+              </div>
+            </div>
+            <div class="org-form">
+              <label
+                ><span>Parent organisation ID</span
+                ><input id="childrenParent" type="text" value="aries-root"
+              /></label>
+            </div>
+            <button class="cta" type="button" id="loadChildrenBtn">View branches</button>
+            <div
+              id="childrenList"
+              class="table-wrap"
+              tabindex="0"
+              role="region"
+              aria-label="Branches"
+            >
+              <table class="ledger">
+                <thead>
+                  <tr>
+                    <th>Name</th>
+                    <th>ID</th>
+                  </tr>
+                </thead>
+                <tbody id="childrenListBody">
+                  <tr>
+                    <td colspan="2">No branches loaded.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
         </div>
-        <div class="org-actions">
-          <button id="loadChildrenBtn" type="button">View branches</button>
-        </div>
-        <div id="childrenList" class="org-list"></div>
-      </section>
-
-      <p><a href="marketplace.html">Go to buy &amp; sell →</a></p>
-    </main>
+      </div>
+    </div>
     <footer class="site-footer">
-      <p>© Aries · <a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a></p>
+      <p>
+        © Aries · <a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a> ·
+        <a href="accessibility.html">Accessibility</a>
+      </p>
     </footer>
     <script src="js/config/config.js"></script>
     <script src="js/core/services.js"></script>
@@ -182,34 +304,36 @@
         const alertBox = document.getElementById("orgAlert");
         const say = (message) => {
           alertBox.textContent = message;
+          alertBox.style.display = message ? "block" : "none";
         };
         const loadOrgs = async () => {
-          const list = document.getElementById("orgList");
+          const body = document.getElementById("orgListBody");
           try {
             const orgs = await api("/api/organisations");
-            list.innerHTML =
+            body.innerHTML =
               (orgs || [])
                 .map(
                   (org) =>
-                    `<div class="org-row"><span><strong>${escapeHtml(org.name)}</strong> · ${escapeHtml(org.role)} · ${org.is_root ? "root" : "branch"} <code>${escapeHtml(org.id)}</code></span><button data-activate="${escapeHtml(org.id)}">Use</button></div>`
+                    `<tr><td>${escapeHtml(org.name)}</td><td>${escapeHtml(org.role)}</td><td>${org.is_root ? "root" : "branch"}</td><td><code>${escapeHtml(org.id)}</code></td><td><button class="cta" type="button" data-activate="${escapeHtml(org.id)}">Use</button></td></tr>`
                 )
-                .join("") || "No organisations.";
+                .join("") || `<tr><td colspan="5">No organisations.</td></tr>`;
           } catch (err) {
             say(err.message);
           }
         };
         const loadMembers = async () => {
           const id = document.getElementById("memberOrg").value.trim();
+          const body = document.getElementById("memberListBody");
           if (!id) return;
           try {
             const members = await api(`/api/organisations/${encodeURIComponent(id)}/members`);
-            document.getElementById("memberList").innerHTML =
+            body.innerHTML =
               (members || [])
                 .map(
                   (m) =>
-                    `<div class="org-row"><span>${escapeHtml(m.full_name || m.email || m.user_id)} · ${escapeHtml(m.role)}</span><button data-remove="${escapeHtml(m.user_id)}">Remove</button></div>`
+                    `<tr><td>${escapeHtml(m.full_name || m.email || m.user_id)}</td><td>${escapeHtml(m.role)}</td><td><button class="cta" type="button" data-remove="${escapeHtml(m.user_id)}">Remove</button></td></tr>`
                 )
-                .join("") || "No members.";
+                .join("") || `<tr><td colspan="3">No members.</td></tr>`;
           } catch (err) {
             say(err.message);
           }
@@ -248,17 +372,19 @@
             say(err.message);
           }
         });
+        document.getElementById("loadMembersBtn").addEventListener("click", loadMembers);
         document.getElementById("loadChildrenBtn").addEventListener("click", async () => {
           const id = document.getElementById("childrenParent").value.trim() || "aries-root";
+          const body = document.getElementById("childrenListBody");
           try {
             const children = await api(`/api/organisations/${encodeURIComponent(id)}/children`);
-            document.getElementById("childrenList").innerHTML =
+            body.innerHTML =
               (children || [])
                 .map(
                   (org) =>
-                    `<div class="org-row"><span>${escapeHtml(org.name)} <code>${escapeHtml(org.id)}</code></span></div>`
+                    `<tr><td>${escapeHtml(org.name)}</td><td><code>${escapeHtml(org.id)}</code></td></tr>`
                 )
-                .join("") || "No branches.";
+                .join("") || `<tr><td colspan="2">No branches.</td></tr>`;
           } catch (err) {
             say(err.message);
           }

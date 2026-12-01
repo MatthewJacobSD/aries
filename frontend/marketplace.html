@@ -14,84 +14,71 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"
       rel="stylesheet"
     />
     <script src="js/components/logo.js" defer></script>
     <style>
-      .mp-wrap {
-        max-width: 960px;
-        margin: 3rem auto;
-        padding: 0 1rem;
-        color: var(--cream);
-      }
+      .org-card,
       .mp-card {
         padding: 1.25rem;
-        margin-bottom: 1rem;
+        margin-bottom: 1.25rem;
         border: 1px solid var(--line);
         background: var(--panel);
       }
-      .mp-grid {
+      .org-card-head,
+      .mp-card-head {
+        margin-bottom: 0.8rem;
+      }
+      .org-card-head h4,
+      .mp-card-head h4 {
+        margin: 0.2rem 0 0;
+        font-size: 1.05rem;
+      }
+      .org-form,
+      .mp-form {
         display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-        gap: 0.6rem;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 0.7rem;
         margin: 0.8rem 0;
       }
-      .mp-grid label {
+      .org-form label,
+      .mp-form label {
         display: grid;
         gap: 0.3rem;
         font-size: 0.7rem;
         color: var(--muted);
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
       }
-      .mp-grid input {
+      .org-form input,
+      .mp-form input {
         min-height: 40px;
-        padding: 0.5rem;
+        padding: 0.5rem 0.6rem;
         border: 1px solid var(--line);
         background: var(--surface-0);
         color: var(--cream);
+        font: inherit;
       }
+      .org-form input:focus,
+      .mp-form input:focus {
+        border-color: var(--gold);
+        outline: none;
+      }
+      .org-actions,
       .mp-actions {
         display: flex;
         gap: 0.5rem;
         margin-top: 0.8rem;
-      }
-      .mp-actions button,
-      .mp-row button {
-        min-height: 38px;
-        padding: 0.4rem 0.8rem;
-        border: 1px solid var(--line);
-        background: transparent;
-        color: var(--cream);
-        cursor: pointer;
-      }
-      .mp-actions button:hover,
-      .mp-row button:hover {
-        border-color: var(--gold);
-        color: var(--gold);
-      }
-      .mp-status {
-        min-height: 1.2rem;
-        margin-top: 0.6rem;
-        color: var(--gold);
-      }
-      .mp-row {
-        display: flex;
         flex-wrap: wrap;
-        gap: 0.6rem;
-        align-items: center;
-        justify-content: space-between;
-        padding: 0.5rem 0;
-        border-bottom: 1px solid var(--line);
-      }
-      .mp-row:last-child {
-        border-bottom: 0;
       }
       .mp-tabs {
         display: flex;
         gap: 0.5rem;
-        margin-bottom: 0.6rem;
+        margin-bottom: 0.8rem;
       }
       .mp-tabs button {
+        min-height: 36px;
         padding: 0.4rem 0.8rem;
         border: 1px solid var(--line);
         background: transparent;
@@ -102,16 +89,26 @@
         border-color: var(--gold);
         color: var(--gold);
       }
+      .org-skip,
+      .mp-skip {
+        position: absolute;
+        left: -9999px;
+      }
+      .org-skip:focus,
+      .mp-skip:focus {
+        left: 1rem;
+        top: 1rem;
+        z-index: 1000;
+      }
     </style>
   </head>
   <body class="app marketplace-page" data-protected="true">
-    <a href="#main" class="skip-link">Skip to content</a>
+    <a href="#main" class="mp-skip">Skip to content</a>
     <header class="site">
       <a class="logo aries-logo-link" href="index.html" aria-label="Aries home"
         ><aries-logo class="aries-logo--site" src="assets/brand/aries-logo.png"
           ><img src="assets/brand/aries-logo.png" alt="" aria-hidden="true" /></aries-logo
       ></a>
-      <nav id="primary-nav" class="primary" aria-label="Primary"></nav>
       <button
         class="mobile-menu-toggle"
         type="button"
@@ -122,47 +119,105 @@
       >
         <span></span><span></span><span></span>
       </button>
+      <nav class="primary" aria-label="Primary" id="primary-nav">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <span id="authSlot"><a href="login.html">Sign in</a></span>
+      </nav>
     </header>
-    <main id="main" class="mp-wrap">
-      <p class="kicker">Commerce</p>
-      <h1>Buy &amp; sell</h1>
-      <p>
-        Purchase products from creators in other organisations, or fulfil orders placed with your
-        agency.
-      </p>
-      <div id="mpAlert" class="mp-status" role="status"></div>
+    <div class="app-shell" id="main">
+      <div class="dash">
+        <aside class="dash-side">
+          <div class="mark">Aries</div>
+          <p class="side-label">Workspace</p>
+          <nav class="dash-nav" aria-label="Workspace">
+            <a class="dash-nav-link" href="dashboard.html">Overview</a>
+            <a class="dash-nav-link" href="organisations.html">Organisations</a>
+            <button class="active" type="button" aria-current="page">Buy &amp; Sell</button>
+          </nav>
+          <div class="side-footer">
+            <span class="side-status">Commerce</span>
+            <small>Orders · fulfilment</small>
+          </div>
+        </aside>
+        <div class="dash-main">
+          <div class="dash-top">
+            <div class="context">
+              <p class="kicker">Workspace / marketplace</p>
+              <h3>Buy &amp; sell</h3>
+              <p class="subhead">
+                Purchase products from creators in other organisations, or fulfil orders placed with
+                your agency.
+              </p>
+            </div>
+          </div>
+          <div id="mpAlert" class="alert" role="status" style="display: none"></div>
 
-      <section class="mp-card" aria-labelledby="buy-heading">
-        <h2 id="buy-heading">Place an order</h2>
-        <div class="mp-grid">
-          <label
-            >Seller organisation ID<input id="sellerOrg" type="text" placeholder="Organisation ID"
-          /></label>
-          <label
-            >Seller user ID<input id="sellerUser" type="text" placeholder="Creator user ID"
-          /></label>
-          <label>Amount<input id="orderAmount" type="number" min="0.01" step="0.01" /></label>
-          <label
-            >Product or service<input id="orderNote" type="text" placeholder="What are you buying?"
-          /></label>
+          <section class="mp-card" aria-labelledby="buy-title">
+            <div class="mp-card-head">
+              <div>
+                <p class="kicker">Place order</p>
+                <h4 id="buy-title">Buy from another agency</h4>
+              </div>
+            </div>
+            <div class="mp-form">
+              <label
+                ><span>Seller organisation ID</span
+                ><input id="sellerOrg" type="text" placeholder="Organisation ID"
+              /></label>
+              <label
+                ><span>Seller user ID</span
+                ><input id="sellerUser" type="text" placeholder="Creator user ID"
+              /></label>
+              <label
+                ><span>Amount</span><input id="orderAmount" type="number" min="0.01" step="0.01"
+              /></label>
+              <label
+                ><span>Product or service</span
+                ><input id="orderNote" type="text" placeholder="What are you buying?"
+              /></label>
+            </div>
+            <button class="cta solid" type="button" id="buyBtn">Place order</button>
+          </section>
+
+          <section class="mp-card" aria-labelledby="orders-title">
+            <div class="mp-card-head">
+              <div>
+                <p class="kicker">Ledger</p>
+                <h4 id="orders-title">Orders</h4>
+              </div>
+            </div>
+            <div class="mp-tabs" role="group" aria-label="Order filter">
+              <button type="button" data-filter="all" class="active">All</button>
+              <button type="button" data-filter="buy">Buying</button>
+              <button type="button" data-filter="sell">Selling</button>
+            </div>
+            <div class="table-wrap" tabindex="0" role="region" aria-label="Order records">
+              <table class="ledger">
+                <thead>
+                  <tr>
+                    <th>Order</th>
+                    <th>Amount</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody id="orderList">
+                  <tr>
+                    <td colspan="4">Loading…</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
         </div>
-        <div class="mp-actions"><button id="buyBtn" type="button">Place order</button></div>
-      </section>
-
-      <section class="mp-card" aria-labelledby="orders-heading">
-        <h2 id="orders-heading">Orders</h2>
-        <div class="mp-tabs" role="group" aria-label="Order filter">
-          <button type="button" data-filter="all" class="active">All</button>
-          <button type="button" data-filter="buy">Buying</button>
-          <button type="button" data-filter="sell">Selling</button>
-        </div>
-        <div id="orderList">Loading…</div>
-      </section>
-
-      <p><a href="organisations.html">Manage organisations →</a></p>
-    </main>
+      </div>
+    </div>
     <footer class="site-footer">
-      <p>© Aries · <a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a></p>
+      <p>
+        © Aries · <a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a> ·
+        <a href="accessibility.html">Accessibility</a>
+      </p>
     </footer>
     <script src="js/config/config.js"></script>
     <script src="js/core/services.js"></script>
@@ -179,6 +234,7 @@
         const alertBox = document.getElementById("mpAlert");
         const say = (message) => {
           alertBox.textContent = message;
+          alertBox.style.display = message ? "block" : "none";
         };
         let filter = "all";
         const loadOrders = async () => {
@@ -190,12 +246,9 @@
               (orders || [])
                 .map(
                   (order) =>
-                    `<div class="mp-row"><span>${escapeHtml(order.description || "Order")} · $${Number(order.amount).toFixed(2)} · ${escapeHtml(order.status)} · <code>${escapeHtml(order.id)}</code></span><span>
-                <button data-status="${escapeHtml(order.id)}" data-next="cancelled">Cancel</button>
-                <button data-status="${escapeHtml(order.id)}" data-next="fulfilled">Fulfil</button>
-              </span></div>`
+                    `<tr><td>${escapeHtml(order.description || "Order")} <code>${escapeHtml(order.id)}</code></td><td>$${Number(order.amount).toFixed(2)}</td><td>${escapeHtml(order.status)}</td><td><button class="cta" type="button" data-cancel="${escapeHtml(order.id)}">Cancel</button> <button class="cta" type="button" data-fulfil="${escapeHtml(order.id)}">Fulfil</button></td></tr>`
                 )
-                .join("") || "No orders yet.";
+                .join("") || `<tr><td colspan="4">No orders yet.</td></tr>`;
           } catch (err) {
             say(err.message);
           }
@@ -232,12 +285,15 @@
           loadOrders();
         });
         document.getElementById("orderList").addEventListener("click", async (event) => {
-          const button = event.target.closest("[data-status]");
-          if (!button) return;
+          const cancel = event.target.closest("[data-cancel]");
+          const fulfil = event.target.closest("[data-fulfil]");
+          const id = cancel ? cancel.dataset.cancel : fulfil ? fulfil.dataset.fulfil : null;
+          const status = cancel ? "cancelled" : "fulfilled";
+          if (!id) return;
           try {
-            await api(`/api/orders/${encodeURIComponent(button.dataset.status)}/status`, {
+            await api(`/api/orders/${encodeURIComponent(id)}/status`, {
               method: "PATCH",
-              body: JSON.stringify({status: button.dataset.next})
+              body: JSON.stringify({status})
             });
             await loadOrders();
           } catch (err) {
