@@ -13,6 +13,7 @@ from app.clients.schemas import (
 from app.clients.service import create_client, delete_client, get_client, list_clients, update_client
 from app.database import get_db
 from app.models.user import User
+from app.organisations.access import assert_org_access, user_org_ids
 
 router = APIRouter(prefix="/api/clients", tags=["clients"])
 
@@ -38,6 +39,7 @@ async def list_all(
         created_after=created_after,
         created_before=created_before,
         sort=sort,
+        org_ids=await user_org_ids(db, _user),
     )
 
 
@@ -47,7 +49,9 @@ async def create(
     db: AsyncSession = Depends(get_db),
     _user: User = Depends(require_permission("clients", "create")),
 ):
-    return await create_client(db, **body.model_dump())
+    data = body.model_dump()
+    data["organisation_id"] = _user.default_org_id or "aries-root"
+    return await create_client(db, **data)
 
 
 @router.get("/{client_id}", response_model=ClientResponse)
@@ -59,6 +63,7 @@ async def get_one(
     client = await get_client(db, client_id)
     if not client:
         raise HTTPException(status_code=404, detail="Client not found")
+    await assert_org_access(db, _user, client.organisation_id)
     return client
 
 
@@ -72,6 +77,7 @@ async def update(
     client = await get_client(db, client_id)
     if not client:
         raise HTTPException(status_code=404, detail="Client not found")
+    await assert_org_access(db, _user, client.organisation_id)
     return await update_client(db, client, **body.model_dump(exclude_unset=True))
 
 
@@ -84,4 +90,5 @@ async def delete(
     client = await get_client(db, client_id)
     if not client:
         raise HTTPException(status_code=404, detail="Client not found")
+    await assert_org_access(db, _user, client.organisation_id)
     await delete_client(db, client)

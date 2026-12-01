@@ -97,6 +97,34 @@ class TestOrganisations:
         await _login(client, "buyer@test.com", "Buyer1234")
         assert (await client.get(f"/api/organisations/{org_id}")).status_code == 403
 
+    async def test_records_are_isolated_between_branches(self, client):
+        await _register(client, "admin@test.com", "Admin1234", "Admin User")
+        await _register(client, "other@test.com", "Other1234", "Other User")
+        await _login(client, "admin@test.com", "Admin1234")
+        branch = await client.post("/api/organisations", json={
+            "name": "Isolated Branch",
+            "parent_id": "aries-root",
+        })
+        org_id = branch.json()["id"]
+        # Add the other user to the branch so they can see its records.
+        other = await _login(client, "other@test.com", "Other1234")
+        await _login(client, "admin@test.com", "Admin1234")
+        await client.post(f"/api/organisations/{org_id}/members", json={
+            "user_id": other["id"],
+            "role": "member",
+        })
+        created = await client.post("/api/campaigns", json={
+            "name": "Branch Campaign",
+            "client_id": "client-1",
+        })
+        assert created.status_code == 201
+
+        # A user only in Aries root cannot see the branch campaign.
+        await _register(client, "viewer@test.com", "Viewer1234", "Viewer User")
+        await _login(client, "viewer@test.com", "Viewer1234")
+        listing = (await client.get("/api/campaigns")).json()
+        assert all(item["name"] != "Branch Campaign" for item in listing["items"])
+
     async def test_member_cannot_add_members(self, client):
         await _register(client, "admin@test.com", "Admin1234", "Admin User")
         await _register(client, "buyer@test.com", "Buyer1234", "Buyer User")

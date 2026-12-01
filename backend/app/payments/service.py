@@ -5,6 +5,7 @@ from datetime import date, datetime, timezone
 from app.common.query import apply_created_range, apply_search, apply_sort, paginate
 from app.models.payout import Payout
 from app.models.invoice import Invoice
+from app.organisations.access import org_filter
 from app.models.workspace_settings import WORKSPACE_SETTINGS_ID, WorkspaceSettings
 
 
@@ -18,25 +19,29 @@ async def _get_fee_percent(db: AsyncSession) -> float | None:
     return result.scalar_one_or_none()
 
 
-async def get_revenue_overview(db: AsyncSession) -> dict:
+async def get_revenue_overview(db: AsyncSession, org_ids: list[str] | None = None) -> dict:
     """Calculate revenue overview from actual invoice and payout records."""
+    invoice_scope = org_filter(Invoice.organisation_id, org_ids)
+    payout_scope = org_filter(Payout.organisation_id, org_ids)
+
     # Gross = sum of all invoice amounts
     gross_result = await db.execute(
-        select(func.coalesce(func.sum(Invoice.amount), 0))
+        select(func.coalesce(func.sum(Invoice.amount), 0)).where(invoice_scope)
     )
     gross = gross_result.scalar() or 0.0
 
     # Outstanding = sum of payouts not yet cleared/paid/cancelled
     outstanding_result = await db.execute(
         select(func.coalesce(func.sum(Payout.amount), 0)).where(
-            Payout.status.notin_(["cleared", "paid", "cancelled"])
+            payout_scope,
+            Payout.status.notin_(["cleared", "paid", "cancelled"]),
         )
     )
     outstanding = outstanding_result.scalar() or 0.0
 
     # Count records
-    invoice_count = (await db.execute(select(func.count(Invoice.id)))).scalar() or 0
-    payout_count = (await db.execute(select(func.count(Payout.id)))).scalar() or 0
+    invoice_count = (await db.execute(select(func.count(Invoice.id)).where(invoice_scope))).scalar() or 0
+    payout_count = (await db.execute(select(func.count(Payout.id)).where(payout_scope))).scalar() or 0
 
     # Fees and net are only meaningful once a workspace fee rate is configured.
     fee_percent = await _get_fee_percent(db)
@@ -99,8 +104,11 @@ async def list_payouts(
     created_after: date | None = None,
     created_before: date | None = None,
     sort=None,
+    org_ids: list[str] | None = None,
 ):
     query = select(Payout)
+    if org_ids is not None:
+        query = query.where(org_filter(Payout.organisation_id, org_ids))
     if status:
         query = query.where(Payout.status == status)
     if creator_id:
@@ -130,8 +138,11 @@ async def list_invoices(
     created_after: date | None = None,
     created_before: date | None = None,
     sort=None,
+    org_ids: list[str] | None = None,
 ):
     query = select(Invoice)
+    if org_ids is not None:
+        query = query.where(org_filter(Invoice.organisation_id, org_ids))
     if status:
         query = query.where(Invoice.status == status)
     if client_id:

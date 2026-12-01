@@ -5,6 +5,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.common.query import apply_created_range, apply_search, apply_sort, paginate
 from app.models.client import Client
+from app.organisations.access import org_filter
 
 
 async def list_clients(
@@ -16,8 +17,11 @@ async def list_clients(
     created_after: date | None = None,
     created_before: date | None = None,
     sort: str | None = None,
+    org_ids: list[str] | None = None,
 ) -> dict:
     query = select(Client)
+    if org_ids is not None:
+        query = query.where(org_filter(Client.organisation_id, org_ids))
     if status:
         query = query.where(Client.status == status)
     query = apply_search(

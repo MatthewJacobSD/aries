@@ -13,6 +13,7 @@ class Invoice(Base):
     id: Mapped[str] = mapped_column(
         String(36), primary_key=True, default=lambda: str(uuid.uuid4())
     )
+    organisation_id: Mapped[str] = mapped_column(String(36), nullable=True, index=True, default=None)
     client_id: Mapped[str] = mapped_column(String(36), index=True)
     campaign_id: Mapped[str] = mapped_column(String(36), default="")
     amount: Mapped[float] = mapped_column(Float)

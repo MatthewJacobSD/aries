@@ -23,6 +23,7 @@ from app.database import get_db
 from app.files.schemas import FileResponse as FileSchema
 from app.files.service import list_files
 from app.models.user import User
+from app.organisations.access import assert_org_access, user_org_ids
 from app.tasks.schemas import TaskResponse
 
 router = APIRouter(prefix="/api/campaigns", tags=["campaigns"])
@@ -54,6 +55,7 @@ async def list_all(
         created_after=created_after,
         created_before=created_before,
         sort=sort,
+        org_ids=await user_org_ids(db, user),
     )
 
 
@@ -65,6 +67,7 @@ async def create(
     _perm: User = Depends(require_permission("campaigns", "create")),
 ):
     data = body.model_dump()
+    data["organisation_id"] = user.default_org_id or "aries-root"
     actor_id = user.id
     return await create_campaign(db, actor_id=actor_id, **data)
 
@@ -78,6 +81,7 @@ async def list_campaign_tasks(
     campaign = await get_campaign(db, campaign_id)
     if not campaign:
         raise HTTPException(status_code=404, detail="Campaign not found")
+    await assert_org_access(db, _user, campaign.organisation_id)
     tasks = await get_campaign_tasks(db, campaign_id)
     return tasks
 
@@ -91,6 +95,7 @@ async def list_campaign_files(
     campaign = await get_campaign(db, campaign_id)
     if not campaign:
         raise HTTPException(status_code=404, detail="Campaign not found")
+    await assert_org_access(db, _user, campaign.organisation_id)
     return await list_files(db, "campaign", campaign_id)
 
 
@@ -103,6 +108,7 @@ async def get_one(
     campaign = await get_campaign(db, campaign_id)
     if not campaign:
         raise HTTPException(status_code=404, detail="Campaign not found")
+    await assert_org_access(db, _user, campaign.organisation_id)
     return campaign
 
 
@@ -117,6 +123,7 @@ async def update(
     campaign = await get_campaign(db, campaign_id)
     if not campaign:
         raise HTTPException(status_code=404, detail="Campaign not found")
+    await assert_org_access(db, user, campaign.organisation_id)
     old_status = campaign.status
     data = body.model_dump(exclude_unset=True)
     actor_id = user.id
@@ -168,4 +175,5 @@ async def delete(
     campaign = await get_campaign(db, campaign_id)
     if not campaign:
         raise HTTPException(status_code=404, detail="Campaign not found")
+    await assert_org_access(db, _user, campaign.organisation_id)
     await delete_campaign(db, campaign)

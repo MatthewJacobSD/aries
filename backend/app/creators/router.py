@@ -21,6 +21,7 @@ from app.creators.service import (
 )
 from app.database import get_db
 from app.models.user import User
+from app.organisations.access import assert_org_access, user_org_ids
 
 router = APIRouter(prefix="/api/creators", tags=["creators"])
 
@@ -46,6 +47,7 @@ async def list_all(
         created_after=created_after,
         created_before=created_before,
         sort=sort,
+        org_ids=await user_org_ids(db, _user),
     )
 
 
@@ -55,7 +57,9 @@ async def create(
     db: AsyncSession = Depends(get_db),
     _user: User = Depends(require_permission("creators", "create")),
 ):
-    return await create_creator(db, **body.model_dump())
+    data = body.model_dump()
+    data["organisation_id"] = _user.default_org_id or "aries-root"
+    return await create_creator(db, **data)
 
 
 @router.get("/{creator_id}", response_model=CreatorResponse)
@@ -67,6 +71,7 @@ async def get_one(
     creator = await get_creator(db, creator_id)
     if not creator:
         raise HTTPException(status_code=404, detail="Creator not found")
+    await assert_org_access(db, _user, creator.organisation_id)
     return creator
 
 
@@ -80,6 +85,7 @@ async def update(
     creator = await get_creator(db, creator_id)
     if not creator:
         raise HTTPException(status_code=404, detail="Creator not found")
+    await assert_org_access(db, _user, creator.organisation_id)
     return await update_creator(db, creator, **body.model_dump(exclude_unset=True))
 
 
@@ -92,6 +98,7 @@ async def delete(
     creator = await get_creator(db, creator_id)
     if not creator:
         raise HTTPException(status_code=404, detail="Creator not found")
+    await assert_org_access(db, _user, creator.organisation_id)
     await delete_creator(db, creator)
 
 

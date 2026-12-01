@@ -7,6 +7,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from app.auth.policies import require_permission
 from app.database import get_db
 from app.models.user import User
+from app.organisations.access import assert_org_access, user_org_ids
 from app.payments.schemas import (
     CreateInvoiceRequest,
     CreatePayoutRequest,
@@ -32,7 +33,7 @@ async def revenue(
     db: AsyncSession = Depends(get_db),
     _user: User = Depends(require_permission("payments", "read")),
 ):
-    return await get_revenue_overview(db)
+    return await get_revenue_overview(db, org_ids=await user_org_ids(db, _user))
 
 
 @router.get("/payouts", response_model=None)
@@ -58,6 +59,7 @@ async def list_payouts_endpoint(
         created_after=created_after,
         created_before=created_before,
         sort=sort,
+        org_ids=await user_org_ids(db, _user),
     )
 
 
@@ -67,7 +69,9 @@ async def create_payout_endpoint(
     db: AsyncSession = Depends(get_db),
     _user: User = Depends(require_permission("payments", "create")),
 ):
-    return await create_payout(db, **body.model_dump())
+    data = body.model_dump()
+    data["organisation_id"] = _user.default_org_id or "aries-root"
+    return await create_payout(db, **data)
 
 
 @router.get("/payouts/{payout_id}", response_model=PayoutResponse)
@@ -79,6 +83,7 @@ async def get_payout_endpoint(
     payout = await get_payout(db, payout_id)
     if not payout:
         raise HTTPException(status_code=404, detail="Payout not found")
+    await assert_org_access(db, _user, payout.organisation_id)
     return payout
 
 
@@ -105,6 +110,7 @@ async def list_invoices_endpoint(
         created_after=created_after,
         created_before=created_before,
         sort=sort,
+        org_ids=await user_org_ids(db, _user),
     )
 
 
@@ -114,7 +120,9 @@ async def create_invoice_endpoint(
     db: AsyncSession = Depends(get_db),
     _user: User = Depends(require_permission("payments", "create")),
 ):
-    return await create_invoice(db, **body.model_dump())
+    data = body.model_dump()
+    data["organisation_id"] = _user.default_org_id or "aries-root"
+    return await create_invoice(db, **data)
 
 
 @router.post("/webhook")

@@ -30,7 +30,7 @@ EXPECTED_TABLES = {
     "users",
     "workspace_settings",
 }
-HEAD_REVISION = "b8e4f6a2c9d1"
+HEAD_REVISION = "c9a1d3e5f7b2"
 
 
 def _config(db_path: Path, monkeypatch) -> Config:

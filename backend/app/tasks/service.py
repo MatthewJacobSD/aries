@@ -6,6 +6,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from app.activities.service import log_activity
 from app.common.query import apply_created_range, apply_search, apply_sort, paginate
 from app.models.task import Task
+from app.organisations.access import org_filter
 from app.ws.events import broadcast_entity_changed
 
 
@@ -23,8 +24,11 @@ async def list_tasks(
     created_after: date | None = None,
     created_before: date | None = None,
     sort: str | None = None,
+    org_ids: list[str] | None = None,
 ) -> dict:
     query = select(Task)
+    if org_ids is not None:
+        query = query.where(org_filter(Task.organisation_id, org_ids))
     if status:
         query = query.where(Task.status == status)
     if assigned_to:

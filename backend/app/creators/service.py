@@ -5,6 +5,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.common.query import apply_created_range, apply_search, apply_sort, paginate
 from app.models.creator import Creator
+from app.organisations.access import org_filter
 
 
 async def list_creators(
@@ -16,8 +17,11 @@ async def list_creators(
     created_after: date | None = None,
     created_before: date | None = None,
     sort: str | None = None,
+    org_ids: list[str] | None = None,
 ) -> dict:
     query = select(Creator)
+    if org_ids is not None:
+        query = query.where(org_filter(Creator.organisation_id, org_ids))
     if status:
         query = query.where(Creator.status == status)
     query = apply_search(

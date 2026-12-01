@@ -6,6 +6,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from app.activities.service import log_activity
 from app.common.query import apply_created_range, apply_search, apply_sort, paginate
 from app.models.campaign import Campaign
+from app.organisations.access import org_filter
 from app.models.task import Task
 from app.ws.events import broadcast_entity_changed
 
@@ -22,8 +23,13 @@ async def list_campaigns(
     created_after: date | None = None,
     created_before: date | None = None,
     sort: str | None = None,
+    org_ids: list[str] | None = None,
 ) -> dict:
     query = select(Campaign)
+
+    # Organisation scoping is applied before any user-supplied filter.
+    if org_ids is not None:
+        query = query.where(org_filter(Campaign.organisation_id, org_ids))
 
     # Role scoping is applied before any user-supplied filter so it cannot be bypassed.
     if user and user.role == "creator":

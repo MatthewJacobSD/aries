@@ -7,6 +7,7 @@ from app.auth.policies import require_permission
 from app.database import get_db
 from app.auth.dependencies import get_current_user
 from app.models.user import User
+from app.organisations.access import assert_org_access, user_org_ids
 from app.tasks.schemas import CreateTaskRequest, TaskResponse, UpdateTaskRequest
 from app.tasks.service import create_task, delete_task, get_task, list_tasks, update_task
 
@@ -44,6 +45,7 @@ async def list_all(
         created_after=created_after,
         created_before=created_before,
         sort=sort,
+        org_ids=await user_org_ids(db, _user),
     )
 
 
@@ -56,6 +58,7 @@ async def get_one(
     task = await get_task(db, task_id)
     if not task:
         raise HTTPException(status_code=404, detail="Task not found")
+    await assert_org_access(db, _user, task.organisation_id)
     return task
 
 
@@ -67,6 +70,7 @@ async def create(
     _perm: User = Depends(require_permission("tasks", "create")),
 ):
     data = body.model_dump()
+    data["organisation_id"] = user.default_org_id or "aries-root"
     actor_id = user.id
     data.pop("actor_id", None)
     return await create_task(db, actor_id=actor_id, **data)
@@ -83,6 +87,7 @@ async def update(
     task = await get_task(db, task_id)
     if not task:
         raise HTTPException(status_code=404, detail="Task not found")
+    await assert_org_access(db, user, task.organisation_id)
     data = body.model_dump(exclude_unset=True)
     actor_id = user.id
     data.pop("actor_id", None)
@@ -98,4 +103,5 @@ async def delete(
     task = await get_task(db, task_id)
     if not task:
         raise HTTPException(status_code=404, detail="Task not found")
+    await assert_org_access(db, _user, task.organisation_id)
     await delete_task(db, task)

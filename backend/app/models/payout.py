@@ -13,6 +13,7 @@ class Payout(Base):
     id: Mapped[str] = mapped_column(
         String(36), primary_key=True, default=lambda: str(uuid.uuid4())
     )
+    organisation_id: Mapped[str] = mapped_column(String(36), nullable=True, index=True, default=None)
     creator_id: Mapped[str] = mapped_column(String(36), index=True)
     amount: Mapped[float] = mapped_column(Float)
     currency: Mapped[str] = mapped_column(String(10), default="usd")
