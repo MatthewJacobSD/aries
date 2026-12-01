@@ -428,12 +428,12 @@
           <div class="metric">
             <span>Fees</span>
             <strong class="${feesCalculated ? "" : "is-text"}">${feesValue}</strong>
-            <small>${feesCalculated ? "Included in net" : "No fee model yet"}</small>
+            <small>${feesCalculated ? "From workspace fee rate" : "Set a fee rate in Settings"}</small>
           </div>
           <div class="metric">
             <span>Net</span>
             <strong class="${netCalculated ? "" : "is-text"}">${netValue}</strong>
-            <small>${netCalculated ? "After fees" : "Unavailable until fees are configured"}</small>
+            <small>${netCalculated ? "After fees" : "Set a fee rate in Settings"}</small>
           </div>
           <div class="metric">
             <span>Outstanding payouts</span>
@@ -456,7 +456,7 @@
         note.textContent =
           feesCalculated && netCalculated
             ? "Fees and net come from your connected billing data. Gross is the sum of recorded invoices; outstanding is the sum of payouts that have not cleared or been paid."
-            : "Fees and net are not calculated yet because no fee model is configured. Gross is the sum of recorded invoices; outstanding is the sum of payouts that have not cleared or been paid.";
+            : "Fees and net are not calculated yet because no workspace fee rate is set. Add one under Settings → Revenue settings. Gross is the sum of recorded invoices; outstanding is the sum of payouts that have not cleared or been paid.";
       }
       const invoiceBody = document.getElementById("revenue-invoices");
       if (invoiceBody) {

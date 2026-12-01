@@ -13,6 +13,7 @@ from app.models.integration_event import IntegrationDelivery, IntegrationEvent
 from app.models.invoice import Invoice
 from app.models.file import File
 from app.models.oauth_account import OAuthAccount
+from app.models.workspace_settings import WorkspaceSettings
 
 __all__ = [
     "Activity",
@@ -30,4 +31,5 @@ __all__ = [
     "IntegrationDelivery",
     "IntegrationEvent",
     "OAuthAccount",
+    "WorkspaceSettings",
 ]

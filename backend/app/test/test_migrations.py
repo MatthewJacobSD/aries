@@ -28,7 +28,9 @@ EXPECTED_TABLES = {
     "payouts",
     "tasks",
     "users",
+    "workspace_settings",
 }
+HEAD_REVISION = "a7c9e1f3b5d7"
 
 
 def _config(db_path: Path, monkeypatch) -> Config:
@@ -82,7 +84,7 @@ def test_initial_migration_creates_all_tables(tmp_path, monkeypatch):
     tables = _table_names(db_path)
     assert EXPECTED_TABLES.issubset(tables)
     assert "alembic_version" in tables
-    assert _revision(db_path) == "e2f4a6b8c0d1"
+    assert _revision(db_path) == HEAD_REVISION
 
 
 def test_initial_migration_downgrade(tmp_path, monkeypatch):
@@ -140,4 +142,4 @@ def test_legacy_database_is_upgraded_to_head(tmp_path, monkeypatch):
     _run_alembic_upgrade(config, _table_names(db_path))
 
     assert "files" in _table_names(db_path)
-    assert _revision(db_path) == "e2f4a6b8c0d1"
+    assert _revision(db_path) == HEAD_REVISION

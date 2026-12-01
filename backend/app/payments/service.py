@@ -5,6 +5,17 @@ from datetime import date, datetime, timezone
 from app.common.query import apply_created_range, apply_search, apply_sort, paginate
 from app.models.payout import Payout
 from app.models.invoice import Invoice
+from app.models.workspace_settings import WORKSPACE_SETTINGS_ID, WorkspaceSettings
+
+
+async def _get_fee_percent(db: AsyncSession) -> float | None:
+    """Return the workspace fee rate, or None when it has not been configured."""
+    result = await db.execute(
+        select(WorkspaceSettings.fee_percent).where(
+            WorkspaceSettings.id == WORKSPACE_SETTINGS_ID
+        )
+    )
+    return result.scalar_one_or_none()
 
 
 async def get_revenue_overview(db: AsyncSession) -> dict:
@@ -27,16 +38,27 @@ async def get_revenue_overview(db: AsyncSession) -> dict:
     invoice_count = (await db.execute(select(func.count(Invoice.id)))).scalar() or 0
     payout_count = (await db.execute(select(func.count(Payout.id)))).scalar() or 0
 
+    # Fees and net are only meaningful once a workspace fee rate is configured.
+    fee_percent = await _get_fee_percent(db)
+    if fee_percent is None:
+        fees = None
+        net = None
+        calculated = {"fees": False, "net": False}
+    else:
+        fees = round(gross * (fee_percent / 100.0), 2)
+        net = round(gross - fees, 2)
+        calculated = {"fees": True, "net": True}
+
     return {
         "gross": gross,
-        "fees": None,  # Not calculated — no fee model yet
-        "net": None,  # Not calculated — no fee model yet
+        "fees": fees,
+        "net": net,
         "outstanding": outstanding,
         "source": "invoices_and_payouts",
         "as_of": datetime.now(timezone.utc).isoformat(),
         "invoice_count": invoice_count,
         "payout_count": payout_count,
-        "calculated": {"fees": False, "net": False},
+        "calculated": calculated,
     }
 
 async def create_payout(db, **kwargs):

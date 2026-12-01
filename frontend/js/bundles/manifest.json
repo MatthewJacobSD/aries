@@ -34,8 +34,8 @@
       "js/features/realtime/ws.js",
       "js/features/dashboard/dashboard.js"
     ],
-    "sha256": "bc9dc6aef319eb0bc3dd4c5e8d9e830235e2836c2d840ff767144ffa3b2056d8",
-    "bytes": 81791
+    "sha256": "01506407e754664288820fffa0e17a3dac68aa7c197852d7d282b96f3a28fe50",
+    "bytes": 81845
   },
   "detail": {
     "files": [

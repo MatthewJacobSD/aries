@@ -313,7 +313,44 @@
                 </div>
                 <div id="prefsAlert" class="alert" role="status"></div>
               </section>
-              <!-- 5. Data & Privacy -->
+              <!-- 5. Revenue settings -->
+              <section
+                class="stg-card"
+                id="revenueSettingsCard"
+                aria-labelledby="revenue-settings-heading"
+                hidden
+              >
+                <div class="stg-card-head">
+                  <div>
+                    <p class="kicker">Revenue</p>
+                    <h2 id="revenue-settings-heading">Revenue settings</h2>
+                  </div>
+                  <span class="stg-status" id="revenueSettingsStatus">Loading...</span>
+                </div>
+                <div class="stg-form">
+                  <div class="stg-field">
+                    <label for="feePercent">Workspace fee rate (%)</label>
+                    <input
+                      type="number"
+                      id="feePercent"
+                      min="0"
+                      max="100"
+                      step="0.01"
+                      inputmode="decimal"
+                      placeholder="Not configured"
+                    />
+                    <p class="stg-hint">
+                      Fees are gross revenue × this rate, and net is gross minus fees. Leave blank
+                      to keep fees and net uncalculated.
+                    </p>
+                  </div>
+                  <button class="cta stg-cta" type="button" id="saveRevenueSettingsBtn">
+                    Save revenue settings
+                  </button>
+                </div>
+                <div id="revenueSettingsAlert" class="alert" role="status"></div>
+              </section>
+              <!-- 6. Data & Privacy -->
               <section class="stg-card" aria-labelledby="data-heading">
                 <div class="stg-card-head">
                   <div>
@@ -530,6 +567,15 @@
           await origLoad();
           baselineName = document.getElementById("fullName").value;
           updateDirty();
+          // Revenue settings are admin-only; everyone else never sees the card.
+          const card = document.getElementById("revenueSettingsCard");
+          if (card) {
+            const isAdmin = document.getElementById("roleBadge").textContent === "admin";
+            card.hidden = !isAdmin;
+            if (isAdmin) {
+              loadRevenueSettings();
+            }
+          }
         };
         wrappedLoad();
         document.getElementById("emailChangeForm").addEventListener("submit", async (e) => {
@@ -648,6 +694,76 @@
           document.getElementById("showIpToggle").checked = data.show_session_ip !== false;
           document.getElementById("prefsStatus").textContent = "Loaded";
         };
+        const loadRevenueSettings = async () => {
+          const status = document.getElementById("revenueSettingsStatus");
+          const data = await api("/api/settings/workspace");
+          if (!data) {
+            status.textContent = "Unavailable";
+            return;
+          }
+          const configured =
+            data.fee_percent !== null && data.fee_percent !== undefined && data.fee_percent !== "";
+          document.getElementById("feePercent").value = configured ? data.fee_percent : "";
+          status.textContent = configured ? "Configured" : "Not configured";
+        };
+        document.getElementById("saveRevenueSettingsBtn").addEventListener("click", async () => {
+          const alertBox = document.getElementById("revenueSettingsAlert");
+          const input = document.getElementById("feePercent");
+          const raw = input.value.trim();
+          let feePercent = null;
+          if (raw !== "") {
+            feePercent = Number(raw);
+            if (!Number.isFinite(feePercent) || feePercent < 0 || feePercent > 100) {
+              showAlert(alertBox, "err", "Enter a fee rate between 0 and 100.");
+              return;
+            }
+          }
+          const submit = document.getElementById("saveRevenueSettingsBtn");
+          const originalText = submit?.textContent || "";
+          if (submit) {
+            submit.disabled = true;
+            submit.setAttribute("aria-busy", "true");
+            submit.textContent = "Saving…";
+          }
+          try {
+            const result = await api("/api/settings/workspace", {
+              method: "PUT",
+              body: JSON.stringify({fee_percent: feePercent})
+            });
+            if (result) {
+              const configured = result.fee_percent !== null && result.fee_percent !== undefined;
+              document.getElementById("revenueSettingsStatus").textContent = configured
+                ? "Configured"
+                : "Not configured";
+              document.getElementById("feePercent").value = configured ? result.fee_percent : "";
+              if (configured) {
+                showAlert(alertBox, "ok", `Fee rate saved at ${result.fee_percent}%.`);
+                showToast(
+                  "ok",
+                  "Revenue settings saved",
+                  "Fees and net will use the new workspace rate."
+                );
+              } else {
+                showAlert(
+                  alertBox,
+                  "ok",
+                  "Fee rate cleared. Fees and net will show as not calculated."
+                );
+                showToast("ok", "Revenue settings saved", "Fees and net are no longer calculated.");
+              }
+            } else {
+              showAlert(alertBox, "err", "Failed to save revenue settings.");
+            }
+          } catch (err) {
+            showAlert(alertBox, "err", err.message || "Failed to save revenue settings.");
+          } finally {
+            if (submit) {
+              submit.disabled = false;
+              submit.removeAttribute("aria-busy");
+              submit.textContent = originalText;
+            }
+          }
+        });
         document.getElementById("themePref").addEventListener("change", (event) => {
           window.AriesTheme.apply(event.target.value);
         });
