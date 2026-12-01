@@ -40,7 +40,7 @@ PERMISSIONS = {
         "create": MANAGER_ROLES,
         "read": READER_ROLES,
         "update": MANAGER_ROLES,
-        "delete": ADMIN_ROLES,
+        "delete": MANAGER_ROLES,
     },
     "clients": {
         "create": ADMIN_ROLES,
@@ -61,10 +61,10 @@ PERMISSIONS = {
         "delete": MANAGER_ROLES,
     },
     "payments": {
-        "create": ADMIN_ROLES,
+        "create": MANAGER_ROLES,
         "read": READER_ROLES,
-        "update": ADMIN_ROLES,
-        "delete": ADMIN_ROLES,
+        "update": MANAGER_ROLES,
+        "delete": MANAGER_ROLES,
     },
     "integrations": {
         "create": ADMIN_ROLES,

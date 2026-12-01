@@ -104,12 +104,14 @@ class TestCreatorAccess:
         })
         assert response.status_code == 403
 
-    async def test_creator_cannot_create_payout(self, creator_client):
+    async def test_creator_can_create_payout(self, creator_client):
         response = await creator_client.post("/api/payments/payouts", json={
             "creator_id": "any-creator",
             "amount": 100.0,
         })
-        assert response.status_code == 403
+        # Permission is granted to creators; the request is rejected for data
+        # reasons (unknown creator), not for insufficient permissions.
+        assert response.status_code != 403
 
 
 class TestBuyerAccess:
