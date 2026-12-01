@@ -42,7 +42,29 @@
         let code = "";
         try {
           const data = (await response.json()) as AriesRecord;
-          message = typeof data.detail === "string" ? data.detail : message;
+          if (typeof data.detail === "string") {
+            message = data.detail;
+          } else if (Array.isArray(data.detail)) {
+            message =
+              (data.detail as unknown[])
+                .map((item) =>
+                  typeof item === "string"
+                    ? item
+                    : item && typeof (item as {msg?: unknown}).msg === "string"
+                      ? (item as {msg: string}).msg
+                      : ""
+                )
+                .filter(Boolean)
+                .join("; ") || message;
+          } else if (
+            data.detail &&
+            typeof data.detail === "object" &&
+            typeof (data.detail as {message?: unknown}).message === "string"
+          ) {
+            message = (data.detail as {message: string}).message;
+          } else if (typeof data.message === "string") {
+            message = data.message;
+          }
           code = typeof data.code === "string" ? data.code : "";
         } catch {}
         const error = new Error(message) as AriesError;
