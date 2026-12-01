@@ -91,14 +91,12 @@
     const hasMinRole = (required) => {
       return ROLE_HIERARCHY.indexOf(userRole) >= ROLE_HIERARCHY.indexOf(required);
     };
-    document
-      .querySelectorAll("nav.primary a[data-min-role], .dash-nav-secondary a[data-min-role]")
-      .forEach((link) => {
-        const minRole = link.getAttribute("data-min-role");
-        if (minRole && !hasMinRole(minRole)) {
-          link.hidden = true;
-        }
-      });
+    document.querySelectorAll("[data-min-role]").forEach((element) => {
+      const minRole = element.getAttribute("data-min-role");
+      if (minRole && !hasMinRole(minRole)) {
+        element.hidden = true;
+      }
+    });
     const buttons = document.querySelectorAll(".dash-nav button[data-pane]");
     const panes = document.querySelectorAll(".pane");
     const title = document.getElementById("deskTitle");

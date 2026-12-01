@@ -445,7 +445,9 @@
         const {api, getParam, escapeHtml, showContent} = window.AriesDetail;
         const {showToast, confirmDialog, openModal, closeModal, API_URL} = window.Aries;
         const id = getParam("id");
-        if (!id) {
+        const newMode = getParam("new");
+        const createNew = newMode === "1" || newMode === "task";
+        if (!id && !createNew) {
           window.location.href = "dashboard.html#campaigns";
           return;
         }
@@ -1267,10 +1269,20 @@
           }
           applyPermissions();
           try {
-            await loadCampaign();
-            document.getElementById("loading").style.display = "none";
-            showContent("content");
-            await Promise.all([loadTasks(), loadFiles(), loadActivity()]);
+            if (createNew) {
+              document.getElementById("loading").style.display = "none";
+              showContent("content");
+              if (newMode === "task") {
+                openTaskModal(null);
+              } else {
+                openCampaignModal("create");
+              }
+            } else {
+              await loadCampaign();
+              document.getElementById("loading").style.display = "none";
+              showContent("content");
+              await Promise.all([loadTasks(), loadFiles(), loadActivity()]);
+            }
           } catch (error) {
             const loading = document.getElementById("loading");
             loading.innerHTML = `

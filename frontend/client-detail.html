@@ -260,7 +260,8 @@
         const {api, getParam, escapeHtml, showContent} = window.AriesDetail;
         const {showToast, confirmDialog, openModal, closeModal} = window.Aries;
         const id = getParam("id");
-        if (!id) {
+        const createNew = getParam("new") === "1";
+        if (!id && !createNew) {
           window.location.href = "dashboard.html#clients";
           return;
         }
@@ -598,10 +599,16 @@
           }
           applyPermissions();
           try {
-            await loadClient();
-            document.getElementById("loading").style.display = "none";
-            showContent("content");
-            await Promise.all([loadCampaigns(), loadInvoices()]);
+            if (createNew) {
+              document.getElementById("loading").style.display = "none";
+              showContent("content");
+              openClientModal("create");
+            } else {
+              await loadClient();
+              document.getElementById("loading").style.display = "none";
+              showContent("content");
+              await Promise.all([loadCampaigns(), loadInvoices()]);
+            }
           } catch (error) {
             document.getElementById("loading").innerHTML = `
               <div class="empty-state-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M12 8v5" /><path d="M12 16h.01" /></svg></div>

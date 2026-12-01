@@ -115,11 +115,11 @@ type DashboardListState = AriesListState;
     };
 
     document
-      .querySelectorAll<HTMLAnchorElement>("nav.primary a[data-min-role], .dash-nav-secondary a[data-min-role]")
-      .forEach((link) => {
-        const minRole = link.getAttribute("data-min-role");
+      .querySelectorAll<HTMLElement>("[data-min-role]")
+      .forEach((element) => {
+        const minRole = element.getAttribute("data-min-role");
         if (minRole && !hasMinRole(minRole)) {
-          link.hidden = true;
+          element.hidden = true;
         }
       });
 
