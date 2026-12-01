@@ -667,12 +667,11 @@ body.revenue-page .rv-card-label {
 body.revenue-page .rv-final {
   position: relative;
   overflow: hidden;
-  padding: clamp(4rem, 8vw, 7rem) clamp(1.25rem, 5vw, 4rem);
+  padding: clamp(5rem, 9vw, 8rem) clamp(1.25rem, 5vw, 4rem);
   background:
     radial-gradient(circle at 50% 0%, rgba(var(--gold-rgb), 0.14), transparent 38rem),
     linear-gradient(140deg, var(--surface-4), var(--rv-bg) 62%);
   border-top: 1px solid var(--rv-line);
-  text-align: center;
 }
 body.revenue-page .rv-final::before {
   content: "";
@@ -682,20 +681,29 @@ body.revenue-page .rv-final::before {
   pointer-events: none;
 }
 body.revenue-page .rv-final-inner {
-  position: relative;
-  z-index: 2;
+  max-width: 54rem;
+  margin: 0 auto;
+  text-align: center;
 }
-body.revenue-page .rv-final .kicker {
-  margin: 0 0 1.75rem;
-  color: var(--rv-gold);
-  font-family: var(--font-mono);
-  font-size: 0.6rem;
-  letter-spacing: 0.24em;
-  text-transform: uppercase;
+body.revenue-page .rv-final h2 {
+  margin: 0;
+  color: var(--cream);
+  font-family: var(--font-display);
+  font-size: clamp(2.8rem, 5.5vw, 5rem);
+  font-weight: 400;
+  letter-spacing: 0.02em;
+  line-height: 0.98;
+}
+body.revenue-page .rv-final p:not(.kicker) {
+  max-width: 38rem;
+  margin: 1.35rem auto 0;
+  color: var(--rv-muted);
+  font-size: 1rem;
+  font-weight: 300;
+  line-height: 1.75;
 }
 body.revenue-page .rv-final .cta-row {
   justify-content: center;
-  margin-top: 0;
 }
 
 /* ------------------------------ Breakpoints ----------------------------- */
