@@ -65,6 +65,9 @@
 /* Loaded last: one navigation treatment for the header and sidebar. */
 @import url("layout/navigation.css");
 
+/* Loaded last: Aries arrows for number fields. */
+@import url("layout/controls.css");
+
 /* Shared table spacing. */
 table th,
 table td {
