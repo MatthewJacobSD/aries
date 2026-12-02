@@ -59,6 +59,9 @@
 /* Loaded last: the responsive layout system refines every page layout. */
 @import url("layout/responsive.css");
 
+/* Loaded after the responsive system: the workspace guide chat. */
+@import url("layout/assistant.css");
+
 /* Shared table spacing. */
 table th,
 table td {
