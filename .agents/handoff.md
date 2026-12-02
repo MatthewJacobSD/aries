@@ -13,6 +13,11 @@ Entry format:
 
 ---
 
+## 2026-12-02 — Claude Code — Section 1–2 work pushed and deployed
+- Pushed `7a2feb0..22fa427`. Render deploy `dep-dc83le6c6qcc73e45nh0` (manual) is live. Migration `d2f5a8b1c4e7 -> f3b6c9d2e8a1` ran on startup; `auth_records` exists in Supabase with RLS on; the purge sweep ran; `/health` ok; a cross-site POST gets 403. Vercel serves HSTS without `preload`, the register consent line and the focusable privacy tables.
+- **Correction:** Render has `COOKIE_SAMESITE=none`, not lax. The live clearing cookie now reads `HttpOnly; Secure; SameSite=none`. The earlier "SameSite=lax" check was misleading: `clear_session_cookie` didn't pass `samesite`, so Starlette's default `lax` showed. The sign-in cookie has therefore been `SameSite=None` in production. The Origin/Referer CSRF check still blocks cross-site writes, but setting `COOKIE_SAMESITE=lax` on Render (or deleting the var, since the default is lax) restores defence in depth. **Env change pending MatthewJacob's OK.**
+- Redis cleanup requested by MatthewJacob: the Render MCP can't delete a Key Value instance or remove a single env var, so he does it in the dashboard. Delete Key Value `aries-redis`, and delete `REDIS_URL` from the `aries` service environment (the code ignores it).
+
 ## 2026-12-02 — Claude Code — CTO brief 2026-12-02, section 2 (tests and infrastructure) done
 - Done (local commits, **not pushed, not deployed**):
   - `3e63a24` 2.1: Playwright is a frontend dev dependency. `tests/browser-checks.js` used to fetch three pages over HTTP and never opened a browser. It now drives Chromium over every page at 375, 768, 1280 and 1920 in dark and light: no uncaught errors, theme applied, no horizontal overflow, the register consent line, and keyboard access to the privacy tables. API calls are stubbed as 401 and off-site requests blocked; 826 checks, about 2.5 minutes. CI installs Chromium and sets `BROWSER_CHECKS_REQUIRED=1`. Locally, run `npx playwright install chromium` once.
@@ -43,7 +48,7 @@ Entry format:
 - Rebased onto PR #1 (Speed Insights, merged on GitHub meanwhile; no conflicts), then pushed `0680b0f`..`0d4ab50` to master. `0d4ab50` fixes PR #1's stale core-bundle hash in `manifest.json`, which made `check-bundles` fail on master; the bundle content was already right.
 - Render deploy `dep-dc81e4vlot8c73f60n70` triggered manually (auto-deploy still doesn't fire on push). Verified live: page CSP, X-Frame-Options, nosniff, Referrer-Policy and Permissions-Policy are served; cross-site POST to `/api/auth/logout` returns 403 `csrf_origin`; same-site returns 200 with `SameSite=lax`; `/health` ok.
 - Windows note: with `core.autocrlf=true`, `check-bundles` fails locally on freshly checked-out sources (CRLF). Check bundles on an LF export (`git -c core.autocrlf=false archive`) before deciding that a bundle is broken.
-- User decisions: Render's `COOKIE_SAMESITE` is already lax; Vercel preview origins aren't needed (they were for Speed Insights); `aries.example` contacts stay until a domain exists.
+- User decisions (later corrected: Render actually has `COOKIE_SAMESITE=none`, see the deploy entry above): Render's `COOKIE_SAMESITE` is already lax; Vercel preview origins aren't needed (they were for Speed Insights); `aries.example` contacts stay until a domain exists.
 
 ### Earlier: commit notes
 - CTO (OpenCode) approved in review #3 with doc nits. Fixed: architecture.md cookie table (Lax, CSRF check, 24 h storage vs 60 min sign-in), status.md (20 tables, deletion line, Lax), deployment.md, LEGAL_COMPLIANCE_STATUS.md, NEXT_PHASES_PLAN.md, data-deletion meta description.
