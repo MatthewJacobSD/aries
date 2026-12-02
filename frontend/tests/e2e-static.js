@@ -227,7 +227,11 @@ function isAllowedInlineHandler(code) {
 
 function checkA11yMarkup(label, body) {
   check(`${label}: has skip link to #main`, /<a[^>]+href="#main"/i.test(body), "missing skip link");
-  check(`${label}: has target for skip link #main`, /id="main"/i.test(body), 'missing element with id="main"');
+  check(
+    `${label}: has target for skip link #main`,
+    /id="main"/i.test(body),
+    'missing element with id="main"'
+  );
   check(
     `${label}: primary nav has aria-label`,
     /<nav[^>]*aria-label="Primary"/i.test(body),
@@ -372,7 +376,10 @@ function checkHomePreviewContracts() {
   const frontendRoot = path.resolve(__dirname, "..");
   const home = fs.readFileSync(path.join(frontendRoot, "index.html"), "utf8");
 
-  check("home page restores the illustrative preview", /<section[^>]+id="dashboard-preview"/.test(home));
+  check(
+    "home page restores the illustrative preview",
+    /<section[^>]+id="dashboard-preview"/.test(home)
+  );
   check(
     "preview is labelled inside the workspace",
     /<p class="kicker">Inside the workspace<\/p>/.test(home)
@@ -407,7 +414,10 @@ function checkHomePreviewContracts() {
   check("assistant icon asset exists", fs.existsSync(assistantIcon), assistantIcon);
   const chatButtonMatch = home.match(/<button[\s\S]*?id="openChat"[\s\S]*?<\/button>/);
   const chatButton = chatButtonMatch ? chatButtonMatch[0] : "";
-  check("Aries Desk button uses the assistant icon", chatButton.includes("assets/brand/aries-assistant.png"));
+  check(
+    "Aries Desk button uses the assistant icon",
+    chatButton.includes("assets/brand/aries-assistant.png")
+  );
   check("Aries Desk button has no text label", !/>Aries desk</i.test(chatButton));
   check(
     "Aries Desk button exposes toggle state",
@@ -424,7 +434,10 @@ function checkHomePreviewContracts() {
   );
 
   const bundleConfig = fs.readFileSync(path.join(frontendRoot, "build", "bundles.json"), "utf8");
-  const manifest = fs.readFileSync(path.join(frontendRoot, "js", "bundles", "manifest.json"), "utf8");
+  const manifest = fs.readFileSync(
+    path.join(frontendRoot, "js", "bundles", "manifest.json"),
+    "utf8"
+  );
   check("demo bundle config removed", !/"demo"/.test(bundleConfig));
   check("demo bundle manifest removed", !/"demo"/.test(manifest));
 
@@ -440,7 +453,10 @@ function checkHomePreviewContracts() {
     "js/bundles/demo.js"
   ];
   for (const relativePath of stalePaths) {
-    check(`stale demo file removed: ${relativePath}`, !fs.existsSync(path.join(frontendRoot, relativePath)));
+    check(
+      `stale demo file removed: ${relativePath}`,
+      !fs.existsSync(path.join(frontendRoot, relativePath))
+    );
   }
 }
 
@@ -454,14 +470,8 @@ function checkGuestThemeContracts() {
     path.join(frontendRoot, "js", "core", "navigation.js"),
     "utf8"
   );
-  const themeSource = fs.readFileSync(
-    path.join(frontendRoot, "src", "core", "theme.ts"),
-    "utf8"
-  );
-  const baseCss = fs.readFileSync(
-    path.join(frontendRoot, "css", "base", "index.css"),
-    "utf8"
-  );
+  const themeSource = fs.readFileSync(path.join(frontendRoot, "src", "core", "theme.ts"), "utf8");
+  const baseCss = fs.readFileSync(path.join(frontendRoot, "css", "base", "index.css"), "utf8");
 
   check("guest nav defines a theme toggle", /data-theme-toggle/.test(navSource));
   check(
@@ -476,7 +486,10 @@ function checkGuestThemeContracts() {
   check("theme toggle applies the theme facade", /window\.AriesTheme\.apply/.test(navSource));
   check("compiled nav includes the guest theme toggle", /data-theme-toggle/.test(compiledNav));
   check("theme defaults to dark", /:\s*"dark"/.test(themeSource));
-  check("theme choice persists locally", /localStorage\.setItem\(STORAGE_KEY, next\)/.test(themeSource));
+  check(
+    "theme choice persists locally",
+    /localStorage\.setItem\(STORAGE_KEY, next\)/.test(themeSource)
+  );
   check("theme toggle has keyboard focus styles", /\.nav-theme-toggle:focus-visible/.test(baseCss));
 }
 
@@ -587,13 +600,95 @@ async function checkDeploymentInvariants() {
     !rootVercel.buildCommand,
     String(rootVercel.buildCommand)
   );
-  check("vercel.json pins static framework", rootVercel.framework === null, String(rootVercel.framework));
-  check("vercel.json skips the build step", rootVercel.buildCommand === "", String(rootVercel.buildCommand));
+  check(
+    "vercel.json pins static framework",
+    rootVercel.framework === null,
+    String(rootVercel.framework)
+  );
+  check(
+    "vercel.json skips the build step",
+    rootVercel.buildCommand === "",
+    String(rootVercel.buildCommand)
+  );
   check(
     "vercel.json serves the root output directory",
     rootVercel.outputDirectory === ".",
     String(rootVercel.outputDirectory)
   );
+
+  // Page security headers: the backend middleware only covers /api, so the
+  // static pages need their own. Applied to every path.
+  const headerRule = (rootVercel.headers || []).find((rule) => rule.source === "/(.*)");
+  check(
+    "vercel.json sets headers on every page",
+    Boolean(headerRule),
+    JSON.stringify(rootVercel.headers)
+  );
+  const pageHeaders = Object.fromEntries(
+    ((headerRule && headerRule.headers) || []).map((h) => [h.key.toLowerCase(), h.value])
+  );
+  const csp = pageHeaders["content-security-policy"] || "";
+  const cspDirectives = Object.fromEntries(
+    csp
+      .split(";")
+      .map((part) => part.trim())
+      .filter(Boolean)
+      .map((part) => {
+        const [name, ...values] = part.split(/\s+/);
+        return [name, values];
+      })
+  );
+  check(
+    "page CSP defaults to self",
+    (cspDirectives["default-src"] || []).join(" ") === "'self'",
+    csp
+  );
+  check(
+    "page CSP forbids framing",
+    (cspDirectives["frame-ancestors"] || []).join(" ") === "'none'",
+    csp
+  );
+  check("page CSP blocks plugins", (cspDirectives["object-src"] || []).join(" ") === "'none'", csp);
+  check("page CSP pins base-uri", (cspDirectives["base-uri"] || []).join(" ") === "'self'", csp);
+  check(
+    "page CSP keeps API and WebSocket same-origin",
+    (cspDirectives["connect-src"] || []).join(" ") === "'self'",
+    csp
+  );
+  check(
+    "page CSP allows no remote scripts",
+    (cspDirectives["script-src"] || []).every((source) => source.startsWith("'")),
+    csp
+  );
+  check(
+    "pages send X-Frame-Options DENY",
+    pageHeaders["x-frame-options"] === "DENY",
+    pageHeaders["x-frame-options"]
+  );
+  check(
+    "pages send X-Content-Type-Options nosniff",
+    pageHeaders["x-content-type-options"] === "nosniff",
+    pageHeaders["x-content-type-options"]
+  );
+  check(
+    "pages send a strict Referrer-Policy",
+    pageHeaders["referrer-policy"] === "strict-origin-when-cross-origin",
+    pageHeaders["referrer-policy"]
+  );
+  // Every remote host a page links as a stylesheet, font or script must be allowed.
+  const htmlDir = path.resolve(__dirname, "..");
+  const remoteHosts = new Set();
+  for (const file of fs.readdirSync(htmlDir).filter((name) => name.endsWith(".html"))) {
+    const html = fs.readFileSync(path.join(htmlDir, file), "utf8");
+    for (const match of html.matchAll(
+      /<(?:link|script)\b[^>]*\b(?:href|src)="(https:\/\/[^/"]+)/g
+    )) {
+      remoteHosts.add(match[1]);
+    }
+  }
+  for (const host of remoteHosts) {
+    check(`page CSP allows ${host}`, csp.includes(host), csp);
+  }
 
   const configSource = fs.readFileSync(
     path.resolve(__dirname, "..", "js", "config", "config.js"),
