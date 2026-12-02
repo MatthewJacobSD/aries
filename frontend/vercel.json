@@ -6,15 +6,15 @@
   "rewrites": [
     {
       "source": "/api/:path*",
-      "destination": "https://aries-production-a963b479.up.railway.app/api/:path*"
+      "destination": "https://aries-kvi4.onrender.com/api/:path*"
     },
     {
       "source": "/api",
-      "destination": "https://aries-production-a963b479.up.railway.app/api"
+      "destination": "https://aries-kvi4.onrender.com/api"
     },
     {
       "source": "/ws",
-      "destination": "https://aries-production-a963b479.up.railway.app/ws"
+      "destination": "https://aries-kvi4.onrender.com/ws"
     }
   ]
 }
