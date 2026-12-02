@@ -1,0 +1,93 @@
+# Vercel Speed Insights Installation Report
+
+## Summary
+Successfully installed and configured Vercel Speed Insights for the Aries frontend project.
+
+## Changes Made
+
+### 1. Created TypeScript Source File
+**File:** `src/core/speed-insights.ts`
+- Implemented Speed Insights initialization using the official `@vercel/speed-insights` package
+- Initializes the Speed Insights queue (`window.si` and `window.siq`)
+- Dynamically injects the Speed Insights tracking script
+- Uses debug script in development (localhost/127.0.0.1)
+- Uses production script (`/_vercel/speed-insights/script.js`) when deployed to Vercel
+- Follows the existing project architecture (IIFE pattern with TypeScript)
+
+### 2. Generated JavaScript
+**File:** `js/core/speed-insights.js` (compiled from TypeScript)
+- Included in the core bundle at `js/bundles/core.js`
+- Properly formatted and passes all linting checks
+
+### 3. Updated All HTML Pages
+Added `<script src="js/core/speed-insights.js"></script>` to 34 HTML files:
+- 404.html, about.html, accessibility.html, campaign-detail.html, campaigns.html
+- client-detail.html, clients.html, confirm-email.html, cookies.html, creator-detail.html
+- creators.html, dashboard.html, data-deletion.html, desk.html, device-detail.html
+- forgot-password.html, index.html, integration.html, invoices.html, job-detail.html
+- login.html, marketplace.html, onboarding.html, organisations.html, payouts.html
+- privacy.html, profile.html, recover-account.html, register.html, reset-password.html
+- revenue.html, settings.html, tasks.html, terms.html
+
+Script is loaded after `js/core/session.js` (or `js/core/core.js` for auth pages)
+
+### 4. Updated ESLint Configuration
+**File:** `eslint.config.js`
+- Added configuration for `speed-insights.js` to use module sourceType
+- Updated allowed window properties to include `si`, `siq`, and `sil`
+
+### 5. Updated Bundles
+**Files:** `js/bundles/core.js`, `js/bundles/manifest.json`
+- Speed Insights is now part of the core bundle
+- Core bundle size increased from 47,860 bytes to 49,049 bytes (+1,189 bytes)
+
+## Implementation Details
+
+### How It Works
+1. The Speed Insights module initializes a queue function (`window.si`) when the page loads
+2. The tracking script is dynamically injected into the page
+3. In development (localhost), it loads the debug script from Vercel's CDN
+4. In production (deployed to Vercel), it loads from `/_vercel/speed-insights/script.js`
+5. When deployed to Vercel, the Speed Insights dashboard will automatically track:
+   - Core Web Vitals (LCP, FID, CLS, TTFB, FCP, INP)
+   - Page load performance
+   - User experience metrics
+
+### Framework-Specific Notes
+This implementation follows the vanilla JavaScript approach as documented in the official Vercel Speed Insights quickstart guide. The project uses a classic IIFE architecture with TypeScript compilation, so the implementation:
+- Uses dynamic script injection rather than npm imports in the browser
+- Maintains compatibility with the existing bundle system
+- Follows the project's architectural patterns
+
+## Verification
+
+All quality checks passed:
+✅ TypeScript compilation successful (`npm run build`)
+✅ ESLint checks passed (`npm run lint`)
+✅ Type checking passed (`npm run typecheck`)
+✅ Prettier formatting verified (`npm run format:check`)
+✅ Bundle building successful (`npm run build:bundles`)
+
+## Deployment Notes
+
+When deployed to Vercel:
+1. Speed Insights will automatically activate
+2. Data will be collected at `/_vercel/speed-insights/*` routes
+3. Metrics will be visible in the Vercel dashboard under the "Speed Insights" tab
+4. No additional configuration is required
+
+For local development:
+- The debug script provides console logging for testing
+- No data is sent to Vercel from localhost
+
+## Package Information
+
+**Package:** `@vercel/speed-insights` v2.1.1
+- Already included in package.json dependencies
+- No package.json or lock file changes needed
+- Successfully installed via `npm install`
+
+## References
+
+- Official Documentation: https://vercel.com/docs/speed-insights/quickstart
+- Package Documentation: https://github.com/vercel/speed-insights
