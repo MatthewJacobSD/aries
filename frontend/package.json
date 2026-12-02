@@ -27,6 +27,7 @@
   "type": "commonjs",
   "devDependencies": {
     "eslint": "^10.10.0",
+    "playwright": "^1.65.2",
     "prettier": "^3.9.6",
     "typescript": "^7.0.2"
   },
