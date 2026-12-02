@@ -13,6 +13,15 @@ Entry format:
 
 ---
 
+## 2026-12-02 — Claude Code — CTO brief 2026-12-02, section 1 (carry-over) done
+- Done (local commits, **not pushed**):
+  - `ba77c8a` 1.1: `.gitattributes` (`* text=auto eol=lf`, binary assets marked). The index was already all LF, so `--renormalize` changed nothing. Working copies were re-checked out as LF; `npm run build` now leaves no diff, and `check-bundles` passes on Windows without the LF-export workaround.
+  - `1495c67` 1.2: the four `privacy.html` `.legal-table-wrap` elements get `tabindex="0" role="region"` and `aria-labelledby` pointing at their section `<h2>` (better than a duplicated `aria-label`), plus a gold `:focus-visible` outline.
+  - `c07962e` 1.3: `register.html` consent line under Create account, linking `terms.html` and `privacy.html`, "18 or over" (matches TERMS.md).
+- Checks: `npm run test:all` 3911/3911, `test:a11y` 4191/4191, lint clean. New static checks in `tests/e2e-static.js` (`checkLegalContracts`).
+- Browser check: Playwright was installed in the session scratchpad (not in the project), so `browser-checks.js` still skips; installing it in the project is item 2.1. The register and privacy pages were checked at 375, 768, 1280 and 1920 in dark and light. The consent line is visible below the button with no horizontal scroll. Each table is reachable with Tab, shows a focus ring and scrolls with the arrow keys; it only overflows at 375.
+- Next: section 2. Brief §8 decisions are still open for MatthewJacob: role mapping, CEO powers, the Google Drive approach and the phone navigation pattern.
+
 ## 2026-12-02 — Claude Code — Pushed and deployed: CTO-approved security and deletion work is live
 - Rebased onto PR #1 (Speed Insights, merged on GitHub meanwhile; no conflicts), then pushed `0680b0f`..`0d4ab50` to master. `0d4ab50` fixes PR #1's stale core-bundle hash in `manifest.json`, which made `check-bundles` fail on master; the bundle content was already right.
 - Render deploy `dep-dc81e4vlot8c73f60n70` triggered manually (auto-deploy still doesn't fire on push). Verified live: page CSP, X-Frame-Options, nosniff, Referrer-Policy and Permissions-Policy are served; cross-site POST to `/api/auth/logout` returns 403 `csrf_origin`; same-site returns 200 with `SameSite=lax`; `/health` ok.
