@@ -127,7 +127,7 @@ async def list_members(
     result = await db.execute(
         select(OrganisationMember, User)
         .join(User, User.id == OrganisationMember.user_id)
-        .where(OrganisationMember.org_id == org_id)
+        .where(OrganisationMember.org_id == org_id, User.deleted_at.is_(None))
         .order_by(OrganisationMember.role, User.email)
     )
     return [
@@ -201,7 +201,9 @@ async def invite_member(
     member = await _require_member(db, org_id, user)
     if member.role not in ("owner", "admin"):
         raise HTTPException(status_code=403, detail="Only owners and admins can invite members")
-    result = await db.execute(select(User).where(User.email == email.strip().lower()))
+    result = await db.execute(
+        select(User).where(User.email == email.strip().lower(), User.deleted_at.is_(None))
+    )
     target = result.scalar_one_or_none()
     if target is None:
         raise HTTPException(status_code=404, detail="No account found with that email")

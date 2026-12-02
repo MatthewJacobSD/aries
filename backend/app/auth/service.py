@@ -173,6 +173,40 @@ async def delete_user_account(db: AsyncSession, user: User) -> None:
     await soft_delete_user(db, user)
 
 
+async def purge_expired_accounts(db: AsyncSession, now: datetime | None = None) -> int:
+    """Permanently erase accounts whose 30-day recovery window has ended.
+
+    Deletes the user row (email, name, password hash, role, preferences,
+    onboarding answers) and everything still tied to it: organisation
+    memberships, sign-in links, reset tokens, task assignments, and
+    organisation ownership. Workspace records keep their author/actor IDs,
+    which no longer resolve to anyone. Returns the number of accounts erased.
+    Safe to run repeatedly and from more than one instance.
+    """
+    now = now or datetime.now(timezone.utc)
+    result = await db.execute(
+        select(User.id).where(
+            User.deleted_at.is_not(None),
+            User.deletion_scheduled_at.is_not(None),
+            User.deletion_scheduled_at < now,
+        )
+    )
+    user_ids = [row[0] for row in result.all()]
+    if not user_ids:
+        return 0
+
+    await db.execute(delete(OrganisationMember).where(OrganisationMember.user_id.in_(user_ids)))
+    await db.execute(delete(OAuthAccount).where(OAuthAccount.user_id.in_(user_ids)))
+    await db.execute(delete(PasswordResetToken).where(PasswordResetToken.user_id.in_(user_ids)))
+    await db.execute(update(Task).where(Task.assigned_to.in_(user_ids)).values(assigned_to=None))
+    await db.execute(
+        update(Organisation).where(Organisation.owner_id.in_(user_ids)).values(owner_id=None)
+    )
+    await db.execute(delete(User).where(User.id.in_(user_ids)))
+    await db.commit()
+    return len(user_ids)
+
+
 async def list_users(
     db: AsyncSession,
     page: int = 1,
@@ -183,7 +217,8 @@ async def list_users(
     created_before: date | None = None,
     sort: str | None = None,
 ) -> dict:
-    query = select(User)
+    # Accounts pending deletion are deactivated: hide them from admins.
+    query = select(User).where(User.deleted_at.is_(None))
     if role:
         query = query.where(User.role == role)
     query = apply_search(query, [User.email, User.full_name], search)

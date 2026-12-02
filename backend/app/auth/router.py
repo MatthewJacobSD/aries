@@ -139,7 +139,21 @@ async def login(
 
 
 @router.post("/logout")
-async def logout(response: Response):
+async def logout(
+    request: Request,
+    response: Response,
+    db: AsyncSession = Depends(get_db),
+):
+    # End the session on the server too: drop its record and deny the token,
+    # so a copied cookie stops working at sign-out rather than at expiry.
+    token = request.cookies.get(settings.COOKIE_NAME)
+    payload = decode_access_token(token) if token else None
+    if payload and payload.get("jti") and payload.get("sub"):
+        user = await get_user_by_email(db, payload["sub"])
+        if user is not None:
+            from app.auth.sessions import revoke_session
+
+            await revoke_session(str(user.id), payload["jti"])
     clear_session_cookie(response)
     return {"message": "Logged out"}
 
@@ -537,6 +551,13 @@ async def account_delete_request(
     if not verify_password(body.password, user.hashed_password):
         raise HTTPException(status_code=400, detail="Current password is incorrect")
 
+    await _deactivate_account(db, user, response)
+    return {"message": "Account scheduled for deletion"}
+
+
+async def _deactivate_account(db: AsyncSession, user: User, response: Response) -> None:
+    """Shared by both delete routes: soft-delete, email the recovery link,
+    end every session, and clear this browser's cookie."""
     raw_recovery = await soft_delete_user(db, user)
 
     if raw_recovery:
@@ -561,7 +582,6 @@ async def account_delete_request(
     except Exception:
         pass
     clear_session_cookie(response)
-    return {"message": "Account scheduled for deletion"}
 
 
 # ---------------------------------------------------------------------------
@@ -792,7 +812,9 @@ async def assign_role(
     """Admin-only: assign a role to another user. Self-demotion blocked."""
     from sqlalchemy import select
 
-    result = await db.execute(select(User).where(User.id == user_id))
+    result = await db.execute(
+        select(User).where(User.id == user_id, User.deleted_at.is_(None))
+    )
     target = result.scalar_one_or_none()
     if target is None:
         raise HTTPException(status_code=404, detail="User not found")
@@ -857,13 +879,10 @@ async def delete_account(
     user: User = Depends(get_current_user),
     db: AsyncSession = Depends(get_db),
 ):
-    """Soft-delete the current user's account."""
-    await soft_delete_user(db, user)
-    try:
-        from app.auth.tokens import deny_user_sessions
+    """Soft-delete the current user's account (API route; no password step).
 
-        await deny_user_sessions(str(user.id))
-    except Exception:
-        pass
-    clear_session_cookie(response)
+    Behaves like POST /account/delete/request after its checks: same 30-day
+    window, same recovery email, every session ended.
+    """
+    await _deactivate_account(db, user, response)
     return None

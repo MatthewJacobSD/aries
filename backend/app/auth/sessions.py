@@ -6,6 +6,7 @@ from datetime import datetime, timezone
 from fastapi import Request
 
 from app.common.redis import get_redis
+from app.config import settings
 from app.auth.tokens import deny_session
 
 
@@ -44,7 +45,13 @@ def _parse_ua(ua: str) -> str:
     return f"{browser} on {osname}"
 
 
-async def register_session(user_id: str, jti: str, request: Request, ttl_seconds: int = 86400) -> None:
+def session_ttl_seconds() -> int:
+    """A session record lives exactly as long as the sign-in it describes."""
+    return settings.ACCESS_TOKEN_EXPIRE_MINUTES * 60
+
+
+async def register_session(user_id: str, jti: str, request: Request, ttl_seconds: int | None = None) -> None:
+    ttl_seconds = ttl_seconds or session_ttl_seconds()
     try:
         r = await get_redis()
         ua = request.headers.get("user-agent", "")

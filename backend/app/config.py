@@ -39,7 +39,10 @@ class Settings(BaseSettings):
     COOKIE_NAME: str = "aries_session"
     COOKIE_MAX_AGE: int = 86400
     COOKIE_SECURE: bool = True
-    COOKIE_SAMESITE: str = "none"
+    # Lax: browser traffic is same-origin through the Vercel proxy, and Lax still
+    # sends the cookie on top-level OAuth callback redirects. Cross-site POSTs
+    # are additionally rejected by the Origin check in app.main.
+    COOKIE_SAMESITE: str = "lax"
 
     # Provider credentials. The aliases match the existing local .env keys.
     GOOGLE_CLIENT_ID: str | None = Field(default=None, alias="CLIENT_ID")
@@ -124,16 +127,14 @@ class Settings(BaseSettings):
 
         APP_URL is the production origin and is always first. APP_URL_LOCAL_DEV
         is the local-development origin; APP_URL_DEV is accepted for backward
-        compatibility. Plain localhost fallbacks cover static local pages.
+        compatibility. The plain loopback fallbacks for static local pages are
+        added only outside production.
         """
         origins: list[str] = []
-        for candidate in (
-            self.APP_URL,
-            self.APP_URL_LOCAL_DEV,
-            self.APP_URL_DEV,
-            "http://localhost:3000",
-            "http://127.0.0.1:3000",
-        ):
+        candidates = [self.APP_URL, self.APP_URL_LOCAL_DEV, self.APP_URL_DEV]
+        if not self.is_production:
+            candidates += ["http://localhost:3000", "http://127.0.0.1:3000"]
+        for candidate in candidates:
             if not candidate or "://" not in candidate:
                 continue
             origin = candidate.rstrip("/")

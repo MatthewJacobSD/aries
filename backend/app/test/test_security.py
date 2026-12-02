@@ -198,12 +198,14 @@ class TestEnvironmentWiring:
     def test_frontend_origins_include_production_and_dev(self, monkeypatch):
         from app.config import settings
 
+        # A remote APP_URL makes this production: the explicit dev origin stays,
+        # the implicit loopback fallbacks do not.
+        monkeypatch.setattr(settings, "APP_ENV", "auto")
         monkeypatch.setattr(settings, "APP_URL", "https://aries.example/")
         monkeypatch.setattr(settings, "APP_URL_DEV", "http://localhost:3000")
         assert settings.frontend_origins == [
             "https://aries.example",
             "http://localhost:3000",
-            "http://127.0.0.1:3000",
         ]
 
     def test_production_is_inferred_and_forces_debug_off(self):
