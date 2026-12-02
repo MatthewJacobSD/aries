@@ -217,9 +217,17 @@ module.exports = [
   {
     // Speed Insights integration: Vercel analytics queue initialization.
     files: ["js/core/speed-insights.js"],
+    languageOptions: {
+      ecmaVersion: "latest",
+      sourceType: "module", // This file uses TypeScript module syntax
+      globals: {
+        window: "readonly",
+        document: "readonly"
+      }
+    },
     rules: restrictedWindow(
-      ["Aries", "si", "siq"],
-      "js/core/speed-insights.js may use the Aries facade and expose window.si/siq for Vercel Speed Insights."
+      ["Aries", "si", "siq", "sil"],
+      "js/core/speed-insights.js may use the Aries facade and expose window.si/siq/sil for Vercel Speed Insights."
     )
   },
   {

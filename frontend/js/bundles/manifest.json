@@ -18,8 +18,8 @@
       "js/core/session.js",
       "js/core/speed-insights.js"
     ],
-    "sha256": "229e0039c69dfcb8afdb0108939bc787cfc8cac619afbe82efeb0a80217b2a1f",
-    "bytes": 46987
+    "sha256": "08d9095ce2a689dafc39ceb9af4b2fe4d1a82a6a596f6ed69fcd810300238a0c",
+    "bytes": 49049
   },
   "ui": {
     "files": [
