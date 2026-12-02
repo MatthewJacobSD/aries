@@ -1,0 +1,15 @@
+# Store and check out text files with LF on every platform, so builds on
+# Windows (core.autocrlf=true) don't flip generated files to CRLF.
+* text=auto eol=lf
+
+# Binary assets
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.webp binary
+*.ico binary
+*.zip binary
+*.db binary
+*.woff binary
+*.woff2 binary
