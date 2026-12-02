@@ -13,7 +13,13 @@ Entry format:
 
 ---
 
-## 2026-12-02 — Claude Code — CTO review #3 approved; committed (not pushed)
+## 2026-12-02 — Claude Code — Pushed and deployed: CTO-approved security and deletion work is live
+- Rebased onto PR #1 (Speed Insights, merged on GitHub meanwhile; no conflicts), then pushed `0680b0f`..`0d4ab50` to master. `0d4ab50` fixes PR #1's stale core-bundle hash in `manifest.json`, which made `check-bundles` fail on master; the bundle content was already right.
+- Render deploy `dep-dc81e4vlot8c73f60n70` triggered manually (auto-deploy still doesn't fire on push). Verified live: page CSP, X-Frame-Options, nosniff, Referrer-Policy and Permissions-Policy are served; cross-site POST to `/api/auth/logout` returns 403 `csrf_origin`; same-site returns 200 with `SameSite=lax`; `/health` ok.
+- Windows note: with `core.autocrlf=true`, `check-bundles` fails locally on freshly checked-out sources (CRLF). Check bundles on an LF export (`git -c core.autocrlf=false archive`) before deciding that a bundle is broken.
+- User decisions: Render's `COOKIE_SAMESITE` is already lax; Vercel preview origins aren't needed (they were for Speed Insights); `aries.example` contacts stay until a domain exists.
+
+### Earlier: commit notes
 - CTO (OpenCode) approved in review #3 with doc nits. Fixed: architecture.md cookie table (Lax, CSRF check, 24 h storage vs 60 min sign-in), status.md (20 tables, deletion line, Lax), deployment.md, LEGAL_COMPLIANCE_STATUS.md, NEXT_PHASES_PLAN.md, data-deletion meta description.
 - Commits: `4d8206e` backend deletion + cross-site protection; `152a487` page security headers; `ac225bf` licence, legal documents and reference docs; then this agent-files commit. **Not pushed**: pushing to `master` deploys Vercel, and Render needs a manual deploy (auto-deploy hasn't been firing).
 - Left out on purpose: 22 CRLF-only `frontend/js` files, `.claude/`, `backend/ci.db`, `test.html`.
