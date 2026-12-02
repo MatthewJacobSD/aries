@@ -13,6 +13,17 @@ Entry format:
 
 ---
 
+## 2026-12-02 — Claude Code — CTO brief 2026-12-02, section 2 (tests and infrastructure) done
+- Done (local commits, **not pushed, not deployed**):
+  - `3e63a24` 2.1: Playwright is a frontend dev dependency. `tests/browser-checks.js` used to fetch three pages over HTTP and never opened a browser. It now drives Chromium over every page at 375, 768, 1280 and 1920 in dark and light: no uncaught errors, theme applied, no horizontal overflow, the register consent line, and keyboard access to the privacy tables. API calls are stubbed as 401 and off-site requests blocked; 826 checks, about 2.5 minutes. CI installs Chromium and sets `BROWSER_CHECKS_REQUIRED=1`. Locally, run `npx playwright install chromium` once.
+  - `64c46fe` 2.2 + 2.3: **Redis removed; sign-in security state moved to Postgres** (MatthewJacob chose this over Render Key Value or memory-only). The brief's premise was off: an unused Render Key Value `aries-redis` exists in Frankfurt. The real bug was that without Redis, email-change and recovery links, the sessions list, and logout/revoke/password-change revocation all silently did nothing. New `auth_records` table, migration `f3b6c9d2e8a1`: additive, reversible, RLS on for Postgres like every other table; offline `--sql` checked. Rate limits are in memory. `DELETE /sessions/{jti}` now returns 404 for a session that isn't yours (API change, documented). `email-change/cancel` now actually invalidates the link. Recovery-window checks are timezone-safe. Docs (Supabase as production, the Redis decision and its limits) and Postman session requests are updated.
+  - `42f9cfb`: on a 404, the settings page says "Already signed out" and refreshes the list.
+  - `0032fef` 2.4: production forces `Secure` cookies; clearing cookies keeps their attributes; Vercel HSTS overridden to drop `preload`. Tests cover the cookies, HSTS and the absence of plaintext URLs. Live checks are in deployment.md: Vercel 308 and Render 301 to HTTPS, TLS 1.0/1.1 refused, 1.2/1.3 accepted.
+- Gate: backend 253 passed; frontend test:all (3914 static + 826 browser), a11y 4194, lint and format clean.
+- **Needs MatthewJacob before deploy:** pushing deploys Vercel, and the Render deploy (manual) runs migration `f3b6c9d2e8a1` against Supabase on startup. Optional: delete the unused `aries-redis` Key Value and the `REDIS_URL` env var on Render (now ignored).
+- After deploy, verify: the clearing `Set-Cookie` on logout has `Secure; HttpOnly`, the Vercel page HSTS has no `preload`, `/health` is ok, and the Render logs show the migration applied.
+- Next: section 3 (CRUD flows, ID pickers).
+
 ## 2026-12-02 — Claude Code — CTO brief 2026-12-02, section 1 (carry-over) done
 - Done (local commits, **not pushed**):
   - `ba77c8a` 1.1: `.gitattributes` (`* text=auto eol=lf`, binary assets marked). The index was already all LF, so `--renormalize` changed nothing. Working copies were re-checked out as LF; `npm run build` now leaves no diff, and `check-bundles` passes on Windows without the LF-export workaround.
@@ -20,7 +31,13 @@ Entry format:
   - `c07962e` 1.3: `register.html` consent line under Create account, linking `terms.html` and `privacy.html`, "18 or over" (matches TERMS.md).
 - Checks: `npm run test:all` 3911/3911, `test:a11y` 4191/4191, lint clean. New static checks in `tests/e2e-static.js` (`checkLegalContracts`).
 - Browser check: Playwright was installed in the session scratchpad (not in the project), so `browser-checks.js` still skips; installing it in the project is item 2.1. The register and privacy pages were checked at 375, 768, 1280 and 1920 in dark and light. The consent line is visible below the button with no horizontal scroll. Each table is reachable with Tab, shows a focus ring and scrolls with the arrow keys; it only overflows at 375.
-- Next: section 2. Brief §8 decisions are still open for MatthewJacob: role mapping, CEO powers, the Google Drive approach and the phone navigation pattern.
+- Next: section 2.
+
+### MatthewJacob's decisions on brief §8 (2026-12-02); these override the brief's proposals
+1. **Roles:** `admin` is its own role, standing outside the CEO→member hierarchy; it is **not a tag**. The `creator` and `buyer` roles are removed; buy/sell tags replace them. Tags are therefore `owner`, `buy`, `sell`. Migration plan: `admin` → role `admin`; `creator` → `member` + `sell`; `buyer` → `member` + `buy`. Confirm the tag carry-over with him before running against Supabase.
+2. **Admin vs CEO/Co-CEO:** admin has full control, including code-level, system and security settings, and destructive ecosystem-wide actions (it could erase the site). CEO and Co-CEO manage the Aries website through the browser (content, organisations, members, approvals), but get no code-level/system instructions, no security settings, and nothing that could destroy the site. Co-CEO = CEO.
+3. **Google Drive:** per-user OAuth. The user signs in to Google first, then Aries accesses their Drive. The short design proposal (token storage, resumable upload, background job, local copy) is still owed before building 5.4.
+4. **Phone navigation:** keep the hamburger. The "Workspace" button that expands the sidebar is good. Problem to fix in 4.3: inside the hamburger drawer the items have far too much space between them on phones. Menus on the other screen sizes also look off, so check margins and padding at every width.
 
 ## 2026-12-02 — Claude Code — Pushed and deployed: CTO-approved security and deletion work is live
 - Rebased onto PR #1 (Speed Insights, merged on GitHub meanwhile; no conflicts), then pushed `0680b0f`..`0d4ab50` to master. `0d4ab50` fixes PR #1's stale core-bundle hash in `manifest.json`, which made `check-bundles` fail on master; the bundle content was already right.
