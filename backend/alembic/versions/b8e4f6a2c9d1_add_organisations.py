@@ -56,7 +56,7 @@ def upgrade() -> None:
     # Seed the Aries root organisation. Sub-branches point to this via parent_id.
     op.execute(
         "INSERT INTO organisations (id, name, slug, parent_id, owner_id, is_root, created_at, updated_at) "
-        "VALUES ('aries-root', 'Aries', 'aries', NULL, NULL, 1, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP)"
+        "VALUES ('aries-root', 'Aries', 'aries', NULL, NULL, TRUE, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP)"
     )
 
 
