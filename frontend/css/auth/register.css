@@ -453,6 +453,27 @@ body.register-page .rg-submit[aria-busy="true"] {
   cursor: wait;
 }
 
+body.register-page .rg-consent {
+  margin: 0.9rem 0 0;
+  color: var(--rg-muted);
+  font-size: 0.72rem;
+  font-weight: 300;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+body.register-page .rg-consent a {
+  color: var(--rg-gold);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+body.register-page .rg-consent a:hover {
+  color: var(--rg-gold-bright);
+}
+body.register-page .rg-consent a:focus-visible {
+  outline: 2px solid var(--rg-gold);
+  outline-offset: 2px;
+}
+
 /* --------------------------------- Notes -------------------------------- */
 body.register-page .rg-notes {
   display: grid;

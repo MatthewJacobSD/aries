@@ -698,6 +698,46 @@ async function checkDeploymentInvariants() {
   check("config WS_URL is empty", /WS_URL:\s*""/.test(configSource), configSource.slice(0, 200));
 }
 
+function checkLegalContracts() {
+  const root = path.resolve(__dirname, "..");
+  // Sideways-scrolling tables must be reachable by keyboard and named for screen readers.
+  for (const file of fs.readdirSync(root).filter((name) => name.endsWith(".html"))) {
+    const html = fs.readFileSync(path.join(root, file), "utf8");
+    const wraps = html.match(/<div class="legal-table-wrap"[^>]*>/g) || [];
+    wraps.forEach((tag, i) => {
+      const label = `${file}: table wrapper ${i + 1} is a focusable, labelled region`;
+      const labelled = /aria-label(?:ledby)?="[^"]+"/.test(tag);
+      check(label, /tabindex="0"/.test(tag) && /role="region"/.test(tag) && labelled, tag);
+      const ref = (tag.match(/aria-labelledby="([^"]+)"/) || [])[1];
+      if (ref) {
+        check(
+          `${file}: table wrapper ${i + 1} label target exists`,
+          html.includes(`id="${ref}"`),
+          ref
+        );
+      }
+    });
+  }
+
+  const register = fs.readFileSync(path.join(root, "register.html"), "utf8");
+  const form = (register.match(/<form[\s\S]*?<\/form>/) || [""])[0];
+  const consent = (form.match(/<p class="rg-consent">[\s\S]*?<\/p>/) || [""])[0];
+  check("register: consent line sits inside the form", Boolean(consent), "missing .rg-consent");
+  check(
+    "register: consent line follows the submit button",
+    form.indexOf('class="rg-submit"') > -1 &&
+      form.indexOf('class="rg-submit"') < form.indexOf("rg-consent"),
+    "consent must come after submit"
+  );
+  check("register: consent links the Terms", /href="terms\.html"/.test(consent), consent);
+  check(
+    "register: consent links the Privacy Policy",
+    /href="privacy\.html"/.test(consent),
+    consent
+  );
+  check("register: consent confirms 18 or over", /18 or over/.test(consent), consent);
+}
+
 async function main() {
   const {server, baseUrl, close} = await start();
   try {
@@ -714,6 +754,7 @@ async function main() {
     checkHomePreviewContracts();
     checkGuestThemeContracts();
     checkFaviconContracts();
+    checkLegalContracts();
     await checkDeploymentInvariants();
   } finally {
     await close();
