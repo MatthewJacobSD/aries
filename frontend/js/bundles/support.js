@@ -4,11 +4,15 @@
   /**
    * Shared, curated Aries assistant knowledge.
    *
-   * Answers live in data/aries-assistant.json, separately from the chat UI.
+   * Answers live in data/aries-knowledge.json, separately from the chat UI.
    * This loader performs local phrase matching only; it is not an AI backend,
    * does not query private records, and does not perform actions.
    */
-  const DATA_URL = "data/aries-assistant.json";
+  const DATA_URL = "data/aries-knowledge.json";
+  /* The assistant is paused until its own design is finished. */
+  const ASSISTANT_PAUSED = true;
+  const PAUSED_MESSAGE =
+    "The Aries assistant is temporarily unavailable while we finish its design. For help with your account, please email contact@aries.example.";
   const DEFAULT_EMAIL = "contact@aries.example";
   const DEFAULT_FALLBACK =
     "I don't currently have verified information about that Aries feature. I don't want to give you incorrect instructions. Please contact Aries support for further assistance.";
@@ -134,6 +138,14 @@
     return score;
   }
   async function answerFor(text, options = {}) {
+    if (ASSISTANT_PAUSED) {
+      return {
+        answer: PAUSED_MESSAGE,
+        known: false,
+        id: "assistant.paused",
+        category: null
+      };
+    }
     await load();
     const query = normalize(text);
     const categories = toArray(options.categories);

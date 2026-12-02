@@ -44,8 +44,8 @@
       "js/features/workspace-assistant/workspace-assistant.js",
       "js/features/detail/detail.js"
     ],
-    "sha256": "0464f96ee64420baa5db944187b09dce266cdee909a43116e92c487e7b87735d",
-    "bytes": 25871
+    "sha256": "999919231c02ff079c374c62ef1429b995f9873f98f7e8f02fc04c905a082e70",
+    "bytes": 26308
   },
   "auth": {
     "files": [
@@ -59,7 +59,7 @@
       "js/features/support/knowledge.js",
       "js/features/support/support.js"
     ],
-    "sha256": "062f4b4784d8a881a04c1252e9f7ae515503a2fb2b61aa3a050cbef6e2193081",
-    "bytes": 13794
+    "sha256": "1477e3a3b94c0e247593cf2b271ea2832eb81a5ea4245f274b3a5a9ab3496925",
+    "bytes": 14231
   }
 }
