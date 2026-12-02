@@ -720,11 +720,12 @@ Vercel CI is distinct from the GitHub Actions workflows above: GitHub Actions
 runs the test/check gates, Vercel deploys the static frontend. A push that
 fails the GitHub checks can still deploy on Vercel, so keep both green.
 
-### Vercel and Railway deployment
+### Vercel and Render deployment
 
 The deployed frontend origin is `https://aries-frontend-eight.vercel.app`; the
-Railway backend origin is `https://aries-production-a963b479.up.railway.app`.
-Vercel serves only static files, so `/api/...` would otherwise return 404. The
+Render backend origin is `https://aries-kvi4.onrender.com`, backed by Supabase
+Postgres and Render Key Value (Redis). Vercel serves only static files, so
+`/api/...` would otherwise return 404. The
 repo includes identical rewrite config in `vercel.json` (repository root) and
 `frontend/vercel.json`. Vercel reads only the file at its configured
 **Root Directory**: use `frontend/vercel.json` when Root Directory is
@@ -737,12 +738,14 @@ Current rewrites:
 
 | Source | Destination |
 | --- | --- |
-| `/api/:path*` | `https://aries-production-a963b479.up.railway.app/api/:path*` |
-| `/api` | `https://aries-production-a963b479.up.railway.app/api` |
-| `/ws` | `https://aries-production-a963b479.up.railway.app/ws` |
+| `/api/:path*` | `https://aries-kvi4.onrender.com/api/:path*` |
+| `/api` | `https://aries-kvi4.onrender.com/api` |
+| `/ws` | `https://aries-kvi4.onrender.com/ws` |
 
-The backend Dockerfile starts Uvicorn on `${PORT:-8000}`: Railway injects
-`PORT` for its health checks, while local Docker runs keep port 8000.
+The backend Dockerfile starts Uvicorn on `${PORT:-8000}`: Render injects
+`PORT` for its health checks, while local Docker runs keep port 8000. Render's
+disk is ephemeral, so uploaded files under `UPLOAD_DIR` do not survive a
+redeploy.
 
 `frontend/404.html` is the real custom 404 document. Vercel serves it with a
 404 status for unmatched routes when the Root Directory is `frontend`; no
@@ -754,11 +757,11 @@ joke or placeholder language.
 
 Deployment checklist:
 
-1. Set Railway `APP_URL=https://aries-frontend-eight.vercel.app` (no trailing
+1. Set Render `APP_URL=https://aries-frontend-eight.vercel.app` (no trailing
    slash). This supplies the frontend origin for CORS/WebSocket checks and
    derives both OAuth callback URLs.
 2. Configure Google `CLIENT_ID`/`CLIENT_SECRET` and Facebook `APP_ID`/
-   `APP_SECRET` in Railway, then register the two callback URLs above with the
+   `APP_SECRET` in Render, then register the two callback URLs above with the
    providers.
 3. Redeploy Vercel after the rewrite config is merged. The OAuth start URLs
    `https://aries-frontend-eight.vercel.app/api/auth/oauth/google` and
@@ -766,10 +769,10 @@ Deployment checklist:
    `oauth_error=not_configured` redirect means the proxy is working; the latter
    means provider credentials are missing.
 4. If a rewritten request returns 502 instead of 404, the Vercel proxy is
-   reaching Railway but the backend service is unavailable. Check the Railway
+   reaching Render but the backend service is unavailable. Check the Render
    deployment and its health endpoint before diagnosing frontend config.
 5. Leave `API_URL` and `WS_URL` empty in `frontend/js/config/config.js`. Setting them
-   to the Railway origin would bypass the proxy and require cross-origin CORS,
+   to the Render origin would bypass the proxy and require cross-origin CORS,
    cookie, CSP, and WebSocket-origin changes.
 
 ### Live updates (WebSocket)
@@ -783,7 +786,7 @@ back to `ws://localhost:8000/ws`.
 
 The `/ws` rewrite is included in the Vercel config, but external WebSocket
 upgrade support must be verified after redeploy; it is not yet confirmed. If
-it fails, set `WS_URL` to `wss://aries-production-a963b479.up.railway.app/ws`
+it fails, set `WS_URL` to `wss://aries-kvi4.onrender.com/ws`
 and keep the Vercel origin listed in `settings.frontend_origins`. Live updates
 are independent of the HTTP API and OAuth flows.
 
