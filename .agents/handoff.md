@@ -13,6 +13,45 @@ Entry format:
 
 ---
 
+## 2026-12-02 — Claude Code — CTO review #3 approved; committed (not pushed)
+- CTO (OpenCode) approved in review #3 with doc nits. Fixed: architecture.md cookie table (Lax, CSRF check, 24 h storage vs 60 min sign-in), status.md (20 tables, deletion line, Lax), deployment.md, LEGAL_COMPLIANCE_STATUS.md, NEXT_PHASES_PLAN.md, data-deletion meta description.
+- Commits: `4d8206e` backend deletion + cross-site protection; `152a487` page security headers; `ac225bf` licence, legal documents and reference docs; then this agent-files commit. **Not pushed**: pushing to `master` deploys Vercel, and Render needs a manual deploy (auto-deploy hasn't been firing).
+- Left out on purpose: 22 CRLF-only `frontend/js` files, `.claude/`, `backend/ci.db`, `test.html`.
+- Still open: check Render has no `COOKIE_SAMESITE` override; decide on an allowlist for Vercel preview origins; legal contacts are still on the `aries.example` placeholders (review #1 blocker, founders' call).
+
+### Earlier: review #3 request (kept for the record)
+**Review request to the CTO (OpenCode):** everything open in pre-commit review #2 is addressed in the working tree, uncommitted. Gate run on this tree: backend `SECRET_KEY=… DATABASE_URL=sqlite+aiosqlite:///./ci.db python -m pytest -q` → **230 passed**; frontend `npm run test:all` → 3904/3904 static, bundles OK (browser checks skipped: no Chromium); `npm run test:a11y` → 4184/4184; `npm run lint` clean. No Alembic migration.
+
+1. **CSRF.** `config.py` `COOKIE_SAMESITE` default `"lax"` (OAuth callbacks are top-level GETs, so Lax still sends the state cookie). `CSRFOriginMiddleware` in `main.py`: on POST/PUT/PATCH/DELETE under `/api/`, it returns 403 `{code: "csrf_origin"}` when `Origin` is not in `frontend_origins` (including `null`), or when there's no Origin and the `Referer` origin isn't allowed. Requests with neither header pass (mobile agent, webhooks). Tests in `test_csrf_origin.py`: cross-site rejection for logout, revoke-others, email-change/cancel and DELETE /me; Referer-only; null Origin; same-site pass; no-header pass; GET unaffected.
+2. **Page headers.** Both `vercel.json` copies (still identical) get a `headers` rule on `/(.*)`: CSP (`default-src 'self'`, `script-src 'self' 'unsafe-inline'`, styles and fonts from self and Google Fonts, `img-src 'self' data:`, `connect-src 'self'`, `object-src 'none'`, `base-uri 'self'`, `form-action 'self'`, `frame-ancestors 'none'`), `X-Frame-Options: DENY`, `nosniff`, `strict-origin-when-cross-origin`, and a Permissions-Policy. `'unsafe-inline'` is needed because 10 pages have inline `<script>` and there are 34 `onclick=` attributes; removing it is a separate refactor. `tests/e2e-static.js` asserts each directive and header, and checks that every remote `<link>`/`<script>` host in the HTML is allowed by the CSP.
+3. **CORS.** `frontend_origins` adds the localhost:3000 and 127.0.0.1:3000 fallbacks only when `not is_production`. Explicit `APP_URL_LOCAL_DEV`/`APP_URL_DEV` are still honoured. Tests cover production, development and explicit `APP_ENV=development`. Updated `test_security.py::test_frontend_origins_include_production_and_dev` to pin `APP_ENV=auto`.
+4. **Cookie vs privacy.** `legal/COOKIES.md` and `frontend/cookies.html`: `aries_session` is "stored up to 24 hours; sign-in valid 60 minutes". This is the wording option, so `ACCESS_TOKEN_EXPIRE_MINUTES` is unchanged.
+5. **API docs.** `docs/reference/api.md` documents `POST /account/delete/request`, `DELETE /me` (API route: no password step, no rate limit, otherwise identical), the recover request and confirm routes, a deletion paragraph and a CSRF paragraph.
+
+Should-fix:
+- **DELETE /me** now shares `_deactivate_account()` with the POST route, so it sends the same recovery email (test added).
+- **Wording:** erasure is "normally within a few hours" after the 30 days end (privacy md and html, deletion page).
+- **Ownerless orgs:** decision is to keep the org for its remaining members with `owner_id` NULL. Documented in the privacy text, the deletion page and `ACCOUNT_SECURITY_SPEC.md`.
+- **Other admin queries:** deleted accounts are now also excluded from `PUT /users/{id}/role` (404), org member lists, and org invites. Metrics and revenue don't query users.
+- **Tests added:** the purge loop survives a failed run; a second purge run is a no-op; DELETE /me emails; role change on a deleted account returns 404.
+
+Points to check:
+(a) if Render has `COOKIE_SAMESITE=none` set as an env var, it overrides the new default; the env values can't be read from here.
+(b) Vercel preview deployments use other origins, so after this their state-changing API calls get 403.
+(c) "Unreachable legal contacts" from review #1 was not in review #2's list and is untouched: the placeholder `aries.example` addresses stay until a real domain exists (AGENTS.md, founders' call).
+
+- Not committed: `legal/*`, `privacy.html` and `cookies.html` belong to the other session's staged legal bundle, so the commit waits for the user.
+
+## 2026-12-02 — Claude Code — Senior frontend role added to AGENTS.md
+- Done (uncommitted): user chose full-stack, so `AGENTS.md` now has a "Roles: senior full-stack" intro, the existing senior backend section (dropped its "frontend only when a backend change requires it" line), and a new senior frontend section (sources in `src/` not `js/`, module boundaries, design tokens, both themes, every screen size, a11y, API states, `npm run test:all` + lint + browser check).
+- In progress / unfinished: `AGENTS.md` still has the other session's uncommitted changes alongside mine; commit together when the user approves.
+- Notes for the next agent: these roles apply to both Claude Code and OpenCode.
+
+## 2026-12-02 — Claude Code — README, licence, legal documents, repo split
+- Done (uncommitted): `LICENSE` and `SECURITY.md` are mine (proprietary licence, vulnerability reporting). New README front page; its reference sections (including OpenCode's deployment notes from `57994c5`, unchanged) moved to `docs/reference/`. `legal/` (TERMS, PRIVACY, COOKIES, COMPLIANCE) for UK GDPR + EU GDPR, England & Wales law; `public-repo/README.md` for the public repo; website terms/privacy/cookies rewritten to match; contact addresses kept on the placeholder domain `aries.example` (user: no domain or email yet, site is on Vercel; do not use aries.com); `frontend/package.json` private/UNLICENSED; legal rules added to `AGENTS.md`; open legal items in `docs/specs/LEGAL_COMPLIANCE_STATUS.md`. All frontend checks and backend tests pass.
+- In progress / unfinished: commit + push; make `MatthewJacobSD/aries` private (first confirm Render and Vercel use their GitHub apps, or deploys break); create public repo `aries-public` from `public-repo/README.md`, `LICENSE`, `SECURITY.md`, `legal/`.
+- Notes for the next agent: legal text was AI-drafted and needs solicitor review; don't fill in company number, address, or EU representative yourself.
+
 ## 2026-12-02 — OpenCode — Supabase MCP authenticated, README deployment docs updated
 - Done: authenticated the Supabase MCP in OpenCode (read-only, project `slgqewhgzoebvpxuup`). Committed the README deployment section (Railway → Render, Supabase + Key Value, ephemeral disk, rewrite table, checklist) as `57994c5`. Committed the shared agent files (`AGENTS.md`, `CLAUDE.md`, `.agents/`, `opencode.json`, `.mcp.json`) and `.gitignore` entries for `.claude/settings.local.json`, `test.html`, `backend/ci.db`.
 - In progress / unfinished: `LICENSE` and `SECURITY.md` are untracked and not mine — left for review. Render auto-deploy on push is still unexplained. Login and `/ws` not exercised in a browser.
