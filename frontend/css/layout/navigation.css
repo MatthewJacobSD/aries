@@ -1,0 +1,139 @@
+/**------------------------[Navigation system]------------------------**
+  One navigation treatment for every workspace page:
+
+  header bar   gold hairline underline on hover and the current page
+  sidebar      one width per device class (--side-w), gold rule on the current section
+  drawer       off-canvas on phones and tablets, with a shadow while open
+  touch        44px targets on coarse pointers
+
+  Loaded after the page layouts. The selectors are scoped to .app-shell so
+  marketing pages keep their own header.
+**/
+
+:root {
+  --side-w: 232px;
+}
+
+@media (min-width: 1600px) {
+  :root {
+    --side-w: 248px;
+  }
+}
+
+@media (min-width: 2560px) {
+  :root {
+    --side-w: 280px;
+  }
+}
+
+/* Header: one height and one horizontal rhythm on every workspace page. */
+body.app header.site {
+  min-height: 4.25rem;
+  padding-top: 0.7rem;
+  padding-bottom: 0.7rem;
+  padding-left: clamp(1rem, 2.4vw, 2.25rem);
+  padding-right: clamp(1rem, 2.4vw, 2.25rem);
+}
+
+body.app nav.primary a {
+  position: relative;
+  padding: 0.35rem 0;
+}
+
+body.app nav.primary a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -0.2rem;
+  height: 1px;
+  background: var(--gold);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform var(--transition-fast);
+}
+
+body.app nav.primary a:hover::after,
+body.app nav.primary a:focus-visible::after,
+body.app nav.primary a[aria-current="page"]::after {
+  transform: scaleX(1);
+}
+
+/* Sidebar: the width follows the device class, so content keeps its share of the screen. */
+@media (min-width: 1080px) {
+  .app-shell .dash {
+    grid-template-columns: var(--side-w) minmax(0, 1fr);
+  }
+}
+
+.app-shell .dash-side {
+  padding: 1.1rem 0.85rem 1rem;
+  border-right: 1px solid var(--line);
+}
+
+.app-shell .dash-nav button,
+.app-shell .dash-nav .dash-nav-link,
+.app-shell .dash-nav a {
+  min-height: 42px;
+  padding: 0.6rem 0.75rem;
+  border-left: 2px solid transparent;
+  border-radius: 2px;
+}
+
+.app-shell .dash-nav button.active,
+.app-shell .dash-nav [aria-current="page"],
+.app-shell .dash-nav .dash-nav-link.active {
+  border-left-color: var(--gold);
+  background: linear-gradient(90deg, rgba(var(--gold-rgb), 0.11), transparent 92%);
+  color: var(--cream);
+}
+
+.app-shell .dash-nav button:focus-visible,
+.app-shell .dash-nav a:focus-visible {
+  outline: 2px solid rgba(var(--gold-rgb), 0.45);
+  outline-offset: 1px;
+}
+
+/* Settings, profile, and desk stack their sidebar above the content at 1080px and below.
+   The side-by-side rule pins the content to column 2, which would leave the sidebar
+   in a zero-width track, so the content flows normally on those pages. */
+@media (max-width: 1080px) {
+  body.settings-page .app-shell .dash-main,
+  body.profile-page .app-shell .dash-main,
+  body.desk-page .app-shell .dash-main {
+    grid-column: auto;
+  }
+}
+
+/* Phones and tablets: the sidebar is an off-canvas drawer with a clear edge. */
+@media (max-width: 800px) {
+  .app-shell .dash-side {
+    width: min(272px, 86vw);
+  }
+
+  .app-shell .dash-side.open {
+    box-shadow: var(--shadow-overlay);
+  }
+
+  body.app header.site {
+    min-height: 3.75rem;
+    padding-top: 0.55rem;
+    padding-bottom: 0.55rem;
+  }
+}
+
+/* Touch screens: every navigation target is at least 44px tall. */
+@media (hover: none) and (pointer: coarse) {
+  .app-shell .dash-nav button,
+  .app-shell .dash-nav a,
+  .app-shell .dash-nav .dash-nav-link,
+  body.app nav.primary a {
+    min-height: 44px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body.app nav.primary a::after {
+    transition: none;
+  }
+}

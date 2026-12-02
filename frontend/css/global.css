@@ -62,6 +62,9 @@
 /* Loaded after the responsive system: the workspace guide chat. */
 @import url("layout/assistant.css");
 
+/* Loaded last: one navigation treatment for the header and sidebar. */
+@import url("layout/navigation.css");
+
 /* Shared table spacing. */
 table th,
 table td {
