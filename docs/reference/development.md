@@ -51,21 +51,10 @@ python -m py_compile app/main.py
 
 ### Database
 
-```bash
-# SQLite (default, no setup needed)
-# Database file: backend/aries.db
-
-# Access via Python
-cd backend
-venv/Scripts/python -c "
-import sqlite3
-conn = sqlite3.connect('aries.db')
-cursor = conn.cursor()
-cursor.execute(\"SELECT name FROM sqlite_master WHERE type='table'\")
-print([r[0] for r in cursor.fetchall()])
-conn.close()
-"
-```
+Production runs on Supabase Postgres (see `docs/reference/deployment.md`).
+Locally, either point `DATABASE_URL` at Postgres (Docker Compose starts one) or
+use SQLite with `DATABASE_URL=sqlite+aiosqlite:///./aries.db`. Tests always use
+an isolated SQLite database. Redis is not used.
 
 #### Alembic migrations
 

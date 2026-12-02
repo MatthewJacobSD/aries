@@ -16,6 +16,7 @@ from app.models.oauth_account import OAuthAccount
 from app.models.workspace_settings import WorkspaceSettings
 from app.models.organisation import Organisation, OrganisationMember
 from app.models.order import Order
+from app.models.auth_record import AuthRecord
 
 __all__ = [
     "Activity",
@@ -37,4 +38,5 @@ __all__ = [
     "Organisation",
     "OrganisationMember",
     "Order",
+    "AuthRecord",
 ]

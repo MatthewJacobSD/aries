@@ -51,17 +51,53 @@ same file to the backend container via `env_file`.
   endpoint. `FACEBOOK_GRAPH_VERSION` may be left blank to use Facebook's
   default version; set `v27.0` or `27.0` to pin a version (both normalize to
   `/v27.0` URLs).
-- `REDIS_URL` and Stripe keys are reserved and not used by current code. SMTP
-  is implemented but disabled until its host is configured.
+- Stripe keys are reserved and not used by current code. SMTP is implemented
+  but disabled until its host is configured. `REDIS_URL` is no longer read
+  (see **Redis** below); leaving it set does nothing.
 
 `backend/.env` is gitignored and must never be committed; `.env.example`
 contains placeholders only.
+
+### Database: Supabase Postgres in production
+
+Production data lives in Supabase Postgres. Connect through the **session
+pooler (port 5432)**; the transaction pooler (6543) breaks asyncpg's prepared
+statements. Tests and CI use SQLite, so every migration must run on both:
+portable SQL (`TRUE`/`FALSE`, not `1`/`0`), a working `downgrade()`, and a
+look at the Postgres SQL before shipping:
+
+```bash
+cd backend
+DATABASE_URL=postgresql+asyncpg://u:p@localhost:5432/x SECRET_KEY=x   python -m alembic upgrade <current_head>:head --sql
+```
+
+(Offline mode: no database connection is made.) Migrations run automatically on
+startup, so a failing one keeps the Render service down. Every table in
+`public` has row-level security enabled with no policies, which keeps it closed
+to Supabase's auto-generated REST API; the backend connects as the table owner
+and is not affected. New tables must do the same (see the `auth_records`
+migration).
+
+### Redis: not used
+
+Redis is off by decision (2026-12-02): the backend has no Redis client and
+nothing to connect to, retry or time out on. What used to live in Redis:
+
+| What | Where now | Limits |
+|---|---|---|
+| One-time links (email change, account recovery) | `auth_records` (hashed) | Survive restarts and Render sleep. |
+| Active-session list, revoked sessions | `auth_records` | Survive restarts. One indexed lookup per authenticated request. |
+| Password reset tokens | `password_reset_tokens` | Unchanged. |
+| Rate limits | In memory (`app/auth/rate_limit.py`) | Reset on every restart or wake from sleep, and are per instance. Fine for the single Render instance; with more instances each counts separately, so move them to a shared store before scaling out. |
+
+Expired `auth_records` rows are ignored by every lookup and deleted by the
+purge loop (startup, then every 6 hours).
 
 ### Continuous integration (GitHub Actions)
 
 Two workflows run on every push to `master` and on pull requests:
 
-- `.github/workflows/backend-tests.yml` — installs `backend/requirements.txt` and runs `pytest -q` against SQLite (`SECRET_KEY=ci-test-secret-key`, `DATABASE_URL=sqlite+aiosqlite:///./ci.db`). 205 tests.
+- `.github/workflows/backend-tests.yml` — installs `backend/requirements.txt` and runs `pytest -q` against SQLite (`SECRET_KEY=ci-test-secret-key`, `DATABASE_URL=sqlite+aiosqlite:///./ci.db`). 245 tests.
 - `.github/workflows/frontend-checks.yml` — runs `format:check`, `typecheck`, `lint`, `test:refs`, `test:bundles`, `test:static`, and `test:a11y` against the frontend (`node 20`, `npm ci`).
 
 ### Vercel CI (frontend deploys)
@@ -81,7 +117,7 @@ fails the GitHub checks can still deploy on Vercel, so keep both green.
 
 The deployed frontend origin is `https://aries-frontend-eight.vercel.app`; the
 Render backend origin is `https://aries-kvi4.onrender.com`, backed by Supabase
-Postgres and Render Key Value (Redis). Vercel serves only static files, so
+Postgres (Redis is not used). Vercel serves only static files, so
 `/api/...` would otherwise return 404. The
 repo includes identical rewrite config in `vercel.json` (repository root) and
 `frontend/vercel.json`. Vercel reads only the file at its configured

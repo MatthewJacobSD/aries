@@ -45,8 +45,8 @@
 │  ┌───────────────────────────────────────────────────────────┐  │
 │  │                   Data Layer                              │  │
 │  │  • SQLAlchemy ORM (async)                                │  │
-│  │  • SQLite (development) / PostgreSQL (production)        │  │
-│  │  • 10 database tables                                    │  │
+│  │  • Supabase PostgreSQL (production) / SQLite (tests, dev)│  │
+│  │  • 21 database tables                                    │  │
 │  └───────────────────────────────────────────────────────────┘  │
 └─────────────────────────────────────────────────────────────────┘
                               │
@@ -82,8 +82,8 @@
 |-------|-----------|---------|
 | **Frontend** | HTML5, CSS3, Vanilla JS | Dashboard UI, marketing pages, auth flows |
 | **Backend** | Python 3.12, FastAPI | API server, WebSocket hub, business logic |
-| **Database** | SQLite (dev) / Supabase PostgreSQL (prod) | Persistent data storage |
-| **Cache / sessions** | Redis (Render Key Value in prod) | Session registry, rate limits, reset tokens |
+| **Database** | Supabase PostgreSQL (production, session pooler port 5432); SQLite for tests and optional local dev | Persistent data storage, including sign-in tokens, sessions and revocations (`auth_records`) |
+| **Rate limits** | In memory, per process (Redis is not used) | Auth and upload rate limits; reset on restart |
 | **Auth** | JWT (python-jose) + HTTP-only cookies | Stateless authentication, secure sessions |
 | **Password Hashing** | bcrypt (passlib) | Secure password storage |
 | **Payments** | Stripe (placeholder) | Creator payouts, invoices |

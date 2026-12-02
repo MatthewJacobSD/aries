@@ -29,7 +29,6 @@ class Settings(BaseSettings):
     DEBUG: bool = False
     SECRET_KEY: str
     DATABASE_URL: str
-    REDIS_URL: str = "redis://localhost:6379/0"
     APP_URL: str = "http://localhost:3000"
     APP_URL_LOCAL_DEV: str | None = None
     # Deprecated alias kept so older deployments do not silently lose an origin.

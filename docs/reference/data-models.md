@@ -85,3 +85,4 @@
 | payouts | Payout records | → creators |
 | invoices | Invoice records | → clients, → campaigns |
 | integrations | Connected services | → creators |
+| auth_records | One-time link hashes (`token`), active sign-ins (`session`) and revoked sign-ins (`deny`), each with `expires_at`; key, kind, user_id, data (JSON). RLS on in Supabase. Expired rows are ignored and swept by the purge loop | user_id (plain value, removed when the account is erased) |

@@ -135,21 +135,17 @@ class TestSessionLifetime:
     async def test_session_record_lives_as_long_as_the_sign_in(self):
         assert session_ttl_seconds() == settings.ACCESS_TOKEN_EXPIRE_MINUTES * 60
 
-    async def test_logout_revokes_the_current_session(self, client, test_engine, monkeypatch):
+    async def test_logout_revokes_the_current_session(self, client):
         await _register_and_login(client, "bye@test.com")
-        revoked: list[tuple[str, str]] = []
-
-        async def fake_revoke(user_id: str, jti: str, ttl_seconds: int = 0) -> None:
-            revoked.append((user_id, jti))
-
-        monkeypatch.setattr("app.auth.sessions.revoke_session", fake_revoke)
+        cookie = client.cookies.get(settings.COOKIE_NAME)
+        assert cookie
         assert (await client.post("/api/auth/logout")).status_code == 200
 
-        async with _sessions(test_engine)() as db:
-            user = await _user(db, "bye@test.com")
-        assert len(revoked) == 1
-        assert revoked[0][0] == user.id
-        assert revoked[0][1]
+        # A copy of the cookie taken before sign-out no longer works.
+        client.cookies.set(settings.COOKIE_NAME, cookie)
+        r = await client.get("/api/auth/me")
+        assert r.status_code == 401
+        assert r.json()["detail"] == "Session invalidated"
 
     async def test_logout_without_a_session_still_succeeds(self, client):
         assert (await client.post("/api/auth/logout")).status_code == 200

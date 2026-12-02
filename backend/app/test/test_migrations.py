@@ -13,6 +13,7 @@ BACKEND_DIR = Path(__file__).resolve().parents[2]
 ALEMBIC_INI = BACKEND_DIR / "alembic.ini"
 EXPECTED_TABLES = {
     "activities",
+    "auth_records",
     "automation_jobs",
     "campaigns",
     "clients",
@@ -30,7 +31,7 @@ EXPECTED_TABLES = {
     "users",
     "workspace_settings",
 }
-HEAD_REVISION = "d2f5a8b1c4e7"
+HEAD_REVISION = "f3b6c9d2e8a1"
 
 
 def _config(db_path: Path, monkeypatch) -> Config:
@@ -113,6 +114,7 @@ def test_search_indexes_are_created(tmp_path, monkeypatch):
         "ix_tasks_title",
         "ix_oauth_accounts_user_id",
         "ix_oauth_accounts_provider",
+        "ix_auth_records_expires_at",
     }.issubset(_index_names(db_path))
 
 

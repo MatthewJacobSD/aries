@@ -4,7 +4,7 @@
 
 ## API Endpoints
 
-### Auth (15 endpoints)
+### Auth
 
 | Method | Endpoint | Auth | Description |
 |--------|----------|------|-------------|
@@ -19,7 +19,13 @@
 | POST | `/api/auth/account/recover/confirm` | No | Body `{token}`; restore a soft-deleted account inside the window, else 400 |
 | POST | `/api/auth/forgot-password` | No | Request password reset |
 | POST | `/api/auth/reset-password` | No | Reset with token |
-| POST | `/api/auth/change-password` | Yes | Change password |
+| POST | `/api/auth/change-password` | Yes | Change password; ends every session and clears the cookie |
+| POST | `/api/auth/email-change/request` | Yes | Body `{new_email, current_password}`; emails a one-time confirm link (24 h) to the new address |
+| POST | `/api/auth/email-change/confirm` | No | Body `{token}`; applies the change once, ends every session; 400 if used, expired or cancelled |
+| POST | `/api/auth/email-change/cancel` | Yes | Invalidates any pending email-change link |
+| GET | `/api/auth/sessions` | Yes | Active sign-ins `{sessions: [{jti, label, user_agent, ip, created_at, current}], current_jti}` |
+| DELETE | `/api/auth/sessions/{jti}` | Yes | End one of your other sessions; 400 for the current one, **404 if it isn't one of yours** (was always 200 before 2026-12-02) |
+| POST | `/api/auth/sessions/revoke-others` | Yes | End every session except the current one; returns `{revoked}` |
 | GET | `/api/auth/users` | Admin | List users (search, filter, sort, paginate) |
 | PUT | `/api/auth/users/{user_id}/role` | Admin | Assign a role (self-demotion blocked) |
 | POST | `/api/auth/complete-onboarding` | Yes | Mark onboarding complete; choosing `creator` promotes a non-admin user to the creator role |
@@ -28,6 +34,8 @@
 | GET | `/api/auth/oauth/{provider}/callback` | No | Provider callback; sets the session cookie and redirects |
 
 **Account deletion.** Both delete routes do the same soft delete: the account is deactivated at once (cannot sign in, every session denied, hidden from `GET /api/auth/users`, org member lists and invites), reset tokens, linked OAuth identities and task assignments are removed, `deletion_scheduled_at` is set 30 days ahead, and a recovery link is emailed (subject to the user's notification settings). The user row, org memberships and org ownership stay until the purge job (`app/auth/purge.py`, at startup and every 6 hours) erases them once the window has passed. Workspace records keep the erased user's ID as a plain value.
+
+**Sign-in security state.** One-time links (email change, account recovery), the active-session list and revoked sessions are stored in the `auth_records` table (raw tokens never stored, only their SHA-256 hash); Redis is not used. A revoked session stays denied until its token would have expired anyway. Password reset tokens use `password_reset_tokens` and are single use.
 
 **Cross-site protection.** `POST`, `PUT`, `PATCH` and `DELETE` under `/api/` return 403 `{code: "csrf_origin"}` when the `Origin` (or, without it, the `Referer`) is not an allowed frontend origin. Requests with neither header (non-browser clients) are accepted. The session cookie is `SameSite=Lax`.
 

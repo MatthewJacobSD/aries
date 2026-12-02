@@ -46,7 +46,7 @@ Entry points:
 
 **Session**
 - HttpOnly cookie holding a JWT; looked up by email on each request (`get_current_user`).
-- Redis-backed session registry for active-session listing/revocation.
+- Database-backed session registry (`auth_records`) for active-session listing/revocation.
 - Login redirects to `onboarding.html` when `onboarding_completed` is false; the notification bell offers "Review setup" links to revisit onboarding.
 
 ---

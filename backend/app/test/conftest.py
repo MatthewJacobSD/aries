@@ -18,30 +18,8 @@ def reset_rate_limits():
     from app.auth.rate_limit import _rate_limits
 
     _rate_limits.clear()
-    try:
-        import redis
-        from app.config import settings
-
-        r = redis.from_url(settings.REDIS_URL, decode_responses=True)
-        for key in r.scan_iter("aries:ratelimit:*"):
-            r.delete(key)
-        for key in r.scan_iter("aries:token:*"):
-            r.delete(key)
-        for key in r.scan_iter("aries:session:deny:*"):
-            r.delete(key)
-    except Exception:
-        pass
     yield
     _rate_limits.clear()
-    try:
-        import redis
-        from app.config import settings
-
-        r = redis.from_url(settings.REDIS_URL, decode_responses=True)
-        for key in r.scan_iter("aries:*"):
-            r.delete(key)
-    except Exception:
-        pass
 
 
 @pytest_asyncio.fixture(scope="function")

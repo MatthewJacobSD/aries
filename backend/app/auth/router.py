@@ -3,7 +3,7 @@ import logging
 from datetime import date
 from urllib.parse import urlparse
 
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 
 from fastapi import APIRouter, Depends, HTTPException, Query, Request, Response, status
 from fastapi.responses import JSONResponse, RedirectResponse
@@ -133,7 +133,7 @@ async def login(
     if jti:
         from app.auth.sessions import register_session
 
-        await register_session(str(user.id), jti, request)
+        await register_session(db, str(user.id), jti, request)
     set_session_cookie(response, token)
     return {"message": "Logged in", "user": _login_user_payload(user)}
 
@@ -151,9 +151,9 @@ async def logout(
     if payload and payload.get("jti") and payload.get("sub"):
         user = await get_user_by_email(db, payload["sub"])
         if user is not None:
-            from app.auth.sessions import revoke_session
+            from app.auth.sessions import end_current_session
 
-            await revoke_session(str(user.id), payload["jti"])
+            await end_current_session(db, str(user.id), payload["jti"])
     clear_session_cookie(response)
     return {"message": "Logged out"}
 
@@ -306,7 +306,7 @@ async def oauth_callback(
     if _jti:
         from app.auth.sessions import register_session
 
-        await register_session(str(user.id), _jti, request)
+        await register_session(db, str(user.id), _jti, request)
     if payload.get("link_user_id"):
         page = f"settings.html?oauth_linked={provider}"
     elif not getattr(user, "onboarding_completed", False):
@@ -394,12 +394,9 @@ async def reset_password(
     user.has_password = True
     await db.commit()
 
-    try:
-        from app.auth.tokens import deny_user_sessions
+    from app.auth.tokens import deny_user_sessions
 
-        await deny_user_sessions(str(user.id))
-    except Exception:
-        pass
+    await deny_user_sessions(db, str(user.id))
     return {"message": "Password has been reset"}
 
 
@@ -424,12 +421,9 @@ async def change_password(
     user.has_password = True
     await db.commit()
 
-    try:
-        from app.auth.tokens import deny_user_sessions
+    from app.auth.tokens import deny_user_sessions
 
-        await deny_user_sessions(str(user.id))
-    except Exception:
-        pass
+    await deny_user_sessions(db, str(user.id))
     clear_session_cookie(response)
     return {"message": "Password changed"}
 
@@ -448,7 +442,6 @@ async def email_change_request(
 ):
     from app.auth.rate_limit import limit_auth
     from app.auth.tokens import issue_token
-    from datetime import timedelta
 
     limit_auth(request, "email_change_request", user.email)
 
@@ -460,6 +453,7 @@ async def email_change_request(
         raise HTTPException(status_code=409, detail="Email already in use")
 
     raw = await issue_token(
+        db,
         "email_change", str(user.id), timedelta(hours=24), {"new_email": body.new_email}
     )
     confirm_url = f"{settings.app_base_url}/confirm-email.html?token={raw}"
@@ -492,7 +486,7 @@ async def email_change_confirm(
     limit_auth(request, "email_change_confirm", "")
     from app.auth.tokens import consume_token
 
-    payload = await consume_token("email_change", body.token)
+    payload = await consume_token(db, "email_change", body.token)
     if not payload:
         raise HTTPException(status_code=400, detail="Invalid or expired token")
 
@@ -514,18 +508,21 @@ async def email_change_confirm(
     user.email_verified = True
     await db.commit()
 
-    try:
-        from app.auth.tokens import deny_user_sessions
+    from app.auth.tokens import deny_user_sessions
 
-        await deny_user_sessions(str(user.id))
-    except Exception:
-        pass
+    await deny_user_sessions(db, str(user.id))
     clear_session_cookie(response)
     return {"message": "Email changed"}
 
 
 @router.post("/email-change/cancel")
-async def email_change_cancel(user: User = Depends(get_current_user)):
+async def email_change_cancel(
+    user: User = Depends(get_current_user),
+    db: AsyncSession = Depends(get_db),
+):
+    from app.auth.tokens import revoke_user_tokens
+
+    await revoke_user_tokens(db, str(user.id), "email_change")
     return {"message": "Cancelled"}
 
 
@@ -575,18 +572,24 @@ async def _deactivate_account(db: AsyncSession, user: User, response: Response) 
         else:
             logger.info("Notification skipped: account_deleted disabled user_id=%s", user.id)
 
-    try:
-        from app.auth.tokens import deny_user_sessions
+    from app.auth.tokens import deny_user_sessions
 
-        await deny_user_sessions(str(user.id))
-    except Exception:
-        pass
+    await deny_user_sessions(db, str(user.id))
     clear_session_cookie(response)
 
 
 # ---------------------------------------------------------------------------
 # Account recovery
 # ---------------------------------------------------------------------------
+
+
+def _recovery_window_over(user: User) -> bool:
+    scheduled = user.deletion_scheduled_at
+    if scheduled is None:
+        return False
+    if scheduled.tzinfo is None:  # SQLite returns naive UTC datetimes
+        scheduled = scheduled.replace(tzinfo=timezone.utc)
+    return scheduled < datetime.now(timezone.utc)
 
 
 @router.post("/account/recover/request")
@@ -602,11 +605,11 @@ async def account_recover_request(
     user = await get_user_by_email(db, body.email)
     if user is not None and getattr(user, "deleted_at", None) is not None:
         # still inside recovery window?
-        if user.deletion_scheduled_at is None or user.deletion_scheduled_at >= datetime.now(timezone.utc):
+        if not _recovery_window_over(user):
             try:
                 from app.auth.tokens import issue_token
 
-                raw = await issue_token("account_recovery", str(user.id), __import__("datetime").timedelta(days=7))
+                raw = await issue_token(db, "account_recovery", str(user.id), timedelta(days=7))
                 recovery_url = f"{settings.app_base_url}/recover-account.html?token={raw}"
                 if _allows_email(user):
                     await asyncio.to_thread(
@@ -618,7 +621,9 @@ async def account_recover_request(
                 else:
                     logger.info("Notification skipped: account_recovered disabled user_id=%s", user.id)
             except Exception:
-                pass
+                # Same response either way, so the endpoint never reveals
+                # whether an account exists; log for the operator instead.
+                logger.exception("Account recovery request failed user_id=%s", user.id)
 
     return {"message": "If the account exists, a recovery link has been sent"}
 
@@ -634,7 +639,7 @@ async def account_recover_confirm(
     limit_auth(request, "account_recover_confirm", "")
     from app.auth.tokens import consume_token
 
-    payload = await consume_token("account_recovery", body.token)
+    payload = await consume_token(db, "account_recovery", body.token)
     if not payload:
         raise HTTPException(status_code=400, detail="Invalid or expired token")
 
@@ -643,7 +648,7 @@ async def account_recover_confirm(
     if user is None:
         raise HTTPException(status_code=400, detail="Invalid or expired token")
 
-    if user.deletion_scheduled_at is not None and user.deletion_scheduled_at < datetime.now(timezone.utc):
+    if _recovery_window_over(user):
         raise HTTPException(status_code=400, detail="Recovery window expired")
 
     user.deleted_at = None
@@ -671,6 +676,7 @@ def _current_jti(request: Request) -> str | None:
 async def list_sessions_endpoint(
     request: Request,
     user: User = Depends(get_current_user),
+    db: AsyncSession = Depends(get_db),
 ):
     from app.auth.rate_limit import limit_auth
 
@@ -678,7 +684,7 @@ async def list_sessions_endpoint(
     from app.auth.sessions import list_sessions
 
     current = _current_jti(request)
-    sessions = await list_sessions(str(user.id))
+    sessions = await list_sessions(db, str(user.id))
     out = []
     for s in sessions:
         out.append({
@@ -697,6 +703,7 @@ async def revoke_session_endpoint(
     jti: str,
     request: Request,
     user: User = Depends(get_current_user),
+    db: AsyncSession = Depends(get_db),
 ):
     from app.auth import sessions as sess
     from app.auth.rate_limit import limit_auth
@@ -705,7 +712,8 @@ async def revoke_session_endpoint(
     current = _current_jti(request)
     if current and jti == current:
         raise HTTPException(status_code=400, detail="Cannot revoke the current session")
-    await sess.revoke_session(str(user.id), jti)
+    if not await sess.revoke_session(db, str(user.id), jti):
+        raise HTTPException(status_code=404, detail="Session not found")
     return {"message": "Session revoked"}
 
 
@@ -713,6 +721,7 @@ async def revoke_session_endpoint(
 async def revoke_other_sessions_endpoint(
     request: Request,
     user: User = Depends(get_current_user),
+    db: AsyncSession = Depends(get_db),
 ):
     from app.auth import sessions as sess
     from app.auth.rate_limit import limit_auth
@@ -721,7 +730,7 @@ async def revoke_other_sessions_endpoint(
     current = _current_jti(request)
     if not current:
         raise HTTPException(status_code=400, detail="No current session")
-    count = await sess.revoke_other_sessions(str(user.id), current)
+    count = await sess.revoke_other_sessions(db, str(user.id), current)
     return {"message": "Other sessions revoked", "revoked": count}
 
 

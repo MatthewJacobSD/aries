@@ -9,6 +9,8 @@ auth:
 variables:
   - key: baseUrl
     value: 'http://localhost:8000'
+  - key: otherSessionJti
+    value: ''
 scripts:
   - type: beforeRequest
     language: text/javascript

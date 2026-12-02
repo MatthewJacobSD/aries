@@ -27,7 +27,7 @@ async def get_current_user(
         )
 
     jti = payload.get("jti")
-    if jti and await is_session_denied(jti):
+    if jti and await is_session_denied(db, jti):
         raise HTTPException(
             status_code=status.HTTP_401_UNAUTHORIZED,
             detail="Session invalidated",

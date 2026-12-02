@@ -1,17 +1,18 @@
-"""Redis-backed session registry for active session management."""
+"""Active-session registry, stored in auth_records (Redis is not used)."""
 
-import json
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 
 from fastapi import Request
+from sqlalchemy import delete, select
+from sqlalchemy.ext.asyncio import AsyncSession
 
-from app.common.redis import get_redis
-from app.config import settings
 from app.auth.tokens import deny_session
+from app.config import settings
+from app.models.auth_record import AuthRecord
 
 
-def _key(user_id: str, jti: str) -> str:
-    return f"aries:session:{user_id}:{jti}"
+def _key(jti: str) -> str:
+    return f"session:{jti}"
 
 
 def _parse_ua(ua: str) -> str:
@@ -50,64 +51,77 @@ def session_ttl_seconds() -> int:
     return settings.ACCESS_TOKEN_EXPIRE_MINUTES * 60
 
 
-async def register_session(user_id: str, jti: str, request: Request, ttl_seconds: int | None = None) -> None:
+async def register_session(
+    db: AsyncSession, user_id: str, jti: str, request: Request, ttl_seconds: int | None = None
+) -> None:
     ttl_seconds = ttl_seconds or session_ttl_seconds()
-    try:
-        r = await get_redis()
-        ua = request.headers.get("user-agent", "")
-        ip = request.client.host if request.client else ""
-        payload = {
-            "jti": jti,
-            "user_id": user_id,
-            "user_agent": ua[:256],
-            "label": _parse_ua(ua),
-            "ip": ip,
-            "created_at": datetime.now(timezone.utc).isoformat(),
-        }
-        await r.set(_key(user_id, jti), json.dumps(payload), ex=ttl_seconds)
-        await r.sadd(f"aries:user:sessions:{user_id}", jti)
-        await r.expire(f"aries:user:sessions:{user_id}", ttl_seconds)
-    except Exception:
-        pass
+    ua = request.headers.get("user-agent", "")
+    now = datetime.now(timezone.utc)
+    db.add(
+        AuthRecord(
+            key=_key(jti),
+            kind="session",
+            user_id=user_id,
+            data={
+                "jti": jti,
+                "user_id": user_id,
+                "user_agent": ua[:256],
+                "label": _parse_ua(ua),
+                "ip": request.client.host if request.client else "",
+                "created_at": now.isoformat(),
+            },
+            expires_at=now + timedelta(seconds=ttl_seconds),
+        )
+    )
+    await db.commit()
 
 
-async def list_sessions(user_id: str) -> list[dict]:
-    try:
-        r = await get_redis()
-        keys = []
-        async for k in r.scan_iter(f"aries:session:{user_id}:*"):
-            keys.append(k)
-        out = []
-        for k in keys:
-            data = await r.get(k)
-            if not data:
-                continue
-            try:
-                out.append(json.loads(data))
-            except (ValueError, TypeError):
-                continue
-        return out
-    except Exception:
-        return []
+async def list_sessions(db: AsyncSession, user_id: str) -> list[dict]:
+    result = await db.execute(
+        select(AuthRecord)
+        .where(
+            AuthRecord.kind == "session",
+            AuthRecord.user_id == user_id,
+            AuthRecord.expires_at > datetime.now(timezone.utc),
+        )
+        .order_by(AuthRecord.created_at.desc())
+    )
+    return [dict(record.data or {}) for record in result.scalars().all()]
 
 
-async def revoke_session(user_id: str, jti: str, ttl_seconds: int = 86400) -> None:
-    try:
-        r = await get_redis()
-        await r.delete(_key(user_id, jti))
-        await r.srem(f"aries:user:sessions:{user_id}", jti)
-        await deny_session(jti, ttl_seconds)
-    except Exception:
-        pass
+async def revoke_session(db: AsyncSession, user_id: str, jti: str) -> bool:
+    """End one of the user's sessions. Returns False if it isn't theirs.
+
+    Only the owner's own sessions can be revoked: the record must belong to
+    user_id. The jti is denied until the sign-in would have expired anyway.
+    """
+    result = await db.execute(
+        delete(AuthRecord).where(
+            AuthRecord.key == _key(jti),
+            AuthRecord.kind == "session",
+            AuthRecord.user_id == user_id,
+        )
+    )
+    await db.commit()
+    if not result.rowcount:
+        return False
+    await deny_session(db, jti, session_ttl_seconds(), user_id=user_id)
+    return True
 
 
-async def revoke_other_sessions(user_id: str, current_jti: str, ttl_seconds: int = 86400) -> int:
-    sessions = await list_sessions(user_id)
+async def end_current_session(db: AsyncSession, user_id: str, jti: str) -> None:
+    """Sign-out: drop the session record (if any) and deny the signed token."""
+    await db.execute(delete(AuthRecord).where(AuthRecord.key == _key(jti), AuthRecord.user_id == user_id))
+    await db.commit()
+    await deny_session(db, jti, session_ttl_seconds(), user_id=user_id)
+
+
+async def revoke_other_sessions(db: AsyncSession, user_id: str, current_jti: str) -> int:
     count = 0
-    for s in sessions:
+    for s in await list_sessions(db, user_id):
         jti = s.get("jti")
         if not jti or jti == current_jti:
             continue
-        await revoke_session(user_id, jti, ttl_seconds)
-        count += 1
+        if await revoke_session(db, user_id, jti):
+            count += 1
     return count

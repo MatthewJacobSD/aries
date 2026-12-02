@@ -1,0 +1,23 @@
+$kind: http-request
+name: 'Revoke Other Sessions'
+description: 'End every session except the current one.'
+method: POST
+url: '{{baseUrl}}/api/auth/sessions/revoke-others'
+order: 3000
+scripts:
+  - type: afterResponse
+    language: text/javascript
+    code: |-
+      pm.test("Status is 200", () => pm.response.to.have.status(200));
+      pm.test("Response time under 2000ms", () => pm.expect(pm.response.responseTime).to.be.below(2000));
+      pm.test("Schema is valid", () => {
+        const schema = {
+          type: "object",
+          required: ["message", "revoked"],
+          properties: {
+            message: { type: "string" },
+            revoked: { type: "integer" }
+          }
+        };
+        pm.response.to.have.jsonSchema(schema);
+      });

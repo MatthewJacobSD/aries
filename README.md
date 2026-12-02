@@ -54,10 +54,10 @@ Status of every feature: [docs/reference/status.md](docs/reference/status.md).
                 │   /api/*  /ws   rewritten to ▼
                 ▼
             Render  aries web service  (FastAPI, Docker, Frankfurt)
-              │                     │
-              ▼                     ▼
-      Supabase Postgres      Render Key Value (Redis)
-      (eu-central-1)         sessions · rate limits · reset tokens
+              │
+              ▼
+      Supabase Postgres   records · sign-in links · sessions
+      (eu-central-1)      (rate limits are in memory; no Redis)
 ```
 
 - **Frontend:** plain HTML, CSS, and TypeScript compiled to `frontend/js/`. No framework.
@@ -72,7 +72,7 @@ More detail: [architecture](docs/reference/architecture.md).
 
 ## Quick start
 
-**Needs:** Python 3.12+, Node.js 20+, Git. Redis is optional locally; without it, sessions and rate limits fall back to in-memory or no-op behaviour.
+**Needs:** Python 3.12+, Node.js 20+, Git. Redis is not used.
 
 ```bash
 git clone https://github.com/MatthewJacobSD/aries.git
@@ -92,7 +92,7 @@ npm ci
 npx serve . -l 3000             # open http://localhost:3000
 ```
 
-Or start Postgres, Redis, and the backend together with `docker compose up`.
+Or start Postgres and the backend together with `docker compose up`.
 
 ---
 
@@ -133,7 +133,6 @@ postman/        API collections (environments are git-ignored)
 | Frontend | Vercel, Root Directory `frontend` | Automatically on push to `master` |
 | Backend | Render web service `aries` (Docker, `backend/`) | On push to `master`, or manually from Render |
 | Database | Supabase project `Aries`, eu-central-1 | Schema via Alembic on backend startup |
-| Redis | Render Key Value `aries-redis`, Frankfurt | Managed |
 | CI | GitHub Actions: backend tests, frontend checks | On every push and pull request |
 
 Key rules:

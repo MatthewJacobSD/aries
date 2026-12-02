@@ -9,6 +9,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.common.query import apply_created_range, apply_search, apply_sort, paginate
 from app.config import settings
+from app.models.auth_record import AuthRecord
 from app.models.oauth_account import OAuthAccount
 from app.models.organisation import Organisation, OrganisationMember
 from app.models.password_reset import PasswordResetToken
@@ -159,13 +160,9 @@ async def soft_delete_user(db: AsyncSession, user: User) -> str | None:
     )
     await db.commit()
 
-    try:
-        from app.auth.tokens import issue_token
+    from app.auth.tokens import issue_token
 
-        raw = await issue_token("account_recovery", str(user.id), timedelta(days=7))
-        return raw
-    except Exception:
-        return None
+    return await issue_token(db, "account_recovery", str(user.id), timedelta(days=7))
 
 
 async def delete_user_account(db: AsyncSession, user: User) -> None:
@@ -198,6 +195,7 @@ async def purge_expired_accounts(db: AsyncSession, now: datetime | None = None) 
     await db.execute(delete(OrganisationMember).where(OrganisationMember.user_id.in_(user_ids)))
     await db.execute(delete(OAuthAccount).where(OAuthAccount.user_id.in_(user_ids)))
     await db.execute(delete(PasswordResetToken).where(PasswordResetToken.user_id.in_(user_ids)))
+    await db.execute(delete(AuthRecord).where(AuthRecord.user_id.in_(user_ids)))
     await db.execute(update(Task).where(Task.assigned_to.in_(user_ids)).values(assigned_to=None))
     await db.execute(
         update(Organisation).where(Organisation.owner_id.in_(user_ids)).values(owner_id=None)

@@ -1,0 +1,39 @@
+$kind: http-request
+name: 'List Sessions'
+description: 'Active sign-ins for the current user. Stores another session jti (if any) as otherSessionJti.'
+method: GET
+url: '{{baseUrl}}/api/auth/sessions'
+order: 1000
+scripts:
+  - type: afterResponse
+    language: text/javascript
+    code: |-
+      pm.test("Status is 200", () => pm.response.to.have.status(200));
+      pm.test("Response time under 2000ms", () => pm.expect(pm.response.responseTime).to.be.below(2000));
+      pm.test("Schema is valid", () => {
+        const schema = {
+          type: "object",
+          required: ["sessions", "current_jti"],
+          properties: {
+            sessions: {
+              type: "array",
+              items: {
+                type: "object",
+                required: ["jti", "label", "current"],
+                properties: {
+                  jti: { type: "string" },
+                  label: { type: "string" },
+                  user_agent: { type: "string" },
+                  ip: { type: "string" },
+                  created_at: { type: ["string", "null"] },
+                  current: { type: "boolean" }
+                }
+              }
+            },
+            current_jti: { type: ["string", "null"] }
+          }
+        };
+        pm.response.to.have.jsonSchema(schema);
+      });
+      const other = pm.response.json().sessions.find((s) => !s.current);
+      pm.collectionVariables.set("otherSessionJti", other ? other.jti : "");

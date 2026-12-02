@@ -1,0 +1,12 @@
+$kind: http-request
+name: 'Revoke Session'
+description: 'End one of your other sessions. 400 for the current session, 404 if the jti is not one of your sessions.'
+method: DELETE
+url: '{{baseUrl}}/api/auth/sessions/{{otherSessionJti}}'
+order: 2000
+scripts:
+  - type: afterResponse
+    language: text/javascript
+    code: |-
+      pm.test("Status is 200 or 404", () => pm.expect(pm.response.code).to.be.oneOf([200, 404]));
+      pm.test("Response time under 2000ms", () => pm.expect(pm.response.responseTime).to.be.below(2000));

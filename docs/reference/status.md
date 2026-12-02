@@ -16,7 +16,7 @@
 - [x] Payment pages (invoices, payouts)
 - [x] Settings page (profile, password, session, account deletion)
 - [x] Backend API (60+ endpoints across 10 modules)
-- [x] SQLAlchemy models (20 tables: users, creators, campaigns, tasks, clients, devices, automation_jobs, payouts, invoices, files, integrations, activities, password_reset_tokens, oauth_accounts, integration_events, integration_deliveries, organisations, organisation_members, orders, workspace_settings)
+- [x] SQLAlchemy models (21 tables: auth_records, users, creators, campaigns, tasks, clients, devices, automation_jobs, payouts, invoices, files, integrations, activities, password_reset_tokens, oauth_accounts, integration_events, integration_deliveries, organisations, organisation_members, orders, workspace_settings)
 - [x] JWT authentication with HTTP-only cookies
 - [x] RBAC system (admin, creator, buyer) with record-level scoping
 - [x] Role-based dashboard navigation
@@ -44,7 +44,7 @@
 - [x] Skip-to-content + aria-live (accessibility)
 - [x] Demo data labeling on marketing pages
 - [x] PRAGMA foreign_keys=ON for SQLite
-- [x] Comprehensive backend test suite (191 tests, isolated in-memory SQLite; provider HTTP calls mocked)
+- [x] Comprehensive backend test suite (245 tests, isolated SQLite; provider HTTP calls mocked)
 - [x] Alembic migrations (initial 14 tables + files table + search indexes + OAuth identities, upgrade/downgrade tested)
 - [x] SMTP email notifications (password reset; templates + structured logs)
 - [x] Campaign file uploads (local disk, content validation, RBAC, audit metadata)
