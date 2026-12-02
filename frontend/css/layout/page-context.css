@@ -1,0 +1,60 @@
+/**------------------------[Page context]------------------------**
+  The kicker, title, and intro at the top of each workspace page, wrapped for its screen:
+
+  phone          the action goes full width under the title, with compact spacing
+  tablet         the title and the action share one row
+  laptop/desktop the title takes the remaining width, the action sits at the end
+  large          the title and intro keep a comfortable measure
+
+  Only the layout of the existing context block changes. The copy and controls stay as they are.
+**/
+
+.app-shell .dash-top {
+  align-items: center;
+  padding-bottom: 1.1rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.app-shell .dash-top > .context {
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+.app-shell .dash-top > .cta {
+  flex: 0 0 auto;
+}
+
+.app-shell .dash-top > .context .kicker {
+  margin-bottom: 0.4rem;
+}
+
+@media (min-width: 561px) {
+  .app-shell .dash-top {
+    flex-direction: row;
+    flex-wrap: nowrap;
+  }
+
+  .app-shell .dash-top > .cta {
+    white-space: nowrap;
+  }
+}
+
+@media (max-width: 560px) {
+  .app-shell .dash-top {
+    align-items: stretch;
+    gap: 0.85rem;
+    padding-bottom: 0.9rem;
+  }
+
+  .app-shell .dash-top > .context .subhead {
+    margin-top: 0.4rem;
+    font-size: var(--fs-body-sm);
+    line-height: 1.5;
+  }
+}
+
+@media (min-width: 1920px) {
+  .app-shell .dash-top > .context .subhead {
+    max-width: 68ch;
+  }
+}
