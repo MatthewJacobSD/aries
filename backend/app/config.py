@@ -68,10 +68,12 @@ class Settings(BaseSettings):
         """Enforce production-safe debug and cookie flags.
 
         Production is inferred from a non-local APP_URL unless APP_ENV says
-        otherwise. SameSite=None always requires Secure.
+        otherwise. Production cookies are always Secure (HTTPS only), whatever
+        COOKIE_SECURE says, and SameSite=None always requires Secure.
         """
         if self.is_production:
             self.DEBUG = False
+            self.COOKIE_SECURE = True
         if (self.COOKIE_SAMESITE or "").lower() == "none":
             self.COOKIE_SECURE = True
         return self
@@ -94,7 +96,7 @@ class Settings(BaseSettings):
     def async_database_url(self) -> str:
         """Return a SQLAlchemy-compatible async database URL.
 
-        Railway supplies a plain `postgresql://` URL, but SQLAlchemy's async
+        Supabase and most hosts supply a plain `postgresql://` URL, but SQLAlchemy's async
         engine needs the asyncpg driver. Normalize both common PostgreSQL
         scheme spellings without changing the configured value itself.
         """

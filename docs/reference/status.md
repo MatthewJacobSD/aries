@@ -44,7 +44,7 @@
 - [x] Skip-to-content + aria-live (accessibility)
 - [x] Demo data labeling on marketing pages
 - [x] PRAGMA foreign_keys=ON for SQLite
-- [x] Comprehensive backend test suite (245 tests, isolated SQLite; provider HTTP calls mocked)
+- [x] Comprehensive backend test suite (253 tests, isolated SQLite; provider HTTP calls mocked)
 - [x] Alembic migrations (initial 14 tables + files table + search indexes + OAuth identities, upgrade/downgrade tested)
 - [x] SMTP email notifications (password reset; templates + structured logs)
 - [x] Campaign file uploads (local disk, content validation, RBAC, audit metadata)

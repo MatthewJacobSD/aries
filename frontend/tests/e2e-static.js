@@ -665,6 +665,46 @@ async function checkDeploymentInvariants() {
     pageHeaders["x-frame-options"] === "DENY",
     pageHeaders["x-frame-options"]
   );
+  const hsts = pageHeaders["strict-transport-security"] || "";
+  check(
+    "pages send HSTS for at least a year with includeSubDomains",
+    /max-age=(\d+)/.test(hsts) &&
+      Number(hsts.match(/max-age=(\d+)/)[1]) >= 31536000 &&
+      /includeSubDomains/i.test(hsts),
+    hsts
+  );
+  // No preload until Aries has its own domain (CTO brief 2.4).
+  check("pages' HSTS does not opt into preload", !/preload/i.test(hsts), hsts);
+
+  // Every API and WebSocket call goes through same-origin /api and /ws (HTTPS
+  // and WSS in production). Plain http:// or ws:// is allowed only for the
+  // localhost development fallback.
+  const plaintext = [];
+  const scan = (dir, exts) => {
+    for (const entry of fs.readdirSync(dir, {withFileTypes: true})) {
+      const full = path.join(dir, entry.name);
+      if (entry.isDirectory()) {
+        if (!["node_modules", "bundles"].includes(entry.name)) scan(full, exts);
+      } else if (exts.some((ext) => entry.name.endsWith(ext))) {
+        const text = fs.readFileSync(full, "utf8");
+        for (const m of text.matchAll(/\b(?:http|ws):\/\/([^\s"'`/:]+)/g)) {
+          if (!["localhost", "127.0.0.1", "www.w3.org"].includes(m[1])) {
+            plaintext.push(`${path.relative(root, full)}: ${m[0]}`);
+          }
+        }
+      }
+    }
+  };
+  const root = path.resolve(__dirname, "..");
+  scan(path.join(root, "src"), [".ts"]);
+  scan(path.join(root, "js"), [".js"]);
+  scan(root, [".html"]);
+  check(
+    "no plaintext http:// or ws:// URLs outside localhost",
+    plaintext.length === 0,
+    plaintext.join(", ")
+  );
+
   check(
     "pages send X-Content-Type-Options nosniff",
     pageHeaders["x-content-type-options"] === "nosniff",

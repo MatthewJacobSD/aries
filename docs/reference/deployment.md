@@ -93,11 +93,28 @@ nothing to connect to, retry or time out on. What used to live in Redis:
 Expired `auth_records` rows are ignored by every lookup and deleted by the
 purge loop (startup, then every 6 hours).
 
+### Transport security
+
+Checked live on 2026-12-02 (`curl`, `openssl s_client`):
+
+| Requirement | Status |
+|---|---|
+| HTTPS for all API and WebSocket traffic | The frontend calls same-origin `/api` and `/ws` (Vercel rewrites to Render over HTTPS); the WebSocket uses `wss://` whenever the page is HTTPS. Plain `http://`/`ws://` appears only in the localhost development fallback; `tests/e2e-static.js` fails on any other. |
+| TLS 1.2+ | Vercel and Render terminate TLS. Both accept TLS 1.2 and 1.3 and refuse TLS 1.0/1.1 (protocol-version alert). No code involved. |
+| HTTP → HTTPS redirect | Vercel answers `308`, Render `301`, to the `https://` URL. |
+| Secure cookies | Session and OAuth-state cookies are `HttpOnly`, `SameSite=Lax` and `Secure`. In production `Secure` is forced on whatever `COOKIE_SECURE` says (`config.py`); clearing a cookie sends the same attributes. |
+| HSTS | The backend sends `max-age=31536000; includeSubDomains` on every response (`main.py`). Vercel pages send `max-age=63072000; includeSubDomains` from `vercel.json`, which replaces Vercel's default header (that one adds `preload`). **No `preload`** until Aries has its own domain. |
+| TCP | Nothing to configure: it sits beneath HTTP and WebSockets. |
+
+Tests: `backend/app/test/test_transport_security.py` (HSTS, cookie attributes,
+production `Secure`), and `frontend/tests/e2e-static.js` (page HSTS, no
+plaintext URLs).
+
 ### Continuous integration (GitHub Actions)
 
 Two workflows run on every push to `master` and on pull requests:
 
-- `.github/workflows/backend-tests.yml` — installs `backend/requirements.txt` and runs `pytest -q` against SQLite (`SECRET_KEY=ci-test-secret-key`, `DATABASE_URL=sqlite+aiosqlite:///./ci.db`). 245 tests.
+- `.github/workflows/backend-tests.yml` — installs `backend/requirements.txt` and runs `pytest -q` against SQLite (`SECRET_KEY=ci-test-secret-key`, `DATABASE_URL=sqlite+aiosqlite:///./ci.db`). 253 tests.
 - `.github/workflows/frontend-checks.yml` — runs `format:check`, `typecheck`, `lint`, `test:refs`, `test:bundles`, `test:static`, and `test:a11y` against the frontend (`node 20`, `npm ci`).
 
 ### Vercel CI (frontend deploys)

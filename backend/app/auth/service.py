@@ -64,9 +64,13 @@ def set_session_cookie(response: Response, token: str) -> None:
 
 
 def clear_session_cookie(response: Response) -> None:
+    # Same attributes as when set, so browsers match and replace the cookie.
     response.delete_cookie(
         key=settings.COOKIE_NAME,
         path="/",
+        httponly=True,
+        secure=settings.COOKIE_SECURE,
+        samesite=settings.COOKIE_SAMESITE,
     )
 
 
