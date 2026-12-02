@@ -51,7 +51,7 @@
             This policy explains the cookies Aries uses, why they are there, and how to control
             them. It reflects the current product and will be updated if anything changes.
           </p>
-          <p class="cookies-updated">Last updated: 2026-09-11</p>
+          <p class="cookies-updated">Last updated: 2 December 2026</p>
         </div>
       </section>
       <section class="cookies-summary" aria-label="Policy at a glance">
@@ -120,9 +120,10 @@
                     <td>Necessary</td>
                     <td>
                       Authentication session. Stores a signed JWT so you stay signed in. HTTP-only,
-                      so JavaScript cannot read it.
+                      so JavaScript cannot read it. The sign-in it carries expires after 60 minutes,
+                      after which you sign in again.
                     </td>
-                    <td>24 hours</td>
+                    <td>Stored up to 24 hours; sign-in valid 60 minutes</td>
                   </tr>
                   <tr>
                     <td><code>aries_oauth_state</code></td>
@@ -149,6 +150,15 @@
             <p>
               The <code>aries_oauth_state</code> cookie is set only during social sign-in and is
               cleared by the callback.
+            </p>
+            <p>
+              Because these cookies are strictly necessary, they do not need consent under the UK
+              Privacy and Electronic Communications Regulations or the EU ePrivacy Directive.
+            </p>
+            <p>
+              Aries also keeps a few values in your browser&rsquo;s local storage: your
+              cookie-banner choice, your light or dark theme, and unsaved onboarding progress. They
+              stay on your device unless you submit them.
             </p>
           </article>
           <article
@@ -192,8 +202,9 @@
             <p class="cookies-kicker">Contact</p>
             <h2 id="contact-title">Questions about this policy?</h2>
             <p>
-              If something here is unclear, email the Aries team at
-              <a href="mailto:contact@aries.example">contact@aries.example</a>.
+              If something here is unclear, email
+              <a href="mailto:privacy@aries.example">privacy@aries.example</a>. Our
+              <a href="privacy.html">Privacy Policy</a> explains how we handle personal data.
             </p>
           </article>
         </div>

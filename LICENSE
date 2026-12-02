@@ -1,0 +1,68 @@
+Aries Proprietary Licence
+
+Copyright (c) 2026 Matthew Jacob Sarkodie Darkwah and Thee Nyunt,
+trading as "Aries". All rights reserved.
+
+1. Ownership
+
+   This repository and everything in it, including source code, object code,
+   documentation, designs, graphics, logos, text and data (together, the
+   "Materials"), are the confidential and proprietary property of Aries and
+   are protected by copyright and other intellectual property laws.
+
+2. No licence granted
+
+   No licence or other right in the Materials is granted to you, whether
+   expressly, by implication, by estoppel or otherwise, except as set out in a
+   separate written agreement signed by both co-founders of Aries.
+
+   Where any part of the Materials is published in a public repository or on a
+   public website, you may view it and link to it. You may not, without prior
+   written permission from Aries:
+
+   a. copy, reproduce, download for redistribution, or mirror the Materials;
+   b. modify, translate, adapt, or create derivative works of the Materials;
+   c. distribute, sublicense, sell, rent, lend, publish, or otherwise make the
+      Materials available to any third party;
+   d. use the Materials, or any part of them, to provide a product or service,
+      including a hosted or software-as-a-service offering;
+   e. reverse engineer, decompile, or disassemble any part of the Materials,
+      except to the extent that applicable law expressly permits this despite
+      this restriction;
+   f. remove or alter any copyright, trade mark, or confidentiality notice; or
+   g. use the Materials to train, fine-tune, or evaluate machine-learning
+      models.
+
+3. Confidentiality
+
+   Materials in a private repository are confidential. If you have been given
+   access to them as a collaborator, contractor, or employee, you may use them
+   only to perform work for Aries, and you must not disclose them to anyone who
+   has not been authorised by Aries.
+
+4. Trade marks
+
+   "Aries" and the Aries logo are trade marks of Aries. Nothing in this licence
+   grants permission to use them.
+
+5. Third-party components
+
+   Some files depend on third-party software distributed under its own licence
+   terms (for example, packages listed in requirements.txt and package.json).
+   Those components remain subject to their own licences, and nothing in this
+   licence restricts rights you have under them.
+
+6. No warranty
+
+   THE MATERIALS ARE PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+   IMPLIED. TO THE MAXIMUM EXTENT PERMITTED BY LAW, ARIES SHALL NOT BE LIABLE
+   FOR ANY CLAIM, DAMAGES, OR OTHER LIABILITY ARISING FROM OR IN CONNECTION WITH
+   THE MATERIALS.
+
+7. Governing law
+
+   This licence is governed by the laws of England and Wales, and the courts of
+   England and Wales have exclusive jurisdiction over any dispute arising from
+   it.
+
+Permission requests: contact@aries.example

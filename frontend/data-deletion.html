@@ -9,7 +9,7 @@
     <title>Data deletion — Aries</title>
     <meta
       name="description"
-      content="How to delete your Aries account, what data is removed immediately, and which workspace records are retained."
+      content="How to delete your Aries account: what is removed immediately, what is erased after the 30-day recovery window, and which workspace records are retained."
     />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -49,9 +49,10 @@
           <h1 id="dd-title">Delete your account and know <em>what remains.</em></h1>
           <p class="lede">
             Aries lets you delete your own account from Settings. This page explains the steps, what
-            is removed immediately, and which workspace records remain after the account is gone.
+            happens immediately, what is erased after the 30-day recovery window, and which
+            workspace records remain.
           </p>
-          <p class="dd-updated">Last updated: 2026-11-28</p>
+          <p class="dd-updated">Last updated: 2026-12-02</p>
         </div>
       </section>
       <section class="dd-summary" aria-label="At a glance">
@@ -63,13 +64,16 @@
           </article>
           <article class="dd-summary-card reveal" data-delay="60">
             <span class="dd-summary-label">Effect</span>
-            <strong>Immediate</strong>
-            <p>The session cookie is cleared and the account can no longer sign in.</p>
+            <strong>Deactivated at once</strong>
+            <p>The account can no longer sign in, and every session stops working.</p>
           </article>
           <article class="dd-summary-card reveal" data-delay="120">
-            <span class="dd-summary-label">Retention</span>
-            <strong>Workspace remains</strong>
-            <p>Workspace records, files, and change history stay after deletion.</p>
+            <span class="dd-summary-label">Erasure</span>
+            <strong>After 30 days</strong>
+            <p>
+              Your account record is kept for 30 days so you can recover it, then erased within
+              hours.
+            </p>
           </article>
         </div>
       </section>
@@ -78,7 +82,7 @@
           <p class="dd-index-title">On this page</p>
           <nav>
             <a href="#delete"><span>01</span> Delete the account</a>
-            <a href="#removed"><span>02</span> What is removed</a>
+            <a href="#removed"><span>02</span> What is removed, and when</a>
             <a href="#retained"><span>03</span> What is retained</a>
             <a href="#help"><span>04</span> Need help</a>
             <a href="#linking"><span>05</span> Linking to this page</a>
@@ -115,22 +119,36 @@
               </li>
             </ol>
             <p>
-              Deletion takes effect immediately. The session cookie is cleared and the account can
-              no longer be used to sign in.
+              Deletion takes effect immediately: the account can no longer sign in and every session
+              stops working. We email you a recovery link in case you change your mind.
             </p>
           </article>
           <article class="dd-block reveal" id="removed" aria-labelledby="removed-title">
             <span class="dd-block-num" aria-hidden="true">02</span>
-            <p class="dd-kicker">Removed immediately</p>
-            <h2 id="removed-title">Records cleared when the account is deleted.</h2>
-            <p>The following account data and links are removed:</p>
+            <p class="dd-kicker">Removed in two stages</p>
+            <h2 id="removed-title">What is removed, and when.</h2>
+            <p>Removed immediately when you delete the account:</p>
             <ul class="dd-list dd-list--removed">
-              <li>Your account record: email address, full name, hashed password, and role.</li>
               <li>Password reset tokens linked to your account.</li>
               <li>Linked Google/Facebook sign-in records stored by Aries.</li>
               <li>Your assignment on tasks; those tasks become unassigned.</li>
-              <li>The session cookie in the browser that performed the deletion.</li>
+              <li>Access: the account cannot sign in, and every session stops working.</li>
+              <li>Visibility: the account no longer appears in workspace user lists.</li>
             </ul>
+            <p>Kept for a <strong>30-day recovery window</strong>, then permanently erased:</p>
+            <ul class="dd-list dd-list--removed">
+              <li>
+                Your account record: email address, full name, hashed password, role, preferences,
+                and onboarding answers.
+              </li>
+              <li>Your organisation memberships.</li>
+            </ul>
+            <p>
+              During the 30 days you can restore the account from the recovery link we email you, or
+              request a new link from the sign-in page. When the window ends, erasure is automatic,
+              normally within a few hours, and cannot be undone. An organisation you owned stays
+              with its remaining members, without an owner.
+            </p>
           </article>
           <article class="dd-block reveal" id="retained" aria-labelledby="retained-title">
             <span class="dd-block-num" aria-hidden="true">03</span>

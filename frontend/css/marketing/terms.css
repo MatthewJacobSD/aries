@@ -415,6 +415,17 @@ body.terms-page .tm-list li::before {
   font-weight: 500;
 }
 
+/* Numbered lists: clauses referred to by number ("point 1"). */
+body.terms-page ol.tm-list {
+  counter-reset: tm-clause;
+}
+body.terms-page ol.tm-list li {
+  counter-increment: tm-clause;
+}
+body.terms-page ol.tm-list li::before {
+  content: counter(tm-clause) ".";
+}
+
 /* --------------------------------- Note -------------------------------- */
 body.terms-page .tm-note {
   max-width: 46rem;

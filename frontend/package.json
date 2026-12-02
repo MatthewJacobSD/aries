@@ -1,5 +1,6 @@
 {
   "name": "aries",
+  "private": true,
   "version": "1.0.0",
   "description": "",
   "main": "js/main.js",
@@ -22,7 +23,7 @@
   },
   "keywords": [],
   "author": "",
-  "license": "ISC",
+  "license": "UNLICENSED",
   "type": "commonjs",
   "devDependencies": {
     "eslint": "^10.10.0",

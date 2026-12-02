@@ -1,7 +1,28 @@
 # Aries — Legal & Compliance Status
 
-**Last updated:** 2026-11-28  
-**Status:** Phases 1-7 implemented (code-level). Human/legal items remain.
+**Last updated:** 2026-12-02  
+**Status:** Phases 1-8 implemented (code-level). Human/legal items remain.
+
+> Confidential — internal tracking. Not for the public repository.
+
+---
+
+## Phase 8: Legal documents, licence, and publication (2026-12-02) ✅
+- Operator named: Matthew Jacob Sarkodie Darkwah and Thee Nyunt, trading as "Aries" (unincorporated). Governing law England and Wales; written for UK GDPR, DPA 2018, EU GDPR, PECR / ePrivacy, Consumer Rights Act 2015.
+- Markdown sources in `legal/` (TERMS, PRIVACY, COOKIES, COMPLIANCE) — the website pages `terms.html`, `privacy.html`, `cookies.html` mirror them; keep both in step.
+- Proprietary `LICENSE`, `SECURITY.md` (security@aries.example), `frontend/package.json` marked `private` / `UNLICENSED`.
+- Privacy Policy now has lawful bases, controller/processor roles, processor table (Supabase, Render, Vercel, Google Fonts, email provider), international transfers, retention table, ICO / EU DPA complaint routes, 18+ age limit (was 16).
+- Contact addresses are placeholders on the reserved `aries.example` domain: contact@ (general/legal), privacy@, security@, noreply@ (sender) — see open item 1.
+- Repository split: this repo to be made private; public repo `aries-public` holds only `public-repo/README.md`, `LICENSE`, `SECURITY.md`, `legal/`.
+
+### Open items from Phase 8 (must be done by the founders)
+1. **Domain and mailboxes.** No domain or company email exists yet; the site runs on Vercel (aries-frontend-eight.vercel.app). Every address uses the reserved placeholder domain `aries.example` (contact@, privacy@, security@, noreply@), which cannot receive mail. GDPR requires a working contact for data requests, so set up a domain and mailboxes (or a monitored interim address) before relying on these documents, then replace `@aries.example` everywhere. Do **not** use aries.com — it is not ours.
+2. **Geographic address.** The UK Electronic Commerce Regulations 2002 (reg. 6) require a geographic business address on the website. None is published yet.
+3. **ICO data protection fee.** UK controllers must register and pay the ICO fee unless exempt — check at ico.org.uk/fee.
+4. **EU representative (GDPR Art. 27).** A UK-based controller offering services to people in the EU generally needs an EU representative; appoint one and name it in the Privacy Policy, or take advice on the exemption.
+5. **Incorporation.** The terms state Aries is unincorporated; update operator details in `legal/` and on the site when a company is registered (name, number, registered office).
+6. **Data Processing Agreement.** The Terms promise a DPA on request — one needs to be drafted.
+7. **Legal review.** These documents were drafted with AI assistance and have not been reviewed by a solicitor.
 
 ---
 
@@ -23,7 +44,7 @@
 ## Phase 3: Security Hardening ✅
 - Security headers middleware (CSP, X-Frame-Options, X-Content-Type-Options, Referrer-Policy, HSTS)
 - CORS tightened (explicit methods and headers, no wildcards)
-- Session cookies use `SameSite=None; Secure`; config forces `COOKIE_SECURE=true`
+- Session cookies use `SameSite=Lax; Secure`, with an Origin/Referer CSRF check on state-changing API requests
 - Google/Facebook social sign-in uses existing provider credentials; linked provider IDs are deleted with the account
 - Account deletion endpoint (`DELETE /api/auth/me`)
 - Credential encryption at rest (Fernet using SECRET_KEY)

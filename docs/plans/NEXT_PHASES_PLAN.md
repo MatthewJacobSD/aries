@@ -256,7 +256,7 @@
 ### 6.1.1 Configuration
 - [x] `APP_URL` is the primary public origin; `APP_URL_LOCAL_DEV` and `APP_URL_DEV` are fallbacks
 - [x] Production is inferred from a non-local `APP_URL`; `APP_ENV` can override; production forces `DEBUG=false`
-- [x] Session cookies use `SameSite=None; Secure`; the config forces `COOKIE_SECURE=true` when `SameSite=none`
+- [x] Session cookies use `SameSite=Lax; Secure` (changed from `SameSite=None` on 2026-12-02, with an Origin/Referer CSRF check); the config still forces `COOKIE_SECURE=true` if `SameSite=none` is configured
 - [x] Vercel same-origin routing is configured through `vercel.json` / `frontend/vercel.json`; frontend config remains empty for deployed pages. Live verification still requires a redeploy, a healthy Railway service, and provider callback registration.
 
 ### 6.1.2 OAuth
