@@ -8,7 +8,8 @@
     "js/core/navigation.js",
     "js/core/modal.js",
     "js/core/core.js",
-    "js/core/session.js"
+    "js/core/session.js",
+    "js/core/speed-insights.js"
   ],
   "ui": ["js/ui/main.js", "js/ui/cookie-consent.js"],
   "dashboard": [

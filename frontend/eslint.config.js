@@ -215,6 +215,14 @@ module.exports = [
     )
   },
   {
+    // Speed Insights integration: Vercel analytics queue initialization.
+    files: ["js/core/speed-insights.js"],
+    rules: restrictedWindow(
+      ["Aries", "si", "siq"],
+      "js/core/speed-insights.js may use the Aries facade and expose window.si/siq for Vercel Speed Insights."
+    )
+  },
+  {
     // Reusable UI component.
     files: ["js/components/**/*.js"],
     rules: restrictedWindow(["AriesLogo"], "js/components/**/*.js may only use window.AriesLogo.")
