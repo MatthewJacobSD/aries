@@ -24,6 +24,11 @@ node_modules/
 
 # Agents
 grok/
+.claude/settings.local.json
+
+# Local scratch (never commit)
+test.html
+backend/ci.db
 
 # project
 research-project/
