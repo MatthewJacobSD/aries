@@ -1291,6 +1291,9 @@
                 if (res.ok) {
                   showToast("ok", "Session revoked", "The session was signed out.");
                   loadSessions();
+                } else if (res.status === 404) {
+                  showToast("ok", "Already signed out", "That session had already ended.");
+                  loadSessions();
                 } else {
                   const d = await res.json().catch(() => ({}));
                   showToast("err", "Failed", d.detail || "Please try again.");
